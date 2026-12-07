@@ -67,6 +67,10 @@ Consumers pin the release tag **and** commit/archive checksum plus the upstream 
 
 This PR defines these contracts only; it creates no release, upstream snapshot, scheduler or probe implementation.
 
+## Static consumer artifact and task guidance
+
+The [consumer API contract](consumer-api.md) specifies the deterministic single api.json, a versioned release build, and the separate canonical model guidance layer. Vendor guidance is editorial and sourced, not independently benchmarked, and never qualifies a harness mapping or user entitlement. Existing per-entry useWhen remains a selector-specific hint. No provider facts are forked.
+
 ## Maintenance
 
 The [maintainer agent specification](maintainer-agent.md) defines a proposal-only workflow. Every change, including generated files, goes through a pull request and human review. Protect main against direct writes and enforce required human review where repository settings permit; no bot merge exception is authorized.

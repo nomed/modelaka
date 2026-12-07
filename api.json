@@ -1,0 +1,863 @@
+{
+  "agents": {
+    "claude-agent-acp": {
+      "entries": [
+        {
+          "canonicalModelId": null,
+          "harnessVersions": [
+            "0.115.0"
+          ],
+          "kind": "alias",
+          "nativeModelId": "default",
+          "observed": {
+            "date": "2026-12-07",
+            "method": "acp-catalog",
+            "source": "docs/evidence/2026-12-07-acp-catalog.md"
+          },
+          "sources": [
+            "docs/evidence/2026-12-07-acp-catalog.md",
+            "https://code.claude.com/docs/en/model-config#model-aliases"
+          ],
+          "status": "unknown",
+          "summary": "Moving selector observed through the Claude ACP adapter.",
+          "useWhen": "Use only as a moving selector; the underlying runtime and target are not pinned.",
+          "verified": null
+        },
+        {
+          "canonicalModelId": null,
+          "harnessVersions": [
+            "0.115.0"
+          ],
+          "kind": "alias",
+          "nativeModelId": "fable",
+          "observed": {
+            "date": "2026-12-07",
+            "method": "acp-catalog",
+            "source": "docs/evidence/2026-12-07-acp-catalog.md"
+          },
+          "sources": [
+            "docs/evidence/2026-12-07-acp-catalog.md",
+            "https://code.claude.com/docs/en/model-config#model-aliases"
+          ],
+          "status": "unknown",
+          "summary": "Moving selector observed through the Claude ACP adapter.",
+          "useWhen": "Use only as a moving selector; the underlying runtime and target are not pinned.",
+          "verified": null
+        },
+        {
+          "canonicalModelId": null,
+          "harnessVersions": [
+            "0.115.0"
+          ],
+          "kind": "alias",
+          "nativeModelId": "haiku",
+          "observed": {
+            "date": "2026-12-07",
+            "method": "acp-catalog",
+            "source": "docs/evidence/2026-12-07-acp-catalog.md"
+          },
+          "sources": [
+            "docs/evidence/2026-12-07-acp-catalog.md",
+            "https://code.claude.com/docs/en/model-config#model-aliases"
+          ],
+          "status": "unknown",
+          "summary": "Moving selector observed through the Claude ACP adapter.",
+          "useWhen": "Use only as a moving selector; the underlying runtime and target are not pinned.",
+          "verified": null
+        },
+        {
+          "canonicalModelId": null,
+          "harnessVersions": [
+            "0.115.0"
+          ],
+          "kind": "alias",
+          "nativeModelId": "opus",
+          "observed": {
+            "date": "2026-12-07",
+            "method": "acp-catalog",
+            "source": "docs/evidence/2026-12-07-acp-catalog.md"
+          },
+          "sources": [
+            "docs/evidence/2026-12-07-acp-catalog.md",
+            "https://code.claude.com/docs/en/model-config#model-aliases"
+          ],
+          "status": "unknown",
+          "summary": "Moving selector observed through the Claude ACP adapter.",
+          "useWhen": "Use only as a moving selector; the underlying runtime and target are not pinned.",
+          "verified": null
+        },
+        {
+          "canonicalModelId": null,
+          "harnessVersions": [
+            "0.115.0"
+          ],
+          "kind": "alias",
+          "nativeModelId": "sonnet",
+          "observed": {
+            "date": "2026-12-07",
+            "method": "acp-catalog",
+            "source": "docs/evidence/2026-12-07-acp-catalog.md"
+          },
+          "sources": [
+            "docs/evidence/2026-12-07-acp-catalog.md",
+            "https://code.claude.com/docs/en/model-config#model-aliases"
+          ],
+          "status": "unknown",
+          "summary": "Moving selector observed through the Claude ACP adapter.",
+          "useWhen": "Use only as a moving selector; the underlying runtime and target are not pinned.",
+          "verified": null
+        }
+      ]
+    },
+    "claude-code": {
+      "entries": [
+        {
+          "canonicalModelId": null,
+          "harnessVersions": [],
+          "kind": "alias",
+          "nativeModelId": "default",
+          "observed": null,
+          "sources": [
+            "https://code.claude.com/docs/en/model-config#model-aliases"
+          ],
+          "status": "unknown",
+          "summary": "Moving alias for Claude Code's default model; the target changes over time.",
+          "useWhen": "Do not pin work to this moving selector; its target and version scope are unresolved.",
+          "verified": null
+        },
+        {
+          "canonicalModelId": null,
+          "harnessVersions": [],
+          "kind": "alias",
+          "nativeModelId": "fable",
+          "observed": null,
+          "sources": [
+            "https://code.claude.com/docs/en/model-config#model-aliases"
+          ],
+          "status": "unknown",
+          "summary": "Moving alias for the current Fable model in Claude Code.",
+          "useWhen": "Do not pin work to this moving selector; its target and version scope are unresolved.",
+          "verified": null
+        },
+        {
+          "canonicalModelId": null,
+          "harnessVersions": [],
+          "kind": "alias",
+          "nativeModelId": "haiku",
+          "observed": null,
+          "sources": [
+            "https://code.claude.com/docs/en/model-config#model-aliases"
+          ],
+          "status": "unknown",
+          "summary": "Moving alias for the current Haiku model in Claude Code.",
+          "useWhen": "Do not pin work to this moving selector; its target and version scope are unresolved.",
+          "verified": null
+        },
+        {
+          "canonicalModelId": null,
+          "harnessVersions": [],
+          "kind": "alias",
+          "nativeModelId": "opus",
+          "observed": null,
+          "sources": [
+            "https://code.claude.com/docs/en/model-config#model-aliases"
+          ],
+          "status": "unknown",
+          "summary": "Moving alias for the current Opus model in Claude Code.",
+          "useWhen": "Do not pin work to this moving selector; its target and version scope are unresolved.",
+          "verified": null
+        },
+        {
+          "canonicalModelId": null,
+          "harnessVersions": [],
+          "kind": "alias",
+          "nativeModelId": "sonnet",
+          "observed": null,
+          "sources": [
+            "https://code.claude.com/docs/en/model-config#model-aliases"
+          ],
+          "status": "unknown",
+          "summary": "Moving alias for the current Sonnet model in Claude Code.",
+          "useWhen": "Do not pin work to this moving selector; its target and version scope are unresolved.",
+          "verified": null
+        }
+      ]
+    },
+    "copilot-cli": {
+      "entries": [
+        {
+          "canonicalModelId": null,
+          "harnessVersions": [
+            "1.0.121"
+          ],
+          "kind": "alias",
+          "nativeModelId": "auto",
+          "observed": {
+            "date": "2026-12-07",
+            "method": "acp-catalog",
+            "source": "docs/evidence/2026-12-07-acp-catalog.md"
+          },
+          "sources": [
+            "docs/evidence/2026-12-07-acp-catalog.md",
+            "https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-command-reference"
+          ],
+          "status": "unknown",
+          "summary": "Automatic selector whose target is chosen by Copilot.",
+          "useWhen": "Use only when automatic selection is intended; never treat it as a fixed identity.",
+          "verified": null
+        },
+        {
+          "canonicalModelId": null,
+          "harnessVersions": [
+            "1.0.121"
+          ],
+          "kind": "unknown",
+          "nativeModelId": "claude-haiku-4.5",
+          "observed": {
+            "date": "2026-12-07",
+            "method": "acp-catalog",
+            "source": "docs/evidence/2026-12-07-acp-catalog.md"
+          },
+          "sources": [
+            "docs/evidence/2026-12-07-acp-catalog.md"
+          ],
+          "status": "unknown",
+          "summary": "Native selector advertised by Copilot CLI; underlying identity not yet qualified.",
+          "useWhen": "Use as a discovery candidate, not an automatic canonical routing target.",
+          "verified": null
+        },
+        {
+          "canonicalModelId": null,
+          "harnessVersions": [
+            "1.0.121"
+          ],
+          "kind": "unknown",
+          "nativeModelId": "claude-haiku-5.5",
+          "observed": {
+            "date": "2026-12-07",
+            "method": "acp-catalog",
+            "source": "docs/evidence/2026-12-07-acp-catalog.md"
+          },
+          "sources": [
+            "docs/evidence/2026-12-07-acp-catalog.md"
+          ],
+          "status": "unknown",
+          "summary": "Native selector advertised by Copilot CLI; underlying identity not yet qualified.",
+          "useWhen": "Use as a discovery candidate, not an automatic canonical routing target.",
+          "verified": null
+        },
+        {
+          "canonicalModelId": null,
+          "harnessVersions": [
+            "1.0.121"
+          ],
+          "kind": "unknown",
+          "nativeModelId": "claude-opus-5.5",
+          "observed": {
+            "date": "2026-12-07",
+            "method": "acp-catalog",
+            "source": "docs/evidence/2026-12-07-acp-catalog.md"
+          },
+          "sources": [
+            "docs/evidence/2026-12-07-acp-catalog.md"
+          ],
+          "status": "unknown",
+          "summary": "Native selector advertised by Copilot CLI; underlying identity not yet qualified.",
+          "useWhen": "Use as a discovery candidate, not an automatic canonical routing target.",
+          "verified": null
+        },
+        {
+          "canonicalModelId": null,
+          "harnessVersions": [
+            "1.0.121"
+          ],
+          "kind": "unknown",
+          "nativeModelId": "claude-sonnet-5",
+          "observed": {
+            "date": "2026-12-07",
+            "method": "acp-catalog",
+            "source": "docs/evidence/2026-12-07-acp-catalog.md"
+          },
+          "sources": [
+            "docs/evidence/2026-12-07-acp-catalog.md"
+          ],
+          "status": "unknown",
+          "summary": "Native selector advertised by Copilot CLI; underlying identity not yet qualified.",
+          "useWhen": "Use as a discovery candidate, not an automatic canonical routing target.",
+          "verified": null
+        },
+        {
+          "canonicalModelId": null,
+          "harnessVersions": [
+            "1.0.121"
+          ],
+          "kind": "unknown",
+          "nativeModelId": "claude-sonnet-5.5",
+          "observed": {
+            "date": "2026-12-07",
+            "method": "acp-catalog",
+            "source": "docs/evidence/2026-12-07-acp-catalog.md"
+          },
+          "sources": [
+            "docs/evidence/2026-12-07-acp-catalog.md"
+          ],
+          "status": "unknown",
+          "summary": "Native selector advertised by Copilot CLI; underlying identity not yet qualified.",
+          "useWhen": "Use as a discovery candidate, not an automatic canonical routing target.",
+          "verified": null
+        },
+        {
+          "canonicalModelId": null,
+          "harnessVersions": [
+            "1.0.121"
+          ],
+          "kind": "unknown",
+          "nativeModelId": "gemini-3.8-flash",
+          "observed": {
+            "date": "2026-12-07",
+            "method": "acp-catalog",
+            "source": "docs/evidence/2026-12-07-acp-catalog.md"
+          },
+          "sources": [
+            "docs/evidence/2026-12-07-acp-catalog.md"
+          ],
+          "status": "unknown",
+          "summary": "Native selector advertised by Copilot CLI; underlying identity not yet qualified.",
+          "useWhen": "Use as a discovery candidate, not an automatic canonical routing target.",
+          "verified": null
+        },
+        {
+          "canonicalModelId": null,
+          "harnessVersions": [
+            "1.0.121"
+          ],
+          "kind": "unknown",
+          "nativeModelId": "gemini-4-argon",
+          "observed": {
+            "date": "2026-12-07",
+            "method": "acp-catalog",
+            "source": "docs/evidence/2026-12-07-acp-catalog.md"
+          },
+          "sources": [
+            "docs/evidence/2026-12-07-acp-catalog.md"
+          ],
+          "status": "unknown",
+          "summary": "Native selector advertised by Copilot CLI; underlying identity not yet qualified.",
+          "useWhen": "Use as a discovery candidate, not an automatic canonical routing target.",
+          "verified": null
+        },
+        {
+          "canonicalModelId": null,
+          "harnessVersions": [
+            "1.0.121"
+          ],
+          "kind": "unknown",
+          "nativeModelId": "gemini-4-carbon",
+          "observed": {
+            "date": "2026-12-07",
+            "method": "acp-catalog",
+            "source": "docs/evidence/2026-12-07-acp-catalog.md"
+          },
+          "sources": [
+            "docs/evidence/2026-12-07-acp-catalog.md"
+          ],
+          "status": "unknown",
+          "summary": "Native selector advertised by Copilot CLI; underlying identity not yet qualified.",
+          "useWhen": "Use as a discovery candidate, not an automatic canonical routing target.",
+          "verified": null
+        },
+        {
+          "canonicalModelId": null,
+          "harnessVersions": [
+            "1.0.121"
+          ],
+          "kind": "unknown",
+          "nativeModelId": "gemini-4-hydrogen",
+          "observed": {
+            "date": "2026-12-07",
+            "method": "acp-catalog",
+            "source": "docs/evidence/2026-12-07-acp-catalog.md"
+          },
+          "sources": [
+            "docs/evidence/2026-12-07-acp-catalog.md"
+          ],
+          "status": "unknown",
+          "summary": "Native selector advertised by Copilot CLI; underlying identity not yet qualified.",
+          "useWhen": "Use as a discovery candidate, not an automatic canonical routing target.",
+          "verified": null
+        },
+        {
+          "canonicalModelId": null,
+          "harnessVersions": [
+            "1.0.121"
+          ],
+          "kind": "unknown",
+          "nativeModelId": "gemini-4-neon",
+          "observed": {
+            "date": "2026-12-07",
+            "method": "acp-catalog",
+            "source": "docs/evidence/2026-12-07-acp-catalog.md"
+          },
+          "sources": [
+            "docs/evidence/2026-12-07-acp-catalog.md"
+          ],
+          "status": "unknown",
+          "summary": "Native selector advertised by Copilot CLI; underlying identity not yet qualified.",
+          "useWhen": "Use as a discovery candidate, not an automatic canonical routing target.",
+          "verified": null
+        },
+        {
+          "canonicalModelId": null,
+          "harnessVersions": [
+            "1.0.121"
+          ],
+          "kind": "unknown",
+          "nativeModelId": "gpt-5.3-codex",
+          "observed": {
+            "date": "2026-12-07",
+            "method": "acp-catalog",
+            "source": "docs/evidence/2026-12-07-acp-catalog.md"
+          },
+          "sources": [
+            "docs/evidence/2026-12-07-acp-catalog.md"
+          ],
+          "status": "unknown",
+          "summary": "Native selector advertised by Copilot CLI; underlying identity not yet qualified.",
+          "useWhen": "Use as a discovery candidate, not an automatic canonical routing target.",
+          "verified": null
+        },
+        {
+          "canonicalModelId": null,
+          "harnessVersions": [
+            "1.0.121"
+          ],
+          "kind": "unknown",
+          "nativeModelId": "gpt-5.6-sol",
+          "observed": {
+            "date": "2026-12-07",
+            "method": "acp-catalog",
+            "source": "docs/evidence/2026-12-07-acp-catalog.md"
+          },
+          "sources": [
+            "docs/evidence/2026-12-07-acp-catalog.md"
+          ],
+          "status": "unknown",
+          "summary": "Native selector advertised by Copilot CLI; underlying identity not yet qualified.",
+          "useWhen": "Use as a discovery candidate, not an automatic canonical routing target.",
+          "verified": null
+        },
+        {
+          "canonicalModelId": null,
+          "harnessVersions": [
+            "1.0.121"
+          ],
+          "kind": "unknown",
+          "nativeModelId": "gpt-6.1-terra",
+          "observed": {
+            "date": "2026-12-07",
+            "method": "acp-catalog",
+            "source": "docs/evidence/2026-12-07-acp-catalog.md"
+          },
+          "sources": [
+            "docs/evidence/2026-12-07-acp-catalog.md"
+          ],
+          "status": "unknown",
+          "summary": "Native selector advertised by Copilot CLI; underlying identity not yet qualified.",
+          "useWhen": "Use as a discovery candidate, not an automatic canonical routing target.",
+          "verified": null
+        },
+        {
+          "canonicalModelId": null,
+          "harnessVersions": [
+            "1.0.121"
+          ],
+          "kind": "unknown",
+          "nativeModelId": "gpt-6.2-astra",
+          "observed": {
+            "date": "2026-12-07",
+            "method": "acp-catalog",
+            "source": "docs/evidence/2026-12-07-acp-catalog.md"
+          },
+          "sources": [
+            "docs/evidence/2026-12-07-acp-catalog.md"
+          ],
+          "status": "unknown",
+          "summary": "Native selector advertised by Copilot CLI; underlying identity not yet qualified.",
+          "useWhen": "Use as a discovery candidate, not an automatic canonical routing target.",
+          "verified": null
+        },
+        {
+          "canonicalModelId": null,
+          "harnessVersions": [
+            "1.0.121"
+          ],
+          "kind": "unknown",
+          "nativeModelId": "gpt-6.2-sol",
+          "observed": {
+            "date": "2026-12-07",
+            "method": "acp-catalog",
+            "source": "docs/evidence/2026-12-07-acp-catalog.md"
+          },
+          "sources": [
+            "docs/evidence/2026-12-07-acp-catalog.md"
+          ],
+          "status": "unknown",
+          "summary": "Native selector advertised by Copilot CLI; underlying identity not yet qualified.",
+          "useWhen": "Use as a discovery candidate, not an automatic canonical routing target.",
+          "verified": null
+        },
+        {
+          "canonicalModelId": null,
+          "harnessVersions": [
+            "1.0.121"
+          ],
+          "kind": "unknown",
+          "nativeModelId": "grok-4.6",
+          "observed": {
+            "date": "2026-12-07",
+            "method": "acp-catalog",
+            "source": "docs/evidence/2026-12-07-acp-catalog.md"
+          },
+          "sources": [
+            "docs/evidence/2026-12-07-acp-catalog.md"
+          ],
+          "status": "unknown",
+          "summary": "Native selector advertised by Copilot CLI; underlying identity not yet qualified.",
+          "useWhen": "Use as a discovery candidate, not an automatic canonical routing target.",
+          "verified": null
+        },
+        {
+          "canonicalModelId": null,
+          "harnessVersions": [
+            "1.0.121"
+          ],
+          "kind": "unknown",
+          "nativeModelId": "mai-code-1.1-flash",
+          "observed": {
+            "date": "2026-12-07",
+            "method": "acp-catalog",
+            "source": "docs/evidence/2026-12-07-acp-catalog.md"
+          },
+          "sources": [
+            "docs/evidence/2026-12-07-acp-catalog.md"
+          ],
+          "status": "unknown",
+          "summary": "Native selector advertised by Copilot CLI; underlying identity not yet qualified.",
+          "useWhen": "Use as a discovery candidate, not an automatic canonical routing target.",
+          "verified": null
+        },
+        {
+          "canonicalModelId": null,
+          "harnessVersions": [
+            "1.0.121"
+          ],
+          "kind": "unknown",
+          "nativeModelId": "mai-code-2",
+          "observed": {
+            "date": "2026-12-07",
+            "method": "acp-catalog",
+            "source": "docs/evidence/2026-12-07-acp-catalog.md"
+          },
+          "sources": [
+            "docs/evidence/2026-12-07-acp-catalog.md"
+          ],
+          "status": "unknown",
+          "summary": "Native selector advertised by Copilot CLI; underlying identity not yet qualified.",
+          "useWhen": "Use as a discovery candidate, not an automatic canonical routing target.",
+          "verified": null
+        },
+        {
+          "canonicalModelId": null,
+          "harnessVersions": [
+            "1.0.121"
+          ],
+          "kind": "unknown",
+          "nativeModelId": "mai-code-2-flash",
+          "observed": {
+            "date": "2026-12-07",
+            "method": "acp-catalog",
+            "source": "docs/evidence/2026-12-07-acp-catalog.md"
+          },
+          "sources": [
+            "docs/evidence/2026-12-07-acp-catalog.md"
+          ],
+          "status": "unknown",
+          "summary": "Native selector advertised by Copilot CLI; underlying identity not yet qualified.",
+          "useWhen": "Use as a discovery candidate, not an automatic canonical routing target.",
+          "verified": null
+        }
+      ]
+    }
+  },
+  "modelGuidance": {
+    "anthropic/claude-haiku-5-5": {
+      "method": "vendor-guidance",
+      "recommendations": [
+        {
+          "complexity": "bounded",
+          "priority": "efficiency",
+          "rationale": "Consider for repeated labeling jobs with a clear rubric.",
+          "reasoningEffort": null,
+          "task": "classification"
+        },
+        {
+          "complexity": "bounded",
+          "priority": "efficiency",
+          "rationale": "Consider for narrow delegated work supporting a more capable coding agent.",
+          "reasoningEffort": null,
+          "task": "subagent"
+        },
+        {
+          "complexity": "bounded",
+          "priority": "efficiency",
+          "rationale": "Consider for high-volume condensation of text.",
+          "reasoningEffort": null,
+          "task": "summarization"
+        }
+      ],
+      "reviewedOn": "2026-12-07",
+      "sources": [
+        "https://models.dev/models/anthropic/claude-haiku-5-5/",
+        "https://www.anthropic.com/claude-haiku-5-5"
+      ]
+    },
+    "anthropic/claude-opus-5-5": {
+      "method": "vendor-guidance",
+      "recommendations": [
+        {
+          "complexity": "complex",
+          "priority": "quality",
+          "rationale": "Consider for migrations spanning many files or subsystems.",
+          "reasoningEffort": null,
+          "task": "code-migration"
+        },
+        {
+          "complexity": "complex",
+          "priority": "quality",
+          "rationale": "Consider for broad audits requiring sustained technical judgment.",
+          "reasoningEffort": null,
+          "task": "code-review"
+        },
+        {
+          "complexity": "complex",
+          "priority": "quality",
+          "rationale": "Consider for large changes intended to improve software without breaking existing behavior.",
+          "reasoningEffort": null,
+          "task": "refactoring"
+        }
+      ],
+      "reviewedOn": "2026-12-07",
+      "sources": [
+        "https://models.dev/models/anthropic/claude-opus-5-5/",
+        "https://www.anthropic.com/claude-opus-5-5"
+      ]
+    },
+    "anthropic/claude-sonnet-5-5": {
+      "method": "vendor-guidance",
+      "recommendations": [
+        {
+          "complexity": "standard",
+          "priority": "balanced",
+          "rationale": "Consider for iterative investigation and repair of well-scoped bugs.",
+          "reasoningEffort": null,
+          "task": "debugging"
+        },
+        {
+          "complexity": "standard",
+          "priority": "balanced",
+          "rationale": "Consider for drafting and refining professional documents.",
+          "reasoningEffort": null,
+          "task": "documentation"
+        },
+        {
+          "complexity": "standard",
+          "priority": "balanced",
+          "rationale": "Consider for everyday development with a defined scope.",
+          "reasoningEffort": null,
+          "task": "feature-implementation"
+        },
+        {
+          "complexity": "standard",
+          "priority": "balanced",
+          "rationale": "Consider for work requiring interpretation of design or images.",
+          "reasoningEffort": null,
+          "task": "visual-analysis"
+        }
+      ],
+      "reviewedOn": "2026-12-07",
+      "sources": [
+        "https://models.dev/models/anthropic/claude-sonnet-5-5/",
+        "https://www.anthropic.com/claude-sonnet-5-5"
+      ]
+    },
+    "openai/gpt-6-luna": {
+      "method": "vendor-guidance",
+      "recommendations": [
+        {
+          "complexity": "bounded",
+          "priority": "efficiency",
+          "rationale": "Consider when the fields to extract are well specified.",
+          "reasoningEffort": "low",
+          "task": "data-extraction"
+        },
+        {
+          "complexity": "bounded",
+          "priority": "efficiency",
+          "rationale": "Consider for routine requests that need sorting or prioritization.",
+          "reasoningEffort": null,
+          "task": "issue-triage"
+        },
+        {
+          "complexity": "bounded",
+          "priority": "efficiency",
+          "rationale": "Consider for frequent workflows with a narrow and verifiable outcome.",
+          "reasoningEffort": null,
+          "task": "routine-automation"
+        },
+        {
+          "complexity": "bounded",
+          "priority": "efficiency",
+          "rationale": "Consider for localized edits with a clear expected result.",
+          "reasoningEffort": "low",
+          "task": "small-edit"
+        }
+      ],
+      "reviewedOn": "2026-12-07",
+      "sources": [
+        "https://developers.openai.com/api/docs/guides/model-selection",
+        "https://models.dev/models/openai/gpt-6-luna/"
+      ]
+    },
+    "openai/gpt-6.1-terra": {
+      "method": "vendor-guidance",
+      "recommendations": [
+        {
+          "complexity": "standard",
+          "priority": "balanced",
+          "rationale": "Consider for navigation and focused actions in desktop applications.",
+          "reasoningEffort": "medium",
+          "task": "computer-use"
+        },
+        {
+          "complexity": "bounded",
+          "priority": "balanced",
+          "rationale": "Consider when a short, clear summary is the desired result.",
+          "reasoningEffort": null,
+          "task": "summarization"
+        },
+        {
+          "complexity": "standard",
+          "priority": "balanced",
+          "rationale": "Consider when screenshots or charts are important input.",
+          "reasoningEffort": null,
+          "task": "visual-analysis"
+        }
+      ],
+      "reviewedOn": "2026-12-07",
+      "sources": [
+        "https://developers.openai.com/api/docs/guides/model-selection",
+        "https://models.dev/models/openai/gpt-6.1-terra/"
+      ]
+    },
+    "openai/gpt-6.2-astra": {
+      "method": "vendor-guidance",
+      "recommendations": [
+        {
+          "complexity": "complex",
+          "priority": "quality",
+          "rationale": "Consider for planning an engineering project with interdependent decisions.",
+          "reasoningEffort": "medium",
+          "task": "architecture"
+        },
+        {
+          "complexity": "complex",
+          "priority": "quality",
+          "rationale": "Consider when an analytical task involves substantial reasoning and judgment.",
+          "reasoningEffort": null,
+          "task": "data-analysis"
+        },
+        {
+          "complexity": "complex",
+          "priority": "quality",
+          "rationale": "Consider for open-ended engineering problems that require testing competing explanations.",
+          "reasoningEffort": "xhigh",
+          "task": "debugging"
+        }
+      ],
+      "reviewedOn": "2026-12-07",
+      "sources": [
+        "https://developers.openai.com/api/docs/guides/model-selection",
+        "https://models.dev/models/openai/gpt-6.2-astra/"
+      ]
+    },
+    "openai/gpt-6.2-sol": {
+      "method": "vendor-guidance",
+      "recommendations": [
+        {
+          "complexity": "complex",
+          "priority": "balanced",
+          "rationale": "Consider when a workflow requires repeated checking and revision.",
+          "reasoningEffort": "xhigh",
+          "task": "agentic-workflow"
+        },
+        {
+          "complexity": "standard",
+          "priority": "balanced",
+          "rationale": "Consider for reproducible defects with a manageable scope.",
+          "reasoningEffort": "medium",
+          "task": "debugging"
+        },
+        {
+          "complexity": "standard",
+          "priority": "balanced",
+          "rationale": "Consider for drafting technical documents intended for review.",
+          "reasoningEffort": "medium",
+          "task": "documentation"
+        },
+        {
+          "complexity": "standard",
+          "priority": "balanced",
+          "rationale": "A starting point for scoped changes in an existing codebase.",
+          "reasoningEffort": "medium",
+          "task": "feature-implementation"
+        },
+        {
+          "complexity": "standard",
+          "priority": "balanced",
+          "rationale": "Consider for implementation work that includes writing and running tests.",
+          "reasoningEffort": "medium",
+          "task": "testing"
+        }
+      ],
+      "reviewedOn": "2026-12-07",
+      "sources": [
+        "https://developers.openai.com/api/docs/guides/model-selection",
+        "https://models.dev/models/openai/gpt-6.2-sol/"
+      ]
+    }
+  },
+  "schemaVersion": 1,
+  "sourceCommit": null,
+  "taskTypes": {
+    "agentic-workflow": "Execute a multi-step task with intermediate checks.",
+    "architecture": "Evaluate architectural options, trade-offs and system design.",
+    "classification": "Assign labels to bounded inputs.",
+    "code-migration": "Migrate code across platforms, frameworks or languages.",
+    "code-review": "Review changes or a codebase for correctness and risks.",
+    "computer-use": "Navigate and interact with a graphical interface.",
+    "data-analysis": "Interpret data and produce an analytical result.",
+    "data-extraction": "Extract structured fields from supplied content.",
+    "debugging": "Diagnose a defect and produce a testable fix.",
+    "documentation": "Draft or revise technical or professional documents.",
+    "feature-implementation": "Implement a scoped feature in an existing codebase.",
+    "issue-triage": "Classify and prioritize incoming work items.",
+    "refactoring": "Restructure existing software while preserving behavior.",
+    "routine-automation": "Execute repeatable, well-specified workflows.",
+    "small-edit": "Apply a narrow, clearly specified edit.",
+    "subagent": "Perform a bounded delegated task within a larger workflow.",
+    "summarization": "Condense supplied material for a defined audience.",
+    "testing": "Write, execute and interpret software tests.",
+    "visual-analysis": "Interpret screenshots, diagrams or other visual inputs."
+  },
+  "version": null
+}

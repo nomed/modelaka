@@ -3,6 +3,7 @@
 import {readFileSync, readdirSync, lstatSync} from 'node:fs';
 import {join, basename} from 'node:path';
 import {fileURLToPath} from 'node:url';
+import {validateGuidance} from './guidance.mjs';
 
 const ENTRY_FIELDS = ['nativeModelId', 'kind', 'canonicalModelId', 'status', 'harnessVersions', 'observed', 'verified', 'summary', 'useWhen', 'sources'];
 const KINDS = ['exact', 'alias', 'unknown'];
@@ -100,7 +101,7 @@ export function checkEvidenceFiles(docs, dir) {
   return errors;
 }
 
-export async function checkCanonicalIds(docs, fetchImpl = fetch) {
+export async function checkCanonicalIds(docs, fetchImpl = fetch, {guidanceModelIds = []} = {}) {
   const res = await fetchImpl('https://models.dev/api.json', {signal: AbortSignal.timeout(15000)});
   if (!res.ok) throw new Error(`models.dev HTTP ${res.status}`);
   const api = await res.json();
@@ -111,6 +112,7 @@ export async function checkCanonicalIds(docs, fetchImpl = fetch) {
   for (const [name, doc] of docs) for (const e of doc.entries ?? []) {
     if (e.kind === 'exact' && !known.has(e.canonicalModelId)) errors.push(`${name}: ${e.canonicalModelId} not found on models.dev`);
   }
+  for (const id of guidanceModelIds) if (!known.has(id)) errors.push(`guidance: ${id} not found on models.dev`);
   return errors;
 }
 
@@ -119,10 +121,12 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const docs = readdirSync(dir).filter(f => f.endsWith('.json')).sort().map(f => [f, JSON.parse(readFileSync(join(dir, f), 'utf8'))]);
   const errors = docs.flatMap(([f, d]) => validateHarnessFile(f, d));
   if (!errors.length) errors.push(...checkEvidenceFiles(docs, dir));
+  const guidance = JSON.parse(readFileSync(new URL('../guidance.json', import.meta.url), 'utf8'));
+  errors.push(...validateGuidance(guidance));
   if (process.argv.includes('--online') && !errors.length) {
     try {
-      errors.push(...await checkCanonicalIds(docs));
-      if (!errors.length) console.log(`models.dev reachable; ${docs.flatMap(([, d]) => d.entries).filter(e => e.kind === 'exact').length} exact mappings checked`);
+      errors.push(...await checkCanonicalIds(docs, fetch, {guidanceModelIds:Object.keys(guidance.models)}));
+      if (!errors.length) console.log(`models.dev reachable; ${docs.flatMap(([, d]) => d.entries).filter(e => e.kind === 'exact').length} exact mappings and ${Object.keys(guidance.models).length} guidance model IDs checked`);
     }
     catch { console.error('BLOCKED: models.dev online validation unavailable'); process.exitCode = 1; }
   }

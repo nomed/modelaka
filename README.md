@@ -49,7 +49,7 @@ Only version-specific vendor documentation or an explicitly maintainer-approved,
 
 ## Status
 
-Early, pre-release. Inventory is derived from public vendor documentation and published source catalogs only. Codex CLI 0.174.0 has version-scoped documented selectors; rolling product labels remain unscoped. No account access or exact mapping is inferred. See [release monitoring](docs/release-monitoring.md) for the read-only scanner. The static API is a preview; scheduling and release publishing are not yet activated.
+Early, pre-release. Inventory is derived from public vendor documentation and published source catalogs only. Codex CLI 0.174.0 has version-scoped documented selectors; rolling product labels remain unscoped. No account access or exact mapping is inferred. See [release monitoring](docs/release-monitoring.md) for the read-only scanner. Seven official stable GitHub release records are tracked; OpenCode, Aider and Cline have explicit empty inventories until public selector evidence is reviewed. The static API is a preview; scheduling and release publishing are not yet activated.
 
 ## License
 

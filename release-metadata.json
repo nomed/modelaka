@@ -1,11 +1,47 @@
 {
-  "schemaVersion": 1,
   "agents": {
+    "aider": {
+      "lastCheckedAt": "2026-12-08",
+      "latestReleaseDate": "2025-08-09T17:42:19Z",
+      "latestVersion": "0.86.0",
+      "releaseSource": "https://github.com/Aider-AI/aider/releases/tag/v0.86.0"
+    },
+    "claude-code": {
+      "lastCheckedAt": "2026-12-08",
+      "latestReleaseDate": "2026-12-07T21:23:46Z",
+      "latestVersion": "2.1.339",
+      "releaseSource": "https://github.com/anthropics/claude-code/releases/tag/v2.1.339"
+    },
+    "cline": {
+      "lastCheckedAt": "2026-12-08",
+      "latestReleaseDate": "2026-11-26T09:57:49Z",
+      "latestVersion": "4.1.28",
+      "releaseSource": "https://github.com/cline/cline/releases/tag/v4.1.28"
+    },
     "codex-cli": {
-      "latestVersion": "0.174.0",
-      "latestReleaseDate": "2026-12-04T02:05:06Z",
       "lastCheckedAt": "2026-12-07",
+      "latestReleaseDate": "2026-12-04T02:05:06Z",
+      "latestVersion": "0.174.0",
       "releaseSource": "https://github.com/openai/codex/releases/tag/rust-v0.174.0"
+    },
+    "copilot-cli": {
+      "lastCheckedAt": "2026-12-08",
+      "latestReleaseDate": "2026-12-07T14:55:03Z",
+      "latestVersion": "1.0.122",
+      "releaseSource": "https://github.com/github/copilot-cli/releases/tag/v1.0.122"
+    },
+    "gemini-cli": {
+      "lastCheckedAt": "2026-12-08",
+      "latestReleaseDate": "2026-12-07T09:17:40Z",
+      "latestVersion": "0.72.1",
+      "releaseSource": "https://github.com/google-gemini/gemini-cli/releases/tag/v0.72.1"
+    },
+    "opencode": {
+      "lastCheckedAt": "2026-12-08",
+      "latestReleaseDate": "2026-12-04T23:55:08Z",
+      "latestVersion": "2.4.5",
+      "releaseSource": "https://github.com/anomalyco/opencode/releases/tag/v2.4.5"
     }
-  }
+  },
+  "schemaVersion": 1
 }

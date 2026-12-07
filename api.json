@@ -1,5 +1,24 @@
 {
   "agents": {
+    "aider": {
+      "entries": [],
+      "release": {
+        "coverage": {
+          "complete": null,
+          "documented": 0,
+          "observed": 0,
+          "state": "missing",
+          "verified": 0
+        },
+        "lastCheckedAt": "2026-12-08",
+        "latestCatalogVersion": null,
+        "latestReleaseDate": "2025-08-09T17:42:19Z",
+        "latestVerifiedVersion": null,
+        "latestVersion": "0.86.0",
+        "releaseSource": "https://github.com/Aider-AI/aider/releases/tag/v0.86.0",
+        "requiresInventoryReview": true
+      }
+    },
     "chatgpt-chat": {
       "entries": [
         {
@@ -289,18 +308,37 @@
       "release": {
         "coverage": {
           "complete": null,
-          "documented": null,
-          "observed": null,
-          "state": "unknown",
-          "verified": null
+          "documented": 0,
+          "observed": 0,
+          "state": "missing",
+          "verified": 0
         },
-        "lastCheckedAt": null,
+        "lastCheckedAt": "2026-12-08",
         "latestCatalogVersion": null,
-        "latestReleaseDate": null,
+        "latestReleaseDate": "2026-12-07T21:23:46Z",
         "latestVerifiedVersion": null,
-        "latestVersion": null,
-        "releaseSource": null,
-        "requiresInventoryReview": null
+        "latestVersion": "2.1.339",
+        "releaseSource": "https://github.com/anthropics/claude-code/releases/tag/v2.1.339",
+        "requiresInventoryReview": true
+      }
+    },
+    "cline": {
+      "entries": [],
+      "release": {
+        "coverage": {
+          "complete": null,
+          "documented": 0,
+          "observed": 0,
+          "state": "missing",
+          "verified": 0
+        },
+        "lastCheckedAt": "2026-12-08",
+        "latestCatalogVersion": null,
+        "latestReleaseDate": "2026-11-26T09:57:49Z",
+        "latestVerifiedVersion": null,
+        "latestVersion": "4.1.28",
+        "releaseSource": "https://github.com/cline/cline/releases/tag/v4.1.28",
+        "requiresInventoryReview": true
       }
     },
     "codex-cli": {
@@ -743,18 +781,18 @@
       "release": {
         "coverage": {
           "complete": null,
-          "documented": null,
-          "observed": null,
-          "state": "unknown",
-          "verified": null
+          "documented": 0,
+          "observed": 0,
+          "state": "missing",
+          "verified": 0
         },
-        "lastCheckedAt": null,
+        "lastCheckedAt": "2026-12-08",
         "latestCatalogVersion": null,
-        "latestReleaseDate": null,
+        "latestReleaseDate": "2026-12-07T14:55:03Z",
         "latestVerifiedVersion": null,
-        "latestVersion": null,
-        "releaseSource": null,
-        "requiresInventoryReview": null
+        "latestVersion": "1.0.122",
+        "releaseSource": "https://github.com/github/copilot-cli/releases/tag/v1.0.122",
+        "requiresInventoryReview": true
       }
     },
     "gemini-cli": {
@@ -819,18 +857,37 @@
       "release": {
         "coverage": {
           "complete": null,
-          "documented": null,
-          "observed": null,
-          "state": "unknown",
-          "verified": null
+          "documented": 0,
+          "observed": 0,
+          "state": "missing",
+          "verified": 0
         },
-        "lastCheckedAt": null,
+        "lastCheckedAt": "2026-12-08",
         "latestCatalogVersion": null,
-        "latestReleaseDate": null,
+        "latestReleaseDate": "2026-12-07T09:17:40Z",
         "latestVerifiedVersion": null,
-        "latestVersion": null,
-        "releaseSource": null,
-        "requiresInventoryReview": null
+        "latestVersion": "0.72.1",
+        "releaseSource": "https://github.com/google-gemini/gemini-cli/releases/tag/v0.72.1",
+        "requiresInventoryReview": true
+      }
+    },
+    "opencode": {
+      "entries": [],
+      "release": {
+        "coverage": {
+          "complete": null,
+          "documented": 0,
+          "observed": 0,
+          "state": "missing",
+          "verified": 0
+        },
+        "lastCheckedAt": "2026-12-08",
+        "latestCatalogVersion": null,
+        "latestReleaseDate": "2026-12-04T23:55:08Z",
+        "latestVerifiedVersion": null,
+        "latestVersion": "2.4.5",
+        "releaseSource": "https://github.com/anomalyco/opencode/releases/tag/v2.4.5",
+        "requiresInventoryReview": true
       }
     }
   },

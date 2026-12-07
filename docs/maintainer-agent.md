@@ -1,6 +1,6 @@
 # Maintainer agent specification
 
-Status: proposed; no scheduler or probe implementation in this change.
+Status: the read-only diff engine is implemented; external discovery, scheduling, PR publishing and probe execution are not implemented. See the [runbook](maintainer-runbook.md).
 
 ## Schedule and permissions
 

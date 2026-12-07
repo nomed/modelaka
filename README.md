@@ -40,7 +40,7 @@ Only version-specific vendor documentation or an explicitly maintainer-approved,
 
 ## Status
 
-Early, pre-release. The [initial observation attestation](docs/evidence/2026-12-07-acp-catalog.md) preserves 20 Copilot CLI selectors and five Claude ACP adapter aliases; five Claude Code aliases are documented without a confirmed version. No canonical mappings have yet met the stricter verification policy. Coverage is not a claim of access. The maintenance workflow and immutable release format are proposed, not implemented.
+Early, pre-release. The [initial observation attestation](docs/evidence/2026-12-07-acp-catalog.md) preserves 20 Copilot CLI selectors and five Claude ACP adapter aliases; five Claude Code aliases are documented without a confirmed version. No canonical mappings have yet met the stricter verification policy. Coverage is not a claim of access. The read-only [maintenance engine](docs/maintainer-runbook.md) is available for comparing reviewed data, sanitized observations, vendor notices and upstream snapshots. External scheduling, PR publishing and the immutable release format are proposed, not implemented.
 
 ## License
 

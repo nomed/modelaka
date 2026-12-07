@@ -10,7 +10,7 @@ modelaka answers one narrow question: given a harness, its exact version and an 
 
 ## Decision: companion to models.dev
 
-[models.dev](https://github.com/anomalyco/models.dev) (formerly sst/models.dev) owns provider and canonical model facts: pricing, limits, capabilities and provider lifecycle. modelaka owns harness selection IDs, observed versions, alias classification, evidence and original selection guidance. A canonical ID is the literal `provider/model` key in the upstream provider catalog; the two layers are joined on that key. A provider offering such as github-copilot is not itself a CLI or a proof of agent access. Prefer the upstream canonical provider/model when the correspondence is established; do not infer it from string similarity or a provider offering alone.
+[models.dev](https://github.com/anomalyco/models.dev) (formerly sst/models.dev) owns provider and canonical model facts: pricing, limits, capabilities and provider lifecycle. modelaka owns harness selection IDs, observed versions, alias classification, evidence and original selection guidance. A canonical ID is the literal `lab/model` key in the upstream model-only metadata. Use the `models` object in models.dev's combined catalog as the identity authority. Its separate `providers` object describes serving offerings, including `canonical_model_id` where upstream establishes a correspondence. A provider offering such as github-copilot is neither a canonical model identity nor a CLI or proof of agent access. Do not infer identity from spelling, a provider offering key or an upstream offering alone.
 
 | Option | Benefits | Costs |
 | --- | --- | --- |
@@ -19,7 +19,7 @@ modelaka answers one narrow question: given a harness, its exact version and an 
 
 Both repositories are MIT-licensed. We link and attribute models.dev, do not copy provider descriptions, and do not vendor its catalog into the core distribution. If a separate generated convenience bundle is introduced later, it must be byte-for-byte derived from a pinned upstream input (or a documented deterministic projection), include upstream copyright and full MIT license, record source URL, revision if known, digest and retrieval date, and label upstream versus modelaka fields. No manual overlays of provider facts. Preserve the upstream notice when redistributing a snapshot. Send corrections to the upstream repository first, link the upstream issue/PR in modelaka proposals, and wait for an upstream fix rather than silently overriding a fact. Do not invent a canonical ID when upstream lacks it.
 
-The [upstream API](https://models.dev/api.json) is a changing provider-indexed document. A release must not depend on whatever it returns on a future day. The live online validator is a freshness check, not an immutable lock or a substitute for verification.
+The [upstream combined catalog](https://models.dev/catalog.json) is a changing document with canonical `models` and separate `providers` maps. The online validator checks the canonical model keys, not provider offering IDs. A release must not depend on whatever it returns on a future day. The live online validator is a freshness check, not an immutable lock or a substitute for verification.
 
 ## Data contract
 
@@ -29,7 +29,7 @@ Each entry contains:
 
 - `nativeModelId`: the literal advertised or documented selection ID.
 - `kind`: `exact` (verified fixed identity), `alias` (known moving selector), or `unknown` (candidate whose exact identity/classification is not established).
-- `canonicalModelId`: upstream provider/model for exact entries only; null for aliases and unknowns.
+- `canonicalModelId`: upstream canonical lab/model for exact entries only; null for aliases and unknowns.
 - `harnessVersions`: one exact version for a scoped entry; empty only for a non-exact, unscoped candidate. A single version per row ties evidence and lifecycle to that version; no wildcards/ranges and no extrapolation. Rows with the same native ID on different versions are permitted, but a given (native ID, version) is unique. At most one unscoped row per native ID, separate from scoped rows.
 - `status`: active, deprecated, removed, or unknown. This is agent lifecycle, independent of upstream provider lifecycle. An unscoped entry must have unknown status. Never interpret active as entitled.
 - `observed`: {date, method, source} for a real version-scoped catalog discovery; null if none. Allowed methods: acp-catalog and cli-catalog. Source must be present in sources. Discovery never sets canonical identity, lifecycle, or verification. A CLI and its ACP adapter are separate surfaces when their versions/contracts differ; record the actual surface and do not infer the underlying CLI version from an adapter version.
@@ -54,7 +54,7 @@ A documentation-only change needs no probe. Observed (selector seen), verified (
 
 1. Load a reviewed catalog version and upstream metadata snapshot. Index exact rows by (harness, harnessVersion, nativeModelId), matching strings exactly.
 2. Expose observed candidates to consumers as discovery information, including their date and source. On canonical lookup return unknown if no exact versioned row, or if its kind is alias/unknown. Never fall back to another version or turn an alias into a fixed model.
-3. For an exact row, join canonicalModelId to the pinned upstream provider/model key. If absent or inconsistent, return unresolved metadata; never guess. Deprecated/removed/unknown lifecycle should not be automatically routed. Keep historical attribution distinct from eligibility.
+3. For an exact row, join canonicalModelId to the pinned upstream canonical `models` key. If provider-specific metadata is needed, find the relevant offering separately, using upstream's explicit `canonical_model_id` correspondence rather than guessing. If absent or inconsistent, return unresolved metadata; never guess. Deprecated/removed/unknown lifecycle should not be automatically routed. Keep historical attribution distinct from eligibility.
 4. Separately check runtime authentication, account/organization entitlement, quota and local policy. For automatic selection, require an active verified mapping and successful independent runtime eligibility checks; if any are unknown, fail closed or ask the operator. Provider prices are not agent subscription/credit costs.
 
 ## Releases and reproducibility
@@ -63,7 +63,7 @@ Proposed release convention (not yet implemented): publish reviewed, immutable G
 
 For every reviewed release, record the upstream API URL, retrieval UTC timestamp, SHA-256 of exact downloaded bytes, and source commit/build version if actually known (do not equate the current API with a guessed Git commit). Keep the validated upstream bytes available as a separately identified upstream snapshot in an immutable artifact store, with attribution/license, or identify an immutable upstream artifact that yields those exact bytes. This is an independent input, not a copy of upstream facts inside modelaka's core catalog. A digest alone cannot recover mutable API bytes.
 
-Consumers pin the release tag **and** commit/archive checksum plus the upstream artifact URL/version and checksum in their dependency lock. Download once, verify digests, cache both inputs and join locally; no required online fetch at runtime. Consumers can refresh upstream independently, but must recheck joins and explicitly update their lock. If a canonical ID disappears upstream, do not silently skip validation, delete historical evidence or remap it; investigate upstream, use the older locked pair for historical analysis and block a new release until resolved. If upstream is down, use the last reviewed lock for runtime and report live validation as blocked; never call it passed. HEAD and live api.json are discovery inputs, not production pins.
+Consumers pin the release tag **and** commit/archive checksum plus the upstream artifact URL/version and checksum in their dependency lock. Download once, verify digests, cache both inputs and join locally; no required online fetch at runtime. Consumers can refresh upstream independently, but must recheck joins and explicitly update their lock. If a canonical ID disappears upstream, do not silently skip validation, delete historical evidence or remap it; investigate upstream, use the older locked pair for historical analysis and block a new release until resolved. If upstream is down, use the last reviewed lock for runtime and report live validation as blocked; never call it passed. HEAD and live catalog.json are discovery inputs, not production pins.
 
 This PR defines these contracts only; it creates no release, upstream snapshot, scheduler or probe implementation.
 

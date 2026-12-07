@@ -1,0 +1,61 @@
+{
+  "harness": "gemini-cli",
+  "entries": [
+    {
+      "nativeModelId": "Auto",
+      "kind": "alias",
+      "canonicalModelId": null,
+      "status": "unknown",
+      "harnessVersions": [],
+      "observed": null,
+      "verified": null,
+      "summary": "Documented Gemini CLI model category or moving selection option; not a fixed model ID.",
+      "useWhen": "Check current product availability and identity before routing.",
+      "sources": [
+        "https://geminicli.com/docs/cli/model/"
+      ]
+    },
+    {
+      "nativeModelId": "Pro",
+      "kind": "alias",
+      "canonicalModelId": null,
+      "status": "unknown",
+      "harnessVersions": [],
+      "observed": null,
+      "verified": null,
+      "summary": "Documented Gemini CLI model category or moving selection option; not a fixed model ID.",
+      "useWhen": "Check current product availability and identity before routing.",
+      "sources": [
+        "https://geminicli.com/docs/cli/model/"
+      ]
+    },
+    {
+      "nativeModelId": "Flash",
+      "kind": "alias",
+      "canonicalModelId": null,
+      "status": "unknown",
+      "harnessVersions": [],
+      "observed": null,
+      "verified": null,
+      "summary": "Documented Gemini CLI model category or moving selection option; not a fixed model ID.",
+      "useWhen": "Check current product availability and identity before routing.",
+      "sources": [
+        "https://geminicli.com/docs/cli/model/"
+      ]
+    },
+    {
+      "nativeModelId": "Flash-Lite",
+      "kind": "alias",
+      "canonicalModelId": null,
+      "status": "unknown",
+      "harnessVersions": [],
+      "observed": null,
+      "verified": null,
+      "summary": "Documented Gemini CLI model category or moving selection option; not a fixed model ID.",
+      "useWhen": "Check current product availability and identity before routing.",
+      "sources": [
+        "https://geminicli.com/docs/cli/model/"
+      ]
+    }
+  ]
+}

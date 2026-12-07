@@ -61,7 +61,7 @@ This is candidate discovery, not execution admission. In the initial preview the
 
 ## Future independent evaluations
 
-Vendor positioning is an initial hint, not a model performance fact. A later evaluation extension should record the precise canonical model, harness/scaffold and version, reasoning effort, benchmark and dataset version, metric/unit, sample size, attempts, date and source. Compare scores only within comparable conditions. See https://www.swebench.com/verified for an example of how changing agent/scaffold versions affects comparability. Do not run paid evaluations without explicit approval. Two can retain private execution outcomes separately and use them for local policy optimization without uploading accounts, prompts, logs or session data. No benchmark scores or fabricated task rankings are included here.
+Vendor positioning is an initial hint, not a model performance fact. A later evaluation extension should record the precise canonical model, harness/scaffold and version, reasoning effort, benchmark and dataset version, metric/unit, sample size, attempts, date and source. Compare scores only within comparable conditions. See https://www.swebench.com/verified for an example of how changing agent/scaffold versions affects comparability. Do not run paid evaluations without explicit approval. Consumers can retain private execution outcomes separately and use them for local policy optimization without uploading accounts, prompts, logs or session data. No benchmark scores or fabricated task rankings are included here.
 
 ## Contributing
 

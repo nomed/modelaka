@@ -1,6 +1,6 @@
 # modelaka
 
-**Model, also known as.** An open catalog that maps the model IDs used by coding agents (Copilot CLI, Claude Code, Codex CLI, ...) to the canonical model behind them, with evidence of how and when each mapping was verified.
+**Model, also known as.** An open model identity and intelligence catalog for AI agents and assistants. It maps documented selectors and product labels (including ChatGPT, Codex CLI, Claude Code and Copilot CLI) to the canonical model behind them, with evidence of how and when each mapping was verified.
 
 Different agent selectors can refer to the same model. Moving aliases and execution decorations complicate the relationship. Tools routing work across agents need to know which native ID really identifies which model for a specific agent version.
 
@@ -49,7 +49,7 @@ Only version-specific vendor documentation or an explicitly maintainer-approved,
 
 ## Status
 
-Early, pre-release. The [initial observation attestation](docs/evidence/2026-12-07-acp-catalog.md) preserves 20 Copilot CLI selectors and five Claude ACP adapter aliases; five Claude Code aliases are documented without a confirmed version. No canonical mappings have yet met the stricter verification policy. Coverage is not a claim of access. The static consumer artifact is a pre-release preview; release publishing is not yet activated. The read-only [maintenance engine](docs/maintainer-runbook.md) is available for comparing reviewed data, sanitized observations, vendor notices and upstream snapshots. External scheduling, PR publishing and the immutable release format are proposed, not implemented.
+Early, pre-release. Inventory is derived from public vendor documentation and published source catalogs only. Codex CLI 0.174.0 has version-scoped documented selectors; rolling product labels remain unscoped. No account access or exact mapping is inferred. See [release monitoring](docs/release-monitoring.md) for the read-only scanner. The static API is a preview; scheduling and release publishing are not yet activated.
 
 ## License
 

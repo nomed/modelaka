@@ -1,0 +1,103 @@
+{
+  "harness": "chatgpt-chat",
+  "entries": [
+    {
+      "nativeModelId": "Latest",
+      "kind": "alias",
+      "canonicalModelId": null,
+      "status": "unknown",
+      "harnessVersions": [],
+      "observed": null,
+      "verified": null,
+      "summary": "Publicly documented ChatGPT product label; not an API selector or account entitlement.",
+      "useWhen": "Check current product availability and identity before routing.",
+      "sources": [
+        "https://help.openai.com/en/articles/20001354-gpt-6-and-other-models-in-chatgpt"
+      ]
+    },
+    {
+      "nativeModelId": "GPT-6.2",
+      "kind": "unknown",
+      "canonicalModelId": null,
+      "status": "unknown",
+      "harnessVersions": [],
+      "observed": null,
+      "verified": null,
+      "summary": "Publicly documented ChatGPT product label; not an API selector or account entitlement.",
+      "useWhen": "Check current product availability and identity before routing.",
+      "sources": [
+        "https://help.openai.com/en/articles/20001354-gpt-6-and-other-models-in-chatgpt"
+      ]
+    },
+    {
+      "nativeModelId": "GPT-6",
+      "kind": "unknown",
+      "canonicalModelId": null,
+      "status": "unknown",
+      "harnessVersions": [],
+      "observed": null,
+      "verified": null,
+      "summary": "Publicly documented ChatGPT product label; not an API selector or account entitlement.",
+      "useWhen": "Check current product availability and identity before routing.",
+      "sources": [
+        "https://help.openai.com/en/articles/20001354-gpt-6-and-other-models-in-chatgpt"
+      ]
+    },
+    {
+      "nativeModelId": "GPT-6 Pro",
+      "kind": "unknown",
+      "canonicalModelId": null,
+      "status": "unknown",
+      "harnessVersions": [],
+      "observed": null,
+      "verified": null,
+      "summary": "Publicly documented ChatGPT product label; not an API selector or account entitlement.",
+      "useWhen": "Check current product availability and identity before routing.",
+      "sources": [
+        "https://help.openai.com/en/articles/20001354-gpt-6-and-other-models-in-chatgpt"
+      ]
+    },
+    {
+      "nativeModelId": "GPT-5.6 Sol",
+      "kind": "unknown",
+      "canonicalModelId": null,
+      "status": "unknown",
+      "harnessVersions": [],
+      "observed": null,
+      "verified": null,
+      "summary": "Publicly documented ChatGPT product label; not an API selector or account entitlement.",
+      "useWhen": "Check current product availability and identity before routing.",
+      "sources": [
+        "https://help.openai.com/en/articles/20001354-gpt-6-and-other-models-in-chatgpt"
+      ]
+    },
+    {
+      "nativeModelId": "GPT-5.6 Sol Pro",
+      "kind": "unknown",
+      "canonicalModelId": null,
+      "status": "unknown",
+      "harnessVersions": [],
+      "observed": null,
+      "verified": null,
+      "summary": "Publicly documented ChatGPT product label; not an API selector or account entitlement.",
+      "useWhen": "Check current product availability and identity before routing.",
+      "sources": [
+        "https://help.openai.com/en/articles/20001354-gpt-6-and-other-models-in-chatgpt"
+      ]
+    },
+    {
+      "nativeModelId": "GPT-5.6 Luna",
+      "kind": "unknown",
+      "canonicalModelId": null,
+      "status": "unknown",
+      "harnessVersions": [],
+      "observed": null,
+      "verified": null,
+      "summary": "Publicly documented ChatGPT product label; not an API selector or account entitlement.",
+      "useWhen": "Check current product availability and identity before routing.",
+      "sources": [
+        "https://help.openai.com/en/articles/20001354-gpt-6-and-other-models-in-chatgpt"
+      ]
+    }
+  ]
+}

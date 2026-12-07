@@ -1,113 +1,169 @@
 {
   "agents": {
-    "claude-agent-acp": {
+    "chatgpt-chat": {
       "entries": [
         {
           "canonicalModelId": null,
-          "harnessVersions": [
-            "0.115.0"
-          ],
-          "kind": "alias",
-          "nativeModelId": "default",
-          "observed": {
-            "date": "2026-12-07",
-            "method": "acp-catalog",
-            "source": "docs/evidence/2026-12-07-acp-catalog.md"
-          },
+          "harnessVersions": [],
+          "kind": "unknown",
+          "nativeModelId": "GPT-5.6 Luna",
+          "observed": null,
           "sources": [
-            "docs/evidence/2026-12-07-acp-catalog.md",
-            "https://code.claude.com/docs/en/model-config#model-aliases"
+            "https://help.openai.com/en/articles/20001354-gpt-6-and-other-models-in-chatgpt"
           ],
           "status": "unknown",
-          "summary": "Moving selector observed through the Claude ACP adapter.",
-          "useWhen": "Use only as a moving selector; the underlying runtime and target are not pinned.",
+          "summary": "Publicly documented ChatGPT product label; not an API selector or account entitlement.",
+          "useWhen": "Check current product availability and identity before routing.",
           "verified": null
         },
         {
           "canonicalModelId": null,
-          "harnessVersions": [
-            "0.115.0"
-          ],
-          "kind": "alias",
-          "nativeModelId": "fable",
-          "observed": {
-            "date": "2026-12-07",
-            "method": "acp-catalog",
-            "source": "docs/evidence/2026-12-07-acp-catalog.md"
-          },
+          "harnessVersions": [],
+          "kind": "unknown",
+          "nativeModelId": "GPT-5.6 Sol Pro",
+          "observed": null,
           "sources": [
-            "docs/evidence/2026-12-07-acp-catalog.md",
-            "https://code.claude.com/docs/en/model-config#model-aliases"
+            "https://help.openai.com/en/articles/20001354-gpt-6-and-other-models-in-chatgpt"
           ],
           "status": "unknown",
-          "summary": "Moving selector observed through the Claude ACP adapter.",
-          "useWhen": "Use only as a moving selector; the underlying runtime and target are not pinned.",
+          "summary": "Publicly documented ChatGPT product label; not an API selector or account entitlement.",
+          "useWhen": "Check current product availability and identity before routing.",
           "verified": null
         },
         {
           "canonicalModelId": null,
-          "harnessVersions": [
-            "0.115.0"
-          ],
-          "kind": "alias",
-          "nativeModelId": "haiku",
-          "observed": {
-            "date": "2026-12-07",
-            "method": "acp-catalog",
-            "source": "docs/evidence/2026-12-07-acp-catalog.md"
-          },
+          "harnessVersions": [],
+          "kind": "unknown",
+          "nativeModelId": "GPT-5.6 Sol",
+          "observed": null,
           "sources": [
-            "docs/evidence/2026-12-07-acp-catalog.md",
-            "https://code.claude.com/docs/en/model-config#model-aliases"
+            "https://help.openai.com/en/articles/20001354-gpt-6-and-other-models-in-chatgpt"
           ],
           "status": "unknown",
-          "summary": "Moving selector observed through the Claude ACP adapter.",
-          "useWhen": "Use only as a moving selector; the underlying runtime and target are not pinned.",
+          "summary": "Publicly documented ChatGPT product label; not an API selector or account entitlement.",
+          "useWhen": "Check current product availability and identity before routing.",
           "verified": null
         },
         {
           "canonicalModelId": null,
-          "harnessVersions": [
-            "0.115.0"
-          ],
-          "kind": "alias",
-          "nativeModelId": "opus",
-          "observed": {
-            "date": "2026-12-07",
-            "method": "acp-catalog",
-            "source": "docs/evidence/2026-12-07-acp-catalog.md"
-          },
+          "harnessVersions": [],
+          "kind": "unknown",
+          "nativeModelId": "GPT-6 Pro",
+          "observed": null,
           "sources": [
-            "docs/evidence/2026-12-07-acp-catalog.md",
-            "https://code.claude.com/docs/en/model-config#model-aliases"
+            "https://help.openai.com/en/articles/20001354-gpt-6-and-other-models-in-chatgpt"
           ],
           "status": "unknown",
-          "summary": "Moving selector observed through the Claude ACP adapter.",
-          "useWhen": "Use only as a moving selector; the underlying runtime and target are not pinned.",
+          "summary": "Publicly documented ChatGPT product label; not an API selector or account entitlement.",
+          "useWhen": "Check current product availability and identity before routing.",
           "verified": null
         },
         {
           "canonicalModelId": null,
-          "harnessVersions": [
-            "0.115.0"
-          ],
-          "kind": "alias",
-          "nativeModelId": "sonnet",
-          "observed": {
-            "date": "2026-12-07",
-            "method": "acp-catalog",
-            "source": "docs/evidence/2026-12-07-acp-catalog.md"
-          },
+          "harnessVersions": [],
+          "kind": "unknown",
+          "nativeModelId": "GPT-6",
+          "observed": null,
           "sources": [
-            "docs/evidence/2026-12-07-acp-catalog.md",
-            "https://code.claude.com/docs/en/model-config#model-aliases"
+            "https://help.openai.com/en/articles/20001354-gpt-6-and-other-models-in-chatgpt"
           ],
           "status": "unknown",
-          "summary": "Moving selector observed through the Claude ACP adapter.",
-          "useWhen": "Use only as a moving selector; the underlying runtime and target are not pinned.",
+          "summary": "Publicly documented ChatGPT product label; not an API selector or account entitlement.",
+          "useWhen": "Check current product availability and identity before routing.",
+          "verified": null
+        },
+        {
+          "canonicalModelId": null,
+          "harnessVersions": [],
+          "kind": "unknown",
+          "nativeModelId": "GPT-6.2",
+          "observed": null,
+          "sources": [
+            "https://help.openai.com/en/articles/20001354-gpt-6-and-other-models-in-chatgpt"
+          ],
+          "status": "unknown",
+          "summary": "Publicly documented ChatGPT product label; not an API selector or account entitlement.",
+          "useWhen": "Check current product availability and identity before routing.",
+          "verified": null
+        },
+        {
+          "canonicalModelId": null,
+          "harnessVersions": [],
+          "kind": "alias",
+          "nativeModelId": "Latest",
+          "observed": null,
+          "sources": [
+            "https://help.openai.com/en/articles/20001354-gpt-6-and-other-models-in-chatgpt"
+          ],
+          "status": "unknown",
+          "summary": "Publicly documented ChatGPT product label; not an API selector or account entitlement.",
+          "useWhen": "Check current product availability and identity before routing.",
           "verified": null
         }
       ]
+    },
+    "chatgpt-work": {
+      "entries": [
+        {
+          "canonicalModelId": null,
+          "harnessVersions": [],
+          "kind": "unknown",
+          "nativeModelId": "GPT-6 Luna",
+          "observed": null,
+          "sources": [
+            "https://developers.openai.com/api/docs/guides/model-selection"
+          ],
+          "status": "unknown",
+          "summary": "Model named in public Work selection guidance; product label, not a verified native API selector.",
+          "useWhen": "Check current product availability and identity before routing.",
+          "verified": null
+        },
+        {
+          "canonicalModelId": null,
+          "harnessVersions": [],
+          "kind": "unknown",
+          "nativeModelId": "GPT-6.1 Terra",
+          "observed": null,
+          "sources": [
+            "https://developers.openai.com/api/docs/guides/model-selection"
+          ],
+          "status": "unknown",
+          "summary": "Model named in public Work selection guidance; product label, not a verified native API selector.",
+          "useWhen": "Check current product availability and identity before routing.",
+          "verified": null
+        },
+        {
+          "canonicalModelId": null,
+          "harnessVersions": [],
+          "kind": "unknown",
+          "nativeModelId": "GPT-6.2 Astra",
+          "observed": null,
+          "sources": [
+            "https://developers.openai.com/api/docs/guides/model-selection"
+          ],
+          "status": "unknown",
+          "summary": "Model named in public Work selection guidance; product label, not a verified native API selector.",
+          "useWhen": "Check current product availability and identity before routing.",
+          "verified": null
+        },
+        {
+          "canonicalModelId": null,
+          "harnessVersions": [],
+          "kind": "unknown",
+          "nativeModelId": "GPT-6.2 Sol",
+          "observed": null,
+          "sources": [
+            "https://developers.openai.com/api/docs/guides/model-selection"
+          ],
+          "status": "unknown",
+          "summary": "Model named in public Work selection guidance; product label, not a verified native API selector.",
+          "useWhen": "Check current product availability and identity before routing.",
+          "verified": null
+        }
+      ]
+    },
+    "claude-agent-acp": {
+      "entries": []
     },
     "claude-code": {
       "entries": [
@@ -183,407 +239,484 @@
         }
       ]
     },
-    "copilot-cli": {
+    "codex-cli": {
       "entries": [
         {
           "canonicalModelId": null,
           "harnessVersions": [
-            "1.0.121"
-          ],
-          "kind": "alias",
-          "nativeModelId": "auto",
-          "observed": {
-            "date": "2026-12-07",
-            "method": "acp-catalog",
-            "source": "docs/evidence/2026-12-07-acp-catalog.md"
-          },
-          "sources": [
-            "docs/evidence/2026-12-07-acp-catalog.md",
-            "https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-command-reference"
-          ],
-          "status": "unknown",
-          "summary": "Automatic selector whose target is chosen by Copilot.",
-          "useWhen": "Use only when automatic selection is intended; never treat it as a fixed identity.",
-          "verified": null
-        },
-        {
-          "canonicalModelId": null,
-          "harnessVersions": [
-            "1.0.121"
+            "0.174.0"
           ],
           "kind": "unknown",
-          "nativeModelId": "claude-haiku-4.5",
-          "observed": {
-            "date": "2026-12-07",
-            "method": "acp-catalog",
-            "source": "docs/evidence/2026-12-07-acp-catalog.md"
-          },
+          "nativeModelId": "gpt-5.5",
+          "observed": null,
           "sources": [
-            "docs/evidence/2026-12-07-acp-catalog.md"
+            "https://github.com/openai/codex/blob/rust-v0.174.0/codex-rs/models-manager/models.json"
           ],
           "status": "unknown",
-          "summary": "Native selector advertised by Copilot CLI; underlying identity not yet qualified.",
-          "useWhen": "Use as a discovery candidate, not an automatic canonical routing target.",
+          "summary": "Visible selector in the published Codex CLI fallback catalog; not a live account inventory.",
+          "useWhen": "Check current product availability and identity before routing.",
           "verified": null
         },
         {
           "canonicalModelId": null,
           "harnessVersions": [
-            "1.0.121"
+            "0.174.0"
           ],
           "kind": "unknown",
-          "nativeModelId": "claude-haiku-5.5",
-          "observed": {
-            "date": "2026-12-07",
-            "method": "acp-catalog",
-            "source": "docs/evidence/2026-12-07-acp-catalog.md"
-          },
+          "nativeModelId": "gpt-5.6-luna",
+          "observed": null,
           "sources": [
-            "docs/evidence/2026-12-07-acp-catalog.md"
+            "https://github.com/openai/codex/blob/rust-v0.174.0/codex-rs/models-manager/models.json"
           ],
           "status": "unknown",
-          "summary": "Native selector advertised by Copilot CLI; underlying identity not yet qualified.",
-          "useWhen": "Use as a discovery candidate, not an automatic canonical routing target.",
+          "summary": "Visible selector in the published Codex CLI fallback catalog; not a live account inventory.",
+          "useWhen": "Check current product availability and identity before routing.",
           "verified": null
         },
         {
           "canonicalModelId": null,
           "harnessVersions": [
-            "1.0.121"
-          ],
-          "kind": "unknown",
-          "nativeModelId": "claude-opus-5.5",
-          "observed": {
-            "date": "2026-12-07",
-            "method": "acp-catalog",
-            "source": "docs/evidence/2026-12-07-acp-catalog.md"
-          },
-          "sources": [
-            "docs/evidence/2026-12-07-acp-catalog.md"
-          ],
-          "status": "unknown",
-          "summary": "Native selector advertised by Copilot CLI; underlying identity not yet qualified.",
-          "useWhen": "Use as a discovery candidate, not an automatic canonical routing target.",
-          "verified": null
-        },
-        {
-          "canonicalModelId": null,
-          "harnessVersions": [
-            "1.0.121"
-          ],
-          "kind": "unknown",
-          "nativeModelId": "claude-sonnet-5",
-          "observed": {
-            "date": "2026-12-07",
-            "method": "acp-catalog",
-            "source": "docs/evidence/2026-12-07-acp-catalog.md"
-          },
-          "sources": [
-            "docs/evidence/2026-12-07-acp-catalog.md"
-          ],
-          "status": "unknown",
-          "summary": "Native selector advertised by Copilot CLI; underlying identity not yet qualified.",
-          "useWhen": "Use as a discovery candidate, not an automatic canonical routing target.",
-          "verified": null
-        },
-        {
-          "canonicalModelId": null,
-          "harnessVersions": [
-            "1.0.121"
-          ],
-          "kind": "unknown",
-          "nativeModelId": "claude-sonnet-5.5",
-          "observed": {
-            "date": "2026-12-07",
-            "method": "acp-catalog",
-            "source": "docs/evidence/2026-12-07-acp-catalog.md"
-          },
-          "sources": [
-            "docs/evidence/2026-12-07-acp-catalog.md"
-          ],
-          "status": "unknown",
-          "summary": "Native selector advertised by Copilot CLI; underlying identity not yet qualified.",
-          "useWhen": "Use as a discovery candidate, not an automatic canonical routing target.",
-          "verified": null
-        },
-        {
-          "canonicalModelId": null,
-          "harnessVersions": [
-            "1.0.121"
-          ],
-          "kind": "unknown",
-          "nativeModelId": "gemini-3.8-flash",
-          "observed": {
-            "date": "2026-12-07",
-            "method": "acp-catalog",
-            "source": "docs/evidence/2026-12-07-acp-catalog.md"
-          },
-          "sources": [
-            "docs/evidence/2026-12-07-acp-catalog.md"
-          ],
-          "status": "unknown",
-          "summary": "Native selector advertised by Copilot CLI; underlying identity not yet qualified.",
-          "useWhen": "Use as a discovery candidate, not an automatic canonical routing target.",
-          "verified": null
-        },
-        {
-          "canonicalModelId": null,
-          "harnessVersions": [
-            "1.0.121"
-          ],
-          "kind": "unknown",
-          "nativeModelId": "gemini-4-argon",
-          "observed": {
-            "date": "2026-12-07",
-            "method": "acp-catalog",
-            "source": "docs/evidence/2026-12-07-acp-catalog.md"
-          },
-          "sources": [
-            "docs/evidence/2026-12-07-acp-catalog.md"
-          ],
-          "status": "unknown",
-          "summary": "Native selector advertised by Copilot CLI; underlying identity not yet qualified.",
-          "useWhen": "Use as a discovery candidate, not an automatic canonical routing target.",
-          "verified": null
-        },
-        {
-          "canonicalModelId": null,
-          "harnessVersions": [
-            "1.0.121"
-          ],
-          "kind": "unknown",
-          "nativeModelId": "gemini-4-carbon",
-          "observed": {
-            "date": "2026-12-07",
-            "method": "acp-catalog",
-            "source": "docs/evidence/2026-12-07-acp-catalog.md"
-          },
-          "sources": [
-            "docs/evidence/2026-12-07-acp-catalog.md"
-          ],
-          "status": "unknown",
-          "summary": "Native selector advertised by Copilot CLI; underlying identity not yet qualified.",
-          "useWhen": "Use as a discovery candidate, not an automatic canonical routing target.",
-          "verified": null
-        },
-        {
-          "canonicalModelId": null,
-          "harnessVersions": [
-            "1.0.121"
-          ],
-          "kind": "unknown",
-          "nativeModelId": "gemini-4-hydrogen",
-          "observed": {
-            "date": "2026-12-07",
-            "method": "acp-catalog",
-            "source": "docs/evidence/2026-12-07-acp-catalog.md"
-          },
-          "sources": [
-            "docs/evidence/2026-12-07-acp-catalog.md"
-          ],
-          "status": "unknown",
-          "summary": "Native selector advertised by Copilot CLI; underlying identity not yet qualified.",
-          "useWhen": "Use as a discovery candidate, not an automatic canonical routing target.",
-          "verified": null
-        },
-        {
-          "canonicalModelId": null,
-          "harnessVersions": [
-            "1.0.121"
-          ],
-          "kind": "unknown",
-          "nativeModelId": "gemini-4-neon",
-          "observed": {
-            "date": "2026-12-07",
-            "method": "acp-catalog",
-            "source": "docs/evidence/2026-12-07-acp-catalog.md"
-          },
-          "sources": [
-            "docs/evidence/2026-12-07-acp-catalog.md"
-          ],
-          "status": "unknown",
-          "summary": "Native selector advertised by Copilot CLI; underlying identity not yet qualified.",
-          "useWhen": "Use as a discovery candidate, not an automatic canonical routing target.",
-          "verified": null
-        },
-        {
-          "canonicalModelId": null,
-          "harnessVersions": [
-            "1.0.121"
-          ],
-          "kind": "unknown",
-          "nativeModelId": "gpt-5.3-codex",
-          "observed": {
-            "date": "2026-12-07",
-            "method": "acp-catalog",
-            "source": "docs/evidence/2026-12-07-acp-catalog.md"
-          },
-          "sources": [
-            "docs/evidence/2026-12-07-acp-catalog.md"
-          ],
-          "status": "unknown",
-          "summary": "Native selector advertised by Copilot CLI; underlying identity not yet qualified.",
-          "useWhen": "Use as a discovery candidate, not an automatic canonical routing target.",
-          "verified": null
-        },
-        {
-          "canonicalModelId": null,
-          "harnessVersions": [
-            "1.0.121"
+            "0.174.0"
           ],
           "kind": "unknown",
           "nativeModelId": "gpt-5.6-sol",
-          "observed": {
-            "date": "2026-12-07",
-            "method": "acp-catalog",
-            "source": "docs/evidence/2026-12-07-acp-catalog.md"
-          },
+          "observed": null,
           "sources": [
-            "docs/evidence/2026-12-07-acp-catalog.md"
+            "https://github.com/openai/codex/blob/rust-v0.174.0/codex-rs/models-manager/models.json"
           ],
           "status": "unknown",
-          "summary": "Native selector advertised by Copilot CLI; underlying identity not yet qualified.",
-          "useWhen": "Use as a discovery candidate, not an automatic canonical routing target.",
+          "summary": "Visible selector in the published Codex CLI fallback catalog; not a live account inventory.",
+          "useWhen": "Check current product availability and identity before routing.",
           "verified": null
         },
         {
           "canonicalModelId": null,
           "harnessVersions": [
-            "1.0.121"
+            "0.174.0"
+          ],
+          "kind": "unknown",
+          "nativeModelId": "gpt-5.6-terra",
+          "observed": null,
+          "sources": [
+            "https://github.com/openai/codex/blob/rust-v0.174.0/codex-rs/models-manager/models.json"
+          ],
+          "status": "unknown",
+          "summary": "Visible selector in the published Codex CLI fallback catalog; not a live account inventory.",
+          "useWhen": "Check current product availability and identity before routing.",
+          "verified": null
+        },
+        {
+          "canonicalModelId": null,
+          "harnessVersions": [
+            "0.174.0"
+          ],
+          "kind": "unknown",
+          "nativeModelId": "gpt-6-astra",
+          "observed": null,
+          "sources": [
+            "https://github.com/openai/codex/blob/rust-v0.174.0/codex-rs/models-manager/models.json"
+          ],
+          "status": "unknown",
+          "summary": "Visible selector in the published Codex CLI fallback catalog; not a live account inventory.",
+          "useWhen": "Check current product availability and identity before routing.",
+          "verified": null
+        },
+        {
+          "canonicalModelId": null,
+          "harnessVersions": [
+            "0.174.0"
+          ],
+          "kind": "unknown",
+          "nativeModelId": "gpt-6-luna",
+          "observed": null,
+          "sources": [
+            "https://github.com/openai/codex/blob/rust-v0.174.0/codex-rs/models-manager/models.json"
+          ],
+          "status": "unknown",
+          "summary": "Visible selector in the published Codex CLI fallback catalog; not a live account inventory.",
+          "useWhen": "Check current product availability and identity before routing.",
+          "verified": null
+        },
+        {
+          "canonicalModelId": null,
+          "harnessVersions": [
+            "0.174.0"
+          ],
+          "kind": "unknown",
+          "nativeModelId": "gpt-6-sol",
+          "observed": null,
+          "sources": [
+            "https://github.com/openai/codex/blob/rust-v0.174.0/codex-rs/models-manager/models.json"
+          ],
+          "status": "unknown",
+          "summary": "Visible selector in the published Codex CLI fallback catalog; not a live account inventory.",
+          "useWhen": "Check current product availability and identity before routing.",
+          "verified": null
+        },
+        {
+          "canonicalModelId": null,
+          "harnessVersions": [
+            "0.174.0"
+          ],
+          "kind": "unknown",
+          "nativeModelId": "gpt-6.1-sol",
+          "observed": null,
+          "sources": [
+            "https://github.com/openai/codex/blob/rust-v0.174.0/codex-rs/models-manager/models.json"
+          ],
+          "status": "unknown",
+          "summary": "Visible selector in the published Codex CLI fallback catalog; not a live account inventory.",
+          "useWhen": "Check current product availability and identity before routing.",
+          "verified": null
+        },
+        {
+          "canonicalModelId": null,
+          "harnessVersions": [
+            "0.174.0"
           ],
           "kind": "unknown",
           "nativeModelId": "gpt-6.1-terra",
-          "observed": {
-            "date": "2026-12-07",
-            "method": "acp-catalog",
-            "source": "docs/evidence/2026-12-07-acp-catalog.md"
-          },
+          "observed": null,
           "sources": [
-            "docs/evidence/2026-12-07-acp-catalog.md"
+            "https://github.com/openai/codex/blob/rust-v0.174.0/codex-rs/models-manager/models.json"
           ],
           "status": "unknown",
-          "summary": "Native selector advertised by Copilot CLI; underlying identity not yet qualified.",
-          "useWhen": "Use as a discovery candidate, not an automatic canonical routing target.",
+          "summary": "Visible selector in the published Codex CLI fallback catalog; not a live account inventory.",
+          "useWhen": "Check current product availability and identity before routing.",
           "verified": null
         },
         {
           "canonicalModelId": null,
           "harnessVersions": [
-            "1.0.121"
+            "0.174.0"
           ],
           "kind": "unknown",
           "nativeModelId": "gpt-6.2-astra",
-          "observed": {
-            "date": "2026-12-07",
-            "method": "acp-catalog",
-            "source": "docs/evidence/2026-12-07-acp-catalog.md"
-          },
+          "observed": null,
           "sources": [
-            "docs/evidence/2026-12-07-acp-catalog.md"
+            "https://github.com/openai/codex/blob/rust-v0.174.0/codex-rs/models-manager/models.json"
           ],
           "status": "unknown",
-          "summary": "Native selector advertised by Copilot CLI; underlying identity not yet qualified.",
-          "useWhen": "Use as a discovery candidate, not an automatic canonical routing target.",
+          "summary": "Visible selector in the published Codex CLI fallback catalog; not a live account inventory.",
+          "useWhen": "Check current product availability and identity before routing.",
           "verified": null
         },
         {
           "canonicalModelId": null,
           "harnessVersions": [
-            "1.0.121"
+            "0.174.0"
           ],
           "kind": "unknown",
           "nativeModelId": "gpt-6.2-sol",
-          "observed": {
-            "date": "2026-12-07",
-            "method": "acp-catalog",
-            "source": "docs/evidence/2026-12-07-acp-catalog.md"
-          },
+          "observed": null,
           "sources": [
-            "docs/evidence/2026-12-07-acp-catalog.md"
+            "https://github.com/openai/codex/blob/rust-v0.174.0/codex-rs/models-manager/models.json"
           ],
           "status": "unknown",
-          "summary": "Native selector advertised by Copilot CLI; underlying identity not yet qualified.",
-          "useWhen": "Use as a discovery candidate, not an automatic canonical routing target.",
+          "summary": "Visible selector in the published Codex CLI fallback catalog; not a live account inventory.",
+          "useWhen": "Check current product availability and identity before routing.",
+          "verified": null
+        }
+      ]
+    },
+    "copilot-cli": {
+      "entries": [
+        {
+          "canonicalModelId": null,
+          "harnessVersions": [],
+          "kind": "alias",
+          "nativeModelId": "auto",
+          "observed": null,
+          "sources": [
+            "https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-command-reference"
+          ],
+          "status": "unknown",
+          "summary": "Selector documented by the vendor; canonical identity not established.",
+          "useWhen": "Check current product availability and identity before routing.",
           "verified": null
         },
         {
           "canonicalModelId": null,
-          "harnessVersions": [
-            "1.0.121"
-          ],
+          "harnessVersions": [],
           "kind": "unknown",
-          "nativeModelId": "grok-4.6",
-          "observed": {
-            "date": "2026-12-07",
-            "method": "acp-catalog",
-            "source": "docs/evidence/2026-12-07-acp-catalog.md"
-          },
+          "nativeModelId": "claude-haiku-4.5",
+          "observed": null,
           "sources": [
-            "docs/evidence/2026-12-07-acp-catalog.md"
+            "https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-command-reference"
           ],
           "status": "unknown",
-          "summary": "Native selector advertised by Copilot CLI; underlying identity not yet qualified.",
-          "useWhen": "Use as a discovery candidate, not an automatic canonical routing target.",
+          "summary": "Selector documented by the vendor; canonical identity not established.",
+          "useWhen": "Check current product availability and identity before routing.",
           "verified": null
         },
         {
           "canonicalModelId": null,
-          "harnessVersions": [
-            "1.0.121"
-          ],
+          "harnessVersions": [],
           "kind": "unknown",
-          "nativeModelId": "mai-code-1.1-flash",
-          "observed": {
-            "date": "2026-12-07",
-            "method": "acp-catalog",
-            "source": "docs/evidence/2026-12-07-acp-catalog.md"
-          },
+          "nativeModelId": "claude-haiku-5.5",
+          "observed": null,
           "sources": [
-            "docs/evidence/2026-12-07-acp-catalog.md"
+            "https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-command-reference"
           ],
           "status": "unknown",
-          "summary": "Native selector advertised by Copilot CLI; underlying identity not yet qualified.",
-          "useWhen": "Use as a discovery candidate, not an automatic canonical routing target.",
+          "summary": "Selector documented by the vendor; canonical identity not established.",
+          "useWhen": "Check current product availability and identity before routing.",
           "verified": null
         },
         {
           "canonicalModelId": null,
-          "harnessVersions": [
-            "1.0.121"
-          ],
+          "harnessVersions": [],
           "kind": "unknown",
-          "nativeModelId": "mai-code-2",
-          "observed": {
-            "date": "2026-12-07",
-            "method": "acp-catalog",
-            "source": "docs/evidence/2026-12-07-acp-catalog.md"
-          },
+          "nativeModelId": "claude-opus-5.5",
+          "observed": null,
           "sources": [
-            "docs/evidence/2026-12-07-acp-catalog.md"
+            "https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-command-reference"
           ],
           "status": "unknown",
-          "summary": "Native selector advertised by Copilot CLI; underlying identity not yet qualified.",
-          "useWhen": "Use as a discovery candidate, not an automatic canonical routing target.",
+          "summary": "Selector documented by the vendor; canonical identity not established.",
+          "useWhen": "Check current product availability and identity before routing.",
           "verified": null
         },
         {
           "canonicalModelId": null,
-          "harnessVersions": [
-            "1.0.121"
-          ],
+          "harnessVersions": [],
           "kind": "unknown",
-          "nativeModelId": "mai-code-2-flash",
-          "observed": {
-            "date": "2026-12-07",
-            "method": "acp-catalog",
-            "source": "docs/evidence/2026-12-07-acp-catalog.md"
-          },
+          "nativeModelId": "claude-sonnet-5.5",
+          "observed": null,
           "sources": [
-            "docs/evidence/2026-12-07-acp-catalog.md"
+            "https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-command-reference"
           ],
           "status": "unknown",
-          "summary": "Native selector advertised by Copilot CLI; underlying identity not yet qualified.",
-          "useWhen": "Use as a discovery candidate, not an automatic canonical routing target.",
+          "summary": "Selector documented by the vendor; canonical identity not established.",
+          "useWhen": "Check current product availability and identity before routing.",
+          "verified": null
+        },
+        {
+          "canonicalModelId": null,
+          "harnessVersions": [],
+          "kind": "alias",
+          "nativeModelId": "fusion",
+          "observed": null,
+          "sources": [
+            "https://docs.github.com/en/copilot/how-tos/copilot-cli/use-copilot-cli/choose-a-model"
+          ],
+          "status": "unknown",
+          "summary": "Automatic selection across models and execution strategies.",
+          "useWhen": "Check current product availability and identity before routing.",
+          "verified": null
+        },
+        {
+          "canonicalModelId": null,
+          "harnessVersions": [],
+          "kind": "unknown",
+          "nativeModelId": "gemini-3.7-flash",
+          "observed": null,
+          "sources": [
+            "https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-command-reference"
+          ],
+          "status": "unknown",
+          "summary": "Selector documented by the vendor; canonical identity not established.",
+          "useWhen": "Check current product availability and identity before routing.",
+          "verified": null
+        },
+        {
+          "canonicalModelId": null,
+          "harnessVersions": [],
+          "kind": "unknown",
+          "nativeModelId": "gemini-3.8-flash",
+          "observed": null,
+          "sources": [
+            "https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-command-reference"
+          ],
+          "status": "unknown",
+          "summary": "Selector documented by the vendor; canonical identity not established.",
+          "useWhen": "Check current product availability and identity before routing.",
+          "verified": null
+        },
+        {
+          "canonicalModelId": null,
+          "harnessVersions": [],
+          "kind": "unknown",
+          "nativeModelId": "gemini-4-hydrogen",
+          "observed": null,
+          "sources": [
+            "https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-command-reference"
+          ],
+          "status": "unknown",
+          "summary": "Selector documented by the vendor; canonical identity not established.",
+          "useWhen": "Check current product availability and identity before routing.",
+          "verified": null
+        },
+        {
+          "canonicalModelId": null,
+          "harnessVersions": [],
+          "kind": "unknown",
+          "nativeModelId": "gpt-5.3-codex",
+          "observed": null,
+          "sources": [
+            "https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-command-reference"
+          ],
+          "status": "unknown",
+          "summary": "Selector documented by the vendor; canonical identity not established.",
+          "useWhen": "Check current product availability and identity before routing.",
+          "verified": null
+        },
+        {
+          "canonicalModelId": null,
+          "harnessVersions": [],
+          "kind": "unknown",
+          "nativeModelId": "gpt-5.4",
+          "observed": null,
+          "sources": [
+            "https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-command-reference"
+          ],
+          "status": "unknown",
+          "summary": "Selector documented by the vendor; canonical identity not established.",
+          "useWhen": "Check current product availability and identity before routing.",
+          "verified": null
+        },
+        {
+          "canonicalModelId": null,
+          "harnessVersions": [],
+          "kind": "unknown",
+          "nativeModelId": "gpt-6-astra",
+          "observed": null,
+          "sources": [
+            "https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-command-reference"
+          ],
+          "status": "unknown",
+          "summary": "Selector documented by the vendor; canonical identity not established.",
+          "useWhen": "Check current product availability and identity before routing.",
+          "verified": null
+        },
+        {
+          "canonicalModelId": null,
+          "harnessVersions": [],
+          "kind": "unknown",
+          "nativeModelId": "gpt-6-luna",
+          "observed": null,
+          "sources": [
+            "https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-command-reference"
+          ],
+          "status": "unknown",
+          "summary": "Selector documented by the vendor; canonical identity not established.",
+          "useWhen": "Check current product availability and identity before routing.",
+          "verified": null
+        },
+        {
+          "canonicalModelId": null,
+          "harnessVersions": [],
+          "kind": "unknown",
+          "nativeModelId": "gpt-6.1-sol",
+          "observed": null,
+          "sources": [
+            "https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-command-reference"
+          ],
+          "status": "unknown",
+          "summary": "Selector documented by the vendor; canonical identity not established.",
+          "useWhen": "Check current product availability and identity before routing.",
+          "verified": null
+        },
+        {
+          "canonicalModelId": null,
+          "harnessVersions": [],
+          "kind": "unknown",
+          "nativeModelId": "gpt-6.1-terra",
+          "observed": null,
+          "sources": [
+            "https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-command-reference"
+          ],
+          "status": "unknown",
+          "summary": "Selector documented by the vendor; canonical identity not established.",
+          "useWhen": "Check current product availability and identity before routing.",
+          "verified": null
+        },
+        {
+          "canonicalModelId": null,
+          "harnessVersions": [],
+          "kind": "unknown",
+          "nativeModelId": "gpt-6.2-astra",
+          "observed": null,
+          "sources": [
+            "https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-command-reference"
+          ],
+          "status": "unknown",
+          "summary": "Selector documented by the vendor; canonical identity not established.",
+          "useWhen": "Check current product availability and identity before routing.",
+          "verified": null
+        },
+        {
+          "canonicalModelId": null,
+          "harnessVersions": [],
+          "kind": "unknown",
+          "nativeModelId": "gpt-6.2-sol",
+          "observed": null,
+          "sources": [
+            "https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-command-reference"
+          ],
+          "status": "unknown",
+          "summary": "Selector documented by the vendor; canonical identity not established.",
+          "useWhen": "Check current product availability and identity before routing.",
+          "verified": null
+        }
+      ]
+    },
+    "gemini-cli": {
+      "entries": [
+        {
+          "canonicalModelId": null,
+          "harnessVersions": [],
+          "kind": "alias",
+          "nativeModelId": "Auto",
+          "observed": null,
+          "sources": [
+            "https://geminicli.com/docs/cli/model/"
+          ],
+          "status": "unknown",
+          "summary": "Documented Gemini CLI model category or moving selection option; not a fixed model ID.",
+          "useWhen": "Check current product availability and identity before routing.",
+          "verified": null
+        },
+        {
+          "canonicalModelId": null,
+          "harnessVersions": [],
+          "kind": "alias",
+          "nativeModelId": "Flash",
+          "observed": null,
+          "sources": [
+            "https://geminicli.com/docs/cli/model/"
+          ],
+          "status": "unknown",
+          "summary": "Documented Gemini CLI model category or moving selection option; not a fixed model ID.",
+          "useWhen": "Check current product availability and identity before routing.",
+          "verified": null
+        },
+        {
+          "canonicalModelId": null,
+          "harnessVersions": [],
+          "kind": "alias",
+          "nativeModelId": "Flash-Lite",
+          "observed": null,
+          "sources": [
+            "https://geminicli.com/docs/cli/model/"
+          ],
+          "status": "unknown",
+          "summary": "Documented Gemini CLI model category or moving selection option; not a fixed model ID.",
+          "useWhen": "Check current product availability and identity before routing.",
+          "verified": null
+        },
+        {
+          "canonicalModelId": null,
+          "harnessVersions": [],
+          "kind": "alias",
+          "nativeModelId": "Pro",
+          "observed": null,
+          "sources": [
+            "https://geminicli.com/docs/cli/model/"
+          ],
+          "status": "unknown",
+          "summary": "Documented Gemini CLI model category or moving selection option; not a fixed model ID.",
+          "useWhen": "Check current product availability and identity before routing.",
           "verified": null
         }
       ]

@@ -60,3 +60,5 @@ For exploration only, use `--online` instead of the current file; the script fet
 The external maintainer reviews each proposed entry against the evidence, may classify an alias when independently supported, and may qualify an exact identity only with the approved verification policy. Do not blindly apply report output. Write the smallest evidence-backed change on a new proposal branch, run all tests plus offline and online validators, and open a draft PR only when a real change is justified. Include the evidence checklist and report digest. Do not push to main, merge, approve, enable auto-merge, or change permissions. A blocked validator is not success; human review is mandatory.
 
 The engine is implemented and tested with synthetic upstream fixtures; live API compatibility and scheduling/publishing automation still require an external runner with network access. No schedule is activated by this PR.
+
+After applying an approved proposal to source data, run `node scripts/build-api.mjs > api.json` and `node scripts/build-api.mjs --check` before the full test suite. A report alone never edits or publishes the consumer artifact.

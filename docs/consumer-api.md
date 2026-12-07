@@ -13,7 +13,7 @@ node --test test/*.test.mjs
 node scripts/validate.mjs
 node scripts/validate.mjs --online
 node scripts/build-api.mjs --check
-node scripts/build-api.mjs --release v0.1.0 <full-commit-sha> > /tmp/modelaka-api.json
+node scripts/build-api.mjs --release v0.1.0 "$(git rev-parse HEAD)" > /tmp/modelaka-api.json
 sha256sum /tmp/modelaka-api.json
 ```
 

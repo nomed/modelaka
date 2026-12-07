@@ -23,9 +23,15 @@ Rejected: string/name matching, stripping decorations, model self-report, succes
 Use Node.js 22+ and no runtime dependencies.
 
 ```sh
+node scripts/build-api.mjs > api.json
 node --test test/*.test.mjs
 node scripts/validate.mjs
 node scripts/validate.mjs --online
+node scripts/build-api.mjs --check
 ```
 
 The online check uses live models.dev and must not be reported as passed if network access fails. If an ID is absent, investigate and propose a fix upstream; do not invent or locally override a canonical ID. Submit a draft PR if validation is blocked, and have a maintainer rerun it before approval. Include the evidence checklist from the maintainer spec, test results, Node version, sources, date, exact version, any unresolved candidates and confirmation of privacy/no copied prose. Explicitly say whether a probe was run and, if so, its approval and isolation evidence. All changes require human review; no direct pushes, automated merges or self-approval. A listing or mapping does not establish that any user can use the model.
+
+## Task suitability and public artifact
+
+Add task guidance to `guidance.json` only for an exact canonical model ID, citing a real vendor source and review date. Keep the guidance separate from native identity and entitlement; do not infer scores or transfer recommendations to newer models. See [the consumer API contract](docs/consumer-api.md). After any catalog or guidance edit, regenerate `api.json` and commit it alongside its source; never hand-edit the generated file.

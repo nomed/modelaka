@@ -32,3 +32,7 @@ Run daily at 04:00 UTC on an external maintainer-controlled Node.js 22+ runner; 
 - Privacy/original-prose review, test results and any limitations. Explicit statement that discovery is not entitlement. No merge or release authorization is implied by validation.
 
 The human reviewer independently checks sources, isolation/approval, version scope, canonical join, lifecycle and privacy. Approval is necessary even for a trivial change; the agent can never self-approve.
+
+## Consumer artifact and guidance proposals
+
+When the catalog or task guidance changes, regenerate `api.json` from source data and require `node scripts/build-api.mjs --check` before review. Task guidance proposals cite an exact canonical model, vendor source, review date and original task-specific rationale; they remain separate from identity evidence. Automatic ingestion of vendor task guidance and independent benchmark records is not implemented.

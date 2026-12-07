@@ -2,16 +2,124 @@
   "harness": "copilot-cli",
   "entries": [
     {
+      "nativeModelId": "auto",
+      "kind": "alias",
+      "canonicalModelId": null,
+      "status": "unknown",
+      "harnessVersions": [
+        "1.0.121"
+      ],
+      "observed": {
+        "date": "2026-12-07",
+        "method": "acp-catalog",
+        "source": "../docs/evidence/2026-12-07-acp-catalog.md"
+      },
+      "verified": null,
+      "summary": "Automatic selector whose target is chosen by Copilot.",
+      "useWhen": "Use only when automatic selection is intended; never treat it as a fixed identity.",
+      "sources": [
+        "../docs/evidence/2026-12-07-acp-catalog.md",
+        "https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-command-reference"
+      ]
+    },
+    {
+      "nativeModelId": "claude-sonnet-5.5",
+      "kind": "unknown",
+      "canonicalModelId": null,
+      "status": "unknown",
+      "harnessVersions": [
+        "1.0.121"
+      ],
+      "observed": {
+        "date": "2026-12-07",
+        "method": "acp-catalog",
+        "source": "../docs/evidence/2026-12-07-acp-catalog.md"
+      },
+      "verified": null,
+      "summary": "Native selector advertised by Copilot CLI; underlying identity not yet qualified.",
+      "useWhen": "Use as a discovery candidate, not an automatic canonical routing target.",
+      "sources": [
+        "../docs/evidence/2026-12-07-acp-catalog.md"
+      ]
+    },
+    {
       "nativeModelId": "claude-sonnet-5",
       "kind": "unknown",
       "canonicalModelId": null,
       "status": "unknown",
-      "harnessVersions": [],
+      "harnessVersions": [
+        "1.0.121"
+      ],
+      "observed": {
+        "date": "2026-12-07",
+        "method": "acp-catalog",
+        "source": "../docs/evidence/2026-12-07-acp-catalog.md"
+      },
       "verified": null,
-      "summary": "Candidate native Copilot CLI selector; exact identity and version scope lack public verification.",
-      "useWhen": "Do not route automatically until version-scoped identity and lifecycle are verified.",
+      "summary": "Native selector advertised by Copilot CLI; underlying identity not yet qualified.",
+      "useWhen": "Use as a discovery candidate, not an automatic canonical routing target.",
       "sources": [
-        "https://docs.github.com/en/copilot/concepts/agents/copilot-cli/about-copilot-cli"
+        "../docs/evidence/2026-12-07-acp-catalog.md"
+      ]
+    },
+    {
+      "nativeModelId": "claude-opus-5.5",
+      "kind": "unknown",
+      "canonicalModelId": null,
+      "status": "unknown",
+      "harnessVersions": [
+        "1.0.121"
+      ],
+      "observed": {
+        "date": "2026-12-07",
+        "method": "acp-catalog",
+        "source": "../docs/evidence/2026-12-07-acp-catalog.md"
+      },
+      "verified": null,
+      "summary": "Native selector advertised by Copilot CLI; underlying identity not yet qualified.",
+      "useWhen": "Use as a discovery candidate, not an automatic canonical routing target.",
+      "sources": [
+        "../docs/evidence/2026-12-07-acp-catalog.md"
+      ]
+    },
+    {
+      "nativeModelId": "claude-haiku-5.5",
+      "kind": "unknown",
+      "canonicalModelId": null,
+      "status": "unknown",
+      "harnessVersions": [
+        "1.0.121"
+      ],
+      "observed": {
+        "date": "2026-12-07",
+        "method": "acp-catalog",
+        "source": "../docs/evidence/2026-12-07-acp-catalog.md"
+      },
+      "verified": null,
+      "summary": "Native selector advertised by Copilot CLI; underlying identity not yet qualified.",
+      "useWhen": "Use as a discovery candidate, not an automatic canonical routing target.",
+      "sources": [
+        "../docs/evidence/2026-12-07-acp-catalog.md"
+      ]
+    },
+    {
+      "nativeModelId": "claude-haiku-4.5",
+      "kind": "unknown",
+      "canonicalModelId": null,
+      "status": "unknown",
+      "harnessVersions": [
+        "1.0.121"
+      ],
+      "observed": {
+        "date": "2026-12-07",
+        "method": "acp-catalog",
+        "source": "../docs/evidence/2026-12-07-acp-catalog.md"
+      },
+      "verified": null,
+      "summary": "Native selector advertised by Copilot CLI; underlying identity not yet qualified.",
+      "useWhen": "Use as a discovery candidate, not an automatic canonical routing target.",
+      "sources": [
+        "../docs/evidence/2026-12-07-acp-catalog.md"
       ]
     },
     {
@@ -19,12 +127,279 @@
       "kind": "unknown",
       "canonicalModelId": null,
       "status": "unknown",
-      "harnessVersions": [],
+      "harnessVersions": [
+        "1.0.121"
+      ],
+      "observed": {
+        "date": "2026-12-07",
+        "method": "acp-catalog",
+        "source": "../docs/evidence/2026-12-07-acp-catalog.md"
+      },
       "verified": null,
-      "summary": "Candidate native Copilot CLI selector; exact identity and version scope lack public verification.",
-      "useWhen": "Do not route automatically until version-scoped identity and lifecycle are verified.",
+      "summary": "Native selector advertised by Copilot CLI; underlying identity not yet qualified.",
+      "useWhen": "Use as a discovery candidate, not an automatic canonical routing target.",
       "sources": [
-        "https://docs.github.com/en/copilot/concepts/agents/copilot-cli/about-copilot-cli"
+        "../docs/evidence/2026-12-07-acp-catalog.md"
+      ]
+    },
+    {
+      "nativeModelId": "gpt-6.2-astra",
+      "kind": "unknown",
+      "canonicalModelId": null,
+      "status": "unknown",
+      "harnessVersions": [
+        "1.0.121"
+      ],
+      "observed": {
+        "date": "2026-12-07",
+        "method": "acp-catalog",
+        "source": "../docs/evidence/2026-12-07-acp-catalog.md"
+      },
+      "verified": null,
+      "summary": "Native selector advertised by Copilot CLI; underlying identity not yet qualified.",
+      "useWhen": "Use as a discovery candidate, not an automatic canonical routing target.",
+      "sources": [
+        "../docs/evidence/2026-12-07-acp-catalog.md"
+      ]
+    },
+    {
+      "nativeModelId": "gpt-6.1-terra",
+      "kind": "unknown",
+      "canonicalModelId": null,
+      "status": "unknown",
+      "harnessVersions": [
+        "1.0.121"
+      ],
+      "observed": {
+        "date": "2026-12-07",
+        "method": "acp-catalog",
+        "source": "../docs/evidence/2026-12-07-acp-catalog.md"
+      },
+      "verified": null,
+      "summary": "Native selector advertised by Copilot CLI; underlying identity not yet qualified.",
+      "useWhen": "Use as a discovery candidate, not an automatic canonical routing target.",
+      "sources": [
+        "../docs/evidence/2026-12-07-acp-catalog.md"
+      ]
+    },
+    {
+      "nativeModelId": "gpt-5.6-sol",
+      "kind": "unknown",
+      "canonicalModelId": null,
+      "status": "unknown",
+      "harnessVersions": [
+        "1.0.121"
+      ],
+      "observed": {
+        "date": "2026-12-07",
+        "method": "acp-catalog",
+        "source": "../docs/evidence/2026-12-07-acp-catalog.md"
+      },
+      "verified": null,
+      "summary": "Native selector advertised by Copilot CLI; underlying identity not yet qualified.",
+      "useWhen": "Use as a discovery candidate, not an automatic canonical routing target.",
+      "sources": [
+        "../docs/evidence/2026-12-07-acp-catalog.md"
+      ]
+    },
+    {
+      "nativeModelId": "gpt-5.3-codex",
+      "kind": "unknown",
+      "canonicalModelId": null,
+      "status": "unknown",
+      "harnessVersions": [
+        "1.0.121"
+      ],
+      "observed": {
+        "date": "2026-12-07",
+        "method": "acp-catalog",
+        "source": "../docs/evidence/2026-12-07-acp-catalog.md"
+      },
+      "verified": null,
+      "summary": "Native selector advertised by Copilot CLI; underlying identity not yet qualified.",
+      "useWhen": "Use as a discovery candidate, not an automatic canonical routing target.",
+      "sources": [
+        "../docs/evidence/2026-12-07-acp-catalog.md"
+      ]
+    },
+    {
+      "nativeModelId": "mai-code-2",
+      "kind": "unknown",
+      "canonicalModelId": null,
+      "status": "unknown",
+      "harnessVersions": [
+        "1.0.121"
+      ],
+      "observed": {
+        "date": "2026-12-07",
+        "method": "acp-catalog",
+        "source": "../docs/evidence/2026-12-07-acp-catalog.md"
+      },
+      "verified": null,
+      "summary": "Native selector advertised by Copilot CLI; underlying identity not yet qualified.",
+      "useWhen": "Use as a discovery candidate, not an automatic canonical routing target.",
+      "sources": [
+        "../docs/evidence/2026-12-07-acp-catalog.md"
+      ]
+    },
+    {
+      "nativeModelId": "mai-code-2-flash",
+      "kind": "unknown",
+      "canonicalModelId": null,
+      "status": "unknown",
+      "harnessVersions": [
+        "1.0.121"
+      ],
+      "observed": {
+        "date": "2026-12-07",
+        "method": "acp-catalog",
+        "source": "../docs/evidence/2026-12-07-acp-catalog.md"
+      },
+      "verified": null,
+      "summary": "Native selector advertised by Copilot CLI; underlying identity not yet qualified.",
+      "useWhen": "Use as a discovery candidate, not an automatic canonical routing target.",
+      "sources": [
+        "../docs/evidence/2026-12-07-acp-catalog.md"
+      ]
+    },
+    {
+      "nativeModelId": "mai-code-1.1-flash",
+      "kind": "unknown",
+      "canonicalModelId": null,
+      "status": "unknown",
+      "harnessVersions": [
+        "1.0.121"
+      ],
+      "observed": {
+        "date": "2026-12-07",
+        "method": "acp-catalog",
+        "source": "../docs/evidence/2026-12-07-acp-catalog.md"
+      },
+      "verified": null,
+      "summary": "Native selector advertised by Copilot CLI; underlying identity not yet qualified.",
+      "useWhen": "Use as a discovery candidate, not an automatic canonical routing target.",
+      "sources": [
+        "../docs/evidence/2026-12-07-acp-catalog.md"
+      ]
+    },
+    {
+      "nativeModelId": "gemini-4-neon",
+      "kind": "unknown",
+      "canonicalModelId": null,
+      "status": "unknown",
+      "harnessVersions": [
+        "1.0.121"
+      ],
+      "observed": {
+        "date": "2026-12-07",
+        "method": "acp-catalog",
+        "source": "../docs/evidence/2026-12-07-acp-catalog.md"
+      },
+      "verified": null,
+      "summary": "Native selector advertised by Copilot CLI; underlying identity not yet qualified.",
+      "useWhen": "Use as a discovery candidate, not an automatic canonical routing target.",
+      "sources": [
+        "../docs/evidence/2026-12-07-acp-catalog.md"
+      ]
+    },
+    {
+      "nativeModelId": "gemini-4-hydrogen",
+      "kind": "unknown",
+      "canonicalModelId": null,
+      "status": "unknown",
+      "harnessVersions": [
+        "1.0.121"
+      ],
+      "observed": {
+        "date": "2026-12-07",
+        "method": "acp-catalog",
+        "source": "../docs/evidence/2026-12-07-acp-catalog.md"
+      },
+      "verified": null,
+      "summary": "Native selector advertised by Copilot CLI; underlying identity not yet qualified.",
+      "useWhen": "Use as a discovery candidate, not an automatic canonical routing target.",
+      "sources": [
+        "../docs/evidence/2026-12-07-acp-catalog.md"
+      ]
+    },
+    {
+      "nativeModelId": "gemini-4-carbon",
+      "kind": "unknown",
+      "canonicalModelId": null,
+      "status": "unknown",
+      "harnessVersions": [
+        "1.0.121"
+      ],
+      "observed": {
+        "date": "2026-12-07",
+        "method": "acp-catalog",
+        "source": "../docs/evidence/2026-12-07-acp-catalog.md"
+      },
+      "verified": null,
+      "summary": "Native selector advertised by Copilot CLI; underlying identity not yet qualified.",
+      "useWhen": "Use as a discovery candidate, not an automatic canonical routing target.",
+      "sources": [
+        "../docs/evidence/2026-12-07-acp-catalog.md"
+      ]
+    },
+    {
+      "nativeModelId": "gemini-4-argon",
+      "kind": "unknown",
+      "canonicalModelId": null,
+      "status": "unknown",
+      "harnessVersions": [
+        "1.0.121"
+      ],
+      "observed": {
+        "date": "2026-12-07",
+        "method": "acp-catalog",
+        "source": "../docs/evidence/2026-12-07-acp-catalog.md"
+      },
+      "verified": null,
+      "summary": "Native selector advertised by Copilot CLI; underlying identity not yet qualified.",
+      "useWhen": "Use as a discovery candidate, not an automatic canonical routing target.",
+      "sources": [
+        "../docs/evidence/2026-12-07-acp-catalog.md"
+      ]
+    },
+    {
+      "nativeModelId": "gemini-3.8-flash",
+      "kind": "unknown",
+      "canonicalModelId": null,
+      "status": "unknown",
+      "harnessVersions": [
+        "1.0.121"
+      ],
+      "observed": {
+        "date": "2026-12-07",
+        "method": "acp-catalog",
+        "source": "../docs/evidence/2026-12-07-acp-catalog.md"
+      },
+      "verified": null,
+      "summary": "Native selector advertised by Copilot CLI; underlying identity not yet qualified.",
+      "useWhen": "Use as a discovery candidate, not an automatic canonical routing target.",
+      "sources": [
+        "../docs/evidence/2026-12-07-acp-catalog.md"
+      ]
+    },
+    {
+      "nativeModelId": "grok-4.6",
+      "kind": "unknown",
+      "canonicalModelId": null,
+      "status": "unknown",
+      "harnessVersions": [
+        "1.0.121"
+      ],
+      "observed": {
+        "date": "2026-12-07",
+        "method": "acp-catalog",
+        "source": "../docs/evidence/2026-12-07-acp-catalog.md"
+      },
+      "verified": null,
+      "summary": "Native selector advertised by Copilot CLI; underlying identity not yet qualified.",
+      "useWhen": "Use as a discovery candidate, not an automatic canonical routing target.",
+      "sources": [
+        "../docs/evidence/2026-12-07-acp-catalog.md"
       ]
     }
   ]

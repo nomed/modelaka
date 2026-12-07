@@ -19,11 +19,12 @@ One file per harness in [data/](data). Each entry:
 | canonicalModelId | models.dev provider/model for exact; null otherwise. |
 | status | active, deprecated, removed or unknown for the agent version. |
 | harnessVersions | One exact version; empty only for an unscoped non-exact row with unknown status. |
+| observed | {date, method, source} for a real versioned discovery; null if not observed. |
 | verified | {date, method} for exact; null otherwise. |
 | summary, useWhen | Original contributor guidance (max 280 chars each). |
-| sources | Public HTTPS links supporting the claim. |
+| sources | Public HTTPS links or versioned local evidence links supporting the claim. |
 
-A native ID may have separate rows for different versions. An alias never maps to an exact model. A new agent version needs its own evidence. Catalog presence is not entitlement. Unknown is preferable to a guessed mapping.
+**Observed ≠ verified ≠ entitled.** Observation records an advertised selector, verification establishes model identity, and entitlement is a separate runtime concern outside modelaka. A native ID may have separate rows for different versions. An alias never maps to an exact model. A new agent version needs its own evidence. Catalog presence is not entitlement. Unknown is preferable to a guessed mapping.
 
 ## Verify and contribute
 
@@ -39,7 +40,7 @@ Only version-specific vendor documentation or an explicitly maintainer-approved,
 
 ## Status
 
-Early, pre-release. Seed candidates without public version-scoped evidence are unresolved; coverage is not a claim of access. The maintenance workflow and immutable release format are proposed, not implemented.
+Early, pre-release. The [initial observation attestation](docs/evidence/2026-12-07-acp-catalog.md) preserves 20 Copilot CLI selectors and five Claude ACP adapter aliases; five Claude Code aliases are documented without a confirmed version. No canonical mappings have yet met the stricter verification policy. Coverage is not a claim of access. The maintenance workflow and immutable release format are proposed, not implemented.
 
 ## License
 

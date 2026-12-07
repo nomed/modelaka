@@ -1,11 +1,11 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync, readdirSync} from 'node:fs';
-import {validateHarnessFile, checkCanonicalIds} from '../scripts/validate.mjs';
+import {validateHarnessFile, checkCanonicalIds, checkEvidenceFiles} from '../scripts/validate.mjs';
 
 const seed = () => ({harness:'fixture',entries:[{
   nativeModelId:'model[high]',kind:'exact',canonicalModelId:'example/model',
-  status:'active',harnessVersions:['1.0.0'],verified:{date:'2026-01-01',method:'provider-documentation'},
+  status:'active',harnessVersions:['1.0.0'],observed:null,verified:{date:'2026-01-01',method:'provider-documentation'},
   summary:'Synthetic fixture.',useWhen:'Test only.',sources:['https://example.com/docs']
 }]});
 const check = doc => validateHarnessFile('fixture.json',doc,{today:'2026-12-31'});
@@ -55,6 +55,31 @@ test('online canonical check uses exact keys only and ignores unresolved rows',a
   const d=seed();d.entries.push({...d.entries[0],kind:'unknown',canonicalModelId:null,verified:null});
   const docs=[['fixture.json',d]];
   assert.deepEqual(await checkCanonicalIds(docs,async()=>({ok:true,json:async()=>({example:{models:{model:{}}}})})),[]);
-  assert.deepEqual(await checkCanonicalIds(docs,async()=>({ok:true,json:async()=>({})})),['fixture.json: example/model not found on models.dev']);
+  assert.deepEqual(await checkCanonicalIds(docs,async()=>({ok:true,json:async()=>({example:{models:{other:{}}}})})),['fixture.json: example/model not found on models.dev']);
   await assert.rejects(checkCanonicalIds(docs,async()=>({ok:false,status:503})),/HTTP 503/);
+  await assert.rejects(checkCanonicalIds(docs,async()=>({ok:true,json:async()=>({})})),/empty model catalog/);
+});
+
+test('observed is independent of verification and needs exact scope and a source',()=>{
+  const o={date:'2026-12-07',method:'acp-catalog',source:'https://example.com/docs'};
+  const candidate={kind:'unknown',canonicalModelId:null,verified:null,observed:o,status:'unknown'};
+  assert.equal(mutate(candidate),'');
+  assert.match(mutate({...candidate,harnessVersions:[]}),/observed requires/);
+  assert.match(mutate({...candidate,observed:{...o,source:'https://example.com/missing'}}),/observed.source/);
+  assert.match(mutate({...candidate,observed:{...o,date:'2026-02-30'}}),/invalid observed.date/);
+  assert.match(mutate({...candidate,observed:{...o,method:'probe'}}),/invalid observed.method/);
+  assert.match(mutate({...candidate,observed:{...o,sessionId:'x'}}),/observed must be/);
+});
+test('alias cannot become an exact mapping merely by adding a version',()=>{
+  const d=seed();d.entries.push({...d.entries[0],kind:'alias',canonicalModelId:null,verified:null,harnessVersions:['1.0.1']});
+  assert.match(check(d).join(),/alias cannot also be exact/);
+});
+test('local evidence links are constrained and must exist',()=>{
+  const d=seed(), dir=new URL('../data/',import.meta.url);
+  const e=d.entries[0];e.sources=['../docs/evidence/2026-12-07-acp-catalog.md'];
+  assert.deepEqual(check(d),[]);
+  assert.deepEqual(checkEvidenceFiles([['fixture.json',d]],decodeURIComponent(dir.pathname)),[]);
+  e.sources=['../docs/evidence/missing.md'];
+  assert.match(checkEvidenceFiles([['fixture.json',d]],decodeURIComponent(dir.pathname)).join(),/missing local evidence/);
+  assert.match(mutate({sources:['../docs/evidence/../../private.md']}),/sources must be/);
 });

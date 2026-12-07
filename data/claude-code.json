@@ -11,8 +11,9 @@
       "summary": "Moving alias for Claude Code's default model; the target changes over time.",
       "useWhen": "Do not pin work to this moving selector; its target and version scope are unresolved.",
       "sources": [
-        "https://code.claude.com/docs/en/model-config"
-      ]
+        "https://code.claude.com/docs/en/model-config#model-aliases"
+      ],
+      "observed": null
     },
     {
       "nativeModelId": "opus",
@@ -24,8 +25,9 @@
       "summary": "Moving alias for the current Opus model in Claude Code.",
       "useWhen": "Do not pin work to this moving selector; its target and version scope are unresolved.",
       "sources": [
-        "https://code.claude.com/docs/en/model-config"
-      ]
+        "https://code.claude.com/docs/en/model-config#model-aliases"
+      ],
+      "observed": null
     },
     {
       "nativeModelId": "sonnet",
@@ -37,8 +39,9 @@
       "summary": "Moving alias for the current Sonnet model in Claude Code.",
       "useWhen": "Do not pin work to this moving selector; its target and version scope are unresolved.",
       "sources": [
-        "https://code.claude.com/docs/en/model-config"
-      ]
+        "https://code.claude.com/docs/en/model-config#model-aliases"
+      ],
+      "observed": null
     },
     {
       "nativeModelId": "haiku",
@@ -50,8 +53,9 @@
       "summary": "Moving alias for the current Haiku model in Claude Code.",
       "useWhen": "Do not pin work to this moving selector; its target and version scope are unresolved.",
       "sources": [
-        "https://code.claude.com/docs/en/model-config"
-      ]
+        "https://code.claude.com/docs/en/model-config#model-aliases"
+      ],
+      "observed": null
     },
     {
       "nativeModelId": "fable",
@@ -63,8 +67,9 @@
       "summary": "Moving alias for the current Fable model in Claude Code.",
       "useWhen": "Do not pin work to this moving selector; its target and version scope are unresolved.",
       "sources": [
-        "https://code.claude.com/docs/en/model-config"
-      ]
+        "https://code.claude.com/docs/en/model-config#model-aliases"
+      ],
+      "observed": null
     }
   ]
 }

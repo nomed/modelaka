@@ -1,12 +1,13 @@
 #!/usr/bin/env node
 // Dependency-free validation of modelaka data files.
-import {readFileSync, readdirSync} from 'node:fs';
+import {readFileSync, readdirSync, lstatSync} from 'node:fs';
 import {join, basename} from 'node:path';
 import {fileURLToPath} from 'node:url';
 
-const ENTRY_FIELDS = ['nativeModelId', 'kind', 'canonicalModelId', 'status', 'harnessVersions', 'verified', 'summary', 'useWhen', 'sources'];
+const ENTRY_FIELDS = ['nativeModelId', 'kind', 'canonicalModelId', 'status', 'harnessVersions', 'observed', 'verified', 'summary', 'useWhen', 'sources'];
 const KINDS = ['exact', 'alias', 'unknown'];
 const STATUSES = ['active', 'deprecated', 'removed', 'unknown'];
+const OBSERVATION_METHODS = ['acp-catalog', 'cli-catalog'];
 const METHODS = ['acp-probe-native-record', 'provider-documentation'];
 const HARNESS = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const CANONICAL = /^[a-z0-9-]+\/[A-Za-z0-9._-]+$/;
@@ -17,6 +18,8 @@ const publicUrl = x => {
   if (typeof x !== 'string' || /\s/.test(x)) return false;
   try { const u = new URL(x); return u.protocol === 'https:' && !u.username && !u.password && !u.search && !['localhost', '127.0.0.1', '[::1]'].includes(u.hostname); } catch { return false; }
 };
+const LOCAL_EVIDENCE = /^\.\.\/docs\/evidence\/[a-z0-9][a-z0-9-]*\.md$/;
+const validSource = x => typeof x === 'string' && (LOCAL_EVIDENCE.test(x) || publicUrl(x));
 // Public data must never carry account identities.
 const PRIVATE = /[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/;
 
@@ -31,6 +34,7 @@ export function validateHarnessFile(name, doc, {today = new Date().toISOString()
   if (basename(name, '.json') !== doc.harness) fail('', 'file name must equal harness id');
   if (!Array.isArray(doc.entries)) return [...errors, `${name}: entries must be an array`];
   const seen = new Set();
+  const kindsById = new Map();
   doc.entries.forEach((e, i) => {
     const at = `[${i}]`;
     if (!e || typeof e !== 'object' || Array.isArray(e)) return fail(at, 'not an object');
@@ -44,7 +48,12 @@ export function validateHarnessFile(name, doc, {today = new Date().toISOString()
       if (seen.has(key)) fail(at, 'duplicate nativeModelId/version');
       else seen.add(key);
     }
-    if (!KINDS.includes(e.kind)) fail(at, 'kind must be exact or alias');
+    if (!KINDS.includes(e.kind)) fail(at, 'kind must be exact, alias or unknown');
+    if (typeof e.nativeModelId === 'string') {
+      const kinds = kindsById.get(e.nativeModelId) ?? new Set();
+      kinds.add(e.kind); kindsById.set(e.nativeModelId, kinds);
+      if (kinds.has('alias') && kinds.has('exact')) fail(at, 'an alias cannot also be exact across versions');
+    }
     if (!STATUSES.includes(e.status)) fail(at, 'invalid status');
     if (e.kind === 'alias' && e.canonicalModelId !== null) fail(at, 'an alias never maps to an exact canonical model');
     if (e.kind === 'unknown' && e.canonicalModelId !== null) fail(at, 'unknown identity must have null canonicalModelId');
@@ -52,6 +61,16 @@ export function validateHarnessFile(name, doc, {today = new Date().toISOString()
     if (e.kind === 'exact') {
       if (typeof e.canonicalModelId !== 'string' || !CANONICAL.test(e.canonicalModelId)) fail(at, 'exact entries need a provider/model canonicalModelId');
       if (!e.verified) fail(at, 'exact entries need verification evidence');
+    }
+    if (e.observed !== null && e.observed !== undefined) {
+      const o = e.observed;
+      if (typeof o !== 'object' || Array.isArray(o) || Object.keys(o).sort().join() !== 'date,method,source') fail(at, 'observed must be {date, method, source}');
+      else {
+        if (!validDate(o.date) || o.date > today) fail(at, 'invalid observed.date');
+        if (!OBSERVATION_METHODS.includes(o.method)) fail(at, 'invalid observed.method');
+        if (!validSource(o.source) || !Array.isArray(e.sources) || !e.sources.includes(o.source)) fail(at, 'observed.source must be included in sources');
+        if (!Array.isArray(e.harnessVersions) || e.harnessVersions.length !== 1) fail(at, 'observed requires a specific harness version');
+      }
     }
     if (e.verified !== null && e.verified !== undefined) {
       const v = e.verified;
@@ -65,18 +84,29 @@ export function validateHarnessFile(name, doc, {today = new Date().toISOString()
     else if (!e.harnessVersions.length && (e.kind === 'exact' || e.status !== 'unknown')) fail(at, 'unscoped entries must be non-exact with unknown status');
     if (!text(e.summary, 280)) fail(at, 'summary required (max 280)');
     if (!text(e.useWhen, 280)) fail(at, 'useWhen required (max 280)');
-    if (!Array.isArray(e.sources) || !e.sources.length || !e.sources.every(publicUrl)) fail(at, 'sources must be clean public HTTPS URLs');
+    if (!Array.isArray(e.sources) || !e.sources.length || !e.sources.every(validSource)) fail(at, 'sources must be clean public HTTPS URLs or local evidence links');
     if (PRIVATE.test(JSON.stringify(e))) fail(at, 'looks like it contains an email address');
   });
   return errors;
 }
 
+export function checkEvidenceFiles(docs, dir) {
+  const errors = [];
+  for (const [name, doc] of docs) for (const e of doc.entries ?? []) for (const s of e.sources ?? []) {
+    if (!LOCAL_EVIDENCE.test(s)) continue;
+    try { if (!lstatSync(join(dir,s)).isFile()) throw new Error('not a file'); }
+    catch { errors.push(`${name}: missing local evidence ${s}`); }
+  }
+  return errors;
+}
+
 export async function checkCanonicalIds(docs, fetchImpl = fetch) {
-  const res = await fetchImpl('https://models.dev/api.json');
+  const res = await fetchImpl('https://models.dev/api.json', {signal: AbortSignal.timeout(15000)});
   if (!res.ok) throw new Error(`models.dev HTTP ${res.status}`);
   const api = await res.json();
   const known = new Set();
   for (const [provider, p] of Object.entries(api)) for (const id of Object.keys(p.models ?? {})) known.add(`${provider}/${id}`);
+  if (!known.size) throw new Error('models.dev returned an empty model catalog');
   const errors = [];
   for (const [name, doc] of docs) for (const e of doc.entries ?? []) {
     if (e.kind === 'exact' && !known.has(e.canonicalModelId)) errors.push(`${name}: ${e.canonicalModelId} not found on models.dev`);
@@ -88,9 +118,13 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const dir = fileURLToPath(new URL('../data/', import.meta.url));
   const docs = readdirSync(dir).filter(f => f.endsWith('.json')).sort().map(f => [f, JSON.parse(readFileSync(join(dir, f), 'utf8'))]);
   const errors = docs.flatMap(([f, d]) => validateHarnessFile(f, d));
+  if (!errors.length) errors.push(...checkEvidenceFiles(docs, dir));
   if (process.argv.includes('--online') && !errors.length) {
-    try { errors.push(...await checkCanonicalIds(docs)); }
-    catch (error) { console.error('BLOCKED: models.dev online validation unavailable'); process.exitCode = 1; } 
+    try {
+      errors.push(...await checkCanonicalIds(docs));
+      if (!errors.length) console.log(`models.dev reachable; ${docs.flatMap(([, d]) => d.entries).filter(e => e.kind === 'exact').length} exact mappings checked`);
+    }
+    catch { console.error('BLOCKED: models.dev online validation unavailable'); process.exitCode = 1; }
   }
   for (const e of errors) console.error(e);
   const count = docs.reduce((n, [, d]) => n + (d.entries?.length ?? 0), 0);

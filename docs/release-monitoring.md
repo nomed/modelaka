@@ -13,3 +13,7 @@ The registry lists package versions, not the models served by a live account. Ev
 ChatGPT and other rolling web assistants require a separate release-note observation adapter, not invented CLI SemVer. Cursor and other non-npm release channels require their own official-source adapter. GitHub release-note cross-checking is a future extension of the scanner; the registry is currently the authoritative source for the tracked npm distribution only.
 
 No paid probes without explicit authorization. All source references must be public vendor resources. A registry response is untrusted data and never executable.
+
+## Reviewed public snapshot
+
+The scan report is transient. A human-reviewed release record in `release-metadata.json` is integrated into the deterministic API by the generator. `lastCheckedAt` is a UTC date, not a freshness promise. Missing evidence yields null; even documented current-version rows do not establish completeness. The initial Codex record cites its official stable GitHub release. The other release records are deliberately unknown until verified. A new scan must not modify the immutable published release; propose an update and publish a new version after approval.

@@ -5,24 +5,26 @@ import {join} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {validateHarnessFile,checkEvidenceFiles} from './validate.mjs';
 import {validateGuidance} from './guidance.mjs';
+import {validateReleaseMetadata,coverage} from './release-metadata.mjs';
 
 const cmp = (a,b) => a < b ? -1 : a > b ? 1 : 0;
 const sortKeys = value => Array.isArray(value) ? value.map(sortKeys) : value !== null && typeof value === 'object' ?
   Object.fromEntries(Object.keys(value).sort(cmp).map(k=>[k,sortKeys(value[k])])) : value;
 const key = (...parts) => JSON.stringify(parts);
 
-export function buildCatalog(docs,guidance,{version=null,sourceCommit=null,today}={}) {
+export function buildCatalog(docs,guidance,{version=null,sourceCommit=null,today,releaseMetadata={schemaVersion:1,agents:{}}}={}) {
   if ((version === null) !== (sourceCommit === null) || (version !== null &&
     (typeof version !== 'string' || !/^v(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)$/.test(version) ||
      typeof sourceCommit !== 'string' || !/^[0-9a-f]{40}$/.test(sourceCommit)))) throw new Error('invalid release identity');
   if (validateGuidance(guidance,{today}).length) throw new Error('invalid guidance');
   const link = s => s.startsWith('../docs/evidence/') ?
     (sourceCommit === null ? s.slice(3) : 'https://github.com/nomed/modelaka/blob/'+sourceCommit+'/'+s.slice(3)) : s;
+  validateReleaseMetadata(releaseMetadata,{today});
   const agents = Object.create(null);
   for (const [name,doc] of docs) {
     if (validateHarnessFile(name,doc,{today}).length) throw new Error('invalid harness catalog');
     if (Object.hasOwn(agents,doc.harness)) throw new Error('duplicate harness');
-    agents[doc.harness] = {entries: doc.entries.map(e=>({...e,
+    agents[doc.harness] = {release:coverage(doc.entries,releaseMetadata.agents[doc.harness]??null),entries: doc.entries.map(e=>({...e,
       sources:e.sources.map(link).sort(cmp),
       observed:e.observed===null?null:{...e.observed,source:link(e.observed.source)}
     })).sort((a,b)=>cmp(key(a.nativeModelId,a.harnessVersions),key(b.nativeModelId,b.harnessVersions)))};
@@ -41,7 +43,8 @@ if(process.argv[1]===fileURLToPath(import.meta.url)) {
     const release=args.length===3&&args[0]==='--release';
     const check=args.length===1&&args[0]==='--check';
     if(args.length&&!check&&!release) throw new Error('usage: node scripts/build-api.mjs [--check | --release vX.Y.Z <commit-sha>]');
-    const catalog=buildCatalog(docs,guidance,release?{version:args[1],sourceCommit:args[2]}:{});
+    const releaseMetadata=JSON.parse(readFileSync(new URL('../release-metadata.json',import.meta.url),'utf8'));
+    const catalog=buildCatalog(docs,guidance,{releaseMetadata,...(release?{version:args[1],sourceCommit:args[2]}:{})});
     if(checkEvidenceFiles(docs,dir).length) throw new Error('missing local evidence');
     const output=serialize(catalog);
     if(check){

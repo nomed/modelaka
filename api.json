@@ -100,7 +100,23 @@
           "useWhen": "Check current product availability and identity before routing.",
           "verified": null
         }
-      ]
+      ],
+      "release": {
+        "coverage": {
+          "complete": null,
+          "documented": null,
+          "observed": null,
+          "state": "unknown",
+          "verified": null
+        },
+        "lastCheckedAt": null,
+        "latestCatalogVersion": null,
+        "latestReleaseDate": null,
+        "latestVerifiedVersion": null,
+        "latestVersion": null,
+        "releaseSource": null,
+        "requiresInventoryReview": null
+      }
     },
     "chatgpt-work": {
       "entries": [
@@ -160,10 +176,42 @@
           "useWhen": "Check current product availability and identity before routing.",
           "verified": null
         }
-      ]
+      ],
+      "release": {
+        "coverage": {
+          "complete": null,
+          "documented": null,
+          "observed": null,
+          "state": "unknown",
+          "verified": null
+        },
+        "lastCheckedAt": null,
+        "latestCatalogVersion": null,
+        "latestReleaseDate": null,
+        "latestVerifiedVersion": null,
+        "latestVersion": null,
+        "releaseSource": null,
+        "requiresInventoryReview": null
+      }
     },
     "claude-agent-acp": {
-      "entries": []
+      "entries": [],
+      "release": {
+        "coverage": {
+          "complete": null,
+          "documented": null,
+          "observed": null,
+          "state": "unknown",
+          "verified": null
+        },
+        "lastCheckedAt": null,
+        "latestCatalogVersion": null,
+        "latestReleaseDate": null,
+        "latestVerifiedVersion": null,
+        "latestVersion": null,
+        "releaseSource": null,
+        "requiresInventoryReview": null
+      }
     },
     "claude-code": {
       "entries": [
@@ -237,7 +285,23 @@
           "useWhen": "Do not pin work to this moving selector; its target and version scope are unresolved.",
           "verified": null
         }
-      ]
+      ],
+      "release": {
+        "coverage": {
+          "complete": null,
+          "documented": null,
+          "observed": null,
+          "state": "unknown",
+          "verified": null
+        },
+        "lastCheckedAt": null,
+        "latestCatalogVersion": null,
+        "latestReleaseDate": null,
+        "latestVerifiedVersion": null,
+        "latestVersion": null,
+        "releaseSource": null,
+        "requiresInventoryReview": null
+      }
     },
     "codex-cli": {
       "entries": [
@@ -417,7 +481,23 @@
           "useWhen": "Check current product availability and identity before routing.",
           "verified": null
         }
-      ]
+      ],
+      "release": {
+        "coverage": {
+          "complete": null,
+          "documented": 11,
+          "observed": 0,
+          "state": "partial",
+          "verified": 0
+        },
+        "lastCheckedAt": "2026-12-07",
+        "latestCatalogVersion": "0.174.0",
+        "latestReleaseDate": "2026-12-04T02:05:06Z",
+        "latestVerifiedVersion": null,
+        "latestVersion": "0.174.0",
+        "releaseSource": "https://github.com/openai/codex/releases/tag/rust-v0.174.0",
+        "requiresInventoryReview": true
+      }
     },
     "copilot-cli": {
       "entries": [
@@ -659,7 +739,23 @@
           "useWhen": "Check current product availability and identity before routing.",
           "verified": null
         }
-      ]
+      ],
+      "release": {
+        "coverage": {
+          "complete": null,
+          "documented": null,
+          "observed": null,
+          "state": "unknown",
+          "verified": null
+        },
+        "lastCheckedAt": null,
+        "latestCatalogVersion": null,
+        "latestReleaseDate": null,
+        "latestVerifiedVersion": null,
+        "latestVersion": null,
+        "releaseSource": null,
+        "requiresInventoryReview": null
+      }
     },
     "gemini-cli": {
       "entries": [
@@ -719,7 +815,23 @@
           "useWhen": "Check current product availability and identity before routing.",
           "verified": null
         }
-      ]
+      ],
+      "release": {
+        "coverage": {
+          "complete": null,
+          "documented": null,
+          "observed": null,
+          "state": "unknown",
+          "verified": null
+        },
+        "lastCheckedAt": null,
+        "latestCatalogVersion": null,
+        "latestReleaseDate": null,
+        "latestVerifiedVersion": null,
+        "latestVersion": null,
+        "releaseSource": null,
+        "requiresInventoryReview": null
+      }
     }
   },
   "modelGuidance": {

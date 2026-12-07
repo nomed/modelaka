@@ -10,7 +10,7 @@ modelaka is a companion to [models.dev](https://github.com/anomalyco/models.dev)
 
 ## Consume the catalog
 
-One static [api.json](api.json) exposes all agent entries, task types and model guidance. No API key, SDK or server is required. Pin an immutable release (or a full reviewed commit for the preview) and join canonical IDs to a separately pinned models.dev snapshot. See the [consumer contract](docs/consumer-api.md) for example lookups, release builds and evidence semantics.
+One static [api.json](api.json) exposes all agent entries, reviewed release coverage, task types and model guidance. No API key, SDK or server is required. Pin an immutable release (or a full reviewed commit for the preview) and join canonical IDs to a separately pinned models.dev snapshot. See the [consumer contract](docs/consumer-api.md) for example lookups, release builds and evidence semantics.
 
 ## Data
 

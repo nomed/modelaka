@@ -22,10 +22,10 @@ export function releaseState(packument,entries,checkedAt){
   const scoped=entries.filter(e=>e.harnessVersions?.includes(latestVersion));
   const observed=scoped.filter(e=>e.observed!==null&&e.observed!==undefined).length;
   const verified=scoped.filter(e=>e.kind==='exact'&&e.verified).length;
-  const known=entries.filter(e=>e.observed||e.verified);
+  const known=entries;
   const latestCatalogVersion=newest(known.flatMap(e=>e.harnessVersions??[]));
   const latestVerifiedVersion=newest(entries.filter(e=>e.kind==='exact'&&e.verified).flatMap(e=>e.harnessVersions??[]));
-  return {latestVersion,latestReleaseDate:new Date(releasedAt).toISOString(),latestCatalogVersion,latestVerifiedVersion,prereleases,lastCheckedAt:checkedAt,coverage:{state:scoped.length?'partial':'missing',documented:scoped.length,observed,verified,complete:null},requiresInventoryReview:!scoped.length||!verified||scoped.some(e=>e.kind==='unknown')};
+  return {latestVersion,latestReleaseDate:new Date(releasedAt).toISOString(),latestCatalogVersion,latestVerifiedVersion,prereleases,lastCheckedAt:checkedAt,coverage:{state:scoped.length?'partial':'missing',documented:scoped.length,observed,verified,complete:null},requiresInventoryReview:true};
 }
 export async function scan(sources,docs,{fetchImpl=fetch,checkedAt=new Date().toISOString()}={}){
   const agents={};

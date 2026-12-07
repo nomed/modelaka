@@ -53,7 +53,8 @@ test('committed preview exactly matches reviewed sources',()=>{
   const dir=new URL('../data/',import.meta.url);
   const input=readdirSync(dir).filter(x=>x.endsWith('.json')).map(name=>[name,JSON.parse(readFileSync(new URL(name,dir),'utf8'))]);
   const g=JSON.parse(readFileSync(new URL('../guidance.json',import.meta.url),'utf8'));
-  const api=buildCatalog(input,g);
+  const releaseMetadata=JSON.parse(readFileSync(new URL('../release-metadata.json',import.meta.url),'utf8'));
+  const api=buildCatalog(input,g,{releaseMetadata});
   assert.equal(readFileSync(new URL('../api.json',import.meta.url),'utf8'),serialize(api));
   assert.equal(Object.keys(api.agents).length,input.length);
   assert.equal(Object.keys(api.modelGuidance).length,Object.keys(g.models).length);

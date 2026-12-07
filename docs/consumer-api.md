@@ -66,3 +66,7 @@ Vendor positioning is an initial hint, not a model performance fact. A later eva
 ## Contributing
 
 Edit source data, not api.json by hand. Add original, narrowly scoped guidance supported by the linked vendor source and a real review date. Keep the existing identity verification standard. Run `node scripts/build-api.mjs > api.json` followed by all validations including `--check`, then open a PR for human review. The daily maintainer may propose evidence-backed guidance updates but cannot merge or run unapproved probes.
+
+## Release coverage
+
+Each agent contains a `release` object with latestVersion, latestReleaseDate, lastCheckedAt (UTC date), releaseSource, latestCatalogVersion, latestVerifiedVersion and coverage. Counts refer to the exact latest known stable release. Null means unknown; partial means at least one scoped row, never complete coverage. A documented source catalog is not proof of a live account inventory. Check the date before treating release metadata as current. Rolling web assistants may have null versions. The current snapshot is not a live feed.

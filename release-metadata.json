@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "agents": {
+    "codex-cli": {
+      "latestVersion": "0.174.0",
+      "latestReleaseDate": "2026-12-04T02:05:06Z",
+      "lastCheckedAt": "2026-12-07",
+      "releaseSource": "https://github.com/openai/codex/releases/tag/rust-v0.174.0"
+    }
+  }
+}

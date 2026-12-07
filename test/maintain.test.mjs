@@ -5,7 +5,7 @@ const today='2026-12-07', source='https://example.com/evidence';
 const observed={date:'2026-12-01',method:'acp-catalog',source};
 const row=(nativeModelId,kind,canonicalModelId=null)=>({nativeModelId,kind,canonicalModelId,status:'active',harnessVersions:['1.0.0'],observed,verified:kind==='exact'?{date:'2026-12-01',method:'provider-documentation'}:null,summary:'Synthetic fixture.',useWhen:'Test only.',sources:[source]});
 const docs=[['fixture.json',{harness:'fixture',entries:[row('model','exact','example/model'),row('auto','alias'),row('candidate','unknown')]}]];
-const snapshot=(models)=>({example:{models}});
+const snapshot=(models)=>({models:Object.fromEntries(Object.keys(models).map(id=>['example/'+id,{id:'example/'+id}])),providers:{example:{models}}});
 const before=snapshot({model:{status:'active'},old:{}}),current=snapshot({model:{status:'deprecated'},fresh:{}});
 const observation=(nativeModelIds,extra={})=>({harness:'fixture',harnessVersion:'1.0.0',date:today,method:'acp-catalog',source,completeness:'complete',nativeModelIds,...extra});
 const report=(observations,notices=[],prev=before,next=current)=>buildReport(docs,{observations,notices},prev,next,{today});
@@ -33,11 +33,11 @@ test('new evidence refreshes observation but repeat scans do not create daily PR
 test('upstream changes are metadata-only; missing exact join requires review',()=>{
   const r=report([]);
   assert.deepEqual(r.upstream.addedIds,['example/fresh']); assert.deepEqual(r.upstream.removedIds,['example/old']);
-  assert.deepEqual(r.upstream.statusChanges,[{canonicalModelId:'example/model',before:'active',after:'deprecated'}]);
+  assert.deepEqual(r.upstream.providerStatusChanges,[{provider:'example',nativeModelId:'model',before:'active',after:'deprecated'}]);
   assert.equal(r.reviewRequired,false);
   const missing=report([],[],before,snapshot({fresh:{}}));
   assert.equal(missing.missingExactMappings[0].canonicalModelId,'example/model'); assert.equal(missing.reviewRequired,true);
-  assert.throws(()=>report([],[],before,{}),/empty models.dev/);
+  assert.throws(()=>report([],[],before,{models:{},providers:{}}),/empty model catalog/);
 });
 test('vendor notices are deduplicated and require review, never apply lifecycle or identity',()=>{
   const n={harness:'fixture',harnessVersion:'1.0.0',nativeModelId:'model',date:today,type:'deprecation',source};
@@ -54,4 +54,13 @@ test('proposal fingerprint is independent of observation ID order and does not m
   const one=report([observation(['new-z','new-a','model'])]);
   const two=report([observation(['model','new-a','new-z'])]);
   assert.deepEqual(one,two); assert.equal(JSON.stringify(docs),baseline);
+});
+
+test('repeat absence and new-selector evidence refresh the same proposal fingerprint',()=>{
+  const first=report([observation(['new','model'],{date:'2026-12-06'})]);
+  const next=report([observation(['new','model'],{date:today,source:'https://example.com/new-evidence'})]);
+  // Only the first missing/new selector proposal stays stable when its own evidence changes.
+  assert.equal(first.reviewFingerprint,report([observation(['new','model'],{date:today})]).reviewFingerprint);
+  assert.notEqual(first.reviewFingerprint,next.reviewFingerprint); // Existing model evidence is also newly actionable.
+  assert.equal(report([observation(['new'],{date:'2026-12-06'})]).reviewFingerprint,report([observation(['new'],{date:today,source:'https://example.com/new-evidence'})]).reviewFingerprint);
 });

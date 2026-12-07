@@ -5,6 +5,7 @@ import {join} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {createHash} from 'node:crypto';
 import {validateHarnessFile, checkEvidenceFiles} from './validate.mjs';
+import {UPSTREAM_CATALOG_URL, canonicalIndex, providerStatusIndex} from './upstream.mjs';
 
 const record = x => x !== null && typeof x === 'object' && !Array.isArray(x);
 const fields = (x, names) => record(x) && Object.keys(x).sort().join() === [...names].sort().join();
@@ -52,19 +53,6 @@ function normalizeInputs(input,today,dir) {
   notices.sort((a,b)=>cmp(key(a.harness,a.harnessVersion,a.nativeModelId,a.date,a.type,a.source),key(b.harness,b.harnessVersion,b.nativeModelId,b.date,b.type,b.source)));
   return {observations,notices};
 }
-function upstreamIndex(api){
-  if(!record(api)) fail('invalid models.dev snapshot');
-  const ids=new Map();
-  for(const [provider,p] of Object.entries(api)){
-    if(!/^[a-z0-9-]+$/.test(provider) || !record(p) || !record(p.models)) fail('invalid models.dev provider');
-    for(const [id,m] of Object.entries(p.models)){
-      if(!safeId(id,512)||!record(m)) fail('invalid models.dev model');
-      ids.set(`${provider}/${id}`,['alpha','beta','active','deprecated','removed'].includes(m.status)?m.status:null);
-    }
-  }
-  if(!ids.size) fail('empty models.dev snapshot');
-  return ids;
-}
 export function buildReport(docs,input,previous,current,{today=new Date().toISOString().slice(0,10),dir}={}){
   const rows=[];
   for(const [name,doc] of docs){
@@ -73,7 +61,8 @@ export function buildReport(docs,input,previous,current,{today=new Date().toISOS
   }
   if(dir && checkEvidenceFiles(docs,dir).length) fail('missing baseline evidence');
   const {observations,notices}=normalizeInputs(input,today,dir);
-  const before=upstreamIndex(previous), after=upstreamIndex(current);
+  const before=canonicalIndex(previous), after=canonicalIndex(current);
+  const beforeProviders=providerStatusIndex(previous), afterProviders=providerStatusIndex(current);
   const newEntries=[],observationUpdates=[],missingCandidates=[],unresolved=[],skipped=[];
   for(const o of observations){
     const {harness,harnessVersion,date,method,source,completeness,nativeModelIds}=o;
@@ -99,11 +88,18 @@ export function buildReport(docs,input,previous,current,{today=new Date().toISOS
   }
   const addedIds=[...after.keys()].filter(x=>!before.has(x)).sort(cmp);
   const removedIds=[...before.keys()].filter(x=>!after.has(x)).sort(cmp);
-  const statusChanges=[...after.keys()].filter(x=>before.has(x)&&before.get(x)!==after.get(x)).sort(cmp).map(canonicalModelId=>({canonicalModelId,before:before.get(canonicalModelId),after:after.get(canonicalModelId)}));
+  const providerStatusChanges=[...afterProviders.keys()].filter(x=>beforeProviders.has(x)&&beforeProviders.get(x).status!==afterProviders.get(x).status).sort(cmp).map(x=>({provider:afterProviders.get(x).provider,nativeModelId:afterProviders.get(x).nativeModelId,before:beforeProviders.get(x).status,after:afterProviders.get(x).status}));
   const exact=rows.filter(r=>r.entry.kind==='exact').sort((a,b)=>cmp(key(a.harness,a.entry.harnessVersions[0],a.entry.nativeModelId),key(b.harness,b.entry.harnessVersions[0],b.entry.nativeModelId)));
   const missingExactMappings=exact.filter(r=>!after.has(r.entry.canonicalModelId)).map(({harness,entry:e})=>({harness,harnessVersion:e.harnessVersions[0],nativeModelId:e.nativeModelId,canonicalModelId:e.canonicalModelId}));
   const review={newEntries,observationUpdates,missingCandidates,notices,missingExactMappings};
-  return {schemaVersion:1,reviewRequired:Object.values(review).some(a=>a.length>0),reviewFingerprint:digest(JSON.stringify(review)),...review,unresolved,skipped,upstream:{addedIds,removedIds,statusChanges}};
+  // Stable proposal identity: refreshed evidence for the same selector is an update, not a new PR.
+  const proposalKey={
+    newEntries:newEntries.map(({harness,entry,reason})=>[harness,entry.harnessVersions[0],entry.nativeModelId,reason]),
+    observationUpdates:observationUpdates.map(({harness,harnessVersion,nativeModelId})=>[harness,harnessVersion,nativeModelId]),
+    missingCandidates:missingCandidates.map(({harness,harnessVersion,nativeModelId})=>[harness,harnessVersion,nativeModelId]),
+    notices,missingExactMappings
+  };
+  return {schemaVersion:1,reviewRequired:Object.values(review).some(a=>a.length>0),reviewFingerprint:digest(JSON.stringify(proposalKey)),...review,unresolved,skipped,upstream:{addedIds,removedIds,providerStatusChanges}};
 }
 
 async function main(){
@@ -115,7 +111,7 @@ async function main(){
   const before=readFileSync(beforePath);
   let after;
   if(afterPath==='--online'){
-    const res=await fetch('https://models.dev/api.json',{signal:AbortSignal.timeout(15000)});
+    const res=await fetch(UPSTREAM_CATALOG_URL,{signal:AbortSignal.timeout(15000)});
     if(!res.ok) fail('models.dev HTTP failure');
     after=Buffer.from(await res.arrayBuffer());
   } else after=readFileSync(afterPath);

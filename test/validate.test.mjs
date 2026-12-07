@@ -54,10 +54,10 @@ test('file name must match harness',()=>assert.match(validateHarnessFile('other.
 test('online canonical check uses exact keys only and ignores unresolved rows',async()=>{
   const d=seed();d.entries.push({...d.entries[0],kind:'unknown',canonicalModelId:null,verified:null});
   const docs=[['fixture.json',d]];
-  assert.deepEqual(await checkCanonicalIds(docs,async()=>({ok:true,json:async()=>({example:{models:{model:{}}}})})),[]);
-  assert.deepEqual(await checkCanonicalIds(docs,async()=>({ok:true,json:async()=>({example:{models:{other:{}}}})})),['fixture.json: example/model not found on models.dev']);
+  assert.deepEqual(await checkCanonicalIds(docs,async()=>({ok:true,json:async()=>({models:{'example/model':{id:'example/model'}},providers:{}})})),[]);
+  assert.deepEqual(await checkCanonicalIds(docs,async()=>({ok:true,json:async()=>({models:{'example/other':{id:'example/other'}},providers:{example:{models:{model:{canonical_model_id:'example/other'}}}}})})),['fixture.json: example/model not found on models.dev']);
   await assert.rejects(checkCanonicalIds(docs,async()=>({ok:false,status:503})),/HTTP 503/);
-  await assert.rejects(checkCanonicalIds(docs,async()=>({ok:true,json:async()=>({})})),/empty model catalog/);
+  await assert.rejects(checkCanonicalIds(docs,async()=>({ok:true,json:async()=>({models:{},providers:{}})})),/empty model catalog/);
 });
 
 test('observed is independent of verification and needs exact scope and a source',()=>{
@@ -82,4 +82,15 @@ test('local evidence links are constrained and must exist',()=>{
   e.sources=['../docs/evidence/missing.md'];
   assert.match(checkEvidenceFiles([['fixture.json',d]],decodeURIComponent(dir.pathname)).join(),/missing local evidence/);
   assert.match(mutate({sources:['../docs/evidence/../../private.md']}),/sources must be/);
+});
+
+test('provider offering IDs are not canonical IDs and malformed upstream keys fail closed',async()=>{
+  const fake=async url=>{
+    assert.equal(url,'https://models.dev/catalog.json');
+    return {ok:true,json:async()=>({models:{'example/model':{id:'example/model'}},providers:{copilot:{models:{model:{canonical_model_id:'example/model'}}}}})};
+  };
+  const d=seed();d.entries[0].canonicalModelId='copilot/model';
+  assert.deepEqual(await checkCanonicalIds([['fixture.json',d]],fake),['fixture.json: copilot/model not found on models.dev']);
+  await assert.rejects(checkCanonicalIds([],async()=>({ok:true,json:async()=>({models:{'example/model':{id:'example/other'}},providers:{}})})),/invalid models.dev canonical model/);
+  await assert.rejects(checkCanonicalIds([],async()=>({ok:true,json:async()=>({example:{models:{model:{}}}})})),/invalid models.dev combined catalog/);
 });

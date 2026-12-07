@@ -62,3 +62,7 @@ The external maintainer reviews each proposed entry against the evidence, may cl
 The engine is implemented and tested with synthetic upstream fixtures; live API compatibility and scheduling/publishing automation still require an external runner with network access. No schedule is activated by this PR.
 
 After applying an approved proposal to source data, run `node scripts/build-api.mjs > api.json` and `node scripts/build-api.mjs --check` before the full test suite. A report alone never edits or publishes the consumer artifact.
+
+## Portable execution
+
+See [external runner](external-runner.md) for a single validation command and an hourly registry scan recipe. No GitHub Actions dependency is required.

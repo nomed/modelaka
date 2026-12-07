@@ -36,7 +36,7 @@ One file per harness in [data/](data). Each entry:
 
 ## Verify and contribute
 
-Requires Node.js 22+. No dependencies.
+Requires Node.js 22+. No dependencies. Run `node scripts/release-check.mjs` for all release checks, or append `--offline` for local checks only. See [external runner](docs/external-runner.md) for deployment without GitHub Actions.
 
 ```sh
 node --test test/*.test.mjs

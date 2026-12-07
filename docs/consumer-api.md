@@ -25,7 +25,7 @@ Upload those bytes as api.json on the immutable GitHub release v0.1.0, with chec
 - version and sourceCommit are null in the preview, or the release tag and source Git SHA.
 - agents is keyed by harness slug; each value contains entries with the original fields, including exact version, kind, status, observed, verified and sources. Relative local evidence paths are rewritten from data-relative to API-root-relative in the preview, or to immutable commit URLs for release artifacts.
 - taskTypes maps stable task slugs to original short definitions.
-- modelGuidance is keyed by exact canonical provider/model ID, **not** by agent selector. Profiles contain method, reviewedOn, sources and recommendations.
+- modelGuidance is keyed by exact canonical lab/model ID, **not** by agent selector. Profiles contain method, reviewedOn, sources and recommendations.
 
 Every recommendation has task (one taskTypes key), complexity (bounded, standard or complex), priority (quality, balanced or efficiency), reasoningEffort (null or a documented provider setting), and rationale. The priority describes when to consider the model, not an objective score or price claim. A null reasoning effort means no recommendation. A provider reasoning setting does not imply that a specific CLI supports it. Consumers must check the actual agent's supported options.
 
@@ -35,7 +35,7 @@ The initial profiles are contributor interpretations of official vendor guidance
 
 ```js
 const api = JSON.parse(await readFile('modelaka-api.json', 'utf8'));
-const providerCatalog = JSON.parse(await readFile('models-dev.json', 'utf8'));
+const upstream = JSON.parse(await readFile('models-dev-catalog.json', 'utf8'));
 const task = 'feature-implementation';
 const complexity = 'standard';
 const priority = 'balanced';
@@ -45,8 +45,7 @@ const hints = Object.entries(api.modelGuidance).flatMap(([canonicalModelId,p]) =
     .map(r => ({canonicalModelId, recommendation:r, evidence:p.sources})));
 
 const candidates = hints.flatMap(h => {
-  const [provider,model] = h.canonicalModelId.split('/');
-  const metadata = providerCatalog[provider]?.models?.[model];
+  const metadata = upstream.models?.[h.canonicalModelId];
   if (!metadata) return [];
   return Object.entries(api.agents).flatMap(([harness,{entries}]) =>
     entries.filter(e => e.kind === 'exact' && e.verified && e.status === 'active' &&
@@ -55,6 +54,8 @@ const candidates = hints.flatMap(h => {
         metadata, ...h})));
 });
 ```
+
+The pinned upstream file comes from https://models.dev/catalog.json. Use `models` for canonical identity and model-only metadata; use `providers` and explicit `canonical_model_id` links for serving costs, limits and lifecycle. Do not infer that a provider offering is a canonical identity.
 
 This is candidate discovery, not execution admission. In the initial preview the guidance can be read even when no native mapping qualifies; the example therefore produces zero automatically selectable agents. Do not bypass this by matching ID spellings. The consumer must separately check the actual installed harness/version, available options, capabilities, quota, account entitlement, local policies, and its own cost/latency/quality measurements. Unknown eligibility must not silently become true. Do not estimate flat-plan agent cost from API token prices alone. A consumer can choose the least expensive available configuration that meets its own quality bar, and escalate on failure; modelaka does not rank or route requests.
 

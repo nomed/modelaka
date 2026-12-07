@@ -20,7 +20,7 @@ One file per harness in [data/](data). Each entry:
 | --- | --- |
 | nativeModelId | Literal opaque, case-sensitive native selector. |
 | kind | exact, alias (moving selector), or unknown (unresolved candidate). |
-| canonicalModelId | models.dev provider/model for exact; null otherwise. |
+| canonicalModelId | models.dev canonical lab/model for exact; null otherwise. |
 | status | active, deprecated, removed or unknown for the agent version. |
 | harnessVersions | One exact version; empty only for an unscoped non-exact row with unknown status. |
 | observed | {date, method, source} for a real versioned discovery; null if not observed. |

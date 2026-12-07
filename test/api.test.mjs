@@ -45,7 +45,7 @@ test('guidance rejects unknown fields, invented scores, unknown tasks and missin
   ]) assert.ok(mutate(fn).length);
 });
 test('online validator also checks guidance IDs without inventing agent mappings',async()=>{
-  const fake=async()=>({ok:true,json:async()=>({example:{models:{model:{}}}})});
+  const fake=async()=>({ok:true,json:async()=>({models:{'example/model':{id:'example/model'}},providers:{}})});
   assert.deepEqual(await checkCanonicalIds([],fake,{guidanceModelIds:['example/model']}),[]);
   assert.deepEqual(await checkCanonicalIds([],fake,{guidanceModelIds:['example/missing']}),['guidance: example/missing not found on models.dev']);
 });

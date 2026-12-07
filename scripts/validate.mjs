@@ -3,6 +3,7 @@
 import {readFileSync, readdirSync, lstatSync} from 'node:fs';
 import {join, basename} from 'node:path';
 import {fileURLToPath} from 'node:url';
+import {UPSTREAM_CATALOG_URL, canonicalIndex} from './upstream.mjs';
 import {validateGuidance} from './guidance.mjs';
 
 const ENTRY_FIELDS = ['nativeModelId', 'kind', 'canonicalModelId', 'status', 'harnessVersions', 'observed', 'verified', 'summary', 'useWhen', 'sources'];
@@ -102,12 +103,9 @@ export function checkEvidenceFiles(docs, dir) {
 }
 
 export async function checkCanonicalIds(docs, fetchImpl = fetch, {guidanceModelIds = []} = {}) {
-  const res = await fetchImpl('https://models.dev/api.json', {signal: AbortSignal.timeout(15000)});
+  const res = await fetchImpl(UPSTREAM_CATALOG_URL, {signal: AbortSignal.timeout(15000)});
   if (!res.ok) throw new Error(`models.dev HTTP ${res.status}`);
-  const api = await res.json();
-  const known = new Set();
-  for (const [provider, p] of Object.entries(api)) for (const id of Object.keys(p.models ?? {})) known.add(`${provider}/${id}`);
-  if (!known.size) throw new Error('models.dev returned an empty model catalog');
+  const known = canonicalIndex(await res.json());
   const errors = [];
   for (const [name, doc] of docs) for (const e of doc.entries ?? []) {
     if (e.kind === 'exact' && !known.has(e.canonicalModelId)) errors.push(`${name}: ${e.canonicalModelId} not found on models.dev`);

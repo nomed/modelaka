@@ -3,25 +3,29 @@
   "entries": [
     {
       "nativeModelId": "claude-sonnet-5",
-      "kind": "exact",
-      "canonicalModelId": "anthropic/claude-sonnet-5",
-      "status": "active",
-      "harnessVersions": ["1.0.121"],
-      "verified": {"date": "2026-12-07", "method": "acp-probe-native-record"},
-      "summary": "Anthropic's balanced Claude model, served and billed through GitHub Copilot.",
-      "useWhen": "Everyday coding, planning and agent work where you want Claude quality without the cost of Opus.",
-      "sources": ["https://models.dev/", "https://github.com/nomed/two/issues/48#issuecomment-7481334450"]
+      "kind": "unknown",
+      "canonicalModelId": null,
+      "status": "unknown",
+      "harnessVersions": [],
+      "verified": null,
+      "summary": "Candidate native Copilot CLI selector; exact identity and version scope lack public verification.",
+      "useWhen": "Do not route automatically until version-scoped identity and lifecycle are verified.",
+      "sources": [
+        "https://docs.github.com/en/copilot/concepts/agents/copilot-cli/about-copilot-cli"
+      ]
     },
     {
       "nativeModelId": "gpt-6.2-sol",
-      "kind": "exact",
-      "canonicalModelId": "openai/gpt-6.2-sol",
-      "status": "active",
-      "harnessVersions": ["1.0.121"],
-      "verified": {"date": "2026-12-07", "method": "acp-probe-native-record"},
-      "summary": "OpenAI reasoning model, served and billed through GitHub Copilot.",
-      "useWhen": "Multi-step agentic tasks and coding that benefit from explicit reasoning.",
-      "sources": ["https://models.dev/", "https://github.com/nomed/two/issues/48#issuecomment-7481334450"]
+      "kind": "unknown",
+      "canonicalModelId": null,
+      "status": "unknown",
+      "harnessVersions": [],
+      "verified": null,
+      "summary": "Candidate native Copilot CLI selector; exact identity and version scope lack public verification.",
+      "useWhen": "Do not route automatically until version-scoped identity and lifecycle are verified.",
+      "sources": [
+        "https://docs.github.com/en/copilot/concepts/agents/copilot-cli/about-copilot-cli"
+      ]
     }
   ]
 }

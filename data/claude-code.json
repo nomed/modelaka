@@ -1,15 +1,70 @@
 {
   "harness": "claude-code",
   "entries": [
-    {"nativeModelId": "default", "kind": "alias", "canonicalModelId": null, "status": "active", "harnessVersions": ["2.1.310"], "verified": null,
-     "summary": "Moving alias for Claude Code's default model; the target changes over time.", "useWhen": "Never pin work to it; resolve to an exact model first.", "sources": ["https://github.com/nomed/two/issues/48"]},
-    {"nativeModelId": "opus", "kind": "alias", "canonicalModelId": null, "status": "active", "harnessVersions": ["2.1.310"], "verified": null,
-     "summary": "Moving alias for the current Opus model in Claude Code.", "useWhen": "Never pin work to it; resolve to an exact model first.", "sources": ["https://github.com/nomed/two/issues/48"]},
-    {"nativeModelId": "sonnet", "kind": "alias", "canonicalModelId": null, "status": "active", "harnessVersions": ["2.1.310"], "verified": null,
-     "summary": "Moving alias for the current Sonnet model in Claude Code.", "useWhen": "Never pin work to it; resolve to an exact model first.", "sources": ["https://github.com/nomed/two/issues/48"]},
-    {"nativeModelId": "haiku", "kind": "alias", "canonicalModelId": null, "status": "active", "harnessVersions": ["2.1.310"], "verified": null,
-     "summary": "Moving alias for the current Haiku model in Claude Code.", "useWhen": "Never pin work to it; resolve to an exact model first.", "sources": ["https://github.com/nomed/two/issues/48"]},
-    {"nativeModelId": "fable", "kind": "alias", "canonicalModelId": null, "status": "active", "harnessVersions": ["2.1.310"], "verified": null,
-     "summary": "Moving alias for the current Fable model in Claude Code.", "useWhen": "Never pin work to it; resolve to an exact model first.", "sources": ["https://github.com/nomed/two/issues/48"]}
+    {
+      "nativeModelId": "default",
+      "kind": "alias",
+      "canonicalModelId": null,
+      "status": "unknown",
+      "harnessVersions": [],
+      "verified": null,
+      "summary": "Moving alias for Claude Code's default model; the target changes over time.",
+      "useWhen": "Do not pin work to this moving selector; its target and version scope are unresolved.",
+      "sources": [
+        "https://code.claude.com/docs/en/model-config"
+      ]
+    },
+    {
+      "nativeModelId": "opus",
+      "kind": "alias",
+      "canonicalModelId": null,
+      "status": "unknown",
+      "harnessVersions": [],
+      "verified": null,
+      "summary": "Moving alias for the current Opus model in Claude Code.",
+      "useWhen": "Do not pin work to this moving selector; its target and version scope are unresolved.",
+      "sources": [
+        "https://code.claude.com/docs/en/model-config"
+      ]
+    },
+    {
+      "nativeModelId": "sonnet",
+      "kind": "alias",
+      "canonicalModelId": null,
+      "status": "unknown",
+      "harnessVersions": [],
+      "verified": null,
+      "summary": "Moving alias for the current Sonnet model in Claude Code.",
+      "useWhen": "Do not pin work to this moving selector; its target and version scope are unresolved.",
+      "sources": [
+        "https://code.claude.com/docs/en/model-config"
+      ]
+    },
+    {
+      "nativeModelId": "haiku",
+      "kind": "alias",
+      "canonicalModelId": null,
+      "status": "unknown",
+      "harnessVersions": [],
+      "verified": null,
+      "summary": "Moving alias for the current Haiku model in Claude Code.",
+      "useWhen": "Do not pin work to this moving selector; its target and version scope are unresolved.",
+      "sources": [
+        "https://code.claude.com/docs/en/model-config"
+      ]
+    },
+    {
+      "nativeModelId": "fable",
+      "kind": "alias",
+      "canonicalModelId": null,
+      "status": "unknown",
+      "harnessVersions": [],
+      "verified": null,
+      "summary": "Moving alias for the current Fable model in Claude Code.",
+      "useWhen": "Do not pin work to this moving selector; its target and version scope are unresolved.",
+      "sources": [
+        "https://code.claude.com/docs/en/model-config"
+      ]
+    }
   ]
 }

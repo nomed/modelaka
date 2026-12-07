@@ -5,13 +5,18 @@ import {join, basename} from 'node:path';
 import {fileURLToPath} from 'node:url';
 
 const ENTRY_FIELDS = ['nativeModelId', 'kind', 'canonicalModelId', 'status', 'harnessVersions', 'verified', 'summary', 'useWhen', 'sources'];
-const KINDS = ['exact', 'alias'];
-const STATUSES = ['active', 'deprecated', 'removed'];
+const KINDS = ['exact', 'alias', 'unknown'];
+const STATUSES = ['active', 'deprecated', 'removed', 'unknown'];
 const METHODS = ['acp-probe-native-record', 'provider-documentation'];
 const HARNESS = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const CANONICAL = /^[a-z0-9-]+\/[A-Za-z0-9._-]+$/;
 const VERSION = /^[0-9]+(?:\.[0-9]+){1,3}(?:-[0-9A-Za-z.]+)?$/;
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
+const validDate = x => typeof x === 'string' && DATE.test(x) && !Number.isNaN(Date.parse(x)) && new Date(x).toISOString().slice(0, 10) === x;
+const publicUrl = x => {
+  if (typeof x !== 'string' || /\s/.test(x)) return false;
+  try { const u = new URL(x); return u.protocol === 'https:' && !u.username && !u.password && !u.search && !['localhost', '127.0.0.1', '[::1]'].includes(u.hostname); } catch { return false; }
+};
 // Public data must never carry account identities.
 const PRIVATE = /[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/;
 
@@ -28,33 +33,39 @@ export function validateHarnessFile(name, doc, {today = new Date().toISOString()
   const seen = new Set();
   doc.entries.forEach((e, i) => {
     const at = `[${i}]`;
-    if (!e || typeof e !== 'object') return fail(at, 'not an object');
+    if (!e || typeof e !== 'object' || Array.isArray(e)) return fail(at, 'not an object');
     const extra = Object.keys(e).filter(k => !ENTRY_FIELDS.includes(k));
     const missing = ENTRY_FIELDS.filter(k => !Object.hasOwn(e, k));
     if (extra.length) fail(at, `unknown fields: ${extra.join(', ')}`);
     if (missing.length) fail(at, `missing fields: ${missing.join(', ')}`);
     if (!text(e.nativeModelId, 256)) fail(at, 'invalid nativeModelId');
-    else if (seen.has(e.nativeModelId)) fail(at, `duplicate nativeModelId ${e.nativeModelId}`);
-    else seen.add(e.nativeModelId);
+    else if (Array.isArray(e.harnessVersions)) {
+      const key = JSON.stringify([e.nativeModelId, e.harnessVersions[0] ?? null]);
+      if (seen.has(key)) fail(at, 'duplicate nativeModelId/version');
+      else seen.add(key);
+    }
     if (!KINDS.includes(e.kind)) fail(at, 'kind must be exact or alias');
     if (!STATUSES.includes(e.status)) fail(at, 'invalid status');
     if (e.kind === 'alias' && e.canonicalModelId !== null) fail(at, 'an alias never maps to an exact canonical model');
+    if (e.kind === 'unknown' && e.canonicalModelId !== null) fail(at, 'unknown identity must have null canonicalModelId');
+    if (e.kind !== 'exact' && e.verified !== null) fail(at, 'non-exact entries must have null verification');
     if (e.kind === 'exact') {
-      if (!CANONICAL.test(e.canonicalModelId ?? '')) fail(at, 'exact entries need a provider/model canonicalModelId');
+      if (typeof e.canonicalModelId !== 'string' || !CANONICAL.test(e.canonicalModelId)) fail(at, 'exact entries need a provider/model canonicalModelId');
       if (!e.verified) fail(at, 'exact entries need verification evidence');
     }
     if (e.verified !== null && e.verified !== undefined) {
       const v = e.verified;
       if (typeof v !== 'object' || Object.keys(v).sort().join() !== 'date,method') fail(at, 'verified must be {date, method}');
       else {
-        if (!DATE.test(v.date) || Number.isNaN(Date.parse(v.date)) || v.date > today) fail(at, 'invalid verified.date');
+        if (!validDate(v.date) || v.date > today) fail(at, 'invalid verified.date');
         if (!METHODS.includes(v.method)) fail(at, `verified.method must be one of ${METHODS.join(', ')}`);
       }
     }
-    if (!Array.isArray(e.harnessVersions) || !e.harnessVersions.length || !e.harnessVersions.every(x => VERSION.test(x)) || new Set(e.harnessVersions).size !== e.harnessVersions.length) fail(at, 'harnessVersions must be unique exact versions');
+    if (!Array.isArray(e.harnessVersions) || e.harnessVersions.length > 1 || !e.harnessVersions.every(x => typeof x === 'string' && VERSION.test(x))) fail(at, 'harnessVersions must contain at most one exact version');
+    else if (!e.harnessVersions.length && (e.kind === 'exact' || e.status !== 'unknown')) fail(at, 'unscoped entries must be non-exact with unknown status');
     if (!text(e.summary, 280)) fail(at, 'summary required (max 280)');
     if (!text(e.useWhen, 280)) fail(at, 'useWhen required (max 280)');
-    if (!Array.isArray(e.sources) || !e.sources.length || !e.sources.every(s => typeof s === 'string' && /^https:\/\/\S+$/.test(s))) fail(at, 'sources must be https URLs');
+    if (!Array.isArray(e.sources) || !e.sources.length || !e.sources.every(publicUrl)) fail(at, 'sources must be clean public HTTPS URLs');
     if (PRIVATE.test(JSON.stringify(e))) fail(at, 'looks like it contains an email address');
   });
   return errors;
@@ -77,9 +88,12 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const dir = fileURLToPath(new URL('../data/', import.meta.url));
   const docs = readdirSync(dir).filter(f => f.endsWith('.json')).sort().map(f => [f, JSON.parse(readFileSync(join(dir, f), 'utf8'))]);
   const errors = docs.flatMap(([f, d]) => validateHarnessFile(f, d));
-  if (process.argv.includes('--online') && !errors.length) errors.push(...await checkCanonicalIds(docs));
+  if (process.argv.includes('--online') && !errors.length) {
+    try { errors.push(...await checkCanonicalIds(docs)); }
+    catch (error) { console.error('BLOCKED: models.dev online validation unavailable'); process.exitCode = 1; } 
+  }
   for (const e of errors) console.error(e);
   const count = docs.reduce((n, [, d]) => n + (d.entries?.length ?? 0), 0);
-  console.log(errors.length ? `FAIL: ${errors.length} error(s)` : `OK: ${docs.length} harnesses, ${count} entries`);
-  process.exitCode = errors.length ? 1 : 0;
+  if (errors.length) { console.log(`FAIL: ${errors.length} error(s)`); process.exitCode = 1; }
+  else if (!process.exitCode) console.log(`OK: ${docs.length} harnesses, ${count} entries`);
 }

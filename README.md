@@ -34,6 +34,10 @@ One file per harness in [data/](data). Each entry:
 
 [guidance.json](guidance.json) is independently keyed by canonical model ID, not native selector. It records sourced, dated editorial recommendations for specific tasks, complexity and priorities. Vendor guidance is not an independent benchmark, a mapping or an entitlement signal. Unknown tasks remain unknown; no model gets an invented universal score.
 
+## Model-first discovery
+
+Run `node scripts/find-models.mjs testing standard balanced` to retrieve unranked, evidence-linked candidates and separately verified agent bindings. See [Model Intelligence](docs/model-intelligence.md). No inference, account access or network required.
+
 ## Verify and contribute
 
 Requires Node.js 22+. No dependencies. Run `node scripts/release-check.mjs` for all release checks, or append `--offline` for local checks only. See [external runner](docs/external-runner.md) for deployment without GitHub Actions.

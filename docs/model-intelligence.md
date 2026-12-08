@@ -16,6 +16,6 @@ The dependency-free discovery function accepts a catalog and a task, complexity 
 2. Expand model profiles only from independently accessible public sources, including relevant Gemini models.
 3. Introduce a separate evidence registry for independent evaluations. Record model ID, harness/version, dataset/version, metric, sample size, reasoning configuration, date and source. Do not combine incompatible benchmarks or derive universal scores.
 4. Distinguish vendor positioning, contributor interpretation and independent measurement. Add selection constraints only when supported by evidence.
-5. Provide an accessible public catalog explorer using the same static JSON.
+5. Provide an accessible public catalog explorer using the same static JSON. A dependency-free prototype is described in [Catalog explorer](explorer.md).
 
 Scope: prioritize existing mainstream agents. Do not expand the Cline or OpenCode inventories in this cycle. Do not execute paid evaluations without approval. Foundation release validation and human review remain prerequisites to publishing v0.1.0 or v0.2.0. No automatic merge or external infrastructure dependency.

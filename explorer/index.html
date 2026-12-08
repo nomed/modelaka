@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>modelaka — Catalog explorer</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.mjs"></script>
+</head>
+<body>
+  <header class="shell masthead">
+    <a class="brand" href="https://github.com/nomed/modelaka">model<span>aka</span></a>
+    <nav aria-label="Resources"><a href="https://github.com/nomed/modelaka/releases">Releases</a><a href="https://github.com/nomed/modelaka">GitHub</a></nav>
+  </header>
+  <main class="shell">
+    <section class="intro">
+      <p class="eyebrow">MODEL IDENTITY / INTELLIGENCE</p>
+      <h1>Find the model.<br>Know the evidence.</h1>
+      <p>Discover candidates by task, or inspect the selectors an agent exposes. Identity, recommendation and runtime availability are separate facts.</p>
+    </section>
+    <section class="source" aria-label="Catalog source">
+      <div><p class="eyebrow">CURRENT DATA</p><p id="source-name" role="status">Loading repository preview…</p><p id="source-detail" class="muted"></p></div>
+      <div class="source-actions"><a class="button secondary" href="https://github.com/nomed/modelaka/releases/download/v0.1.0/api.json">Download v0.1.0</a><label class="button secondary" for="catalog-file">Open JSON file</label><input id="catalog-file" class="visually-hidden" type="file" accept=".json,application/json"></div>
+    </section>
+    <p id="error" class="error" role="alert" hidden></p>
+    <div id="content" hidden>
+      <section id="metrics" class="metrics" aria-label="Catalog counts"></section>
+      <nav class="tabs" aria-label="Explorer views">
+        <button id="task-tab" type="button" aria-pressed="true" aria-controls="task-panel">Model discovery</button>
+        <button id="agent-tab" type="button" aria-pressed="false" aria-controls="agent-panel">Agent inventory</button>
+      </nav>
+      <section id="task-panel" aria-labelledby="task-tab">
+        <h2>Find candidates for a task</h2>
+        <div class="filters">
+          <label>Task<select id="task"></select></label>
+          <label>Complexity<select id="complexity"><option>bounded</option><option selected>standard</option><option>complex</option></select></label>
+          <label>Priority<select id="priority"><option>quality</option><option selected>balanced</option><option>efficiency</option></select></label>
+        </div>
+        <p id="task-definition" class="muted"></p>
+        <p class="note">Evidence-linked recommendations, not rankings. No account eligibility or cost comparison is performed.</p>
+        <p id="task-count" role="status" class="muted"></p>
+        <div id="task-results" class="results"></div>
+      </section>
+      <section id="agent-panel" aria-labelledby="agent-tab" hidden>
+        <h2>Inspect native selectors</h2>
+        <div class="filters">
+          <label>Agent<select id="agent"></select></label>
+          <label>Version<select id="version"></select></label>
+          <label>Identity<select id="kind"><option value="">All kinds</option><option value="exact">Exact</option><option value="alias">Alias</option><option value="unknown">Unknown</option></select></label>
+          <label>Search<input id="search" type="search" placeholder="Selector or model ID"></label>
+        </div>
+        <div id="coverage" class="note" hidden></div>
+        <p id="inventory-count" role="status" class="muted"></p>
+        <div id="inventory-results" class="results"></div>
+      </section>
+    </div>
+    <noscript>Enable JavaScript to explore the catalog, or download the JSON directly from GitHub Releases.</noscript>
+  </main>
+  <footer class="shell footer"><a href="https://github.com/nomed/modelaka/blob/main/docs/consumer-api.md">Consumer contract</a><span>Open source · MIT · No inference calls</span></footer>
+</body>
+</html>

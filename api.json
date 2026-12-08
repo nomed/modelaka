@@ -4085,6 +4085,27 @@
           "verified": null
         },
         {
+          "canonicalModelId": "anthropic/claude-sonnet-5",
+          "harnessVersions": [
+            "1.0.121-2"
+          ],
+          "kind": "exact",
+          "nativeModelId": "claude-sonnet-5",
+          "observed": null,
+          "sources": [
+            "docs/evidence/2026-12-08-copilot-cli-1-0-121-2-acp-probe.md",
+            "https://github.com/anomalyco/models.dev/blob/7af51228d8a2f41b3274deeb44f23476e6bcb14d/providers/github-copilot/models/claude-sonnet-5.toml",
+            "https://github.com/github/copilot-cli/releases/tag/v1.0.121-2"
+          ],
+          "status": "active",
+          "summary": "Anthropic's balanced Claude model, selected inside Copilot CLI and billed through the Copilot subscription.",
+          "useWhen": "Everyday coding, planning and agent work when you want Claude quality at lower cost than Opus.",
+          "verified": {
+            "date": "2026-12-08",
+            "method": "acp-probe-native-record"
+          }
+        },
+        {
           "canonicalModelId": null,
           "harnessVersions": [],
           "kind": "unknown",
@@ -4251,6 +4272,27 @@
           "summary": "Selector documented by the vendor; canonical identity not established.",
           "useWhen": "Check current product availability and identity before routing.",
           "verified": null
+        },
+        {
+          "canonicalModelId": "openai/gpt-6.2-sol",
+          "harnessVersions": [
+            "1.0.121-2"
+          ],
+          "kind": "exact",
+          "nativeModelId": "gpt-6.2-sol",
+          "observed": null,
+          "sources": [
+            "docs/evidence/2026-12-08-copilot-cli-1-0-121-2-acp-probe.md",
+            "https://github.com/anomalyco/models.dev/blob/7af51228d8a2f41b3274deeb44f23476e6bcb14d/providers/github-copilot/models/gpt-6.2-sol.toml",
+            "https://github.com/github/copilot-cli/releases/tag/v1.0.121-2"
+          ],
+          "status": "active",
+          "summary": "OpenAI reasoning model, selected inside Copilot CLI and billed through the Copilot subscription.",
+          "useWhen": "Multi-step agent tasks and coding that benefit from explicit reasoning.",
+          "verified": {
+            "date": "2026-12-07",
+            "method": "acp-probe-native-record"
+          }
         },
         {
           "canonicalModelId": null,

@@ -12,6 +12,20 @@ The default data is the repository's unversioned preview. Download a published a
 
 Model discovery uses the same discover.mjs function as the CLI: recommendations are unranked, and active exact bindings remain version-specific. Agent inventory exposes literal selectors, aliases, unresolved identities, lifecycle, evidence and stable release coverage. Missing evidence is not proof of unavailability. No filter makes a binding eligible for execution.
 
-Deployment is optional: host the repository root as static files, retaining the relative paths. No GitHub Actions or Pages deployment is configured by this change. A release-only deployment should use a verified pinned artifact as api.json. Do not publish private data.
+## Release-only deployment
 
-Tests: node --test test/explorer.test.mjs. Browser acceptance: load the preview, switch both views, filter by version and kind, load a downloaded release API, check source links and try an invalid JSON file. Verify mobile width and keyboard navigation. 
+Build a self-contained static site from a published, pinned release (not the development preview):
+
+```sh
+D=$(mktemp -d)
+gh release download v0.1.0 --repo nomed/modelaka \
+  --pattern api.json --pattern manifest.json --dir "$D"
+node scripts/build-explorer.mjs "$D/api.json" "$D/manifest.json" "$D/site"
+python3 -m http.server 8000 --directory "$D/site"
+```
+
+Open http://localhost:8000/. The builder checks release identity and the SHA-256 declared in the manifest, refuses preview data and existing output directories, and copies only the public site assets, unchanged release JSON, and manifest. Obtain the manifest from the trusted pinned release and verify its own digest independently; a matching manifest alone does not authenticate the publisher. The site works without external requests for its data, including on a static host under a subpath. No GitHub Actions, Pages configuration or live deployment is performed here. Publish the contents of the new site directory, never an entire local workspace. Do not publish private data.
+
+The inventory paginates at 24 entries and labels prerelease versions. An invalid imported file leaves the last valid catalog visible. The browser validates the structure it consumes but does not certify identity evidence, release signatures or runtime availability.
+
+Tests: node --test test/explorer.test.mjs test/explorer-release.test.mjs. Browser acceptance: load the preview, switch both views, filter by version and kind, load a downloaded release API, check source links and try an invalid JSON file. Verify mobile width and keyboard navigation. 

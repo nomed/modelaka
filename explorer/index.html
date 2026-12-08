@@ -20,8 +20,8 @@
       <p>Discover candidates by task, or inspect the selectors an agent exposes. Identity, recommendation and runtime availability are separate facts.</p>
     </section>
     <section class="source" aria-label="Catalog source">
-      <div><p class="eyebrow">CURRENT DATA</p><p id="source-name" role="status">Loading repository preview…</p><p id="source-detail" class="muted"></p></div>
-      <div class="source-actions"><a class="button secondary" href="https://github.com/nomed/modelaka/releases/download/v0.1.0/api.json">Download v0.1.0</a><label class="button secondary" for="catalog-file">Open JSON file</label><input id="catalog-file" class="visually-hidden" type="file" accept=".json,application/json"></div>
+      <div><p class="eyebrow">CURRENT DATA</p><p id="source-name" role="status">Loading catalog…</p><p id="source-detail" class="muted"></p></div>
+      <div class="source-actions"><a class="button secondary" href="https://github.com/nomed/modelaka/releases">Download a release</a><label class="button secondary" for="catalog-file">Open JSON file</label><input id="catalog-file" class="visually-hidden" type="file" accept=".json,application/json"></div>
     </section>
     <p id="error" class="error" role="alert" hidden></p>
     <div id="content" hidden>
@@ -53,6 +53,7 @@
         <div id="coverage" class="note" hidden></div>
         <p id="inventory-count" role="status" class="muted"></p>
         <div id="inventory-results" class="results"></div>
+        <nav id="pager" class="pager" aria-label="Inventory pages" hidden><button id="previous" type="button">Previous</button><span id="page-label" role="status"></span><button id="next" type="button">Next</button></nav>
       </section>
     </div>
     <noscript>Enable JavaScript to explore the catalog, or download the JSON directly from GitHub Releases.</noscript>

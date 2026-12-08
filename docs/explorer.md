@@ -8,7 +8,7 @@ python3 -m http.server 8000
 
 Open http://localhost:8000/explorer/. Serving the repository root makes api.json and scripts/discover.mjs available. Do not open index.html via file:// because browsers restrict module and fetch loading.
 
-The default data is the repository's unversioned preview. Download a published api.json from GitHub Releases and use Open JSON file to inspect that version locally. The UI displays the declared release identity but does not verify its file digest; consumers must verify SHA256SUMS independently. The selected file stays in the browser. The UI has no accounts, analytics, backend, dependencies or inference calls. Evidence links open separately.
+The default data is the repository's unversioned preview. Download a published api.json from GitHub Releases and use Open JSON file to inspect that version locally. The UI displays the declared release identity but does not verify its file digest; consumers must verify SHA256SUMS independently. Local imports are explicitly labeled unauthenticated, and relative evidence paths in imported previews are not resolved against the host site's unrelated source tree. The selected file stays in the browser. The UI has no accounts, analytics, backend, dependencies or inference calls. Evidence links open separately.
 
 Model discovery uses the same discover.mjs function as the CLI: recommendations are unranked, and active exact bindings remain version-specific. Agent inventory exposes literal selectors, aliases, unresolved identities, lifecycle, evidence and stable release coverage. Missing evidence is not proof of unavailability. No filter makes a binding eligible for execution.
 

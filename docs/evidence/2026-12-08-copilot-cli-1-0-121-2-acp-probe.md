@@ -1,6 +1,8 @@
 # Copilot CLI 1.0.121-2: ACP probe attestation
 
-Sanitized attestation for two `acp-probe-native-record` verifications. It contains no account, session, request or path data.
+Provisional sanitized attestation reporting two ACP probes. It contains no account, session, request or path data.
+
+**Review status: unresolved.** The contributor reports advance maintainer approval, but the public approval reference required by the [maintainer policy](../maintainer-agent.md) is missing. Both selectors remain `unknown` with null canonical identity and verification in the catalog. The results and upstream corroboration below are preserved as reported evidence, not an accepted exact mapping. A maintainer must supply and review the contemporaneous authorization reference and isolation evidence before promotion; later approval must not be presented as prior authorization.
 
 ## Scope
 

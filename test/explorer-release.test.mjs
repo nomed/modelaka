@@ -37,3 +37,18 @@ test('static release bundle preserves verified artifact bytes and refuses overwr
     assert.throws(()=>buildExplorer({apiPath,manifestPath,outDir:join(dir,'preview')}),/identity/);
   }finally{rmSync(dir,{recursive:true,force:true});}
 });
+test('viewer matches supported harness version syntax and rejects unsupported evidence claims',()=>{
+  for(const v of ['1.2','1.2.3.4','1.0.121-2']){const c=fixture();c.agents.cli.entries[0].harnessVersions=[v];assert.equal(catalogInfo(c).exact,1);}
+  for(const mutate of [
+    x=>x.agents.cli.entries[0].verified.method='invented',
+    x=>x.agents.cli.entries[0].verified.date='2026-02-30',
+    x=>x.agents.cli.entries[0].sources=[],
+    x=>x.agents.cli.entries[0].sources=['javascript:alert(1)'],
+    x=>x.agents.cli.entries[0].canonicalModelId='not-a-canonical-id',
+    x=>x.agents.cli.entries.push({...x.agents.cli.entries[0]}),
+    x=>x.agents.cli.entries[0].observed={date:'2026-01-01',method:'acp-catalog',source:'https://example.com/other'},
+    x=>x.modelGuidance['vendor/model'].method='invented',
+    x=>x.modelGuidance['vendor/model'].recommendations[0].reasoningEffort='invented',
+    x=>x.version='v01.0.0'
+  ]){const c=fixture();mutate(c);assert.throws(()=>catalogInfo(c));}
+});

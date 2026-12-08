@@ -10,12 +10,12 @@ test('model discovery spans Google, OpenAI and Anthropic without ranking or infe
   assert.deepEqual(ids,[...ids].sort());assert.equal(result.ranked,false);assert.equal(result.entitlementChecked,false);
   for(const c of result.candidates)for(const b of c.verifiedBindings)assert.ok(catalog.agents[b.harness].entries.some(e=>e.kind==='exact'&&e.verified&&e.status==='active'&&e.canonicalModelId===c.canonicalModelId&&e.nativeModelId===b.nativeModelId&&e.harnessVersions.length===1&&e.harnessVersions[0]===b.harnessVersion));
 });
-test('historical Copilot Sonnet binding is version specific and never inherited',()=>{
+test('pending Copilot probe evidence does not become an exact binding',()=>{
   const result=discover(catalog,{task:'feature-implementation',complexity:'standard',priority:'balanced'});
   const sonnet=result.candidates.find(c=>c.canonicalModelId==='anthropic/claude-sonnet-5');
-  assert.ok(sonnet.verifiedBindings.some(b=>b.harness==='copilot-cli'&&b.harnessVersion==='1.0.121-2'&&b.nativeModelId==='claude-sonnet-5'));
-  const historical=structuredClone(catalog);
-  for(const agent of Object.values(historical.agents))agent.entries=agent.entries.filter(e=>!(e.kind==='exact'&&e.canonicalModelId==='anthropic/claude-sonnet-5'));
-  const unresolved=discover(historical,{task:'feature-implementation',complexity:'standard',priority:'balanced'}).candidates.find(c=>c.canonicalModelId==='anthropic/claude-sonnet-5');
-  assert.equal(unresolved.verifiedBindings.length,0);
+  for(const nativeModelId of ['claude-sonnet-5','gpt-6.2-sol']){
+    const row=catalog.agents['copilot-cli'].entries.find(e=>e.nativeModelId===nativeModelId&&e.harnessVersions[0]==='1.0.121-2');
+    assert.ok(row);assert.equal(row.kind,'unknown');assert.equal(row.canonicalModelId,null);assert.equal(row.verified,null);
+  }
+  assert.ok(!sonnet.verifiedBindings.some(b=>b.harness==='copilot-cli'&&b.harnessVersion==='1.0.121-2'));
 });

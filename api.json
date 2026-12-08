@@ -4085,11 +4085,11 @@
           "verified": null
         },
         {
-          "canonicalModelId": "anthropic/claude-sonnet-5",
+          "canonicalModelId": null,
           "harnessVersions": [
             "1.0.121-2"
           ],
-          "kind": "exact",
+          "kind": "unknown",
           "nativeModelId": "claude-sonnet-5",
           "observed": null,
           "sources": [
@@ -4097,13 +4097,10 @@
             "https://github.com/anomalyco/models.dev/blob/7af51228d8a2f41b3274deeb44f23476e6bcb14d/providers/github-copilot/models/claude-sonnet-5.toml",
             "https://github.com/github/copilot-cli/releases/tag/v1.0.121-2"
           ],
-          "status": "active",
-          "summary": "Claude Sonnet 5 identity reported by the native Copilot CLI record for prerelease 1.0.121-2.",
-          "useWhen": "Consider for coding and planning; confirm available configuration, entitlement and cost independently.",
-          "verified": {
-            "date": "2026-12-08",
-            "method": "acp-probe-native-record"
-          }
+          "status": "unknown",
+          "summary": "Reported in a version-scoped ACP probe attestation; exact identity is pending the required public approval reference and maintainer review.",
+          "useWhen": "Historical candidate only; do not use as a verified binding or assume support in other versions.",
+          "verified": null
         },
         {
           "canonicalModelId": null,
@@ -4274,11 +4271,11 @@
           "verified": null
         },
         {
-          "canonicalModelId": "openai/gpt-6.2-sol",
+          "canonicalModelId": null,
           "harnessVersions": [
             "1.0.121-2"
           ],
-          "kind": "exact",
+          "kind": "unknown",
           "nativeModelId": "gpt-6.2-sol",
           "observed": null,
           "sources": [
@@ -4286,13 +4283,10 @@
             "https://github.com/anomalyco/models.dev/blob/7af51228d8a2f41b3274deeb44f23476e6bcb14d/providers/github-copilot/models/gpt-6.2-sol.toml",
             "https://github.com/github/copilot-cli/releases/tag/v1.0.121-2"
           ],
-          "status": "active",
-          "summary": "GPT-6.2 Sol identity reported by the native Copilot CLI record for prerelease 1.0.121-2.",
-          "useWhen": "Consider for multi-step agent tasks and coding; confirm available configuration, entitlement and cost independently.",
-          "verified": {
-            "date": "2026-12-07",
-            "method": "acp-probe-native-record"
-          }
+          "status": "unknown",
+          "summary": "Reported in a version-scoped ACP probe attestation; exact identity is pending the required public approval reference and maintainer review.",
+          "useWhen": "Historical candidate only; do not use as a verified binding or assume support in other versions.",
+          "verified": null
         },
         {
           "canonicalModelId": null,
@@ -4908,7 +4902,6 @@
       "reviewedOn": "2026-12-08",
       "sources": [
         "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-hydrogen/",
-        "https://blog.google/innovation-and-ai/technology/developers-tools/build-with-gemini-4-hydrogen/",
         "https://github.com/anomalyco/models.dev/blob/67203b3a337288ec4ca6b3d6945699716529f439/models/google/gemini-4-hydrogen.toml"
       ]
     },

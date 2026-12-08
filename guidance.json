@@ -271,7 +271,6 @@
       "reviewedOn": "2026-12-08",
       "sources": [
         "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-hydrogen/",
-        "https://blog.google/innovation-and-ai/technology/developers-tools/build-with-gemini-4-hydrogen/",
         "https://github.com/anomalyco/models.dev/blob/67203b3a337288ec4ca6b3d6945699716529f439/models/google/gemini-4-hydrogen.toml"
       ],
       "recommendations": [

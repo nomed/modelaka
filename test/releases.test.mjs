@@ -1,0 +1,12 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {releaseState,scan} from '../scripts/check-releases.mjs';
+const date='2026-12-07T12:00:00Z';
+const p={name:'example', 'dist-tags':{latest:'2.0.0',next:'2.1.0-beta.1'},versions:{'2.0.0':{},'2.1.0-beta.1':{}},time:{'2.0.0':'2026-12-01T00:00:00Z'}};
+const row={harnessVersions:['1.0.0'],kind:'exact',verified:{date:'2026-01-01'},observed:null};
+test('new stable release does not inherit mappings',()=>{const r=releaseState(p,[row],date);assert.equal(r.latestVersion,'2.0.0');assert.equal(r.latestVerifiedVersion,'1.0.0');assert.equal(r.coverage.verified,0);assert.equal(r.coverage.state,'missing');assert.equal(r.requiresInventoryReview,true);assert.equal(r.prereleases[0].version,'2.1.0-beta.1');});
+test('partial coverage never claims complete inventory',()=>{const r=releaseState(p,[{...row,harnessVersions:['2.0.0']}],date);assert.equal(r.coverage.verified,1);assert.equal(r.coverage.complete,null);assert.equal(r.coverage.state,'partial');});
+test('unknown identity requires review even with some verified entries',()=>{const r=releaseState(p,[{...row,harnessVersions:['2.0.0']},{harnessVersions:['2.0.0'],kind:'unknown',verified:null,observed:{}}],date);assert.equal(r.requiresInventoryReview,true);});
+test('invalid stable tag or missing timestamp fails closed',()=>{assert.throws(()=>releaseState({...p,'dist-tags':{latest:'2.1.0-beta.1'}},[],date));assert.throws(()=>releaseState({...p,time:{}},[],date));});
+test('registry failure does not invent latest release',async()=>{const r=await scan({example:{package:'example',releaseNotes:'https://example.com/releases'}},{},{checkedAt:date,fetchImpl:async()=>{throw Error('offline')}});assert.equal(r.agents.example.latestVersion,null);assert.equal(r.agents.example.coverage.state,'unknown');});
+test('package name and HTTPS registry endpoint are checked',async()=>{const r=await scan({example:{package:'example',releaseNotes:'https://example.com/releases'}},{},{checkedAt:date,fetchImpl:async(url)=>{assert.equal(url,'https://registry.npmjs.org/example');return {ok:true,json:async()=>p}}});assert.equal(r.agents.example.latestVersion,'2.0.0');});

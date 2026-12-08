@@ -1,0 +1,270 @@
+{
+  "taskTypes": {
+    "architecture": "Evaluate architectural options, trade-offs and system design.",
+    "feature-implementation": "Implement a scoped feature in an existing codebase.",
+    "debugging": "Diagnose a defect and produce a testable fix.",
+    "code-review": "Review changes or a codebase for correctness and risks.",
+    "testing": "Write, execute and interpret software tests.",
+    "refactoring": "Restructure existing software while preserving behavior.",
+    "code-migration": "Migrate code across platforms, frameworks or languages.",
+    "documentation": "Draft or revise technical or professional documents.",
+    "visual-analysis": "Interpret screenshots, diagrams or other visual inputs.",
+    "computer-use": "Navigate and interact with a graphical interface.",
+    "issue-triage": "Classify and prioritize incoming work items.",
+    "data-extraction": "Extract structured fields from supplied content.",
+    "summarization": "Condense supplied material for a defined audience.",
+    "classification": "Assign labels to bounded inputs.",
+    "routine-automation": "Execute repeatable, well-specified workflows.",
+    "agentic-workflow": "Execute a multi-step task with intermediate checks.",
+    "small-edit": "Apply a narrow, clearly specified edit.",
+    "subagent": "Perform a bounded delegated task within a larger workflow.",
+    "data-analysis": "Interpret data and produce an analytical result."
+  },
+  "models": {
+    "openai/gpt-6.2-astra": {
+      "method": "vendor-guidance",
+      "reviewedOn": "2026-12-07",
+      "sources": [
+        "https://developers.openai.com/api/docs/guides/model-selection",
+        "https://models.dev/models/openai/gpt-6.2-astra/"
+      ],
+      "recommendations": [
+        {
+          "task": "architecture",
+          "complexity": "complex",
+          "priority": "quality",
+          "reasoningEffort": "medium",
+          "rationale": "Consider for planning an engineering project with interdependent decisions."
+        },
+        {
+          "task": "debugging",
+          "complexity": "complex",
+          "priority": "quality",
+          "reasoningEffort": "xhigh",
+          "rationale": "Consider for open-ended engineering problems that require testing competing explanations."
+        },
+        {
+          "task": "data-analysis",
+          "complexity": "complex",
+          "priority": "quality",
+          "reasoningEffort": null,
+          "rationale": "Consider when an analytical task involves substantial reasoning and judgment."
+        }
+      ]
+    },
+    "openai/gpt-6.2-sol": {
+      "method": "vendor-guidance",
+      "reviewedOn": "2026-12-07",
+      "sources": [
+        "https://developers.openai.com/api/docs/guides/model-selection",
+        "https://models.dev/models/openai/gpt-6.2-sol/"
+      ],
+      "recommendations": [
+        {
+          "task": "feature-implementation",
+          "complexity": "standard",
+          "priority": "balanced",
+          "reasoningEffort": "medium",
+          "rationale": "A starting point for scoped changes in an existing codebase."
+        },
+        {
+          "task": "debugging",
+          "complexity": "standard",
+          "priority": "balanced",
+          "reasoningEffort": "medium",
+          "rationale": "Consider for reproducible defects with a manageable scope."
+        },
+        {
+          "task": "testing",
+          "complexity": "standard",
+          "priority": "balanced",
+          "reasoningEffort": "medium",
+          "rationale": "Consider for implementation work that includes writing and running tests."
+        },
+        {
+          "task": "documentation",
+          "complexity": "standard",
+          "priority": "balanced",
+          "reasoningEffort": "medium",
+          "rationale": "Consider for drafting technical documents intended for review."
+        },
+        {
+          "task": "agentic-workflow",
+          "complexity": "complex",
+          "priority": "balanced",
+          "reasoningEffort": "xhigh",
+          "rationale": "Consider when a workflow requires repeated checking and revision."
+        }
+      ]
+    },
+    "openai/gpt-6-luna": {
+      "method": "vendor-guidance",
+      "reviewedOn": "2026-12-07",
+      "sources": [
+        "https://developers.openai.com/api/docs/guides/model-selection",
+        "https://models.dev/models/openai/gpt-6-luna/"
+      ],
+      "recommendations": [
+        {
+          "task": "small-edit",
+          "complexity": "bounded",
+          "priority": "efficiency",
+          "reasoningEffort": "low",
+          "rationale": "Consider for localized edits with a clear expected result."
+        },
+        {
+          "task": "data-extraction",
+          "complexity": "bounded",
+          "priority": "efficiency",
+          "reasoningEffort": "low",
+          "rationale": "Consider when the fields to extract are well specified."
+        },
+        {
+          "task": "issue-triage",
+          "complexity": "bounded",
+          "priority": "efficiency",
+          "reasoningEffort": null,
+          "rationale": "Consider for routine requests that need sorting or prioritization."
+        },
+        {
+          "task": "routine-automation",
+          "complexity": "bounded",
+          "priority": "efficiency",
+          "reasoningEffort": null,
+          "rationale": "Consider for frequent workflows with a narrow and verifiable outcome."
+        }
+      ]
+    },
+    "openai/gpt-6.1-terra": {
+      "method": "vendor-guidance",
+      "reviewedOn": "2026-12-07",
+      "sources": [
+        "https://developers.openai.com/api/docs/guides/model-selection",
+        "https://models.dev/models/openai/gpt-6.1-terra/"
+      ],
+      "recommendations": [
+        {
+          "task": "visual-analysis",
+          "complexity": "standard",
+          "priority": "balanced",
+          "reasoningEffort": null,
+          "rationale": "Consider when screenshots or charts are important input."
+        },
+        {
+          "task": "computer-use",
+          "complexity": "standard",
+          "priority": "balanced",
+          "reasoningEffort": "medium",
+          "rationale": "Consider for navigation and focused actions in desktop applications."
+        },
+        {
+          "task": "summarization",
+          "complexity": "bounded",
+          "priority": "balanced",
+          "reasoningEffort": null,
+          "rationale": "Consider when a short, clear summary is the desired result."
+        }
+      ]
+    },
+    "anthropic/claude-haiku-5-5": {
+      "method": "vendor-guidance",
+      "reviewedOn": "2026-12-07",
+      "sources": [
+        "https://www.anthropic.com/claude-haiku-5-5",
+        "https://models.dev/models/anthropic/claude-haiku-5-5/"
+      ],
+      "recommendations": [
+        {
+          "task": "classification",
+          "complexity": "bounded",
+          "priority": "efficiency",
+          "reasoningEffort": null,
+          "rationale": "Consider for repeated labeling jobs with a clear rubric."
+        },
+        {
+          "task": "summarization",
+          "complexity": "bounded",
+          "priority": "efficiency",
+          "reasoningEffort": null,
+          "rationale": "Consider for high-volume condensation of text."
+        },
+        {
+          "task": "subagent",
+          "complexity": "bounded",
+          "priority": "efficiency",
+          "reasoningEffort": null,
+          "rationale": "Consider for narrow delegated work supporting a more capable coding agent."
+        }
+      ]
+    },
+    "anthropic/claude-sonnet-5-5": {
+      "method": "vendor-guidance",
+      "reviewedOn": "2026-12-07",
+      "sources": [
+        "https://www.anthropic.com/claude-sonnet-5-5",
+        "https://models.dev/models/anthropic/claude-sonnet-5-5/"
+      ],
+      "recommendations": [
+        {
+          "task": "feature-implementation",
+          "complexity": "standard",
+          "priority": "balanced",
+          "reasoningEffort": null,
+          "rationale": "Consider for everyday development with a defined scope."
+        },
+        {
+          "task": "debugging",
+          "complexity": "standard",
+          "priority": "balanced",
+          "reasoningEffort": null,
+          "rationale": "Consider for iterative investigation and repair of well-scoped bugs."
+        },
+        {
+          "task": "documentation",
+          "complexity": "standard",
+          "priority": "balanced",
+          "reasoningEffort": null,
+          "rationale": "Consider for drafting and refining professional documents."
+        },
+        {
+          "task": "visual-analysis",
+          "complexity": "standard",
+          "priority": "balanced",
+          "reasoningEffort": null,
+          "rationale": "Consider for work requiring interpretation of design or images."
+        }
+      ]
+    },
+    "anthropic/claude-opus-5-5": {
+      "method": "vendor-guidance",
+      "reviewedOn": "2026-12-07",
+      "sources": [
+        "https://www.anthropic.com/claude-opus-5-5",
+        "https://models.dev/models/anthropic/claude-opus-5-5/"
+      ],
+      "recommendations": [
+        {
+          "task": "code-migration",
+          "complexity": "complex",
+          "priority": "quality",
+          "reasoningEffort": null,
+          "rationale": "Consider for migrations spanning many files or subsystems."
+        },
+        {
+          "task": "code-review",
+          "complexity": "complex",
+          "priority": "quality",
+          "reasoningEffort": null,
+          "rationale": "Consider for broad audits requiring sustained technical judgment."
+        },
+        {
+          "task": "refactoring",
+          "complexity": "complex",
+          "priority": "quality",
+          "reasoningEffort": null,
+          "rationale": "Consider for large changes intended to improve software without breaking existing behavior."
+        }
+      ]
+    }
+  }
+}

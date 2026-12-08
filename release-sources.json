@@ -1,0 +1,26 @@
+{
+  "codex-cli": {
+    "package": "@openai/codex",
+    "releaseNotes": "https://github.com/openai/codex/releases"
+  },
+  "claude-code": {
+    "package": "@anthropic-ai/claude-code",
+    "releaseNotes": "https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md"
+  },
+  "copilot-cli": {
+    "package": "@github/copilot",
+    "releaseNotes": "https://github.com/github/copilot-cli/releases"
+  },
+  "gemini-cli": {
+    "package": "@google/gemini-cli",
+    "releaseNotes": "https://github.com/google-gemini/gemini-cli/releases"
+  },
+  "opencode": {
+    "package": "opencode-ai",
+    "releaseNotes": "https://github.com/anomalyco/opencode/releases"
+  },
+  "claude-agent-acp": {
+    "package": "@zed-industries/claude-agent-acp",
+    "releaseNotes": "https://github.com/zed-industries/claude-agent-acp/releases"
+  }
+}

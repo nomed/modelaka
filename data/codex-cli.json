@@ -1,0 +1,181 @@
+{
+  "harness": "codex-cli",
+  "entries": [
+    {
+      "nativeModelId": "gpt-6.2-sol",
+      "kind": "unknown",
+      "canonicalModelId": null,
+      "status": "unknown",
+      "harnessVersions": [
+        "0.174.0"
+      ],
+      "observed": null,
+      "verified": null,
+      "summary": "Visible selector in the published Codex CLI fallback catalog; not a live account inventory.",
+      "useWhen": "Check current product availability and identity before routing.",
+      "sources": [
+        "https://github.com/openai/codex/blob/rust-v0.174.0/codex-rs/models-manager/models.json"
+      ]
+    },
+    {
+      "nativeModelId": "gpt-6.2-astra",
+      "kind": "unknown",
+      "canonicalModelId": null,
+      "status": "unknown",
+      "harnessVersions": [
+        "0.174.0"
+      ],
+      "observed": null,
+      "verified": null,
+      "summary": "Visible selector in the published Codex CLI fallback catalog; not a live account inventory.",
+      "useWhen": "Check current product availability and identity before routing.",
+      "sources": [
+        "https://github.com/openai/codex/blob/rust-v0.174.0/codex-rs/models-manager/models.json"
+      ]
+    },
+    {
+      "nativeModelId": "gpt-6-astra",
+      "kind": "unknown",
+      "canonicalModelId": null,
+      "status": "unknown",
+      "harnessVersions": [
+        "0.174.0"
+      ],
+      "observed": null,
+      "verified": null,
+      "summary": "Visible selector in the published Codex CLI fallback catalog; not a live account inventory.",
+      "useWhen": "Check current product availability and identity before routing.",
+      "sources": [
+        "https://github.com/openai/codex/blob/rust-v0.174.0/codex-rs/models-manager/models.json"
+      ]
+    },
+    {
+      "nativeModelId": "gpt-6.1-sol",
+      "kind": "unknown",
+      "canonicalModelId": null,
+      "status": "unknown",
+      "harnessVersions": [
+        "0.174.0"
+      ],
+      "observed": null,
+      "verified": null,
+      "summary": "Visible selector in the published Codex CLI fallback catalog; not a live account inventory.",
+      "useWhen": "Check current product availability and identity before routing.",
+      "sources": [
+        "https://github.com/openai/codex/blob/rust-v0.174.0/codex-rs/models-manager/models.json"
+      ]
+    },
+    {
+      "nativeModelId": "gpt-6.1-terra",
+      "kind": "unknown",
+      "canonicalModelId": null,
+      "status": "unknown",
+      "harnessVersions": [
+        "0.174.0"
+      ],
+      "observed": null,
+      "verified": null,
+      "summary": "Visible selector in the published Codex CLI fallback catalog; not a live account inventory.",
+      "useWhen": "Check current product availability and identity before routing.",
+      "sources": [
+        "https://github.com/openai/codex/blob/rust-v0.174.0/codex-rs/models-manager/models.json"
+      ]
+    },
+    {
+      "nativeModelId": "gpt-6-sol",
+      "kind": "unknown",
+      "canonicalModelId": null,
+      "status": "unknown",
+      "harnessVersions": [
+        "0.174.0"
+      ],
+      "observed": null,
+      "verified": null,
+      "summary": "Visible selector in the published Codex CLI fallback catalog; not a live account inventory.",
+      "useWhen": "Check current product availability and identity before routing.",
+      "sources": [
+        "https://github.com/openai/codex/blob/rust-v0.174.0/codex-rs/models-manager/models.json"
+      ]
+    },
+    {
+      "nativeModelId": "gpt-6-luna",
+      "kind": "unknown",
+      "canonicalModelId": null,
+      "status": "unknown",
+      "harnessVersions": [
+        "0.174.0"
+      ],
+      "observed": null,
+      "verified": null,
+      "summary": "Visible selector in the published Codex CLI fallback catalog; not a live account inventory.",
+      "useWhen": "Check current product availability and identity before routing.",
+      "sources": [
+        "https://github.com/openai/codex/blob/rust-v0.174.0/codex-rs/models-manager/models.json"
+      ]
+    },
+    {
+      "nativeModelId": "gpt-5.6-sol",
+      "kind": "unknown",
+      "canonicalModelId": null,
+      "status": "unknown",
+      "harnessVersions": [
+        "0.174.0"
+      ],
+      "observed": null,
+      "verified": null,
+      "summary": "Visible selector in the published Codex CLI fallback catalog; not a live account inventory.",
+      "useWhen": "Check current product availability and identity before routing.",
+      "sources": [
+        "https://github.com/openai/codex/blob/rust-v0.174.0/codex-rs/models-manager/models.json"
+      ]
+    },
+    {
+      "nativeModelId": "gpt-5.6-terra",
+      "kind": "unknown",
+      "canonicalModelId": null,
+      "status": "unknown",
+      "harnessVersions": [
+        "0.174.0"
+      ],
+      "observed": null,
+      "verified": null,
+      "summary": "Visible selector in the published Codex CLI fallback catalog; not a live account inventory.",
+      "useWhen": "Check current product availability and identity before routing.",
+      "sources": [
+        "https://github.com/openai/codex/blob/rust-v0.174.0/codex-rs/models-manager/models.json"
+      ]
+    },
+    {
+      "nativeModelId": "gpt-5.6-luna",
+      "kind": "unknown",
+      "canonicalModelId": null,
+      "status": "unknown",
+      "harnessVersions": [
+        "0.174.0"
+      ],
+      "observed": null,
+      "verified": null,
+      "summary": "Visible selector in the published Codex CLI fallback catalog; not a live account inventory.",
+      "useWhen": "Check current product availability and identity before routing.",
+      "sources": [
+        "https://github.com/openai/codex/blob/rust-v0.174.0/codex-rs/models-manager/models.json"
+      ]
+    },
+    {
+      "nativeModelId": "gpt-5.5",
+      "kind": "unknown",
+      "canonicalModelId": null,
+      "status": "unknown",
+      "harnessVersions": [
+        "0.174.0"
+      ],
+      "observed": null,
+      "verified": null,
+      "summary": "Visible selector in the published Codex CLI fallback catalog; not a live account inventory.",
+      "useWhen": "Check current product availability and identity before routing.",
+      "sources": [
+        "https://github.com/openai/codex/blob/rust-v0.174.0/codex-rs/models-manager/models.json"
+      ]
+    }
+  ]
+}

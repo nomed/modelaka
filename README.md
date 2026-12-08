@@ -1,60 +1,55 @@
 # modelaka
 
-**Model, also known as.** An open catalog that maps the model IDs used by coding agents (Copilot CLI, Claude Code, Codex CLI, ...) to the canonical model behind them, with evidence of how and when each mapping was verified.
+**Model, also known as.** An open model identity and intelligence catalog for AI agents and assistants. It maps documented selectors and product labels (including ChatGPT, Codex CLI, Claude Code and Copilot CLI) to the canonical model behind them, with evidence of how and when each mapping was verified.
 
-The same model has different names in different agents: Copilot CLI calls it `claude-sonnet-5.5`, the canonical ID is `anthropic/claude-sonnet-5-5`, Claude Code exposes dated IDs plus moving aliases such as `sonnet` or `default`. Agents add, rename and deprecate models all the time. Tools that route work across agents need to know, for a given agent version, which native ID really is which model.
+Different agent selectors can refer to the same model. Moving aliases and execution decorations complicate the relationship. Tools routing work across agents need to know which native ID really identifies which model for a specific agent version.
 
 ## Scope
 
-modelaka builds on [models.dev](https://github.com/sst/models.dev), which already catalogs providers, canonical model IDs, prices, limits and deprecations. modelaka adds only what models.dev does not cover:
+modelaka is a companion to [models.dev](https://github.com/anomalyco/models.dev), the provider/model catalog. It adds agent/harness identities, native IDs, aliases, exact version scope and verification evidence. Upstream owns provider metadata and fixes. See the [design](docs/design.md) for the architecture and release/pinning contract.
 
-- **agents/harnesses** (the CLI or adapter you actually run), not API providers;
-- **aliases** that move over time, kept separate from exact models;
-- **agent versions** each mapping was verified on;
-- **verification evidence**: date and method, never private data.
+## Consume the catalog
 
-Fixes that belong to models.dev are sent upstream.
+One static [api.json](api.json) exposes all agent entries, reviewed release coverage, task types and model guidance. No API key, SDK or server is required. Pin an immutable release (or a full reviewed commit for the preview) and join canonical IDs to a separately pinned models.dev snapshot. See the [consumer contract](docs/consumer-api.md) for example lookups, release builds and evidence semantics.
 
 ## Data
 
-One file per agent in [`data/`](data), named after the agent (`copilot-cli.json`, `claude-code.json`, ...). Each entry:
+One file per harness in [data/](data). Each entry:
 
 | Field | Meaning |
 | --- | --- |
-| `nativeModelId` | Exact ID as advertised by the agent (case-sensitive, opaque). |
-| `kind` | `exact` (one specific model) or `alias` (moving pointer, e.g. `opus`). |
-| `canonicalModelId` | models.dev ID `provider/model` for `exact`; always `null` for `alias`. |
-| `status` | `active`, `deprecated` or `removed`. |
-| `harnessVersions` | Exact agent versions the entry was observed/verified on. |
-| `verified` | `{date, method}` or `null`. Required for `exact`. |
-| `summary`, `useWhen` | Short original description and when to use the model (max 280 chars). |
-| `sources` | HTTPS links supporting the entry. |
+| nativeModelId | Literal opaque, case-sensitive native selector. |
+| kind | exact, alias (moving selector), or unknown (unresolved candidate). |
+| canonicalModelId | models.dev canonical lab/model for exact; null otherwise. |
+| status | active, deprecated, removed or unknown for the agent version. |
+| harnessVersions | One exact version; empty only for an unscoped non-exact row with unknown status. |
+| observed | {date, method, source} for a real versioned discovery; null if not observed. |
+| verified | {date, method} for exact; null otherwise. |
+| summary, useWhen | Original contributor guidance (max 280 chars each). |
+| sources | Public HTTPS links or versioned local evidence links supporting the claim. |
 
-## Rules
+**Observed ≠ verified ≠ entitled.** Observation records an advertised selector, verification establishes model identity, and entitlement is a separate runtime concern outside modelaka. A native ID may have separate rows for different versions. An alias never maps to an exact model. A new agent version needs its own evidence. Catalog presence is not entitlement. Unknown is preferable to a guessed mapping.
 
-1. An alias is never an exact mapping.
-2. A mapping is valid only for the listed agent versions. A new agent version needs re-verification before it is added.
-3. A model appearing in an agent's catalog does not prove the user is entitled to use it.
-4. No private data: no accounts, emails, raw logs or request IDs. Unknown fields are rejected.
-5. Descriptions are written by contributors with links to sources; provider text is not copied.
+## Task suitability
 
-### Verification methods
+[guidance.json](guidance.json) is independently keyed by canonical model ID, not native selector. It records sourced, dated editorial recommendations for specific tasks, complexity and priorities. Vendor guidance is not an independent benchmark, a mapping or an entitlement signal. Unknown tasks remain unknown; no model gets an invented universal score.
 
-- `acp-probe-native-record`: one minimal prompt sent to the agent over ACP in an isolated profile (no tools, files or terminal, minimal environment); the agent's own session record confirms which model answered.
-- `provider-documentation`: the agent vendor documents the exact ID-to-model correspondence.
+## Verify and contribute
 
-## Validate
-
-Requires Node.js 22+. No dependencies.
+Requires Node.js 22+. No dependencies. Run `node scripts/release-check.mjs` for all release checks, or append `--offline` for local checks only. See [external runner](docs/external-runner.md) for deployment without GitHub Actions.
 
 ```sh
 node --test test/*.test.mjs
-node scripts/validate.mjs --online   # also checks canonical IDs exist on models.dev
+node scripts/validate.mjs
+node scripts/validate.mjs --online
+node scripts/build-api.mjs --check
 ```
+
+Only version-specific vendor documentation or an explicitly maintainer-approved, isolated ACP probe with a native record can establish an exact mapping. No private data, copied provider descriptions, unapproved probes or automatic merges. Read [CONTRIBUTING.md](CONTRIBUTING.md) and the [maintainer agent specification](docs/maintainer-agent.md).
 
 ## Status
 
-Early. Seeded from [nomed/two#48](https://github.com/nomed/two/issues/48); design in [nomed/two#54](https://github.com/nomed/two/issues/54). A scheduled maintainer agent that proposes new entries as pull requests is planned; every change is reviewed by a human.
+Early, pre-release. Inventory is derived from public vendor documentation and published source catalogs only. Codex CLI 0.174.0 has version-scoped documented selectors; rolling product labels remain unscoped. No account access or exact mapping is inferred. See [release monitoring](docs/release-monitoring.md) for the read-only scanner. Seven official stable GitHub release records are tracked; OpenCode and Cline have explicit empty inventories until public selector evidence is reviewed. Aider settings and Gemini CLI configuration are indexed from version-specific public source code; these are not live inventories. The static API is a preview; scheduling and release publishing are not yet activated.
 
 ## License
 

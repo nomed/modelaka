@@ -1,0 +1,61 @@
+{
+  "harness": "chatgpt-work",
+  "entries": [
+    {
+      "nativeModelId": "GPT-6.2 Sol",
+      "kind": "unknown",
+      "canonicalModelId": null,
+      "status": "unknown",
+      "harnessVersions": [],
+      "observed": null,
+      "verified": null,
+      "summary": "Model named in public Work selection guidance; product label, not a verified native API selector.",
+      "useWhen": "Check current product availability and identity before routing.",
+      "sources": [
+        "https://developers.openai.com/api/docs/guides/model-selection"
+      ]
+    },
+    {
+      "nativeModelId": "GPT-6.2 Astra",
+      "kind": "unknown",
+      "canonicalModelId": null,
+      "status": "unknown",
+      "harnessVersions": [],
+      "observed": null,
+      "verified": null,
+      "summary": "Model named in public Work selection guidance; product label, not a verified native API selector.",
+      "useWhen": "Check current product availability and identity before routing.",
+      "sources": [
+        "https://developers.openai.com/api/docs/guides/model-selection"
+      ]
+    },
+    {
+      "nativeModelId": "GPT-6 Luna",
+      "kind": "unknown",
+      "canonicalModelId": null,
+      "status": "unknown",
+      "harnessVersions": [],
+      "observed": null,
+      "verified": null,
+      "summary": "Model named in public Work selection guidance; product label, not a verified native API selector.",
+      "useWhen": "Check current product availability and identity before routing.",
+      "sources": [
+        "https://developers.openai.com/api/docs/guides/model-selection"
+      ]
+    },
+    {
+      "nativeModelId": "GPT-6.1 Terra",
+      "kind": "unknown",
+      "canonicalModelId": null,
+      "status": "unknown",
+      "harnessVersions": [],
+      "observed": null,
+      "verified": null,
+      "summary": "Model named in public Work selection guidance; product label, not a verified native API selector.",
+      "useWhen": "Check current product availability and identity before routing.",
+      "sources": [
+        "https://developers.openai.com/api/docs/guides/model-selection"
+      ]
+    }
+  ]
+}

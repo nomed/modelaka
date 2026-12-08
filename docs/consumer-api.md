@@ -4,20 +4,22 @@ The single static `api.json` is the consumer interface. It combines reviewed age
 
 ## Fetch and pin
 
-Until the first approved release, pin a reviewed full Git commit and fetch `https://raw.githubusercontent.com/nomed/modelaka/<full-commit-sha>/api.json`. A branch URL is useful for exploration, not reproducible production use. The checked-in preview has version and sourceCommit set to null so the commit does not have to contain its own hash. Relative evidence paths are resolved from that preview URL. The preview is not a release and must not be treated as reviewed before PR approval.
+The first public release is [v0.1.0](https://github.com/nomed/modelaka/releases/tag/v0.1.0). Fetch its [api.json](https://github.com/nomed/modelaka/releases/download/v0.1.0/api.json), [manifest](https://github.com/nomed/modelaka/releases/download/v0.1.0/manifest.json), [checksums](https://github.com/nomed/modelaka/releases/download/v0.1.0/SHA256SUMS) and [upstream snapshot](https://github.com/nomed/modelaka/releases/download/v0.1.0/models-dev-catalog.json). Pin the source commit and verify digests; do not rely on a mutable latest URL.
 
-For a reviewed release the maintainer, on a clean checkout of the exact approved commit, runs:
+For an unreleased preview, pin a reviewed full Git commit and fetch `https://raw.githubusercontent.com/nomed/modelaka/<full-commit-sha>/api.json`. A branch URL is useful for exploration, not reproducible production use. The checked-in preview has version and sourceCommit set to null so the commit does not have to contain its own hash. Relative evidence paths are resolved from that preview URL. The preview is not a release and must not be treated as reviewed before PR approval.
+
+For a new reviewed release, the maintainer sets TAG to a new, unused semantic version and, on a clean checkout of the exact approved commit, runs:
 
 ```sh
 node --test test/*.test.mjs
 node scripts/validate.mjs
 node scripts/validate.mjs --online
 node scripts/build-api.mjs --check
-node scripts/build-api.mjs --release v0.1.0 "$(git rev-parse HEAD)" > /tmp/modelaka-api.json
+node scripts/build-api.mjs --release "$TAG" "$(git rev-parse HEAD)" > /tmp/modelaka-api.json
 sha256sum /tmp/modelaka-api.json
 ```
 
-Upload those bytes as api.json on the immutable GitHub release v0.1.0, with checksum and the manifest defined by the design. Pin tag, digest, commit and the upstream snapshot independently. Release URLs follow `https://github.com/nomed/modelaka/releases/download/v0.1.0/api.json` once the release exists. The generator accepts a release identity but does not publish or certify that the supplied SHA is the actual checkout. The maintainer verifies it before publishing. Release evidence links use that exact commit. An optional latest/static domain can be added later; neither a release nor a domain is deployed by this change.
+Upload those bytes as api.json on the new GitHub release, with checksum and the manifest defined by the design. Never overwrite an existing release or retag published bytes. Pin tag, digest, commit and the upstream snapshot independently. Release URLs follow `https://github.com/nomed/modelaka/releases/download/v0.1.0/api.json` for the published v0.1.0 release. The generator accepts a release identity but does not publish or certify that the supplied SHA is the actual checkout. The maintainer verifies it before publishing. Release evidence links use that exact commit. An optional latest/static domain can be added later; none is deployed.
 
 ## Schema version 1
 
@@ -57,7 +59,7 @@ const candidates = hints.flatMap(h => {
 
 The pinned upstream file comes from https://models.dev/catalog.json. Use `models` for canonical identity and model-only metadata; use `providers` and explicit `canonical_model_id` links for serving costs, limits and lifecycle. Do not infer that a provider offering is a canonical identity.
 
-This is candidate discovery, not execution admission. In the initial preview the guidance can be read even when no native mapping qualifies; the example therefore produces zero automatically selectable agents. Do not bypass this by matching ID spellings. The consumer must separately check the actual installed harness/version, available options, capabilities, quota, account entitlement, local policies, and its own cost/latency/quality measurements. Unknown eligibility must not silently become true. Do not estimate flat-plan agent cost from API token prices alone. A consumer can choose the least expensive available configuration that meets its own quality bar, and escalate on failure; modelaka does not rank or route requests.
+This is candidate discovery, not execution admission. In v0.1.0, guidance can be read even though no native mapping qualifies; the example therefore produces zero automatically selectable agents. Later catalogs may have scoped exact mappings; do not assume they cover the latest stable release. Do not bypass this by matching ID spellings. The consumer must separately check the actual installed harness/version, available options, capabilities, quota, account entitlement, local policies, and its own cost/latency/quality measurements. Unknown eligibility must not silently become true. Do not estimate flat-plan agent cost from API token prices alone. A consumer can choose the least expensive available configuration that meets its own quality bar, and escalate on failure; modelaka does not rank or route requests.
 
 ## Future independent evaluations
 
@@ -69,4 +71,4 @@ Edit source data, not api.json by hand. Add original, narrowly scoped guidance s
 
 ## Release coverage
 
-Each agent contains a `release` object with latestVersion, latestReleaseDate, lastCheckedAt (UTC date), releaseSource, latestCatalogVersion, latestVerifiedVersion and coverage. Counts refer to the exact latest known stable release. Null means unknown; partial means at least one scoped row, never complete coverage. A documented source catalog is not proof of a live account inventory. Check the date before treating release metadata as current. Rolling web assistants may have null versions. The current snapshot is not a live feed.
+Each agent contains a `release` object with latestVersion, latestReleaseDate, lastCheckedAt (UTC date), releaseSource, latestCatalogVersion, latestVerifiedVersion and coverage. latestCatalogVersion and latestVerifiedVersion refer to stable versions only; prerelease entries remain visible in entries but do not count as stable coverage. Counts refer to the exact latest known stable release. Null means unknown; partial means at least one scoped row, never complete coverage. A documented source catalog is not proof of a live account inventory. Check the date before treating release metadata as current. Rolling web assistants may have null versions. The current snapshot is not a live feed.

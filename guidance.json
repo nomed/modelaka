@@ -265,6 +265,201 @@
           "rationale": "Consider for large changes intended to improve software without breaking existing behavior."
         }
       ]
+    },
+    "google/gemini-4-hydrogen": {
+      "method": "vendor-guidance",
+      "reviewedOn": "2026-12-08",
+      "sources": [
+        "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-hydrogen/",
+        "https://github.com/anomalyco/models.dev/blob/67203b3a337288ec4ca6b3d6945699716529f439/models/google/gemini-4-hydrogen.toml"
+      ],
+      "recommendations": [
+        {
+          "task": "feature-implementation",
+          "complexity": "standard",
+          "priority": "balanced",
+          "reasoningEffort": null,
+          "rationale": "Consider for well-defined repository changes that benefit from fast implementation cycles."
+        },
+        {
+          "task": "testing",
+          "complexity": "standard",
+          "priority": "balanced",
+          "reasoningEffort": null,
+          "rationale": "Consider for writing and running focused tests after implementation, with independent review of failures."
+        },
+        {
+          "task": "debugging",
+          "complexity": "standard",
+          "priority": "balanced",
+          "reasoningEffort": null,
+          "rationale": "Consider for reproducing and correcting localized defects before escalation to deeper investigation."
+        },
+        {
+          "task": "subagent",
+          "complexity": "bounded",
+          "priority": "efficiency",
+          "reasoningEffort": null,
+          "rationale": "Consider for an isolated implementation or verification assignment within a larger coordinated workflow."
+        },
+        {
+          "task": "small-edit",
+          "complexity": "bounded",
+          "priority": "efficiency",
+          "reasoningEffort": null,
+          "rationale": "Consider for narrowly specified edits where short iteration time matters."
+        }
+      ]
+    },
+    "google/gemini-4-neon": {
+      "method": "vendor-guidance",
+      "reviewedOn": "2026-12-08",
+      "sources": [
+        "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/",
+        "https://blog.google/innovation-and-ai/technology/developers-tools/google-antigravity-varun-mohan/",
+        "https://github.com/anomalyco/models.dev/blob/67203b3a337288ec4ca6b3d6945699716529f439/models/google/gemini-4-neon.toml"
+      ],
+      "recommendations": [
+        {
+          "task": "feature-implementation",
+          "complexity": "complex",
+          "priority": "balanced",
+          "reasoningEffort": null,
+          "rationale": "Consider for a feature spanning multiple components when both reasoning depth and delivery time matter."
+        },
+        {
+          "task": "agentic-workflow",
+          "complexity": "complex",
+          "priority": "balanced",
+          "reasoningEffort": null,
+          "rationale": "Consider for repeated engineering workflows that require coordination, intermediate checks and timely completion."
+        },
+        {
+          "task": "data-analysis",
+          "complexity": "complex",
+          "priority": "balanced",
+          "reasoningEffort": null,
+          "rationale": "Consider for analytical work combining multiple inputs and iterative interpretation."
+        },
+        {
+          "task": "refactoring",
+          "complexity": "complex",
+          "priority": "balanced",
+          "reasoningEffort": null,
+          "rationale": "Consider for cross-module restructuring with a defined behavioral contract and a regression suite."
+        }
+      ]
+    },
+    "google/gemini-4-carbon": {
+      "method": "vendor-guidance",
+      "reviewedOn": "2026-12-08",
+      "sources": [
+        "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-carbon-now-available/",
+        "https://blog.google/innovation-and-ai/technology/developers-tools/gemini-4-carbon-developers/",
+        "https://blog.google/innovation-and-ai/technology/developers-tools/google-antigravity-varun-mohan/",
+        "https://github.com/anomalyco/models.dev/blob/67203b3a337288ec4ca6b3d6945699716529f439/models/google/gemini-4-carbon.toml"
+      ],
+      "recommendations": [
+        {
+          "task": "architecture",
+          "complexity": "complex",
+          "priority": "quality",
+          "reasoningEffort": null,
+          "rationale": "Consider for reasoning through interdependent architectural decisions and evaluating a plan before implementation."
+        },
+        {
+          "task": "debugging",
+          "complexity": "complex",
+          "priority": "quality",
+          "reasoningEffort": null,
+          "rationale": "Consider for subtle cross-system failures requiring sustained investigation and repeated verification."
+        },
+        {
+          "task": "code-review",
+          "complexity": "complex",
+          "priority": "quality",
+          "reasoningEffort": null,
+          "rationale": "Consider for reviewing consequential changes with a deeper verification pass against requirements and tests."
+        },
+        {
+          "task": "agentic-workflow",
+          "complexity": "complex",
+          "priority": "quality",
+          "reasoningEffort": null,
+          "rationale": "Consider when prolonged planning, revision and verification are more important than short execution time."
+        },
+        {
+          "task": "data-analysis",
+          "complexity": "complex",
+          "priority": "quality",
+          "reasoningEffort": null,
+          "rationale": "Consider for difficult analytical investigations that require extended reasoning and checking of competing explanations."
+        }
+      ]
+    },
+    "google/gemini-4-argon": {
+      "method": "vendor-guidance",
+      "reviewedOn": "2026-12-08",
+      "sources": [
+        "https://blog.google/innovation-and-ai/technology/developers-tools/build-with-gemini-4-argon/",
+        "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-carbon-now-available/",
+        "https://github.com/anomalyco/models.dev/blob/67203b3a337288ec4ca6b3d6945699716529f439/models/google/gemini-4-argon.toml"
+      ],
+      "recommendations": [
+        {
+          "task": "code-migration",
+          "complexity": "complex",
+          "priority": "quality",
+          "reasoningEffort": null,
+          "rationale": "Consider for migrations that involve structural changes, dependency analysis and multi-step verification."
+        },
+        {
+          "task": "refactoring",
+          "complexity": "complex",
+          "priority": "quality",
+          "reasoningEffort": null,
+          "rationale": "Consider for large codebase reorganizations where behavioral preservation requires sustained reasoning."
+        },
+        {
+          "task": "agentic-workflow",
+          "complexity": "complex",
+          "priority": "quality",
+          "reasoningEffort": null,
+          "rationale": "Consider for extended engineering and professional workflows with multiple dependent decisions."
+        }
+      ]
+    },
+    "anthropic/claude-sonnet-5": {
+      "method": "vendor-guidance",
+      "reviewedOn": "2026-12-08",
+      "sources": [
+        "https://www.anthropic.com/news/claude-sonnet-5",
+        "https://www.anthropic.com/claude/sonnet",
+        "https://github.com/anomalyco/models.dev/blob/67203b3a337288ec4ca6b3d6945699716529f439/models/anthropic/claude-sonnet-5.toml"
+      ],
+      "recommendations": [
+        {
+          "task": "feature-implementation",
+          "complexity": "standard",
+          "priority": "balanced",
+          "reasoningEffort": null,
+          "rationale": "Consider for repository work that combines coding, planning and tool use, particularly where this version is already supported."
+        },
+        {
+          "task": "debugging",
+          "complexity": "standard",
+          "priority": "balanced",
+          "reasoningEffort": null,
+          "rationale": "Consider for iterative defect investigation with explicit test and verification steps."
+        },
+        {
+          "task": "agentic-workflow",
+          "complexity": "complex",
+          "priority": "balanced",
+          "reasoningEffort": null,
+          "rationale": "Consider for a staged workflow that needs planning and tool-assisted execution; independently assess available controls and newer alternatives."
+        }
+      ]
     }
   }
 }

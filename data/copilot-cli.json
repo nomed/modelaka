@@ -238,6 +238,42 @@
       "sources": [
         "https://docs.github.com/en/copilot/how-tos/copilot-cli/use-copilot-cli/choose-a-model"
       ]
+    },
+    {
+      "nativeModelId": "claude-sonnet-5",
+      "kind": "unknown",
+      "canonicalModelId": null,
+      "status": "unknown",
+      "harnessVersions": [
+        "1.0.121-2"
+      ],
+      "observed": null,
+      "verified": null,
+      "summary": "Reported in a version-scoped ACP probe attestation; exact identity is pending the required public approval reference and maintainer review.",
+      "useWhen": "Historical candidate only; do not use as a verified binding or assume support in other versions.",
+      "sources": [
+        "../docs/evidence/2026-12-08-copilot-cli-1-0-121-2-acp-probe.md",
+        "https://github.com/github/copilot-cli/releases/tag/v1.0.121-2",
+        "https://github.com/anomalyco/models.dev/blob/7af51228d8a2f41b3274deeb44f23476e6bcb14d/providers/github-copilot/models/claude-sonnet-5.toml"
+      ]
+    },
+    {
+      "nativeModelId": "gpt-6.2-sol",
+      "kind": "unknown",
+      "canonicalModelId": null,
+      "status": "unknown",
+      "harnessVersions": [
+        "1.0.121-2"
+      ],
+      "observed": null,
+      "verified": null,
+      "summary": "Reported in a version-scoped ACP probe attestation; exact identity is pending the required public approval reference and maintainer review.",
+      "useWhen": "Historical candidate only; do not use as a verified binding or assume support in other versions.",
+      "sources": [
+        "../docs/evidence/2026-12-08-copilot-cli-1-0-121-2-acp-probe.md",
+        "https://github.com/github/copilot-cli/releases/tag/v1.0.121-2",
+        "https://github.com/anomalyco/models.dev/blob/7af51228d8a2f41b3274deeb44f23476e6bcb14d/providers/github-copilot/models/gpt-6.2-sol.toml"
+      ]
     }
   ]
 }

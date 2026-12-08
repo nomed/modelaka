@@ -37,5 +37,5 @@ The native record names the model in Copilot's own namespace. The canonical iden
 ## Limits
 
 - The native record is the agent's own claim; there is no provider-side confirmation.
-- Valid only for Copilot CLI `1.0.121-2`. Other versions need a new probe or vendor documentation.
+- Valid only for Copilot CLI `1.0.121-2`, an official prerelease, not the current stable release `1.0.122` ([stable release](https://github.com/github/copilot-cli/releases/tag/v1.0.122)). Stable coverage is not established by these probes. Other versions need a new approved probe or version-specific vendor documentation.
 - A successful answer does not establish that any other account is entitled to the model.

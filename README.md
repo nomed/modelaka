@@ -10,7 +10,15 @@ modelaka is a companion to [models.dev](https://github.com/anomalyco/models.dev)
 
 ## Consume the catalog
 
-One static [api.json](api.json) exposes all agent entries, reviewed release coverage, task types and model guidance. No API key, SDK or server is required. Pin an immutable release (or a full reviewed commit for the preview) and join canonical IDs to a separately pinned models.dev snapshot. See the [consumer contract](docs/consumer-api.md) for example lookups, release builds and evidence semantics.
+One static `api.json` exposes all agent entries, reviewed release coverage, task types and model guidance. No API key, SDK or server is required.
+
+**Latest published release: [v0.1.0](https://github.com/nomed/modelaka/releases/tag/v0.1.0).**
+
+- [Download api.json](https://github.com/nomed/modelaka/releases/download/v0.1.0/api.json)
+- [Pinned models.dev snapshot](https://github.com/nomed/modelaka/releases/download/v0.1.0/models-dev-catalog.json)
+- [Manifest](https://github.com/nomed/modelaka/releases/download/v0.1.0/manifest.json) and [SHA-256 checksums](https://github.com/nomed/modelaka/releases/download/v0.1.0/SHA256SUMS)
+
+Pin the release tag, source commit and artifact digests for reproducibility. The [repository api.json](api.json) is a development preview. Join canonical IDs to a separately pinned models.dev snapshot. See the [consumer contract](docs/consumer-api.md) for example lookups, release builds and evidence semantics.
 
 ## Data
 
@@ -53,7 +61,7 @@ Only version-specific vendor documentation or an explicitly maintainer-approved,
 
 ## Status
 
-Early, pre-release. Inventory is derived from public vendor documentation and published source catalogs only. Codex CLI 0.174.0 has version-scoped documented selectors; rolling product labels remain unscoped. No account access or exact mapping is inferred. See [release monitoring](docs/release-monitoring.md) for the read-only scanner. Seven official stable GitHub release records are tracked; OpenCode and Cline have explicit empty inventories until public selector evidence is reviewed. Aider settings and Gemini CLI configuration are indexed from version-specific public source code; these are not live inventories. The static API is a preview; scheduling and release publishing are not yet activated.
+First public release v0.1.0 is available. The development catalog includes documented selectors from public vendor sources and version-scoped ACP probe attestations. Codex CLI 0.174.0 has version-scoped documented selectors; rolling product labels remain unscoped. Account entitlement is never inferred. The first two exact Copilot CLI mappings in the development catalog apply only to prerelease 1.0.121-2; stable 1.0.122 coverage is missing. The v0.1.0 artifact contains no exact mappings. See [release monitoring](docs/release-monitoring.md) for the read-only scanner. Seven official stable GitHub release records are tracked; OpenCode and Cline have explicit empty inventories until public selector evidence is reviewed. Aider settings and Gemini CLI configuration are indexed from version-specific public source code; these are not live inventories. The repository API is a preview; the release API is versioned. Periodic scheduling is not yet activated.
 
 ## License
 

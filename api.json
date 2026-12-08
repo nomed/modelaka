@@ -4098,8 +4098,8 @@
             "https://github.com/github/copilot-cli/releases/tag/v1.0.121-2"
           ],
           "status": "active",
-          "summary": "Anthropic's balanced Claude model, selected inside Copilot CLI and billed through the Copilot subscription.",
-          "useWhen": "Everyday coding, planning and agent work when you want Claude quality at lower cost than Opus.",
+          "summary": "Claude Sonnet 5 identity reported by the native Copilot CLI record for prerelease 1.0.121-2.",
+          "useWhen": "Consider for coding and planning; confirm available configuration, entitlement and cost independently.",
           "verified": {
             "date": "2026-12-08",
             "method": "acp-probe-native-record"
@@ -4287,8 +4287,8 @@
             "https://github.com/github/copilot-cli/releases/tag/v1.0.121-2"
           ],
           "status": "active",
-          "summary": "OpenAI reasoning model, selected inside Copilot CLI and billed through the Copilot subscription.",
-          "useWhen": "Multi-step agent tasks and coding that benefit from explicit reasoning.",
+          "summary": "GPT-6.2 Sol identity reported by the native Copilot CLI record for prerelease 1.0.121-2.",
+          "useWhen": "Consider for multi-step agent tasks and coding; confirm available configuration, entitlement and cost independently.",
           "verified": {
             "date": "2026-12-07",
             "method": "acp-probe-native-record"

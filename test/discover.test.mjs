@@ -1,0 +1,13 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {discover} from '../scripts/discover.mjs';
+const query={task:'testing',complexity:'standard',priority:'balanced'};
+const recommendation={...query,reasoningEffort:null,rationale:'Example only.'};
+const profile={method:'vendor-guidance',reviewedOn:'2026-12-07',sources:['https://example.com/model'],recommendations:[recommendation]};
+const row={kind:'exact',status:'active',canonicalModelId:'example/a',nativeModelId:'a',harnessVersions:['1.0.0'],verified:{date:'2026-12-07',method:'provider-documentation'},sources:profile.sources};
+const fixture=()=>({schemaVersion:1,taskTypes:{testing:'Test software.'},modelGuidance:{'example/b':profile,'example/a':profile},agents:{cli:{entries:[row,{...row,kind:'alias',verified:null},{...row,status:'unknown'},{...row,harnessVersions:[]},{...row,verified:null}]}}});
+test('model-first discovery returns alphabetic, unranked candidates with provenance',()=>{const r=discover(fixture(),query);assert.deepEqual(r.candidates.map(c=>c.canonicalModelId),['example/a','example/b']);assert.equal(r.ranked,false);assert.equal(r.entitlementChecked,false);assert.equal(r.candidates[0].evidence.method,'vendor-guidance');});
+test('only active exact version-scoped verified bindings qualify',()=>{const r=discover(fixture(),query);assert.equal(r.candidates[0].verifiedBindings.length,1);assert.equal(r.candidates[1].verifiedBindings.length,0);});
+test('missing evidence yields empty results without invented fallbacks',()=>{assert.deepEqual(discover(fixture(),{...query,complexity:'complex'}).candidates,[]);});
+test('invalid input fails closed',()=>{for(const q of [{...query,task:'missing'},{...query,priority:'best'},{...query,complexity:'large'}])assert.throws(()=>discover(fixture(),q));});
+test('input is not modified',()=>{const f=fixture(),before=JSON.stringify(f);discover(f,query);assert.equal(JSON.stringify(f),before);});

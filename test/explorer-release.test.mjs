@@ -1,0 +1,39 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {mkdtempSync,readFileSync,writeFileSync,rmSync,existsSync} from 'node:fs';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
+import {createHash} from 'node:crypto';
+import {catalogInfo,inventoryPage} from '../explorer/catalog.mjs';
+import {buildExplorer} from '../scripts/build-explorer.mjs';
+const sha='a'.repeat(40);
+function fixture(){return {schemaVersion:1,version:'v0.1.0',sourceCommit:sha,agents:{cli:{entries:[{nativeModelId:'model',kind:'exact',canonicalModelId:'vendor/model',status:'active',harnessVersions:['1.0.0-2'],observed:null,verified:{date:'2026-01-01',method:'provider-documentation'},summary:'Summary',useWhen:'Usage',sources:['https://example.com/model']}] }},taskTypes:{testing:'Test code'},modelGuidance:{'vendor/model':{method:'vendor-guidance',reviewedOn:'2026-01-01',sources:['https://example.com/model'],recommendations:[{task:'testing',complexity:'standard',priority:'balanced',reasoningEffort:null,rationale:'Test changes'}]}}};}
+test('validates release identity and all data consumed by the UI',()=>{
+  const c=fixture();assert.equal(catalogInfo(c).exact,1);
+  for(const mutate of [x=>x.sourceCommit=null,x=>x.modelGuidance['vendor/model'].recommendations=null,x=>x.modelGuidance['vendor/model'].recommendations[0].task='absent',x=>x.agents.cli.entries[0].sources=null,x=>x.agents.cli.entries[0].verified=null,x=>x.agents.cli.entries[0].harnessVersions=[null],x=>x.taskTypes={},x=>x.agents.cli.release={coverage:null}]){
+    const bad=fixture();mutate(bad);assert.throws(()=>catalogInfo(bad));
+  }
+});
+test('inventory paging clamps bounds and never loses rows',()=>{
+  const rows=Array.from({length:53},(_,i)=>i);
+  assert.deepEqual([1,2,3].flatMap(p=>inventoryPage(rows,p).rows),rows);
+  assert.equal(inventoryPage(rows,99).page,3);assert.equal(inventoryPage(rows,-1).page,1);
+  assert.deepEqual(inventoryPage([],1),{page:1,pages:1,start:0,end:0,rows:[]});
+});
+test('static release bundle preserves verified artifact bytes and refuses overwrite',()=>{
+  const dir=mkdtempSync(join(tmpdir(),'modelaka-explorer-'));
+  try{
+    const apiPath=join(dir,'release.json'),manifestPath=join(dir,'manifest.json'),outDir=join(dir,'site');
+    const bytes=Buffer.from(JSON.stringify(fixture()));writeFileSync(apiPath,bytes);
+    const manifest={schemaVersion:1,version:'v0.1.0',sourceCommit:sha,artifacts:{'api.json':createHash('sha256').update(bytes).digest('hex')}};
+    writeFileSync(manifestPath,JSON.stringify(manifest));
+    const result=buildExplorer({apiPath,manifestPath,outDir});assert.equal(result.sourceCommit,sha);
+    assert.deepEqual(readFileSync(join(outDir,'api.json')),bytes);assert.equal(existsSync(join(outDir,'scripts/discover.mjs')),true);
+    assert.equal(existsSync(join(outDir,'index.html')),true);assert.throws(()=>buildExplorer({apiPath,manifestPath,outDir}));
+    writeFileSync(apiPath,Buffer.concat([bytes,Buffer.from('\n')]));
+    assert.throws(()=>buildExplorer({apiPath,manifestPath,outDir:join(dir,'bad')}),/digest/);assert.equal(existsSync(join(dir,'bad')),false);
+    const preview={...fixture(),version:null,sourceCommit:null};const previewBytes=Buffer.from(JSON.stringify(preview));writeFileSync(apiPath,previewBytes);
+    writeFileSync(manifestPath,JSON.stringify({...manifest,version:null,sourceCommit:null,artifacts:{'api.json':createHash('sha256').update(previewBytes).digest('hex')}}));
+    assert.throws(()=>buildExplorer({apiPath,manifestPath,outDir:join(dir,'preview')}),/identity/);
+  }finally{rmSync(dir,{recursive:true,force:true});}
+});

@@ -46,6 +46,10 @@ One file per harness in [data/](data). Each entry:
 
 Run `node scripts/find-models.mjs testing standard balanced` to retrieve unranked, evidence-linked candidates and separately verified agent bindings. See [Model Intelligence](docs/model-intelligence.md). No inference, account access or network required.
 
+## Catalog explorer
+
+The dependency-free [catalog explorer](docs/explorer.md) supports model-first discovery and native selector inventory. Build a static site from a pinned, digest-checked release artifact using `scripts/build-explorer.mjs`. The repository preview is not a production pin. No public explorer deployment is configured yet.
+
 ## Verify and contribute
 
 Requires Node.js 22+. No dependencies. Run `node scripts/release-check.mjs` for all release checks, or append `--offline` for local checks only. See [external runner](docs/external-runner.md) for deployment without GitHub Actions.

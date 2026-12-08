@@ -1,4 +1,3493 @@
 {
   "harness": "aider",
-  "entries": []
+  "entries": [
+    {
+      "nativeModelId": "gpt-3.5-turbo",
+      "kind": "unknown",
+      "canonicalModelId": null,
+      "status": "unknown",
+      "harnessVersions": [
+        "0.86.0"
+      ],
+      "observed": null,
+      "verified": null,
+      "summary": "Model setting shipped with Aider 0.86.0; may be historical and is not a live availability claim.",
+      "useWhen": "Check live provider availability and exact identity before routing.",
+      "sources": [
+        "https://github.com/Aider-AI/aider/blob/a4be6ccd87ebaa59b361f3f028d116ce1761b626/aider/resources/model-settings.yml"
+      ]
+    },
+    {
+      "nativeModelId": "gpt-3.5-turbo-0125",
+      "kind": "unknown",
+      "canonicalModelId": null,
+      "status": "unknown",
+      "harnessVersions": [
+        "0.86.0"
+      ],
+      "observed": null,
+      "verified": null,
+      "summary": "Model setting shipped with Aider 0.86.0; may be historical and is not a live availability claim.",
+      "useWhen": "Check live provider availability and exact identity before routing.",
+      "sources": [
+        "https://github.com/Aider-AI/aider/blob/a4be6ccd87ebaa59b361f3f028d116ce1761b626/aider/resources/model-settings.yml"
+      ]
+    },
+    {
+      "nativeModelId": "gpt-3.5-turbo-1106",
+      "kind": "unknown",
+      "canonicalModelId": null,
+      "status": "unknown",
+      "harnessVersions": [
+        "0.86.0"
+      ],
+      "observed": null,
+      "verified": null,
+      "summary": "Model setting shipped with Aider 0.86.0; may be historical and is not a live availability claim.",
+      "useWhen": "Check live provider availability and exact identity before routing.",
+      "sources": [
+        "https://github.com/Aider-AI/aider/blob/a4be6ccd87ebaa59b361f3f028d116ce1761b626/aider/resources/model-settings.yml"
+      ]
+    },
+    {
+      "nativeModelId": "gpt-3.5-turbo-0613",
+      "kind": "unknown",
+      "canonicalModelId": null,
+      "status": "unknown",
+      "harnessVersions": [
+        "0.86.0"
+      ],
+      "observed": null,
+      "verified": null,
+      "summary": "Model setting shipped with Aider 0.86.0; may be historical and is not a live availability claim.",
+      "useWhen": "Check live provider availability and exact identity before routing.",
+      "sources": [
+        "https://github.com/Aider-AI/aider/blob/a4be6ccd87ebaa59b361f3f028d116ce1761b626/aider/resources/model-settings.yml"
+      ]
+    },
+    {
+      "nativeModelId": "gpt-3.5-turbo-16k-0613",
+      "kind": "unknown",
+      "canonicalModelId": null,
+      "status": "unknown",
+      "harnessVersions": [
+        "0.86.0"
+      ],
+      "observed": null,
+      "verified": null,
+      "summary": "Model setting shipped with Aider 0.86.0; may be historical and is not a live availability claim.",
+      "useWhen": "Check live provider availability and exact identity before routing.",
+      "sources": [
+        "https://github.com/Aider-AI/aider/blob/a4be6ccd87ebaa59b361f3f028d116ce1761b626/aider/resources/model-settings.yml"
+      ]
+    },
+    {
+      "nativeModelId": "gpt-4-turbo-2024-04-09",
+      "kind": "unknown",
+      "canonicalModelId": null,
+      "status": "unknown",
+      "harnessVersions": [
+        "0.86.0"
+      ],
+      "observed": null,
+      "verified": null,
+      "summary": "Model setting shipped with Aider 0.86.0; may be historical and is not a live availability claim.",
+      "useWhen": "Check live provider availability and exact identity before routing.",
+      "sources": [
+        "https://github.com/Aider-AI/aider/blob/a4be6ccd87ebaa59b361f3f028d116ce1761b626/aider/resources/model-settings.yml"
+      ]
+    },
+    {
+      "nativeModelId": "gpt-4-turbo",
+      "kind": "unknown",
+      "canonicalModelId": null,
+      "status": "unknown",
+      "harnessVersions": [
+        "0.86.0"
+      ],
+      "observed": null,
+      "verified": null,
+      "summary": "Model setting shipped with Aider 0.86.0; may be historical and is not a live availability claim.",
+      "useWhen": "Check live provider availability and exact identity before routing.",
+      "sources": [
+        "https://github.com/Aider-AI/aider/blob/a4be6ccd87ebaa59b361f3f028d116ce1761b626/aider/resources/model-settings.yml"
+      ]
+    },
+    {
+      "nativeModelId": "openai/gpt-4o",
+      "kind": "unknown",
+      "canonicalModelId": null,
+      "status": "unknown",
+      "harnessVersions": [
+        "0.86.0"
+      ],
+      "observed": null,
+      "verified": null,
+      "summary": "Model setting shipped with Aider 0.86.0; may be historical and is not a live availability claim.",
+      "useWhen": "Check live provider availability and exact identity before routing.",
+      "sources": [
+        "https://github.com/Aider-AI/aider/blob/a4be6ccd87ebaa59b361f3f028d116ce1761b626/aider/resources/model-settings.yml"
+      ]
+    },
+    {
+      "nativeModelId": "openai/gpt-4o-2024-08-06",
+      "kind": "unknown",
+      "canonicalModelId": null,
+      "status": "unknown",
+      "harnessVersions": [
+        "0.86.0"
+      ],
+      "observed": null,
+      "verified": null,
+      "summary": "Model setting shipped with Aider 0.86.0; may be historical and is not a live availability claim.",
+      "useWhen": "Check live provider availability and exact identity before routing.",
+      "sources": [
+        "https://github.com/Aider-AI/aider/blob/a4be6ccd87ebaa59b361f3f028d116ce1761b626/aider/resources/model-settings.yml"
+      ]
+    },
+    {
+      "nativeModelId": "gpt-4o-2024-08-06",
+      "kind": "unknown",
+      "canonicalModelId": null,
+      "status": "unknown",
+      "harnessVersions": [
+        "0.86.0"
+      ],
+      "observed": null,
+      "verified": null,
+      "summary": "Model setting shipped with Aider 0.86.0; may be historical and is not a live availability claim.",
+      "useWhen": "Check live provider availability and exact identity before routing.",
+      "sources": [
+        "https://github.com/Aider-AI/aider/blob/a4be6ccd87ebaa59b361f3f028d116ce1761b626/aider/resources/model-settings.yml"
+      ]
+    },
+    {
+      "nativeModelId": "gpt-4o-2024-11-20",
+      "kind": "unknown",
+      "canonicalModelId": null,
+      "status": "unknown",
+      "harnessVersions": [
+        "0.86.0"
+      ],
+      "observed": null,
+      "verified": null,
+      "summary": "Model setting shipped with Aider 0.86.0; may be historical and is not a live availability claim.",
+      "useWhen": "Check live provider availability and exact identity before routing.",
+      "sources": [
+        "https://github.com/Aider-AI/aider/blob/a4be6ccd87ebaa59b361f3f028d116ce1761b626/aider/resources/model-settings.yml"
+      ]
+    },
+    {
+      "nativeModelId": "openai/gpt-4o-2024-11-20",
+      "kind": "unknown",
+      "canonicalModelId": null,
+      "status": "unknown",
+      "harnessVersions": [
+        "0.86.0"
+      ],
+      "observed": null,
+      "verified": null,
+      "summary": "Model setting shipped with Aider 0.86.0; may be historical and is not a live availability claim.",
+      "useWhen": "Check live provider availability and exact identity before routing.",
+      "sources": [
+        "https://github.com/Aider-AI/aider/blob/a4be6ccd87ebaa59b361f3f028d116ce1761b626/aider/resources/model-settings.yml"
+      ]
+    },
+    {
+      "nativeModelId": "gpt-4o",
+      "kind": "unknown",
+      "canonicalModelId": null,
+      "status": "unknown",
+      "harnessVersions": [
+        "0.86.0"
+      ],
+      "observed": null,
+      "verified": null,
+      "summary": "Model setting shipped with Aider 0.86.0; may be historical and is not a live availability claim.",
+      "useWhen": "Check live provider availability and exact identity before routing.",
+      "sources": [
+        "https://github.com/Aider-AI/aider/blob/a4be6ccd87ebaa59b361f3f028d116ce1761b626/aider/resources/model-settings.yml"
+      ]
+    },
+    {
+      "nativeModelId": "gpt-4o-mini",
+      "kind": "unknown",
+      "canonicalModelId": null,
+      "status": "unknown",
+      "harnessVersions": [
+        "0.86.0"
+      ],
+      "observed": null,
+      "verified": null,
+      "summary": "Model setting shipped with Aider 0.86.0; may be historical and is not a live availability claim.",
+      "useWhen": "Check live provider availability and exact identity before routing.",
+      "sources": [
+        "https://github.com/Aider-AI/aider/blob/a4be6ccd87ebaa59b361f3f028d116ce1761b626/aider/resources/model-settings.yml"
+      ]
+    },
+    {
+      "nativeModelId": "openai/gpt-4o-mini",
+      "kind": "unknown",
+      "canonicalModelId": null,
+      "status": "unknown",
+      "harnessVersions": [
+        "0.86.0"
+      ],
+      "observed": null,
+      "verified": null,
+      "summary": "Model setting shipped with Aider 0.86.0; may be historical and is not a live availability claim.",
+      "useWhen": "Check live provider availability and exact identity before routing.",
+      "sources": [
+        "https://github.com/Aider-AI/aider/blob/a4be6ccd87ebaa59b361f3f028d116ce1761b626/aider/resources/model-settings.yml"
+      ]
+    },
+    {
+      "nativeModelId": "gpt-4-0125-preview",
+      "kind": "unknown",
+      "canonicalModelId": null,
+      "status": "unknown",
+      "harnessVersions": [
+        "0.86.0"
+      ],
+      "observed": null,
+      "verified": null,
+      "summary": "Model setting shipped with Aider 0.86.0; may be historical and is not a live availability claim.",
+      "useWhen": "Check live provider availability and exact identity before routing.",
+      "sources": [
+        "https://github.com/Aider-AI/aider/blob/a4be6ccd87ebaa59b361f3f028d116ce1761b626/aider/resources/model-settings.yml"
+      ]
+    },
+    {
+      "nativeModelId": "gpt-4-1106-preview",
+      "kind": "unknown",
+      "canonicalModelId": null,
+      "status": "unknown",
+      "harnessVersions": [
+        "0.86.0"
+      ],
+      "observed": null,
+      "verified": null,
+      "summary": "Model setting shipped with Aider 0.86.0; may be historical and is not a live availability claim.",
+      "useWhen": "Check live provider availability and exact identity before routing.",
+      "sources": [
+        "https://github.com/Aider-AI/aider/blob/a4be6ccd87ebaa59b361f3f028d116ce1761b626/aider/resources/model-settings.yml"
+      ]
+    },
+    {
+      "nativeModelId": "gpt-4-vision-preview",
+      "kind": "unknown",
+      "canonicalModelId": null,
+      "status": "unknown",
+      "harnessVersions": [
+        "0.86.0"
+      ],
+      "observed": null,
+      "verified": null,
+      "summary": "Model setting shipped with Aider 0.86.0; may be historical and is not a live availability claim.",
+      "useWhen": "Check live provider availability and exact identity before routing.",
+      "sources": [
+        "https://github.com/Aider-AI/aider/blob/a4be6ccd87ebaa59b361f3f028d116ce1761b626/aider/resources/model-settings.yml"
+      ]
+    },
+    {
+      "nativeModelId": "gpt-4-0314",
+      "kind": "unknown",
+      "canonicalModelId": null,
+      "status": "unknown",
+      "harnessVersions": [
+        "0.86.0"
+      ],
+      "observed": null,
+      "verified": null,
+      "summary": "Model setting shipped with Aider 0.86.0; may be historical and is not a live availability claim.",
+      "useWhen": "Check live provider availability and exact identity before routing.",
+      "sources": [
+        "https://github.com/Aider-AI/aider/blob/a4be6ccd87ebaa59b361f3f028d116ce1761b626/aider/resources/model-settings.yml"
+      ]
+    },
+    {
+      "nativeModelId": "gpt-4-0613",
+      "kind": "unknown",
+      "canonicalModelId": null,
+      "status": "unknown",
+      "harnessVersions": [
+        "0.86.0"
+      ],
+      "observed": null,
+      "verified": null,
+      "summary": "Model setting shipped with Aider 0.86.0; may be historical and is not a live availability claim.",
+      "useWhen": "Check live provider availability and exact identity before routing.",
+      "sources": [
+        "https://github.com/Aider-AI/aider/blob/a4be6ccd87ebaa59b361f3f028d116ce1761b626/aider/resources/model-settings.yml"
+      ]
+    },
+    {
+      "nativeModelId": "gpt-4-32k-0613",
+      "kind": "unknown",
+      "canonicalModelId": null,
+      "status": "unknown",
+      "harnessVersions": [
+        "0.86.0"
+      ],
+      "observed": null,
+      "verified": null,
+      "summary": "Model setting shipped with Aider 0.86.0; may be historical and is not a live availability claim.",
+      "useWhen": "Check live provider availability and exact identity before routing.",
+      "sources": [
+        "https://github.com/Aider-AI/aider/blob/a4be6ccd87ebaa59b361f3f028d116ce1761b626/aider/resources/model-settings.yml"
+      ]
+    },
+    {
+      "nativeModelId": "claude-3-opus-20240229",
+      "kind": "unknown",
+      "canonicalModelId": null,
+      "status": "unknown",
+      "harnessVersions": [
+        "0.86.0"
+      ],
+      "observed": null,
+      "verified": null,
+      "summary": "Model setting shipped with Aider 0.86.0; may be historical and is not a live availability claim.",
+      "useWhen": "Check live provider availability and exact identity before routing.",
+      "sources": [
+        "https://github.com/Aider-AI/aider/blob/a4be6ccd87ebaa59b361f3f028d116ce1761b626/aider/resources/model-settings.yml"
+      ]
+    },
+    {
+      "nativeModelId": "openrouter/anthropic/claude-3-opus",
+      "kind": "unknown",
+      "canonicalModelId": null,
+      "status": "unknown",
+      "harnessVersions": [
+        "0.86.0"
+      ],
+      "observed": null,
+      "verified": null,
+      "summary": "Model setting shipped with Aider 0.86.0; may be historical and is not a live availability claim.",
+      "useWhen": "Check live provider availability and exact identity before routing.",
+      "sources": [
+        "https://github.com/Aider-AI/aider/blob/a4be6ccd87ebaa59b361f3f028d116ce1761b626/aider/resources/model-settings.yml"
+      ]
+    },
+    {
+      "nativeModelId": "claude-3-sonnet-20240229",
+      "kind": "unknown",
+      "canonicalModelId": null,
+      "status": "unknown",
+      "harnessVersions": [
+        "0.86.0"
+      ],
+      "observed": null,
+      "verified": null,
+      "summary": "Model setting shipped with Aider 0.86.0; may be historical and is not a live availability claim.",
+      "useWhen": "Check live provider availability and exact identity before routing.",
+      "sources": [
+        "https://github.com/Aider-AI/aider/blob/a4be6ccd87ebaa59b361f3f028d116ce1761b626/aider/resources/model-settings.yml"
+      ]
+    },
+    {
+      "nativeModelId": "claude-3-5-sonnet-20240620",
+      "kind": "unknown",
+      "canonicalModelId": null,
+      "status": "unknown",
+      "harnessVersions": [
+        "0.86.0"
+      ],
+      "observed": null,
+      "verified": null,
+      "summary": "Model setting shipped with Aider 0.86.0; may be historical and is not a live availability claim.",
+      "useWhen": "Check live provider availability and exact identity before routing.",
+      "sources": [
+        "https://github.com/Aider-AI/aider/blob/a4be6ccd87ebaa59b361f3f028d116ce1761b626/aider/resources/model-settings.yml"
+      ]
+    },
+    {
+      "nativeModelId": "anthropic/claude-3-5-sonnet-20240620",
+      "kind": "unknown",
+      "canonicalModelId": null,
+      "status": "unknown",
+      "harnessVersions": [
+        "0.86.0"
+      ],
+      "observed": null,
+      "verified": null,
+      "summary": "Model setting shipped with Aider 0.86.0; may be historical and is not a live availability claim.",
+      "useWhen": "Check live provider availability and exact identity before routing.",
+      "sources": [
+        "https://github.com/Aider-AI/aider/blob/a4be6ccd87ebaa59b361f3f028d116ce1761b626/aider/resources/model-settings.yml"
+      ]
+    },
+    {
+      "nativeModelId": "anthropic/claude-3-5-sonnet-20241022",
+      "kind": "unknown",
+      "canonicalModelId": null,
+      "status": "unknown",
+      "harnessVersions": [
+        "0.86.0"
+      ],
+      "observed": null,
+      "verified": null,
+      "summary": "Model setting shipped with Aider 0.86.0; may be historical and is not a live availability claim.",
+      "useWhen": "Check live provider availability and exact identity before routing.",
+      "sources": [
+        "https://github.com/Aider-AI/aider/blob/a4be6ccd87ebaa59b361f3f028d116ce1761b626/aider/resources/model-settings.yml"
+      ]
+    },
+    {
+      "nativeModelId": "anthropic/claude-3-7-sonnet-20250219",
+      "kind": "unknown",
+      "canonicalModelId": null,
+      "status": "unknown",
+      "harnessVersions": [
+        "0.86.0"
+      ],
+      "observed": null,
+      "verified": null,
+      "summary": "Model setting shipped with Aider 0.86.0; may be historical and is not a live availability claim.",
+      "useWhen": "Check live provider availability and exact identity before routing.",
+      "sources": [
+        "https://github.com/Aider-AI/aider/blob/a4be6ccd87ebaa59b361f3f028d116ce1761b626/aider/resources/model-settings.yml"
+      ]
+    },
+    {
+      "nativeModelId": "anthropic/claude-3-7-sonnet-latest",
+      "kind": "alias",
+      "canonicalModelId": null,
+      "status": "unknown",
+      "harnessVersions": [
+        "0.86.0"
+      ],
+      "observed": null,
+      "verified": null,
+      "summary": "Model setting shipped with Aider 0.86.0; may be historical and is not a live availability claim.",
+      "useWhen": "Check live provider availability and exact identity before routing.",
+      "sources": [
+        "https://github.com/Aider-AI/aider/blob/a4be6ccd87ebaa59b361f3f028d116ce1761b626/aider/resources/model-settings.yml"
+      ]
+    },
+    {
+      "nativeModelId": "claude-3-7-sonnet-20250219",
+      "kind": "unknown",
+      "canonicalModelId": null,
+      "status": "unknown",
+      "harnessVersions": [
+        "0.86.0"
+      ],
+      "observed": null,
+      "verified": null,
+      "summary": "Model setting shipped with Aider 0.86.0; may be historical and is not a live availability claim.",
+      "useWhen": "Check live provider availability and exact identity before routing.",
+      "sources": [
+        "https://github.com/Aider-AI/aider/blob/a4be6ccd87ebaa59b361f3f028d116ce1761b626/aider/resources/model-settings.yml"
+      ]
+    },
+    {
+      "nativeModelId": "claude-3-7-sonnet-latest",
+      "kind": "alias",
+      "canonicalModelId": null,
+      "status": "unknown",
+      "harnessVersions": [
+        "0.86.0"
+      ],
+      "observed": null,
+      "verified": null,
+      "summary": "Model setting shipped with Aider 0.86.0; may be historical and is not a live availability claim.",
+      "useWhen": "Check live provider availability and exact identity before routing.",
+      "sources": [
+        "https://github.com/Aider-AI/aider/blob/a4be6ccd87ebaa59b361f3f028d116ce1761b626/aider/resources/model-settings.yml"
+      ]
+    },
+    {
+      "nativeModelId": "bedrock/anthropic.claude-3-7-sonnet-20250219-v1:0",
+      "kind": "unknown",
+      "canonicalModelId": null,
+      "status": "unknown",
+      "harnessVersions": [
+        "0.86.0"
+      ],
+      "observed": null,
+      "verified": null,
+      "summary": "Model setting shipped with Aider 0.86.0; may be historical and is not a live availability claim.",
+      "useWhen": "Check live provider availability and exact identity before routing.",
+      "sources": [
+        "https://github.com/Aider-AI/aider/blob/a4be6ccd87ebaa59b361f3f028d116ce1761b626/aider/resources/model-settings.yml"
+      ]
+    },
+    {
+      "nativeModelId": "bedrock/us.anthropic.claude-3-7-sonnet-20250219-v1:0",
+      "kind": "unknown",
+      "canonicalModelId": null,
+      "status": "unknown",
+      "harnessVersions": [
+        "0.86.0"
+      ],
+      "observed": null,
+      "verified": null,
+      "summary": "Model setting shipped with Aider 0.86.0; may be historical and is not a live availability claim.",
+      "useWhen": "Check live provider availability and exact identity before routing.",
+      "sources": [
+        "https://github.com/Aider-AI/aider/blob/a4be6ccd87ebaa59b361f3f028d116ce1761b626/aider/resources/model-settings.yml"
+      ]
+    },
+    {
+      "nativeModelId": "bedrock_converse/anthropic.claude-3-7-sonnet-20250219-v1:0",
+      "kind": "unknown",
+      "canonicalModelId": null,
+      "status": "unknown",
+      "harnessVersions": [
+        "0.86.0"
+      ],
+      "observed": null,
+      "verified": null,
+      "summary": "Model setting shipped with Aider 0.86.0; may be historical and is not a live availability claim.",
+      "useWhen": "Check live provider availability and exact identity before routing.",
+      "sources": [
+        "https://github.com/Aider-AI/aider/blob/a4be6ccd87ebaa59b361f3f028d116ce1761b626/aider/resources/model-settings.yml"
+      ]
+    },
+    {
+      "nativeModelId": "bedrock_converse/us.anthropic.claude-3-7-sonnet-20250219-v1:0",
+      "kind": "unknown",
+      "canonicalModelId": null,
+      "status": "unknown",
+      "harnessVersions": [
+        "0.86.0"
+      ],
+      "observed": null,
+      "verified": null,
+      "summary": "Model setting shipped with Aider 0.86.0; may be historical and is not a live availability claim.",
+      "useWhen": "Check live provider availability and exact identity before routing.",
+      "sources": [
+        "https://github.com/Aider-AI/aider/blob/a4be6ccd87ebaa59b361f3f028d116ce1761b626/aider/resources/model-settings.yml"
+      ]
+    },
+    {
+      "nativeModelId": "vertex_ai/claude-3-7-sonnet@20250219",
+      "kind": "unknown",
+      "canonicalModelId": null,
+      "status": "unknown",
+      "harnessVersions": [
+        "0.86.0"
+      ],
+      "observed": null,
+      "verified": null,
+      "summary": "Model setting shipped with Aider 0.86.0; may be historical and is not a live availability claim.",
+      "useWhen": "Check live provider availability and exact identity before routing.",
+      "sources": [
+        "https://github.com/Aider-AI/aider/blob/a4be6ccd87ebaa59b361f3f028d116ce1761b626/aider/resources/model-settings.yml"
+      ]
+    },
+    {
+      "nativeModelId": "openrouter/anthropic/claude-3.7-sonnet",
+      "kind": "unknown",
+      "canonicalModelId": null,
+      "status": "unknown",
+      "harnessVersions": [
+        "0.86.0"
+      ],
+      "observed": null,
+      "verified": null,
+      "summary": "Model setting shipped with Aider 0.86.0; may be historical and is not a live availability claim.",
+      "useWhen": "Check live provider availability and exact identity before routing.",
+      "sources": [
+        "https://github.com/Aider-AI/aider/blob/a4be6ccd87ebaa59b361f3f028d116ce1761b626/aider/resources/model-settings.yml"
+      ]
+    },
+    {
+      "nativeModelId": "openrouter/anthropic/claude-3.7-sonnet:beta",
+      "kind": "unknown",
+      "canonicalModelId": null,
+      "status": "unknown",
+      "harnessVersions": [
+        "0.86.0"
+      ],
+      "observed": null,
+      "verified": null,
+      "summary": "Model setting shipped with Aider 0.86.0; may be historical and is not a live availability claim.",
+      "useWhen": "Check live provider availability and exact identity before routing.",
+      "sources": [
+        "https://github.com/Aider-AI/aider/blob/a4be6ccd87ebaa59b361f3f028d116ce1761b626/aider/resources/model-settings.yml"
+      ]
+    },
+    {
+      "nativeModelId": "bedrock/anthropic.claude-3-5-sonnet-20241022-v2:0",
+      "kind": "unknown",
+      "canonicalModelId": null,
+      "status": "unknown",
+      "harnessVersions": [
+        "0.86.0"
+      ],
+      "observed": null,
+      "verified": null,
+      "summary": "Model setting shipped with Aider 0.86.0; may be historical and is not a live availability claim.",
+      "useWhen": "Check live provider availability and exact identity before routing.",
+      "sources": [
+        "https://github.com/Aider-AI/aider/blob/a4be6ccd87ebaa59b361f3f028d116ce1761b626/aider/resources/model-settings.yml"
+      ]
+    },
+    {
+      "nativeModelId": "anthropic/claude-3-5-sonnet-latest",
+      "kind": "alias",
+      "canonicalModelId": null,
+      "status": "unknown",
+      "harnessVersions": [
+        "0.86.0"
+      ],
+      "observed": null,
+      "verified": null,
+      "summary": "Model setting shipped with Aider 0.86.0; may be historical and is not a live availability claim.",
+      "useWhen": "Check live provider availability and exact identity before routing.",
+      "sources": [
+        "https://github.com/Aider-AI/aider/blob/a4be6ccd87ebaa59b361f3f028d116ce1761b626/aider/resources/model-settings.yml"
+      ]
+    },
+    {
+      "nativeModelId": "claude-3-5-sonnet-20241022",
+      "kind": "unknown",
+      "canonicalModelId": null,
+      "status": "unknown",
+      "harnessVersions": [
+        "0.86.0"
+      ],
+      "observed": null,
+      "verified": null,
+      "summary": "Model setting shipped with Aider 0.86.0; may be historical and is not a live availability claim.",
+      "useWhen": "Check live provider availability and exact identity before routing.",
+      "sources": [
+        "https://github.com/Aider-AI/aider/blob/a4be6ccd87ebaa59b361f3f028d116ce1761b626/aider/resources/model-settings.yml"
+      ]
+    },
+    {
+      "nativeModelId": "anthropic/claude-3-haiku-20240307",
+      "kind": "unknown",
+      "canonicalModelId": null,
+      "status": "unknown",
+      "harnessVersions": [
+        "0.86.0"
+      ],
+      "observed": null,
+      "verified": null,
+      "summary": "Model setting shipped with Aider 0.86.0; may be historical and is not a live availability claim.",
+      "useWhen": "Check live provider availability and exact identity before routing.",
+      "sources": [
+        "https://github.com/Aider-AI/aider/blob/a4be6ccd87ebaa59b361f3f028d116ce1761b626/aider/resources/model-settings.yml"
+      ]
+    },
+    {
+      "nativeModelId": "anthropic/claude-3-5-haiku-20241022",
+      "kind": "unknown",
+      "canonicalModelId": null,
+      "status": "unknown",
+      "harnessVersions": [
+        "0.86.0"
+      ],
+      "observed": null,
+      "verified": null,
+      "summary": "Model setting shipped with Aider 0.86.0; may be historical and is not a live availability claim.",
+      "useWhen": "Check live provider availability and exact identity before routing.",
+      "sources": [
+        "https://github.com/Aider-AI/aider/blob/a4be6ccd87ebaa59b361f3f028d116ce1761b626/aider/resources/model-settings.yml"
+      ]
+    },
+    {
+      "nativeModelId": "bedrock/anthropic.claude-3-5-haiku-20241022-v1:0",
+      "kind": "unknown",
+      "canonicalModelId": null,
+      "status": "unknown",
+      "harnessVersions": [
+        "0.86.0"
+      ],
+      "observed": null,
+      "verified": null,
+      "summary": "Model setting shipped with Aider 0.86.0; may be historical and is not a live availability claim.",
+      "useWhen": "Check live provider availability and exact identity before routing.",
+      "sources": [
+        "https://github.com/Aider-AI/aider/blob/a4be6ccd87ebaa59b361f3f028d116ce1761b626/aider/resources/model-settings.yml"
+      ]
+    },
+    {
+      "nativeModelId": "claude-3-5-haiku-20241022",
+      "kind": "unknown",
+      "canonicalModelId": null,
+      "status": "unknown",
+      "harnessVersions": [
+        "0.86.0"
+      ],
+      "observed": null,
+      "verified": null,
+      "summary": "Model setting shipped with Aider 0.86.0; may be historical and is not a live availability claim.",
+      "useWhen": "Check live provider availability and exact identity before routing.",
+      "sources": [
+        "https://github.com/Aider-AI/aider/blob/a4be6ccd87ebaa59b361f3f028d116ce1761b626/aider/resources/model-settings.yml"
+      ]
+    },
+    {
+      "nativeModelId": "vertex_ai/claude-3-5-haiku@20241022",
+      "kind": "unknown",
+      "canonicalModelId": null,
+      "status": "unknown",
+      "harnessVersions": [
+        "0.86.0"
+      ],
+      "observed": null,
+      "verified": null,
+      "summary": "Model setting shipped with Aider 0.86.0; may be historical and is not a live availability claim.",
+      "useWhen": "Check live provider availability and exact identity before routing.",
+      "sources": [
+        "https://github.com/Aider-AI/aider/blob/a4be6ccd87ebaa59b361f3f028d116ce1761b626/aider/resources/model-settings.yml"
+      ]
+    },
+    {
+      "nativeModelId": "claude-3-haiku-20240307",
+      "kind": "unknown",
+      "canonicalModelId": null,
+      "status": "unknown",
+      "harnessVersions": [
+        "0.86.0"
+      ],
+      "observed": null,
+      "verified": null,
+      "summary": "Model setting shipped with Aider 0.86.0; may be historical and is not a live availability claim.",
+      "useWhen": "Check live provider availability and exact identity before routing.",
+      "sources": [
+        "https://github.com/Aider-AI/aider/blob/a4be6ccd87ebaa59b361f3f028d116ce1761b626/aider/resources/model-settings.yml"
+      ]
+    },
+    {
+      "nativeModelId": "openrouter/anthropic/claude-3.5-sonnet",
+      "kind": "unknown",
+      "canonicalModelId": null,
+      "status": "unknown",
+      "harnessVersions": [
+        "0.86.0"
+      ],
+      "observed": null,
+      "verified": null,
+      "summary": "Model setting shipped with Aider 0.86.0; may be historical and is not a live availability claim.",
+      "useWhen": "Check live provider availability and exact identity before routing.",
+      "sources": [
+        "https://github.com/Aider-AI/aider/blob/a4be6ccd87ebaa59b361f3f028d116ce1761b626/aider/resources/model-settings.yml"
+      ]
+    },
+    {
+      "nativeModelId": "openrouter/anthropic/claude-3.5-sonnet:beta",
+      "kind": "unknown",
+      "canonicalModelId": null,
+      "status": "unknown",
+      "harnessVersions": [
+        "0.86.0"
+      ],
+      "observed": null,
+      "verified": null,
+      "summary": "Model setting shipped with Aider 0.86.0; may be historical and is not a live availability claim.",
+      "useWhen": "Check live provider availability and exact identity before routing.",
+      "sources": [
+        "https://github.com/Aider-AI/aider/blob/a4be6ccd87ebaa59b361f3f028d116ce1761b626/aider/resources/model-settings.yml"
+      ]
+    },
+    {
+      "nativeModelId": "vertex_ai/claude-3-5-sonnet@20240620",
+      "kind": "unknown",
+      "canonicalModelId": null,
+      "status": "unknown",
+      "harnessVersions": [
+        "0.86.0"
+      ],
+      "observed": null,
+      "verified": null,
+      "summary": "Model setting shipped with Aider 0.86.0; may be historical and is not a live availability claim.",
+      "useWhen": "Check live provider availability and exact identity before routing.",
+      "sources": [
+        "https://github.com/Aider-AI/aider/blob/a4be6ccd87ebaa59b361f3f028d116ce1761b626/aider/resources/model-settings.yml"
+      ]
+    },
+    {
+      "nativeModelId": "vertex_ai/claude-3-5-sonnet-v2@20241022",
+      "kind": "unknown",
+      "canonicalModelId": null,
+      "status": "unknown",
+      "harnessVersions": [
+        "0.86.0"
+      ],
+      "observed": null,
+      "verified": null,
+      "summary": "Model setting shipped with Aider 0.86.0; may be historical and is not a live availability claim.",
+      "useWhen": "Check live provider availability and exact identity before routing.",
+      "sources": [
+        "https://github.com/Aider-AI/aider/blob/a4be6ccd87ebaa59b361f3f028d116ce1761b626/aider/resources/model-settings.yml"
+      ]
+    },
+    {
+      "nativeModelId": "vertex_ai/claude-3-opus@20240229",
+      "kind": "unknown",
+      "canonicalModelId": null,
+      "status": "unknown",
+      "harnessVersions": [
+        "0.86.0"
+      ],
+      "observed": null,
+      "verified": null,
+      "summary": "Model setting shipped with Aider 0.86.0; may be historical and is not a live availability claim.",
+      "useWhen": "Check live provider availability and exact identity before routing.",
+      "sources": [
+        "https://github.com/Aider-AI/aider/blob/a4be6ccd87ebaa59b361f3f028d116ce1761b626/aider/resources/model-settings.yml"
+      ]
+    },
+    {
+      "nativeModelId": "vertex_ai/claude-3-sonnet@20240229",
+      "kind": "unknown",
+      "canonicalModelId": null,
+      "status": "unknown",
+      "harnessVersions": [
+        "0.86.0"
+      ],
+      "observed": null,
+      "verified": null,
+      "summary": "Model setting shipped with Aider 0.86.0; may be historical and is not a live availability claim.",
+      "useWhen": "Check live provider availability and exact identity before routing.",
+      "sources": [
+        "https://github.com/Aider-AI/aider/blob/a4be6ccd87ebaa59b361f3f028d116ce1761b626/aider/resources/model-settings.yml"
+      ]
+    },
+    {
+      "nativeModelId": "command-r-plus",
+      "kind": "unknown",
+      "canonicalModelId": null,
+      "status": "unknown",
+      "harnessVersions": [
+        "0.86.0"
+      ],
+      "observed": null,
+      "verified": null,
+      "summary": "Model setting shipped with Aider 0.86.0; may be historical and is not a live availability claim.",
+      "useWhen": "Check live provider availability and exact identity before routing.",
+      "sources": [
+        "https://github.com/Aider-AI/aider/blob/a4be6ccd87ebaa59b361f3f028d116ce1761b626/aider/resources/model-settings.yml"
+      ]
+    },
+    {
+      "nativeModelId": "command-r-08-2024",
+      "kind": "unknown",
+      "canonicalModelId": null,
+      "status": "unknown",
+      "harnessVersions": [
+        "0.86.0"
+      ],
+      "observed": null,
+      "verified": null,
+      "summary": "Model setting shipped with Aider 0.86.0; may be historical and is not a live availability claim.",
+      "useWhen": "Check live provider availability and exact identity before routing.",
+      "sources": [
+        "https://github.com/Aider-AI/aider/blob/a4be6ccd87ebaa59b361f3f028d116ce1761b626/aider/resources/model-settings.yml"
+      ]
+    },
+    {
+      "nativeModelId": "command-r-plus-08-2024",
+      "kind": "unknown",
+      "canonicalModelId": null,
+      "status": "unknown",
+      "harnessVersions": [
+        "0.86.0"
+      ],
+      "observed": null,
+      "verified": null,
+      "summary": "Model setting shipped with Aider 0.86.0; may be historical and is not a live availability claim.",
+      "useWhen": "Check live provider availability and exact identity before routing.",
+      "sources": [
+        "https://github.com/Aider-AI/aider/blob/a4be6ccd87ebaa59b361f3f028d116ce1761b626/aider/resources/model-settings.yml"
+      ]
+    },
+    {
+      "nativeModelId": "groq/llama3-70b-8192",
+      "kind": "unknown",
+      "canonicalModelId": null,
+      "status": "unknown",
+      "harnessVersions": [
+        "0.86.0"
+      ],
+      "observed": null,
+      "verified": null,
+      "summary": "Model setting shipped with Aider 0.86.0; may be historical and is not a live availability claim.",
+      "useWhen": "Check live provider availability and exact identity before routing.",
+      "sources": [
+        "https://github.com/Aider-AI/aider/blob/a4be6ccd87ebaa59b361f3f028d116ce1761b626/aider/resources/model-settings.yml"
+      ]
+    },
+    {
+      "nativeModelId": "openrouter/meta-llama/llama-3-70b-instruct",
+      "kind": "unknown",
+      "canonicalModelId": null,
+      "status": "unknown",
+      "harnessVersions": [
+        "0.86.0"
+      ],
+      "observed": null,
+      "verified": null,
+      "summary": "Model setting shipped with Aider 0.86.0; may be historical and is not a live availability claim.",
+      "useWhen": "Check live provider availability and exact identity before routing.",
+      "sources": [
+        "https://github.com/Aider-AI/aider/blob/a4be6ccd87ebaa59b361f3f028d116ce1761b626/aider/resources/model-settings.yml"
+      ]
+    },
+    {
+      "nativeModelId": "gemini/gemini-1.5-pro-002",
+      "kind": "unknown",
+      "canonicalModelId": null,
+      "status": "unknown",
+      "harnessVersions": [
+        "0.86.0"
+      ],
+      "observed": null,
+      "verified": null,
+      "summary": "Model setting shipped with Aider 0.86.0; may be historical and is not a live availability claim.",
+      "useWhen": "Check live provider availability and exact identity before routing.",
+      "sources": [
+        "https://github.com/Aider-AI/aider/blob/a4be6ccd87ebaa59b361f3f028d116ce1761b626/aider/resources/model-settings.yml"
+      ]
+    },
+    {
+      "nativeModelId": "gemini/gemini-1.5-flash-002",
+      "kind": "unknown",
+      "canonicalModelId": null,
+      "status": "unknown",
+      "harnessVersions": [
+        "0.86.0"
+      ],
+      "observed": null,
+      "verified": null,
+      "summary": "Model setting shipped with Aider 0.86.0; may be historical and is not a live availability claim.",
+      "useWhen": "Check live provider availability and exact identity before routing.",
+      "sources": [
+        "https://github.com/Aider-AI/aider/blob/a4be6ccd87ebaa59b361f3f028d116ce1761b626/aider/resources/model-settings.yml"
+      ]
+    },
+    {
+      "nativeModelId": "gemini/gemini-1.5-pro",
+      "kind": "unknown",
+      "canonicalModelId": null,
+      "status": "unknown",
+      "harnessVersions": [
+        "0.86.0"
+      ],
+      "observed": null,
+      "verified": null,
+      "summary": "Model setting shipped with Aider 0.86.0; may be historical and is not a live availability claim.",
+      "useWhen": "Check live provider availability and exact identity before routing.",
+      "sources": [
+        "https://github.com/Aider-AI/aider/blob/a4be6ccd87ebaa59b361f3f028d116ce1761b626/aider/resources/model-settings.yml"
+      ]
+    },
+    {
+      "nativeModelId": "gemini/gemini-1.5-pro-latest",
+      "kind": "alias",
+      "canonicalModelId": null,
+      "status": "unknown",
+      "harnessVersions": [
+        "0.86.0"
+      ],
+      "observed": null,
+      "verified": null,
+      "summary": "Model setting shipped with Aider 0.86.0; may be historical and is not a live availability claim.",
+      "useWhen": "Check live provider availability and exact identity before routing.",
+      "sources": [
+        "https://github.com/Aider-AI/aider/blob/a4be6ccd87ebaa59b361f3f028d116ce1761b626/aider/resources/model-settings.yml"
+      ]
+    },
+    {
+      "nativeModelId": "gemini/gemini-exp-1206",
+      "kind": "unknown",
+      "canonicalModelId": null,
+      "status": "unknown",
+      "harnessVersions": [
+        "0.86.0"
+      ],
+      "observed": null,
+      "verified": null,
+      "summary": "Model setting shipped with Aider 0.86.0; may be historical and is not a live availability claim.",
+      "useWhen": "Check live provider availability and exact identity before routing.",
+      "sources": [
+        "https://github.com/Aider-AI/aider/blob/a4be6ccd87ebaa59b361f3f028d116ce1761b626/aider/resources/model-settings.yml"
+      ]
+    },
+    {
+      "nativeModelId": "gemini/gemini-2.0-flash-exp",
+      "kind": "unknown",
+      "canonicalModelId": null,
+      "status": "unknown",
+      "harnessVersions": [
+        "0.86.0"
+      ],
+      "observed": null,
+      "verified": null,
+      "summary": "Model setting shipped with Aider 0.86.0; may be historical and is not a live availability claim.",
+      "useWhen": "Check live provider availability and exact identity before routing.",
+      "sources": [
+        "https://github.com/Aider-AI/aider/blob/a4be6ccd87ebaa59b361f3f028d116ce1761b626/aider/resources/model-settings.yml"
+      ]
+    },
+    {
+      "nativeModelId": "gemini/gemini-2.0-flash",
+      "kind": "unknown",
+      "canonicalModelId": null,
+      "status": "unknown",
+      "harnessVersions": [
+        "0.86.0"
+      ],
+      "observed": null,
+      "verified": null,
+      "summary": "Model setting shipped with Aider 0.86.0; may be historical and is not a live availability claim.",
+      "useWhen": "Check live provider availability and exact identity before routing.",
+      "sources": [
+        "https://github.com/Aider-AI/aider/blob/a4be6ccd87ebaa59b361f3f028d116ce1761b626/aider/resources/model-settings.yml"
+      ]
+    },
+    {
+      "nativeModelId": "openrouter/deepseek/deepseek-r1",
+      "kind": "unknown",
+      "canonicalModelId": null,
+      "status": "unknown",
+      "harnessVersions": [
+        "0.86.0"
+      ],
+      "observed": null,
+      "verified": null,
+      "summary": "Model setting shipped with Aider 0.86.0; may be historical and is not a live availability claim.",
+      "useWhen": "Check live provider availability and exact identity before routing.",
+      "sources": [
+        "https://github.com/Aider-AI/aider/blob/a4be6ccd87ebaa59b361f3f028d116ce1761b626/aider/resources/model-settings.yml"
+      ]
+    },
+    {
+      "nativeModelId": "openrouter/deepseek/deepseek-r1:free",
+      "kind": "unknown",
+      "canonicalModelId": null,
+      "status": "unknown",
+      "harnessVersions": [
+        "0.86.0"
+      ],
+      "observed": null,
+      "verified": null,
+      "summary": "Model setting shipped with Aider 0.86.0; may be historical and is not a live availability claim.",
+      "useWhen": "Check live provider availability and exact identity before routing.",
+      "sources": [
+        "https://github.com/Aider-AI/aider/blob/a4be6ccd87ebaa59b361f3f028d116ce1761b626/aider/resources/model-settings.yml"
+      ]
+    },
+    {
+      "nativeModelId": "openrouter/deepseek/deepseek-chat-v3-0324:free",
+      "kind": "unknown",
+      "canonicalModelId": null,
+      "status": "unknown",
+      "harnessVersions": [
+        "0.86.0"
+      ],
+      "observed": null,
+      "verified": null,
+      "summary": "Model setting shipped with Aider 0.86.0; may be historical and is not a live availability claim.",
+      "useWhen": "Check live provider availability and exact identity before routing.",
+      "sources": [
+        "https://github.com/Aider-AI/aider/blob/a4be6ccd87ebaa59b361f3f028d116ce1761b626/aider/resources/model-settings.yml"
+      ]
+    },
+    {
+      "nativeModelId": "deepseek/deepseek-reasoner",
+      "kind": "unknown",
+      "canonicalModelId": null,
+      "status": "unknown",
+      "harnessVersions": [
+        "0.86.0"
+      ],
+      "observed": null,
+      "verified": null,
+      "summary": "Model setting shipped with Aider 0.86.0; may be historical and is not a live availability claim.",
+      "useWhen": "Check live provider availability and exact identity before routing.",
+      "sources": [
+        "https://github.com/Aider-AI/aider/blob/a4be6ccd87ebaa59b361f3f028d116ce1761b626/aider/resources/model-settings.yml"
+      ]
+    },
+    {
+      "nativeModelId": "deepseek/deepseek-chat",
+      "kind": "unknown",
+      "canonicalModelId": null,
+      "status": "unknown",
+      "harnessVersions": [
+        "0.86.0"
+      ],
+      "observed": null,
+      "verified": null,
+      "summary": "Model setting shipped with Aider 0.86.0; may be historical and is not a live availability claim.",
+      "useWhen": "Check live provider availability and exact identity before routing.",
+      "sources": [
+        "https://github.com/Aider-AI/aider/blob/a4be6ccd87ebaa59b361f3f028d116ce1761b626/aider/resources/model-settings.yml"
+      ]
+    },
+    {
+      "nativeModelId": "openrouter/deepseek/deepseek-chat:free",
+      "kind": "unknown",
+      "canonicalModelId": null,
+      "status": "unknown",
+      "harnessVersions": [
+        "0.86.0"
+      ],
+      "observed": null,
+      "verified": null,
+      "summary": "Model setting shipped with Aider 0.86.0; may be historical and is not a live availability claim.",
+      "useWhen": "Check live provider availability and exact identity before routing.",
+      "sources": [
+        "https://github.com/Aider-AI/aider/blob/a4be6ccd87ebaa59b361f3f028d116ce1761b626/aider/resources/model-settings.yml"
+      ]
+    },
+    {
+      "nativeModelId": "deepseek/deepseek-coder",
+      "kind": "unknown",
+      "canonicalModelId": null,
+      "status": "unknown",
+      "harnessVersions": [
+        "0.86.0"
+      ],
+      "observed": null,
+      "verified": null,
+      "summary": "Model setting shipped with Aider 0.86.0; may be historical and is not a live availability claim.",
+      "useWhen": "Check live provider availability and exact identity before routing.",
+      "sources": [
+        "https://github.com/Aider-AI/aider/blob/a4be6ccd87ebaa59b361f3f028d116ce1761b626/aider/resources/model-settings.yml"
+      ]
+    },
+    {
+      "nativeModelId": "deepseek-chat",
+      "kind": "unknown",
+      "canonicalModelId": null,
+      "status": "unknown",
+      "harnessVersions": [
+        "0.86.0"
+      ],
+      "observed": null,
+      "verified": null,
+      "summary": "Model setting shipped with Aider 0.86.0; may be historical and is not a live availability claim.",
+      "useWhen": "Check live provider availability and exact identity before routing.",
+      "sources": [
+        "https://github.com/Aider-AI/aider/blob/a4be6ccd87ebaa59b361f3f028d116ce1761b626/aider/resources/model-settings.yml"
+      ]
+    },
+    {
+      "nativeModelId": "deepseek-coder",
+      "kind": "unknown",
+      "canonicalModelId": null,
+      "status": "unknown",
+      "harnessVersions": [
+        "0.86.0"
+      ],
+      "observed": null,
+      "verified": null,
+      "summary": "Model setting shipped with Aider 0.86.0; may be historical and is not a live availability claim.",
+      "useWhen": "Check live provider availability and exact identity before routing.",
+      "sources": [
+        "https://github.com/Aider-AI/aider/blob/a4be6ccd87ebaa59b361f3f028d116ce1761b626/aider/resources/model-settings.yml"
+      ]
+    },
+    {
+      "nativeModelId": "openrouter/deepseek/deepseek-coder",
+      "kind": "unknown",
+      "canonicalModelId": null,
+      "status": "unknown",
+      "harnessVersions": [
+        "0.86.0"
+      ],
+      "observed": null,
+      "verified": null,
+      "summary": "Model setting shipped with Aider 0.86.0; may be historical and is not a live availability claim.",
+      "useWhen": "Check live provider availability and exact identity before routing.",
+      "sources": [
+        "https://github.com/Aider-AI/aider/blob/a4be6ccd87ebaa59b361f3f028d116ce1761b626/aider/resources/model-settings.yml"
+      ]
+    },
+    {
+      "nativeModelId": "openrouter/deepseek/deepseek-chat",
+      "kind": "unknown",
+      "canonicalModelId": null,
+      "status": "unknown",
+      "harnessVersions": [
+        "0.86.0"
+      ],
+      "observed": null,
+      "verified": null,
+      "summary": "Model setting shipped with Aider 0.86.0; may be historical and is not a live availability claim.",
+      "useWhen": "Check live provider availability and exact identity before routing.",
+      "sources": [
+        "https://github.com/Aider-AI/aider/blob/a4be6ccd87ebaa59b361f3f028d116ce1761b626/aider/resources/model-settings.yml"
+      ]
+    },
+    {
+      "nativeModelId": "openrouter/deepseek/deepseek-chat-v3-0324",
+      "kind": "unknown",
+      "canonicalModelId": null,
+      "status": "unknown",
+      "harnessVersions": [
+        "0.86.0"
+      ],
+      "observed": null,
+      "verified": null,
+      "summary": "Model setting shipped with Aider 0.86.0; may be historical and is not a live availability claim.",
+      "useWhen": "Check live provider availability and exact identity before routing.",
+      "sources": [
+        "https://github.com/Aider-AI/aider/blob/a4be6ccd87ebaa59b361f3f028d116ce1761b626/aider/resources/model-settings.yml"
+      ]
+    },
+    {
+      "nativeModelId": "openrouter/openai/gpt-4o",
+      "kind": "unknown",
+      "canonicalModelId": null,
+      "status": "unknown",
+      "harnessVersions": [
+        "0.86.0"
+      ],
+      "observed": null,
+      "verified": null,
+      "summary": "Model setting shipped with Aider 0.86.0; may be historical and is not a live availability claim.",
+      "useWhen": "Check live provider availability and exact identity before routing.",
+      "sources": [
+        "https://github.com/Aider-AI/aider/blob/a4be6ccd87ebaa59b361f3f028d116ce1761b626/aider/resources/model-settings.yml"
+      ]
+    },
+    {
+      "nativeModelId": "openai/o1-mini",
+      "kind": "unknown",
+      "canonicalModelId": null,
+      "status": "unknown",
+      "harnessVersions": [
+        "0.86.0"
+      ],
+      "observed": null,
+      "verified": null,
+      "summary": "Model setting shipped with Aider 0.86.0; may be historical and is not a live availability claim.",
+      "useWhen": "Check live provider availability and exact identity before routing.",
+      "sources": [
+        "https://github.com/Aider-AI/aider/blob/a4be6ccd87ebaa59b361f3f028d116ce1761b626/aider/resources/model-settings.yml"
+      ]
+    },
+    {
+      "nativeModelId": "azure/o1-mini",
+      "kind": "unknown",
+      "canonicalModelId": null,
+      "status": "unknown",
+      "harnessVersions": [
+        "0.86.0"
+      ],
+      "observed": null,
+      "verified": null,
+      "summary": "Model setting shipped with Aider 0.86.0; may be historical and is not a live availability claim.",
+      "useWhen": "Check live provider availability and exact identity before routing.",
+      "sources": [
+        "https://github.com/Aider-AI/aider/blob/a4be6ccd87ebaa59b361f3f028d116ce1761b626/aider/resources/model-settings.yml"
+      ]
+    },
+    {
+      "nativeModelId": "o1-mini",
+      "kind": "unknown",
+      "canonicalModelId": null,
+      "status": "unknown",
+      "harnessVersions": [
+        "0.86.0"
+      ],
+      "observed": null,
+      "verified": null,
+      "summary": "Model setting shipped with Aider 0.86.0; may be historical and is not a live availability claim.",
+      "useWhen": "Check live provider availability and exact identity before routing.",
+      "sources": [
+        "https://github.com/Aider-AI/aider/blob/a4be6ccd87ebaa59b361f3f028d116ce1761b626/aider/resources/model-settings.yml"
+      ]
+    },
+    {
+      "nativeModelId": "openai/o1-preview",
+      "kind": "unknown",
+      "canonicalModelId": null,
+      "status": "unknown",
+      "harnessVersions": [
+        "0.86.0"
+      ],
+      "observed": null,
+      "verified": null,
+      "summary": "Model setting shipped with Aider 0.86.0; may be historical and is not a live availability claim.",
+      "useWhen": "Check live provider availability and exact identity before routing.",
+      "sources": [
+        "https://github.com/Aider-AI/aider/blob/a4be6ccd87ebaa59b361f3f028d116ce1761b626/aider/resources/model-settings.yml"
+      ]
+    },
+    {
+      "nativeModelId": "azure/o1-preview",
+      "kind": "unknown",
+      "canonicalModelId": null,
+      "status": "unknown",
+      "harnessVersions": [
+        "0.86.0"
+      ],
+      "observed": null,
+      "verified": null,
+      "summary": "Model setting shipped with Aider 0.86.0; may be historical and is not a live availability claim.",
+      "useWhen": "Check live provider availability and exact identity before routing.",
+      "sources": [
+        "https://github.com/Aider-AI/aider/blob/a4be6ccd87ebaa59b361f3f028d116ce1761b626/aider/resources/model-settings.yml"
+      ]
+    },
+    {
+      "nativeModelId": "azure/o1",
+      "kind": "unknown",
+      "canonicalModelId": null,
+      "status": "unknown",
+      "harnessVersions": [
+        "0.86.0"
+      ],
+      "observed": null,
+      "verified": null,
+      "summary": "Model setting shipped with Aider 0.86.0; may be historical and is not a live availability claim.",
+      "useWhen": "Check live provider availability and exact identity before routing.",
+      "sources": [
+        "https://github.com/Aider-AI/aider/blob/a4be6ccd87ebaa59b361f3f028d116ce1761b626/aider/resources/model-settings.yml"
+      ]
+    },
+    {
+      "nativeModelId": "o1-preview",
+      "kind": "unknown",
+      "canonicalModelId": null,
+      "status": "unknown",
+      "harnessVersions": [
+        "0.86.0"
+      ],
+      "observed": null,
+      "verified": null,
+      "summary": "Model setting shipped with Aider 0.86.0; may be historical and is not a live availability claim.",
+      "useWhen": "Check live provider availability and exact identity before routing.",
+      "sources": [
+        "https://github.com/Aider-AI/aider/blob/a4be6ccd87ebaa59b361f3f028d116ce1761b626/aider/resources/model-settings.yml"
+      ]
+    },
+    {
+      "nativeModelId": "openrouter/openai/o1-mini",
+      "kind": "unknown",
+      "canonicalModelId": null,
+      "status": "unknown",
+      "harnessVersions": [
+        "0.86.0"
+      ],
+      "observed": null,
+      "verified": null,
+      "summary": "Model setting shipped with Aider 0.86.0; may be historical and is not a live availability claim.",
+      "useWhen": "Check live provider availability and exact identity before routing.",
+      "sources": [
+        "https://github.com/Aider-AI/aider/blob/a4be6ccd87ebaa59b361f3f028d116ce1761b626/aider/resources/model-settings.yml"
+      ]
+    },
+    {
+      "nativeModelId": "openrouter/openai/o1-preview",
+      "kind": "unknown",
+      "canonicalModelId": null,
+      "status": "unknown",
+      "harnessVersions": [
+        "0.86.0"
+      ],
+      "observed": null,
+      "verified": null,
+      "summary": "Model setting shipped with Aider 0.86.0; may be historical and is not a live availability claim.",
+      "useWhen": "Check live provider availability and exact identity before routing.",
+      "sources": [
+        "https://github.com/Aider-AI/aider/blob/a4be6ccd87ebaa59b361f3f028d116ce1761b626/aider/resources/model-settings.yml"
+      ]
+    },
+    {
+      "nativeModelId": "openrouter/openai/o1",
+      "kind": "unknown",
+      "canonicalModelId": null,
+      "status": "unknown",
+      "harnessVersions": [
+        "0.86.0"
+      ],
+      "observed": null,
+      "verified": null,
+      "summary": "Model setting shipped with Aider 0.86.0; may be historical and is not a live availability claim.",
+      "useWhen": "Check live provider availability and exact identity before routing.",
+      "sources": [
+        "https://github.com/Aider-AI/aider/blob/a4be6ccd87ebaa59b361f3f028d116ce1761b626/aider/resources/model-settings.yml"
+      ]
+    },
+    {
+      "nativeModelId": "openai/o1",
+      "kind": "unknown",
+      "canonicalModelId": null,
+      "status": "unknown",
+      "harnessVersions": [
+        "0.86.0"
+      ],
+      "observed": null,
+      "verified": null,
+      "summary": "Model setting shipped with Aider 0.86.0; may be historical and is not a live availability claim.",
+      "useWhen": "Check live provider availability and exact identity before routing.",
+      "sources": [
+        "https://github.com/Aider-AI/aider/blob/a4be6ccd87ebaa59b361f3f028d116ce1761b626/aider/resources/model-settings.yml"
+      ]
+    },
+    {
+      "nativeModelId": "o1",
+      "kind": "unknown",
+      "canonicalModelId": null,
+      "status": "unknown",
+      "harnessVersions": [
+        "0.86.0"
+      ],
+      "observed": null,
+      "verified": null,
+      "summary": "Model setting shipped with Aider 0.86.0; may be historical and is not a live availability claim.",
+      "useWhen": "Check live provider availability and exact identity before routing.",
+      "sources": [
+        "https://github.com/Aider-AI/aider/blob/a4be6ccd87ebaa59b361f3f028d116ce1761b626/aider/resources/model-settings.yml"
+      ]
+    },
+    {
+      "nativeModelId": "openrouter/qwen/qwen-2.5-coder-32b-instruct",
+      "kind": "unknown",
+      "canonicalModelId": null,
+      "status": "unknown",
+      "harnessVersions": [
+        "0.86.0"
+      ],
+      "observed": null,
+      "verified": null,
+      "summary": "Model setting shipped with Aider 0.86.0; may be historical and is not a live availability claim.",
+      "useWhen": "Check live provider availability and exact identity before routing.",
+      "sources": [
+        "https://github.com/Aider-AI/aider/blob/a4be6ccd87ebaa59b361f3f028d116ce1761b626/aider/resources/model-settings.yml"
+      ]
+    },
+    {
+      "nativeModelId": "openrouter/deepseek/deepseek-r1-distill-llama-70b",
+      "kind": "unknown",
+      "canonicalModelId": null,
+      "status": "unknown",
+      "harnessVersions": [
+        "0.86.0"
+      ],
+      "observed": null,
+      "verified": null,
+      "summary": "Model setting shipped with Aider 0.86.0; may be historical and is not a live availability claim.",
+      "useWhen": "Check live provider availability and exact identity before routing.",
+      "sources": [
+        "https://github.com/Aider-AI/aider/blob/a4be6ccd87ebaa59b361f3f028d116ce1761b626/aider/resources/model-settings.yml"
+      ]
+    },
+    {
+      "nativeModelId": "openrouter/moonshotai/kimi-k2",
+      "kind": "unknown",
+      "canonicalModelId": null,
+      "status": "unknown",
+      "harnessVersions": [
+        "0.86.0"
+      ],
+      "observed": null,
+      "verified": null,
+      "summary": "Model setting shipped with Aider 0.86.0; may be historical and is not a live availability claim.",
+      "useWhen": "Check live provider availability and exact identity before routing.",
+      "sources": [
+        "https://github.com/Aider-AI/aider/blob/a4be6ccd87ebaa59b361f3f028d116ce1761b626/aider/resources/model-settings.yml"
+      ]
+    },
+    {
+      "nativeModelId": "fireworks_ai/accounts/fireworks/models/deepseek-r1",
+      "kind": "unknown",
+      "canonicalModelId": null,
+      "status": "unknown",
+      "harnessVersions": [
+        "0.86.0"
+      ],
+      "observed": null,
+      "verified": null,
+      "summary": "Model setting shipped with Aider 0.86.0; may be historical and is not a live availability claim.",
+      "useWhen": "Check live provider availability and exact identity before routing.",
+      "sources": [
+        "https://github.com/Aider-AI/aider/blob/a4be6ccd87ebaa59b361f3f028d116ce1761b626/aider/resources/model-settings.yml"
+      ]
+    },
+    {
+      "nativeModelId": "fireworks_ai/accounts/fireworks/models/deepseek-v3",
+      "kind": "unknown",
+      "canonicalModelId": null,
+      "status": "unknown",
+      "harnessVersions": [
+        "0.86.0"
+      ],
+      "observed": null,
+      "verified": null,
+      "summary": "Model setting shipped with Aider 0.86.0; may be historical and is not a live availability claim.",
+      "useWhen": "Check live provider availability and exact identity before routing.",
+      "sources": [
+        "https://github.com/Aider-AI/aider/blob/a4be6ccd87ebaa59b361f3f028d116ce1761b626/aider/resources/model-settings.yml"
+      ]
+    },
+    {
+      "nativeModelId": "fireworks_ai/accounts/fireworks/models/deepseek-v3-0324",
+      "kind": "unknown",
+      "canonicalModelId": null,
+      "status": "unknown",
+      "harnessVersions": [
+        "0.86.0"
+      ],
+      "observed": null,
+      "verified": null,
+      "summary": "Model setting shipped with Aider 0.86.0; may be historical and is not a live availability claim.",
+      "useWhen": "Check live provider availability and exact identity before routing.",
+      "sources": [
+        "https://github.com/Aider-AI/aider/blob/a4be6ccd87ebaa59b361f3f028d116ce1761b626/aider/resources/model-settings.yml"
+      ]
+    },
+    {
+      "nativeModelId": "openai/o3-mini",
+      "kind": "unknown",
+      "canonicalModelId": null,
+      "status": "unknown",
+      "harnessVersions": [
+        "0.86.0"
+      ],
+      "observed": null,
+      "verified": null,
+      "summary": "Model setting shipped with Aider 0.86.0; may be historical and is not a live availability claim.",
+      "useWhen": "Check live provider availability and exact identity before routing.",
+      "sources": [
+        "https://github.com/Aider-AI/aider/blob/a4be6ccd87ebaa59b361f3f028d116ce1761b626/aider/resources/model-settings.yml"
+      ]
+    },
+    {
+      "nativeModelId": "o3-mini",
+      "kind": "unknown",
+      "canonicalModelId": null,
+      "status": "unknown",
+      "harnessVersions": [
+        "0.86.0"
+      ],
+      "observed": null,
+      "verified": null,
+      "summary": "Model setting shipped with Aider 0.86.0; may be historical and is not a live availability claim.",
+      "useWhen": "Check live provider availability and exact identity before routing.",
+      "sources": [
+        "https://github.com/Aider-AI/aider/blob/a4be6ccd87ebaa59b361f3f028d116ce1761b626/aider/resources/model-settings.yml"
+      ]
+    },
+    {
+      "nativeModelId": "openrouter/openai/o3-mini",
+      "kind": "unknown",
+      "canonicalModelId": null,
+      "status": "unknown",
+      "harnessVersions": [
+        "0.86.0"
+      ],
+      "observed": null,
+      "verified": null,
+      "summary": "Model setting shipped with Aider 0.86.0; may be historical and is not a live availability claim.",
+      "useWhen": "Check live provider availability and exact identity before routing.",
+      "sources": [
+        "https://github.com/Aider-AI/aider/blob/a4be6ccd87ebaa59b361f3f028d116ce1761b626/aider/resources/model-settings.yml"
+      ]
+    },
+    {
+      "nativeModelId": "openrouter/openai/o3-mini-high",
+      "kind": "unknown",
+      "canonicalModelId": null,
+      "status": "unknown",
+      "harnessVersions": [
+        "0.86.0"
+      ],
+      "observed": null,
+      "verified": null,
+      "summary": "Model setting shipped with Aider 0.86.0; may be historical and is not a live availability claim.",
+      "useWhen": "Check live provider availability and exact identity before routing.",
+      "sources": [
+        "https://github.com/Aider-AI/aider/blob/a4be6ccd87ebaa59b361f3f028d116ce1761b626/aider/resources/model-settings.yml"
+      ]
+    },
+    {
+      "nativeModelId": "azure/o3-mini",
+      "kind": "unknown",
+      "canonicalModelId": null,
+      "status": "unknown",
+      "harnessVersions": [
+        "0.86.0"
+      ],
+      "observed": null,
+      "verified": null,
+      "summary": "Model setting shipped with Aider 0.86.0; may be historical and is not a live availability claim.",
+      "useWhen": "Check live provider availability and exact identity before routing.",
+      "sources": [
+        "https://github.com/Aider-AI/aider/blob/a4be6ccd87ebaa59b361f3f028d116ce1761b626/aider/resources/model-settings.yml"
+      ]
+    },
+    {
+      "nativeModelId": "gpt-4.5-preview",
+      "kind": "unknown",
+      "canonicalModelId": null,
+      "status": "unknown",
+      "harnessVersions": [
+        "0.86.0"
+      ],
+      "observed": null,
+      "verified": null,
+      "summary": "Model setting shipped with Aider 0.86.0; may be historical and is not a live availability claim.",
+      "useWhen": "Check live provider availability and exact identity before routing.",
+      "sources": [
+        "https://github.com/Aider-AI/aider/blob/a4be6ccd87ebaa59b361f3f028d116ce1761b626/aider/resources/model-settings.yml"
+      ]
+    },
+    {
+      "nativeModelId": "openai/gpt-4.5-preview",
+      "kind": "unknown",
+      "canonicalModelId": null,
+      "status": "unknown",
+      "harnessVersions": [
+        "0.86.0"
+      ],
+      "observed": null,
+      "verified": null,
+      "summary": "Model setting shipped with Aider 0.86.0; may be historical and is not a live availability claim.",
+      "useWhen": "Check live provider availability and exact identity before routing.",
+      "sources": [
+        "https://github.com/Aider-AI/aider/blob/a4be6ccd87ebaa59b361f3f028d116ce1761b626/aider/resources/model-settings.yml"
+      ]
+    },
+    {
+      "nativeModelId": "fireworks_ai/accounts/fireworks/models/qwq-32b",
+      "kind": "unknown",
+      "canonicalModelId": null,
+      "status": "unknown",
+      "harnessVersions": [
+        "0.86.0"
+      ],
+      "observed": null,
+      "verified": null,
+      "summary": "Model setting shipped with Aider 0.86.0; may be historical and is not a live availability claim.",
+      "useWhen": "Check live provider availability and exact identity before routing.",
+      "sources": [
+        "https://github.com/Aider-AI/aider/blob/a4be6ccd87ebaa59b361f3f028d116ce1761b626/aider/resources/model-settings.yml"
+      ]
+    },
+    {
+      "nativeModelId": "groq/qwen-qwq-32b",
+      "kind": "unknown",
+      "canonicalModelId": null,
+      "status": "unknown",
+      "harnessVersions": [
+        "0.86.0"
+      ],
+      "observed": null,
+      "verified": null,
+      "summary": "Model setting shipped with Aider 0.86.0; may be historical and is not a live availability claim.",
+      "useWhen": "Check live provider availability and exact identity before routing.",
+      "sources": [
+        "https://github.com/Aider-AI/aider/blob/a4be6ccd87ebaa59b361f3f028d116ce1761b626/aider/resources/model-settings.yml"
+      ]
+    },
+    {
+      "nativeModelId": "cohere_chat/command-a-03-2025",
+      "kind": "unknown",
+      "canonicalModelId": null,
+      "status": "unknown",
+      "harnessVersions": [
+        "0.86.0"
+      ],
+      "observed": null,
+      "verified": null,
+      "summary": "Model setting shipped with Aider 0.86.0; may be historical and is not a live availability claim.",
+      "useWhen": "Check live provider availability and exact identity before routing.",
+      "sources": [
+        "https://github.com/Aider-AI/aider/blob/a4be6ccd87ebaa59b361f3f028d116ce1761b626/aider/resources/model-settings.yml"
+      ]
+    },
+    {
+      "nativeModelId": "openrouter/cohere/command-a-03-2025",
+      "kind": "unknown",
+      "canonicalModelId": null,
+      "status": "unknown",
+      "harnessVersions": [
+        "0.86.0"
+      ],
+      "observed": null,
+      "verified": null,
+      "summary": "Model setting shipped with Aider 0.86.0; may be historical and is not a live availability claim.",
+      "useWhen": "Check live provider availability and exact identity before routing.",
+      "sources": [
+        "https://github.com/Aider-AI/aider/blob/a4be6ccd87ebaa59b361f3f028d116ce1761b626/aider/resources/model-settings.yml"
+      ]
+    },
+    {
+      "nativeModelId": "gemini/gemma-3-27b-it",
+      "kind": "unknown",
+      "canonicalModelId": null,
+      "status": "unknown",
+      "harnessVersions": [
+        "0.86.0"
+      ],
+      "observed": null,
+      "verified": null,
+      "summary": "Model setting shipped with Aider 0.86.0; may be historical and is not a live availability claim.",
+      "useWhen": "Check live provider availability and exact identity before routing.",
+      "sources": [
+        "https://github.com/Aider-AI/aider/blob/a4be6ccd87ebaa59b361f3f028d116ce1761b626/aider/resources/model-settings.yml"
+      ]
+    },
+    {
+      "nativeModelId": "openrouter/google/gemma-3-27b-it:free",
+      "kind": "unknown",
+      "canonicalModelId": null,
+      "status": "unknown",
+      "harnessVersions": [
+        "0.86.0"
+      ],
+      "observed": null,
+      "verified": null,
+      "summary": "Model setting shipped with Aider 0.86.0; may be historical and is not a live availability claim.",
+      "useWhen": "Check live provider availability and exact identity before routing.",
+      "sources": [
+        "https://github.com/Aider-AI/aider/blob/a4be6ccd87ebaa59b361f3f028d116ce1761b626/aider/resources/model-settings.yml"
+      ]
+    },
+    {
+      "nativeModelId": "openrouter/google/gemma-3-27b-it",
+      "kind": "unknown",
+      "canonicalModelId": null,
+      "status": "unknown",
+      "harnessVersions": [
+        "0.86.0"
+      ],
+      "observed": null,
+      "verified": null,
+      "summary": "Model setting shipped with Aider 0.86.0; may be historical and is not a live availability claim.",
+      "useWhen": "Check live provider availability and exact identity before routing.",
+      "sources": [
+        "https://github.com/Aider-AI/aider/blob/a4be6ccd87ebaa59b361f3f028d116ce1761b626/aider/resources/model-settings.yml"
+      ]
+    },
+    {
+      "nativeModelId": "gemini/gemini-2.5-pro-preview-03-25",
+      "kind": "unknown",
+      "canonicalModelId": null,
+      "status": "unknown",
+      "harnessVersions": [
+        "0.86.0"
+      ],
+      "observed": null,
+      "verified": null,
+      "summary": "Model setting shipped with Aider 0.86.0; may be historical and is not a live availability claim.",
+      "useWhen": "Check live provider availability and exact identity before routing.",
+      "sources": [
+        "https://github.com/Aider-AI/aider/blob/a4be6ccd87ebaa59b361f3f028d116ce1761b626/aider/resources/model-settings.yml"
+      ]
+    },
+    {
+      "nativeModelId": "gemini/gemini-2.5-pro-exp-03-25",
+      "kind": "unknown",
+      "canonicalModelId": null,
+      "status": "unknown",
+      "harnessVersions": [
+        "0.86.0"
+      ],
+      "observed": null,
+      "verified": null,
+      "summary": "Model setting shipped with Aider 0.86.0; may be historical and is not a live availability claim.",
+      "useWhen": "Check live provider availability and exact identity before routing.",
+      "sources": [
+        "https://github.com/Aider-AI/aider/blob/a4be6ccd87ebaa59b361f3f028d116ce1761b626/aider/resources/model-settings.yml"
+      ]
+    },
+    {
+      "nativeModelId": "openrouter/google/gemini-2.5-pro-exp-03-25",
+      "kind": "unknown",
+      "canonicalModelId": null,
+      "status": "unknown",
+      "harnessVersions": [
+        "0.86.0"
+      ],
+      "observed": null,
+      "verified": null,
+      "summary": "Model setting shipped with Aider 0.86.0; may be historical and is not a live availability claim.",
+      "useWhen": "Check live provider availability and exact identity before routing.",
+      "sources": [
+        "https://github.com/Aider-AI/aider/blob/a4be6ccd87ebaa59b361f3f028d116ce1761b626/aider/resources/model-settings.yml"
+      ]
+    },
+    {
+      "nativeModelId": "vertex_ai/gemini-2.5-pro-exp-03-25",
+      "kind": "unknown",
+      "canonicalModelId": null,
+      "status": "unknown",
+      "harnessVersions": [
+        "0.86.0"
+      ],
+      "observed": null,
+      "verified": null,
+      "summary": "Model setting shipped with Aider 0.86.0; may be historical and is not a live availability claim.",
+      "useWhen": "Check live provider availability and exact identity before routing.",
+      "sources": [
+        "https://github.com/Aider-AI/aider/blob/a4be6ccd87ebaa59b361f3f028d116ce1761b626/aider/resources/model-settings.yml"
+      ]
+    },
+    {
+      "nativeModelId": "vertex_ai/gemini-2.5-pro-preview-03-25",
+      "kind": "unknown",
+      "canonicalModelId": null,
+      "status": "unknown",
+      "harnessVersions": [
+        "0.86.0"
+      ],
+      "observed": null,
+      "verified": null,
+      "summary": "Model setting shipped with Aider 0.86.0; may be historical and is not a live availability claim.",
+      "useWhen": "Check live provider availability and exact identity before routing.",
+      "sources": [
+        "https://github.com/Aider-AI/aider/blob/a4be6ccd87ebaa59b361f3f028d116ce1761b626/aider/resources/model-settings.yml"
+      ]
+    },
+    {
+      "nativeModelId": "openrouter/openrouter/quasar-alpha",
+      "kind": "unknown",
+      "canonicalModelId": null,
+      "status": "unknown",
+      "harnessVersions": [
+        "0.86.0"
+      ],
+      "observed": null,
+      "verified": null,
+      "summary": "Model setting shipped with Aider 0.86.0; may be historical and is not a live availability claim.",
+      "useWhen": "Check live provider availability and exact identity before routing.",
+      "sources": [
+        "https://github.com/Aider-AI/aider/blob/a4be6ccd87ebaa59b361f3f028d116ce1761b626/aider/resources/model-settings.yml"
+      ]
+    },
+    {
+      "nativeModelId": "openrouter/x-ai/grok-3-beta",
+      "kind": "unknown",
+      "canonicalModelId": null,
+      "status": "unknown",
+      "harnessVersions": [
+        "0.86.0"
+      ],
+      "observed": null,
+      "verified": null,
+      "summary": "Model setting shipped with Aider 0.86.0; may be historical and is not a live availability claim.",
+      "useWhen": "Check live provider availability and exact identity before routing.",
+      "sources": [
+        "https://github.com/Aider-AI/aider/blob/a4be6ccd87ebaa59b361f3f028d116ce1761b626/aider/resources/model-settings.yml"
+      ]
+    },
+    {
+      "nativeModelId": "xai/grok-3-beta",
+      "kind": "unknown",
+      "canonicalModelId": null,
+      "status": "unknown",
+      "harnessVersions": [
+        "0.86.0"
+      ],
+      "observed": null,
+      "verified": null,
+      "summary": "Model setting shipped with Aider 0.86.0; may be historical and is not a live availability claim.",
+      "useWhen": "Check live provider availability and exact identity before routing.",
+      "sources": [
+        "https://github.com/Aider-AI/aider/blob/a4be6ccd87ebaa59b361f3f028d116ce1761b626/aider/resources/model-settings.yml"
+      ]
+    },
+    {
+      "nativeModelId": "openrouter/x-ai/grok-3-mini-beta",
+      "kind": "unknown",
+      "canonicalModelId": null,
+      "status": "unknown",
+      "harnessVersions": [
+        "0.86.0"
+      ],
+      "observed": null,
+      "verified": null,
+      "summary": "Model setting shipped with Aider 0.86.0; may be historical and is not a live availability claim.",
+      "useWhen": "Check live provider availability and exact identity before routing.",
+      "sources": [
+        "https://github.com/Aider-AI/aider/blob/a4be6ccd87ebaa59b361f3f028d116ce1761b626/aider/resources/model-settings.yml"
+      ]
+    },
+    {
+      "nativeModelId": "openai/o4-mini",
+      "kind": "unknown",
+      "canonicalModelId": null,
+      "status": "unknown",
+      "harnessVersions": [
+        "0.86.0"
+      ],
+      "observed": null,
+      "verified": null,
+      "summary": "Model setting shipped with Aider 0.86.0; may be historical and is not a live availability claim.",
+      "useWhen": "Check live provider availability and exact identity before routing.",
+      "sources": [
+        "https://github.com/Aider-AI/aider/blob/a4be6ccd87ebaa59b361f3f028d116ce1761b626/aider/resources/model-settings.yml"
+      ]
+    },
+    {
+      "nativeModelId": "openrouter/openai/o4-mini",
+      "kind": "unknown",
+      "canonicalModelId": null,
+      "status": "unknown",
+      "harnessVersions": [
+        "0.86.0"
+      ],
+      "observed": null,
+      "verified": null,
+      "summary": "Model setting shipped with Aider 0.86.0; may be historical and is not a live availability claim.",
+      "useWhen": "Check live provider availability and exact identity before routing.",
+      "sources": [
+        "https://github.com/Aider-AI/aider/blob/a4be6ccd87ebaa59b361f3f028d116ce1761b626/aider/resources/model-settings.yml"
+      ]
+    },
+    {
+      "nativeModelId": "azure/o4-mini",
+      "kind": "unknown",
+      "canonicalModelId": null,
+      "status": "unknown",
+      "harnessVersions": [
+        "0.86.0"
+      ],
+      "observed": null,
+      "verified": null,
+      "summary": "Model setting shipped with Aider 0.86.0; may be historical and is not a live availability claim.",
+      "useWhen": "Check live provider availability and exact identity before routing.",
+      "sources": [
+        "https://github.com/Aider-AI/aider/blob/a4be6ccd87ebaa59b361f3f028d116ce1761b626/aider/resources/model-settings.yml"
+      ]
+    },
+    {
+      "nativeModelId": "xai/grok-4",
+      "kind": "unknown",
+      "canonicalModelId": null,
+      "status": "unknown",
+      "harnessVersions": [
+        "0.86.0"
+      ],
+      "observed": null,
+      "verified": null,
+      "summary": "Model setting shipped with Aider 0.86.0; may be historical and is not a live availability claim.",
+      "useWhen": "Check live provider availability and exact identity before routing.",
+      "sources": [
+        "https://github.com/Aider-AI/aider/blob/a4be6ccd87ebaa59b361f3f028d116ce1761b626/aider/resources/model-settings.yml"
+      ]
+    },
+    {
+      "nativeModelId": "openrouter/x-ai/grok-4",
+      "kind": "unknown",
+      "canonicalModelId": null,
+      "status": "unknown",
+      "harnessVersions": [
+        "0.86.0"
+      ],
+      "observed": null,
+      "verified": null,
+      "summary": "Model setting shipped with Aider 0.86.0; may be historical and is not a live availability claim.",
+      "useWhen": "Check live provider availability and exact identity before routing.",
+      "sources": [
+        "https://github.com/Aider-AI/aider/blob/a4be6ccd87ebaa59b361f3f028d116ce1761b626/aider/resources/model-settings.yml"
+      ]
+    },
+    {
+      "nativeModelId": "xai/grok-3-mini-beta",
+      "kind": "unknown",
+      "canonicalModelId": null,
+      "status": "unknown",
+      "harnessVersions": [
+        "0.86.0"
+      ],
+      "observed": null,
+      "verified": null,
+      "summary": "Model setting shipped with Aider 0.86.0; may be historical and is not a live availability claim.",
+      "useWhen": "Check live provider availability and exact identity before routing.",
+      "sources": [
+        "https://github.com/Aider-AI/aider/blob/a4be6ccd87ebaa59b361f3f028d116ce1761b626/aider/resources/model-settings.yml"
+      ]
+    },
+    {
+      "nativeModelId": "openrouter/x-ai/grok-3-fast-beta",
+      "kind": "unknown",
+      "canonicalModelId": null,
+      "status": "unknown",
+      "harnessVersions": [
+        "0.86.0"
+      ],
+      "observed": null,
+      "verified": null,
+      "summary": "Model setting shipped with Aider 0.86.0; may be historical and is not a live availability claim.",
+      "useWhen": "Check live provider availability and exact identity before routing.",
+      "sources": [
+        "https://github.com/Aider-AI/aider/blob/a4be6ccd87ebaa59b361f3f028d116ce1761b626/aider/resources/model-settings.yml"
+      ]
+    },
+    {
+      "nativeModelId": "xai/grok-3-fast-beta",
+      "kind": "unknown",
+      "canonicalModelId": null,
+      "status": "unknown",
+      "harnessVersions": [
+        "0.86.0"
+      ],
+      "observed": null,
+      "verified": null,
+      "summary": "Model setting shipped with Aider 0.86.0; may be historical and is not a live availability claim.",
+      "useWhen": "Check live provider availability and exact identity before routing.",
+      "sources": [
+        "https://github.com/Aider-AI/aider/blob/a4be6ccd87ebaa59b361f3f028d116ce1761b626/aider/resources/model-settings.yml"
+      ]
+    },
+    {
+      "nativeModelId": "openrouter/x-ai/grok-3-mini-fast-beta",
+      "kind": "unknown",
+      "canonicalModelId": null,
+      "status": "unknown",
+      "harnessVersions": [
+        "0.86.0"
+      ],
+      "observed": null,
+      "verified": null,
+      "summary": "Model setting shipped with Aider 0.86.0; may be historical and is not a live availability claim.",
+      "useWhen": "Check live provider availability and exact identity before routing.",
+      "sources": [
+        "https://github.com/Aider-AI/aider/blob/a4be6ccd87ebaa59b361f3f028d116ce1761b626/aider/resources/model-settings.yml"
+      ]
+    },
+    {
+      "nativeModelId": "xai/grok-3-mini-fast-beta",
+      "kind": "unknown",
+      "canonicalModelId": null,
+      "status": "unknown",
+      "harnessVersions": [
+        "0.86.0"
+      ],
+      "observed": null,
+      "verified": null,
+      "summary": "Model setting shipped with Aider 0.86.0; may be historical and is not a live availability claim.",
+      "useWhen": "Check live provider availability and exact identity before routing.",
+      "sources": [
+        "https://github.com/Aider-AI/aider/blob/a4be6ccd87ebaa59b361f3f028d116ce1761b626/aider/resources/model-settings.yml"
+      ]
+    },
+    {
+      "nativeModelId": "openrouter/openrouter/optimus-alpha",
+      "kind": "unknown",
+      "canonicalModelId": null,
+      "status": "unknown",
+      "harnessVersions": [
+        "0.86.0"
+      ],
+      "observed": null,
+      "verified": null,
+      "summary": "Model setting shipped with Aider 0.86.0; may be historical and is not a live availability claim.",
+      "useWhen": "Check live provider availability and exact identity before routing.",
+      "sources": [
+        "https://github.com/Aider-AI/aider/blob/a4be6ccd87ebaa59b361f3f028d116ce1761b626/aider/resources/model-settings.yml"
+      ]
+    },
+    {
+      "nativeModelId": "gpt-4.1",
+      "kind": "unknown",
+      "canonicalModelId": null,
+      "status": "unknown",
+      "harnessVersions": [
+        "0.86.0"
+      ],
+      "observed": null,
+      "verified": null,
+      "summary": "Model setting shipped with Aider 0.86.0; may be historical and is not a live availability claim.",
+      "useWhen": "Check live provider availability and exact identity before routing.",
+      "sources": [
+        "https://github.com/Aider-AI/aider/blob/a4be6ccd87ebaa59b361f3f028d116ce1761b626/aider/resources/model-settings.yml"
+      ]
+    },
+    {
+      "nativeModelId": "openai/gpt-4.1",
+      "kind": "unknown",
+      "canonicalModelId": null,
+      "status": "unknown",
+      "harnessVersions": [
+        "0.86.0"
+      ],
+      "observed": null,
+      "verified": null,
+      "summary": "Model setting shipped with Aider 0.86.0; may be historical and is not a live availability claim.",
+      "useWhen": "Check live provider availability and exact identity before routing.",
+      "sources": [
+        "https://github.com/Aider-AI/aider/blob/a4be6ccd87ebaa59b361f3f028d116ce1761b626/aider/resources/model-settings.yml"
+      ]
+    },
+    {
+      "nativeModelId": "azure/gpt-4.1",
+      "kind": "unknown",
+      "canonicalModelId": null,
+      "status": "unknown",
+      "harnessVersions": [
+        "0.86.0"
+      ],
+      "observed": null,
+      "verified": null,
+      "summary": "Model setting shipped with Aider 0.86.0; may be historical and is not a live availability claim.",
+      "useWhen": "Check live provider availability and exact identity before routing.",
+      "sources": [
+        "https://github.com/Aider-AI/aider/blob/a4be6ccd87ebaa59b361f3f028d116ce1761b626/aider/resources/model-settings.yml"
+      ]
+    },
+    {
+      "nativeModelId": "openrouter/openai/gpt-4.1",
+      "kind": "unknown",
+      "canonicalModelId": null,
+      "status": "unknown",
+      "harnessVersions": [
+        "0.86.0"
+      ],
+      "observed": null,
+      "verified": null,
+      "summary": "Model setting shipped with Aider 0.86.0; may be historical and is not a live availability claim.",
+      "useWhen": "Check live provider availability and exact identity before routing.",
+      "sources": [
+        "https://github.com/Aider-AI/aider/blob/a4be6ccd87ebaa59b361f3f028d116ce1761b626/aider/resources/model-settings.yml"
+      ]
+    },
+    {
+      "nativeModelId": "gpt-4.1-mini",
+      "kind": "unknown",
+      "canonicalModelId": null,
+      "status": "unknown",
+      "harnessVersions": [
+        "0.86.0"
+      ],
+      "observed": null,
+      "verified": null,
+      "summary": "Model setting shipped with Aider 0.86.0; may be historical and is not a live availability claim.",
+      "useWhen": "Check live provider availability and exact identity before routing.",
+      "sources": [
+        "https://github.com/Aider-AI/aider/blob/a4be6ccd87ebaa59b361f3f028d116ce1761b626/aider/resources/model-settings.yml"
+      ]
+    },
+    {
+      "nativeModelId": "openai/gpt-4.1-mini",
+      "kind": "unknown",
+      "canonicalModelId": null,
+      "status": "unknown",
+      "harnessVersions": [
+        "0.86.0"
+      ],
+      "observed": null,
+      "verified": null,
+      "summary": "Model setting shipped with Aider 0.86.0; may be historical and is not a live availability claim.",
+      "useWhen": "Check live provider availability and exact identity before routing.",
+      "sources": [
+        "https://github.com/Aider-AI/aider/blob/a4be6ccd87ebaa59b361f3f028d116ce1761b626/aider/resources/model-settings.yml"
+      ]
+    },
+    {
+      "nativeModelId": "azure/gpt-4.1-mini",
+      "kind": "unknown",
+      "canonicalModelId": null,
+      "status": "unknown",
+      "harnessVersions": [
+        "0.86.0"
+      ],
+      "observed": null,
+      "verified": null,
+      "summary": "Model setting shipped with Aider 0.86.0; may be historical and is not a live availability claim.",
+      "useWhen": "Check live provider availability and exact identity before routing.",
+      "sources": [
+        "https://github.com/Aider-AI/aider/blob/a4be6ccd87ebaa59b361f3f028d116ce1761b626/aider/resources/model-settings.yml"
+      ]
+    },
+    {
+      "nativeModelId": "openrouter/openai/gpt-4.1-mini",
+      "kind": "unknown",
+      "canonicalModelId": null,
+      "status": "unknown",
+      "harnessVersions": [
+        "0.86.0"
+      ],
+      "observed": null,
+      "verified": null,
+      "summary": "Model setting shipped with Aider 0.86.0; may be historical and is not a live availability claim.",
+      "useWhen": "Check live provider availability and exact identity before routing.",
+      "sources": [
+        "https://github.com/Aider-AI/aider/blob/a4be6ccd87ebaa59b361f3f028d116ce1761b626/aider/resources/model-settings.yml"
+      ]
+    },
+    {
+      "nativeModelId": "o3",
+      "kind": "unknown",
+      "canonicalModelId": null,
+      "status": "unknown",
+      "harnessVersions": [
+        "0.86.0"
+      ],
+      "observed": null,
+      "verified": null,
+      "summary": "Model setting shipped with Aider 0.86.0; may be historical and is not a live availability claim.",
+      "useWhen": "Check live provider availability and exact identity before routing.",
+      "sources": [
+        "https://github.com/Aider-AI/aider/blob/a4be6ccd87ebaa59b361f3f028d116ce1761b626/aider/resources/model-settings.yml"
+      ]
+    },
+    {
+      "nativeModelId": "o3-pro",
+      "kind": "unknown",
+      "canonicalModelId": null,
+      "status": "unknown",
+      "harnessVersions": [
+        "0.86.0"
+      ],
+      "observed": null,
+      "verified": null,
+      "summary": "Model setting shipped with Aider 0.86.0; may be historical and is not a live availability claim.",
+      "useWhen": "Check live provider availability and exact identity before routing.",
+      "sources": [
+        "https://github.com/Aider-AI/aider/blob/a4be6ccd87ebaa59b361f3f028d116ce1761b626/aider/resources/model-settings.yml"
+      ]
+    },
+    {
+      "nativeModelId": "openai/o3",
+      "kind": "unknown",
+      "canonicalModelId": null,
+      "status": "unknown",
+      "harnessVersions": [
+        "0.86.0"
+      ],
+      "observed": null,
+      "verified": null,
+      "summary": "Model setting shipped with Aider 0.86.0; may be historical and is not a live availability claim.",
+      "useWhen": "Check live provider availability and exact identity before routing.",
+      "sources": [
+        "https://github.com/Aider-AI/aider/blob/a4be6ccd87ebaa59b361f3f028d116ce1761b626/aider/resources/model-settings.yml"
+      ]
+    },
+    {
+      "nativeModelId": "openai/o3-pro",
+      "kind": "unknown",
+      "canonicalModelId": null,
+      "status": "unknown",
+      "harnessVersions": [
+        "0.86.0"
+      ],
+      "observed": null,
+      "verified": null,
+      "summary": "Model setting shipped with Aider 0.86.0; may be historical and is not a live availability claim.",
+      "useWhen": "Check live provider availability and exact identity before routing.",
+      "sources": [
+        "https://github.com/Aider-AI/aider/blob/a4be6ccd87ebaa59b361f3f028d116ce1761b626/aider/resources/model-settings.yml"
+      ]
+    },
+    {
+      "nativeModelId": "openrouter/openai/o3",
+      "kind": "unknown",
+      "canonicalModelId": null,
+      "status": "unknown",
+      "harnessVersions": [
+        "0.86.0"
+      ],
+      "observed": null,
+      "verified": null,
+      "summary": "Model setting shipped with Aider 0.86.0; may be historical and is not a live availability claim.",
+      "useWhen": "Check live provider availability and exact identity before routing.",
+      "sources": [
+        "https://github.com/Aider-AI/aider/blob/a4be6ccd87ebaa59b361f3f028d116ce1761b626/aider/resources/model-settings.yml"
+      ]
+    },
+    {
+      "nativeModelId": "openrouter/openai/o3-pro",
+      "kind": "unknown",
+      "canonicalModelId": null,
+      "status": "unknown",
+      "harnessVersions": [
+        "0.86.0"
+      ],
+      "observed": null,
+      "verified": null,
+      "summary": "Model setting shipped with Aider 0.86.0; may be historical and is not a live availability claim.",
+      "useWhen": "Check live provider availability and exact identity before routing.",
+      "sources": [
+        "https://github.com/Aider-AI/aider/blob/a4be6ccd87ebaa59b361f3f028d116ce1761b626/aider/resources/model-settings.yml"
+      ]
+    },
+    {
+      "nativeModelId": "azure/o3",
+      "kind": "unknown",
+      "canonicalModelId": null,
+      "status": "unknown",
+      "harnessVersions": [
+        "0.86.0"
+      ],
+      "observed": null,
+      "verified": null,
+      "summary": "Model setting shipped with Aider 0.86.0; may be historical and is not a live availability claim.",
+      "useWhen": "Check live provider availability and exact identity before routing.",
+      "sources": [
+        "https://github.com/Aider-AI/aider/blob/a4be6ccd87ebaa59b361f3f028d116ce1761b626/aider/resources/model-settings.yml"
+      ]
+    },
+    {
+      "nativeModelId": "azure/o3-pro",
+      "kind": "unknown",
+      "canonicalModelId": null,
+      "status": "unknown",
+      "harnessVersions": [
+        "0.86.0"
+      ],
+      "observed": null,
+      "verified": null,
+      "summary": "Model setting shipped with Aider 0.86.0; may be historical and is not a live availability claim.",
+      "useWhen": "Check live provider availability and exact identity before routing.",
+      "sources": [
+        "https://github.com/Aider-AI/aider/blob/a4be6ccd87ebaa59b361f3f028d116ce1761b626/aider/resources/model-settings.yml"
+      ]
+    },
+    {
+      "nativeModelId": "o4-mini",
+      "kind": "unknown",
+      "canonicalModelId": null,
+      "status": "unknown",
+      "harnessVersions": [
+        "0.86.0"
+      ],
+      "observed": null,
+      "verified": null,
+      "summary": "Model setting shipped with Aider 0.86.0; may be historical and is not a live availability claim.",
+      "useWhen": "Check live provider availability and exact identity before routing.",
+      "sources": [
+        "https://github.com/Aider-AI/aider/blob/a4be6ccd87ebaa59b361f3f028d116ce1761b626/aider/resources/model-settings.yml"
+      ]
+    },
+    {
+      "nativeModelId": "gemini/gemini-2.5-flash-preview-04-17",
+      "kind": "unknown",
+      "canonicalModelId": null,
+      "status": "unknown",
+      "harnessVersions": [
+        "0.86.0"
+      ],
+      "observed": null,
+      "verified": null,
+      "summary": "Model setting shipped with Aider 0.86.0; may be historical and is not a live availability claim.",
+      "useWhen": "Check live provider availability and exact identity before routing.",
+      "sources": [
+        "https://github.com/Aider-AI/aider/blob/a4be6ccd87ebaa59b361f3f028d116ce1761b626/aider/resources/model-settings.yml"
+      ]
+    },
+    {
+      "nativeModelId": "gemini-2.5-flash-preview-04-17",
+      "kind": "unknown",
+      "canonicalModelId": null,
+      "status": "unknown",
+      "harnessVersions": [
+        "0.86.0"
+      ],
+      "observed": null,
+      "verified": null,
+      "summary": "Model setting shipped with Aider 0.86.0; may be historical and is not a live availability claim.",
+      "useWhen": "Check live provider availability and exact identity before routing.",
+      "sources": [
+        "https://github.com/Aider-AI/aider/blob/a4be6ccd87ebaa59b361f3f028d116ce1761b626/aider/resources/model-settings.yml"
+      ]
+    },
+    {
+      "nativeModelId": "vertex_ai/gemini-2.5-flash-preview-04-17",
+      "kind": "unknown",
+      "canonicalModelId": null,
+      "status": "unknown",
+      "harnessVersions": [
+        "0.86.0"
+      ],
+      "observed": null,
+      "verified": null,
+      "summary": "Model setting shipped with Aider 0.86.0; may be historical and is not a live availability claim.",
+      "useWhen": "Check live provider availability and exact identity before routing.",
+      "sources": [
+        "https://github.com/Aider-AI/aider/blob/a4be6ccd87ebaa59b361f3f028d116ce1761b626/aider/resources/model-settings.yml"
+      ]
+    },
+    {
+      "nativeModelId": "openrouter/google/gemini-2.5-pro-preview-03-25",
+      "kind": "unknown",
+      "canonicalModelId": null,
+      "status": "unknown",
+      "harnessVersions": [
+        "0.86.0"
+      ],
+      "observed": null,
+      "verified": null,
+      "summary": "Model setting shipped with Aider 0.86.0; may be historical and is not a live availability claim.",
+      "useWhen": "Check live provider availability and exact identity before routing.",
+      "sources": [
+        "https://github.com/Aider-AI/aider/blob/a4be6ccd87ebaa59b361f3f028d116ce1761b626/aider/resources/model-settings.yml"
+      ]
+    },
+    {
+      "nativeModelId": "gemini/gemini-2.5-pro-preview-05-06",
+      "kind": "unknown",
+      "canonicalModelId": null,
+      "status": "unknown",
+      "harnessVersions": [
+        "0.86.0"
+      ],
+      "observed": null,
+      "verified": null,
+      "summary": "Model setting shipped with Aider 0.86.0; may be historical and is not a live availability claim.",
+      "useWhen": "Check live provider availability and exact identity before routing.",
+      "sources": [
+        "https://github.com/Aider-AI/aider/blob/a4be6ccd87ebaa59b361f3f028d116ce1761b626/aider/resources/model-settings.yml"
+      ]
+    },
+    {
+      "nativeModelId": "gemini/gemini-2.5-pro-preview-06-05",
+      "kind": "unknown",
+      "canonicalModelId": null,
+      "status": "unknown",
+      "harnessVersions": [
+        "0.86.0"
+      ],
+      "observed": null,
+      "verified": null,
+      "summary": "Model setting shipped with Aider 0.86.0; may be historical and is not a live availability claim.",
+      "useWhen": "Check live provider availability and exact identity before routing.",
+      "sources": [
+        "https://github.com/Aider-AI/aider/blob/a4be6ccd87ebaa59b361f3f028d116ce1761b626/aider/resources/model-settings.yml"
+      ]
+    },
+    {
+      "nativeModelId": "gemini/gemini-2.5-flash",
+      "kind": "unknown",
+      "canonicalModelId": null,
+      "status": "unknown",
+      "harnessVersions": [
+        "0.86.0"
+      ],
+      "observed": null,
+      "verified": null,
+      "summary": "Model setting shipped with Aider 0.86.0; may be historical and is not a live availability claim.",
+      "useWhen": "Check live provider availability and exact identity before routing.",
+      "sources": [
+        "https://github.com/Aider-AI/aider/blob/a4be6ccd87ebaa59b361f3f028d116ce1761b626/aider/resources/model-settings.yml"
+      ]
+    },
+    {
+      "nativeModelId": "gemini/gemini-2.5-pro",
+      "kind": "unknown",
+      "canonicalModelId": null,
+      "status": "unknown",
+      "harnessVersions": [
+        "0.86.0"
+      ],
+      "observed": null,
+      "verified": null,
+      "summary": "Model setting shipped with Aider 0.86.0; may be historical and is not a live availability claim.",
+      "useWhen": "Check live provider availability and exact identity before routing.",
+      "sources": [
+        "https://github.com/Aider-AI/aider/blob/a4be6ccd87ebaa59b361f3f028d116ce1761b626/aider/resources/model-settings.yml"
+      ]
+    },
+    {
+      "nativeModelId": "gemini/gemini-2.5-flash-lite-preview-06-17",
+      "kind": "unknown",
+      "canonicalModelId": null,
+      "status": "unknown",
+      "harnessVersions": [
+        "0.86.0"
+      ],
+      "observed": null,
+      "verified": null,
+      "summary": "Model setting shipped with Aider 0.86.0; may be historical and is not a live availability claim.",
+      "useWhen": "Check live provider availability and exact identity before routing.",
+      "sources": [
+        "https://github.com/Aider-AI/aider/blob/a4be6ccd87ebaa59b361f3f028d116ce1761b626/aider/resources/model-settings.yml"
+      ]
+    },
+    {
+      "nativeModelId": "vertex_ai/gemini-2.5-pro-preview-05-06",
+      "kind": "unknown",
+      "canonicalModelId": null,
+      "status": "unknown",
+      "harnessVersions": [
+        "0.86.0"
+      ],
+      "observed": null,
+      "verified": null,
+      "summary": "Model setting shipped with Aider 0.86.0; may be historical and is not a live availability claim.",
+      "useWhen": "Check live provider availability and exact identity before routing.",
+      "sources": [
+        "https://github.com/Aider-AI/aider/blob/a4be6ccd87ebaa59b361f3f028d116ce1761b626/aider/resources/model-settings.yml"
+      ]
+    },
+    {
+      "nativeModelId": "vertex_ai/gemini-2.5-pro-preview-06-05",
+      "kind": "unknown",
+      "canonicalModelId": null,
+      "status": "unknown",
+      "harnessVersions": [
+        "0.86.0"
+      ],
+      "observed": null,
+      "verified": null,
+      "summary": "Model setting shipped with Aider 0.86.0; may be historical and is not a live availability claim.",
+      "useWhen": "Check live provider availability and exact identity before routing.",
+      "sources": [
+        "https://github.com/Aider-AI/aider/blob/a4be6ccd87ebaa59b361f3f028d116ce1761b626/aider/resources/model-settings.yml"
+      ]
+    },
+    {
+      "nativeModelId": "vertex_ai/gemini-2.5-pro",
+      "kind": "unknown",
+      "canonicalModelId": null,
+      "status": "unknown",
+      "harnessVersions": [
+        "0.86.0"
+      ],
+      "observed": null,
+      "verified": null,
+      "summary": "Model setting shipped with Aider 0.86.0; may be historical and is not a live availability claim.",
+      "useWhen": "Check live provider availability and exact identity before routing.",
+      "sources": [
+        "https://github.com/Aider-AI/aider/blob/a4be6ccd87ebaa59b361f3f028d116ce1761b626/aider/resources/model-settings.yml"
+      ]
+    },
+    {
+      "nativeModelId": "vertex_ai/gemini-2.5-flash",
+      "kind": "unknown",
+      "canonicalModelId": null,
+      "status": "unknown",
+      "harnessVersions": [
+        "0.86.0"
+      ],
+      "observed": null,
+      "verified": null,
+      "summary": "Model setting shipped with Aider 0.86.0; may be historical and is not a live availability claim.",
+      "useWhen": "Check live provider availability and exact identity before routing.",
+      "sources": [
+        "https://github.com/Aider-AI/aider/blob/a4be6ccd87ebaa59b361f3f028d116ce1761b626/aider/resources/model-settings.yml"
+      ]
+    },
+    {
+      "nativeModelId": "openrouter/google/gemini-2.5-pro-preview-05-06",
+      "kind": "unknown",
+      "canonicalModelId": null,
+      "status": "unknown",
+      "harnessVersions": [
+        "0.86.0"
+      ],
+      "observed": null,
+      "verified": null,
+      "summary": "Model setting shipped with Aider 0.86.0; may be historical and is not a live availability claim.",
+      "useWhen": "Check live provider availability and exact identity before routing.",
+      "sources": [
+        "https://github.com/Aider-AI/aider/blob/a4be6ccd87ebaa59b361f3f028d116ce1761b626/aider/resources/model-settings.yml"
+      ]
+    },
+    {
+      "nativeModelId": "openrouter/google/gemini-2.5-pro-preview-06-05",
+      "kind": "unknown",
+      "canonicalModelId": null,
+      "status": "unknown",
+      "harnessVersions": [
+        "0.86.0"
+      ],
+      "observed": null,
+      "verified": null,
+      "summary": "Model setting shipped with Aider 0.86.0; may be historical and is not a live availability claim.",
+      "useWhen": "Check live provider availability and exact identity before routing.",
+      "sources": [
+        "https://github.com/Aider-AI/aider/blob/a4be6ccd87ebaa59b361f3f028d116ce1761b626/aider/resources/model-settings.yml"
+      ]
+    },
+    {
+      "nativeModelId": "openrouter/google/gemini-2.5-pro",
+      "kind": "unknown",
+      "canonicalModelId": null,
+      "status": "unknown",
+      "harnessVersions": [
+        "0.86.0"
+      ],
+      "observed": null,
+      "verified": null,
+      "summary": "Model setting shipped with Aider 0.86.0; may be historical and is not a live availability claim.",
+      "useWhen": "Check live provider availability and exact identity before routing.",
+      "sources": [
+        "https://github.com/Aider-AI/aider/blob/a4be6ccd87ebaa59b361f3f028d116ce1761b626/aider/resources/model-settings.yml"
+      ]
+    },
+    {
+      "nativeModelId": "claude-sonnet-4-20250514",
+      "kind": "unknown",
+      "canonicalModelId": null,
+      "status": "unknown",
+      "harnessVersions": [
+        "0.86.0"
+      ],
+      "observed": null,
+      "verified": null,
+      "summary": "Model setting shipped with Aider 0.86.0; may be historical and is not a live availability claim.",
+      "useWhen": "Check live provider availability and exact identity before routing.",
+      "sources": [
+        "https://github.com/Aider-AI/aider/blob/a4be6ccd87ebaa59b361f3f028d116ce1761b626/aider/resources/model-settings.yml"
+      ]
+    },
+    {
+      "nativeModelId": "anthropic/claude-sonnet-4-20250514",
+      "kind": "unknown",
+      "canonicalModelId": null,
+      "status": "unknown",
+      "harnessVersions": [
+        "0.86.0"
+      ],
+      "observed": null,
+      "verified": null,
+      "summary": "Model setting shipped with Aider 0.86.0; may be historical and is not a live availability claim.",
+      "useWhen": "Check live provider availability and exact identity before routing.",
+      "sources": [
+        "https://github.com/Aider-AI/aider/blob/a4be6ccd87ebaa59b361f3f028d116ce1761b626/aider/resources/model-settings.yml"
+      ]
+    },
+    {
+      "nativeModelId": "bedrock/anthropic.claude-sonnet-4-20250514-v1:0",
+      "kind": "unknown",
+      "canonicalModelId": null,
+      "status": "unknown",
+      "harnessVersions": [
+        "0.86.0"
+      ],
+      "observed": null,
+      "verified": null,
+      "summary": "Model setting shipped with Aider 0.86.0; may be historical and is not a live availability claim.",
+      "useWhen": "Check live provider availability and exact identity before routing.",
+      "sources": [
+        "https://github.com/Aider-AI/aider/blob/a4be6ccd87ebaa59b361f3f028d116ce1761b626/aider/resources/model-settings.yml"
+      ]
+    },
+    {
+      "nativeModelId": "bedrock/us.anthropic.claude-sonnet-4-20250514-v1:0",
+      "kind": "unknown",
+      "canonicalModelId": null,
+      "status": "unknown",
+      "harnessVersions": [
+        "0.86.0"
+      ],
+      "observed": null,
+      "verified": null,
+      "summary": "Model setting shipped with Aider 0.86.0; may be historical and is not a live availability claim.",
+      "useWhen": "Check live provider availability and exact identity before routing.",
+      "sources": [
+        "https://github.com/Aider-AI/aider/blob/a4be6ccd87ebaa59b361f3f028d116ce1761b626/aider/resources/model-settings.yml"
+      ]
+    },
+    {
+      "nativeModelId": "bedrock_converse/anthropic.claude-sonnet-4-20250514-v1:0",
+      "kind": "unknown",
+      "canonicalModelId": null,
+      "status": "unknown",
+      "harnessVersions": [
+        "0.86.0"
+      ],
+      "observed": null,
+      "verified": null,
+      "summary": "Model setting shipped with Aider 0.86.0; may be historical and is not a live availability claim.",
+      "useWhen": "Check live provider availability and exact identity before routing.",
+      "sources": [
+        "https://github.com/Aider-AI/aider/blob/a4be6ccd87ebaa59b361f3f028d116ce1761b626/aider/resources/model-settings.yml"
+      ]
+    },
+    {
+      "nativeModelId": "bedrock_converse/us.anthropic.claude-sonnet-4-20250514-v1:0",
+      "kind": "unknown",
+      "canonicalModelId": null,
+      "status": "unknown",
+      "harnessVersions": [
+        "0.86.0"
+      ],
+      "observed": null,
+      "verified": null,
+      "summary": "Model setting shipped with Aider 0.86.0; may be historical and is not a live availability claim.",
+      "useWhen": "Check live provider availability and exact identity before routing.",
+      "sources": [
+        "https://github.com/Aider-AI/aider/blob/a4be6ccd87ebaa59b361f3f028d116ce1761b626/aider/resources/model-settings.yml"
+      ]
+    },
+    {
+      "nativeModelId": "vertex_ai/claude-sonnet-4@20250514",
+      "kind": "unknown",
+      "canonicalModelId": null,
+      "status": "unknown",
+      "harnessVersions": [
+        "0.86.0"
+      ],
+      "observed": null,
+      "verified": null,
+      "summary": "Model setting shipped with Aider 0.86.0; may be historical and is not a live availability claim.",
+      "useWhen": "Check live provider availability and exact identity before routing.",
+      "sources": [
+        "https://github.com/Aider-AI/aider/blob/a4be6ccd87ebaa59b361f3f028d116ce1761b626/aider/resources/model-settings.yml"
+      ]
+    },
+    {
+      "nativeModelId": "openrouter/anthropic/claude-sonnet-4",
+      "kind": "unknown",
+      "canonicalModelId": null,
+      "status": "unknown",
+      "harnessVersions": [
+        "0.86.0"
+      ],
+      "observed": null,
+      "verified": null,
+      "summary": "Model setting shipped with Aider 0.86.0; may be historical and is not a live availability claim.",
+      "useWhen": "Check live provider availability and exact identity before routing.",
+      "sources": [
+        "https://github.com/Aider-AI/aider/blob/a4be6ccd87ebaa59b361f3f028d116ce1761b626/aider/resources/model-settings.yml"
+      ]
+    },
+    {
+      "nativeModelId": "anthropic.claude-sonnet-4-20250514-v1:0",
+      "kind": "unknown",
+      "canonicalModelId": null,
+      "status": "unknown",
+      "harnessVersions": [
+        "0.86.0"
+      ],
+      "observed": null,
+      "verified": null,
+      "summary": "Model setting shipped with Aider 0.86.0; may be historical and is not a live availability claim.",
+      "useWhen": "Check live provider availability and exact identity before routing.",
+      "sources": [
+        "https://github.com/Aider-AI/aider/blob/a4be6ccd87ebaa59b361f3f028d116ce1761b626/aider/resources/model-settings.yml"
+      ]
+    },
+    {
+      "nativeModelId": "bedrock_converse/eu.anthropic.claude-sonnet-4-20250514-v1:0",
+      "kind": "unknown",
+      "canonicalModelId": null,
+      "status": "unknown",
+      "harnessVersions": [
+        "0.86.0"
+      ],
+      "observed": null,
+      "verified": null,
+      "summary": "Model setting shipped with Aider 0.86.0; may be historical and is not a live availability claim.",
+      "useWhen": "Check live provider availability and exact identity before routing.",
+      "sources": [
+        "https://github.com/Aider-AI/aider/blob/a4be6ccd87ebaa59b361f3f028d116ce1761b626/aider/resources/model-settings.yml"
+      ]
+    },
+    {
+      "nativeModelId": "eu.anthropic.claude-sonnet-4-20250514-v1:0",
+      "kind": "unknown",
+      "canonicalModelId": null,
+      "status": "unknown",
+      "harnessVersions": [
+        "0.86.0"
+      ],
+      "observed": null,
+      "verified": null,
+      "summary": "Model setting shipped with Aider 0.86.0; may be historical and is not a live availability claim.",
+      "useWhen": "Check live provider availability and exact identity before routing.",
+      "sources": [
+        "https://github.com/Aider-AI/aider/blob/a4be6ccd87ebaa59b361f3f028d116ce1761b626/aider/resources/model-settings.yml"
+      ]
+    },
+    {
+      "nativeModelId": "us.anthropic.claude-sonnet-4-20250514-v1:0",
+      "kind": "unknown",
+      "canonicalModelId": null,
+      "status": "unknown",
+      "harnessVersions": [
+        "0.86.0"
+      ],
+      "observed": null,
+      "verified": null,
+      "summary": "Model setting shipped with Aider 0.86.0; may be historical and is not a live availability claim.",
+      "useWhen": "Check live provider availability and exact identity before routing.",
+      "sources": [
+        "https://github.com/Aider-AI/aider/blob/a4be6ccd87ebaa59b361f3f028d116ce1761b626/aider/resources/model-settings.yml"
+      ]
+    },
+    {
+      "nativeModelId": "claude-opus-4-20250514",
+      "kind": "unknown",
+      "canonicalModelId": null,
+      "status": "unknown",
+      "harnessVersions": [
+        "0.86.0"
+      ],
+      "observed": null,
+      "verified": null,
+      "summary": "Model setting shipped with Aider 0.86.0; may be historical and is not a live availability claim.",
+      "useWhen": "Check live provider availability and exact identity before routing.",
+      "sources": [
+        "https://github.com/Aider-AI/aider/blob/a4be6ccd87ebaa59b361f3f028d116ce1761b626/aider/resources/model-settings.yml"
+      ]
+    },
+    {
+      "nativeModelId": "anthropic/claude-opus-4-20250514",
+      "kind": "unknown",
+      "canonicalModelId": null,
+      "status": "unknown",
+      "harnessVersions": [
+        "0.86.0"
+      ],
+      "observed": null,
+      "verified": null,
+      "summary": "Model setting shipped with Aider 0.86.0; may be historical and is not a live availability claim.",
+      "useWhen": "Check live provider availability and exact identity before routing.",
+      "sources": [
+        "https://github.com/Aider-AI/aider/blob/a4be6ccd87ebaa59b361f3f028d116ce1761b626/aider/resources/model-settings.yml"
+      ]
+    },
+    {
+      "nativeModelId": "anthropic.claude-opus-4-20250514-v1:0",
+      "kind": "unknown",
+      "canonicalModelId": null,
+      "status": "unknown",
+      "harnessVersions": [
+        "0.86.0"
+      ],
+      "observed": null,
+      "verified": null,
+      "summary": "Model setting shipped with Aider 0.86.0; may be historical and is not a live availability claim.",
+      "useWhen": "Check live provider availability and exact identity before routing.",
+      "sources": [
+        "https://github.com/Aider-AI/aider/blob/a4be6ccd87ebaa59b361f3f028d116ce1761b626/aider/resources/model-settings.yml"
+      ]
+    },
+    {
+      "nativeModelId": "bedrock_converse/anthropic.claude-opus-4-20250514-v1:0",
+      "kind": "unknown",
+      "canonicalModelId": null,
+      "status": "unknown",
+      "harnessVersions": [
+        "0.86.0"
+      ],
+      "observed": null,
+      "verified": null,
+      "summary": "Model setting shipped with Aider 0.86.0; may be historical and is not a live availability claim.",
+      "useWhen": "Check live provider availability and exact identity before routing.",
+      "sources": [
+        "https://github.com/Aider-AI/aider/blob/a4be6ccd87ebaa59b361f3f028d116ce1761b626/aider/resources/model-settings.yml"
+      ]
+    },
+    {
+      "nativeModelId": "bedrock_converse/us.anthropic.claude-opus-4-20250514-v1:0",
+      "kind": "unknown",
+      "canonicalModelId": null,
+      "status": "unknown",
+      "harnessVersions": [
+        "0.86.0"
+      ],
+      "observed": null,
+      "verified": null,
+      "summary": "Model setting shipped with Aider 0.86.0; may be historical and is not a live availability claim.",
+      "useWhen": "Check live provider availability and exact identity before routing.",
+      "sources": [
+        "https://github.com/Aider-AI/aider/blob/a4be6ccd87ebaa59b361f3f028d116ce1761b626/aider/resources/model-settings.yml"
+      ]
+    },
+    {
+      "nativeModelId": "bedrock_converse/eu.anthropic.claude-opus-4-20250514-v1:0",
+      "kind": "unknown",
+      "canonicalModelId": null,
+      "status": "unknown",
+      "harnessVersions": [
+        "0.86.0"
+      ],
+      "observed": null,
+      "verified": null,
+      "summary": "Model setting shipped with Aider 0.86.0; may be historical and is not a live availability claim.",
+      "useWhen": "Check live provider availability and exact identity before routing.",
+      "sources": [
+        "https://github.com/Aider-AI/aider/blob/a4be6ccd87ebaa59b361f3f028d116ce1761b626/aider/resources/model-settings.yml"
+      ]
+    },
+    {
+      "nativeModelId": "eu.anthropic.claude-opus-4-20250514-v1:0",
+      "kind": "unknown",
+      "canonicalModelId": null,
+      "status": "unknown",
+      "harnessVersions": [
+        "0.86.0"
+      ],
+      "observed": null,
+      "verified": null,
+      "summary": "Model setting shipped with Aider 0.86.0; may be historical and is not a live availability claim.",
+      "useWhen": "Check live provider availability and exact identity before routing.",
+      "sources": [
+        "https://github.com/Aider-AI/aider/blob/a4be6ccd87ebaa59b361f3f028d116ce1761b626/aider/resources/model-settings.yml"
+      ]
+    },
+    {
+      "nativeModelId": "us.anthropic.claude-opus-4-20250514-v1:0",
+      "kind": "unknown",
+      "canonicalModelId": null,
+      "status": "unknown",
+      "harnessVersions": [
+        "0.86.0"
+      ],
+      "observed": null,
+      "verified": null,
+      "summary": "Model setting shipped with Aider 0.86.0; may be historical and is not a live availability claim.",
+      "useWhen": "Check live provider availability and exact identity before routing.",
+      "sources": [
+        "https://github.com/Aider-AI/aider/blob/a4be6ccd87ebaa59b361f3f028d116ce1761b626/aider/resources/model-settings.yml"
+      ]
+    },
+    {
+      "nativeModelId": "vertex_ai/claude-opus-4@20250514",
+      "kind": "unknown",
+      "canonicalModelId": null,
+      "status": "unknown",
+      "harnessVersions": [
+        "0.86.0"
+      ],
+      "observed": null,
+      "verified": null,
+      "summary": "Model setting shipped with Aider 0.86.0; may be historical and is not a live availability claim.",
+      "useWhen": "Check live provider availability and exact identity before routing.",
+      "sources": [
+        "https://github.com/Aider-AI/aider/blob/a4be6ccd87ebaa59b361f3f028d116ce1761b626/aider/resources/model-settings.yml"
+      ]
+    },
+    {
+      "nativeModelId": "vertex_ai/gemini-2.5-flash-preview-05-20",
+      "kind": "unknown",
+      "canonicalModelId": null,
+      "status": "unknown",
+      "harnessVersions": [
+        "0.86.0"
+      ],
+      "observed": null,
+      "verified": null,
+      "summary": "Model setting shipped with Aider 0.86.0; may be historical and is not a live availability claim.",
+      "useWhen": "Check live provider availability and exact identity before routing.",
+      "sources": [
+        "https://github.com/Aider-AI/aider/blob/a4be6ccd87ebaa59b361f3f028d116ce1761b626/aider/resources/model-settings.yml"
+      ]
+    },
+    {
+      "nativeModelId": "openrouter/anthropic/claude-opus-4",
+      "kind": "unknown",
+      "canonicalModelId": null,
+      "status": "unknown",
+      "harnessVersions": [
+        "0.86.0"
+      ],
+      "observed": null,
+      "verified": null,
+      "summary": "Model setting shipped with Aider 0.86.0; may be historical and is not a live availability claim.",
+      "useWhen": "Check live provider availability and exact identity before routing.",
+      "sources": [
+        "https://github.com/Aider-AI/aider/blob/a4be6ccd87ebaa59b361f3f028d116ce1761b626/aider/resources/model-settings.yml"
+      ]
+    },
+    {
+      "nativeModelId": "gpt-5",
+      "kind": "unknown",
+      "canonicalModelId": null,
+      "status": "unknown",
+      "harnessVersions": [
+        "0.86.0"
+      ],
+      "observed": null,
+      "verified": null,
+      "summary": "Model setting shipped with Aider 0.86.0; may be historical and is not a live availability claim.",
+      "useWhen": "Check live provider availability and exact identity before routing.",
+      "sources": [
+        "https://github.com/Aider-AI/aider/blob/a4be6ccd87ebaa59b361f3f028d116ce1761b626/aider/resources/model-settings.yml"
+      ]
+    },
+    {
+      "nativeModelId": "gpt-5-2025-08-07",
+      "kind": "unknown",
+      "canonicalModelId": null,
+      "status": "unknown",
+      "harnessVersions": [
+        "0.86.0"
+      ],
+      "observed": null,
+      "verified": null,
+      "summary": "Model setting shipped with Aider 0.86.0; may be historical and is not a live availability claim.",
+      "useWhen": "Check live provider availability and exact identity before routing.",
+      "sources": [
+        "https://github.com/Aider-AI/aider/blob/a4be6ccd87ebaa59b361f3f028d116ce1761b626/aider/resources/model-settings.yml"
+      ]
+    },
+    {
+      "nativeModelId": "gpt-5-mini",
+      "kind": "unknown",
+      "canonicalModelId": null,
+      "status": "unknown",
+      "harnessVersions": [
+        "0.86.0"
+      ],
+      "observed": null,
+      "verified": null,
+      "summary": "Model setting shipped with Aider 0.86.0; may be historical and is not a live availability claim.",
+      "useWhen": "Check live provider availability and exact identity before routing.",
+      "sources": [
+        "https://github.com/Aider-AI/aider/blob/a4be6ccd87ebaa59b361f3f028d116ce1761b626/aider/resources/model-settings.yml"
+      ]
+    },
+    {
+      "nativeModelId": "gpt-5-mini-2025-08-07",
+      "kind": "unknown",
+      "canonicalModelId": null,
+      "status": "unknown",
+      "harnessVersions": [
+        "0.86.0"
+      ],
+      "observed": null,
+      "verified": null,
+      "summary": "Model setting shipped with Aider 0.86.0; may be historical and is not a live availability claim.",
+      "useWhen": "Check live provider availability and exact identity before routing.",
+      "sources": [
+        "https://github.com/Aider-AI/aider/blob/a4be6ccd87ebaa59b361f3f028d116ce1761b626/aider/resources/model-settings.yml"
+      ]
+    },
+    {
+      "nativeModelId": "gpt-5-nano",
+      "kind": "unknown",
+      "canonicalModelId": null,
+      "status": "unknown",
+      "harnessVersions": [
+        "0.86.0"
+      ],
+      "observed": null,
+      "verified": null,
+      "summary": "Model setting shipped with Aider 0.86.0; may be historical and is not a live availability claim.",
+      "useWhen": "Check live provider availability and exact identity before routing.",
+      "sources": [
+        "https://github.com/Aider-AI/aider/blob/a4be6ccd87ebaa59b361f3f028d116ce1761b626/aider/resources/model-settings.yml"
+      ]
+    },
+    {
+      "nativeModelId": "gpt-5-nano-2025-08-07",
+      "kind": "unknown",
+      "canonicalModelId": null,
+      "status": "unknown",
+      "harnessVersions": [
+        "0.86.0"
+      ],
+      "observed": null,
+      "verified": null,
+      "summary": "Model setting shipped with Aider 0.86.0; may be historical and is not a live availability claim.",
+      "useWhen": "Check live provider availability and exact identity before routing.",
+      "sources": [
+        "https://github.com/Aider-AI/aider/blob/a4be6ccd87ebaa59b361f3f028d116ce1761b626/aider/resources/model-settings.yml"
+      ]
+    },
+    {
+      "nativeModelId": "gpt-5-chat",
+      "kind": "unknown",
+      "canonicalModelId": null,
+      "status": "unknown",
+      "harnessVersions": [
+        "0.86.0"
+      ],
+      "observed": null,
+      "verified": null,
+      "summary": "Model setting shipped with Aider 0.86.0; may be historical and is not a live availability claim.",
+      "useWhen": "Check live provider availability and exact identity before routing.",
+      "sources": [
+        "https://github.com/Aider-AI/aider/blob/a4be6ccd87ebaa59b361f3f028d116ce1761b626/aider/resources/model-settings.yml"
+      ]
+    },
+    {
+      "nativeModelId": "gpt-5-chat-latest",
+      "kind": "alias",
+      "canonicalModelId": null,
+      "status": "unknown",
+      "harnessVersions": [
+        "0.86.0"
+      ],
+      "observed": null,
+      "verified": null,
+      "summary": "Model setting shipped with Aider 0.86.0; may be historical and is not a live availability claim.",
+      "useWhen": "Check live provider availability and exact identity before routing.",
+      "sources": [
+        "https://github.com/Aider-AI/aider/blob/a4be6ccd87ebaa59b361f3f028d116ce1761b626/aider/resources/model-settings.yml"
+      ]
+    },
+    {
+      "nativeModelId": "azure/gpt-5",
+      "kind": "unknown",
+      "canonicalModelId": null,
+      "status": "unknown",
+      "harnessVersions": [
+        "0.86.0"
+      ],
+      "observed": null,
+      "verified": null,
+      "summary": "Model setting shipped with Aider 0.86.0; may be historical and is not a live availability claim.",
+      "useWhen": "Check live provider availability and exact identity before routing.",
+      "sources": [
+        "https://github.com/Aider-AI/aider/blob/a4be6ccd87ebaa59b361f3f028d116ce1761b626/aider/resources/model-settings.yml"
+      ]
+    },
+    {
+      "nativeModelId": "azure/gpt-5-2025-08-07",
+      "kind": "unknown",
+      "canonicalModelId": null,
+      "status": "unknown",
+      "harnessVersions": [
+        "0.86.0"
+      ],
+      "observed": null,
+      "verified": null,
+      "summary": "Model setting shipped with Aider 0.86.0; may be historical and is not a live availability claim.",
+      "useWhen": "Check live provider availability and exact identity before routing.",
+      "sources": [
+        "https://github.com/Aider-AI/aider/blob/a4be6ccd87ebaa59b361f3f028d116ce1761b626/aider/resources/model-settings.yml"
+      ]
+    },
+    {
+      "nativeModelId": "azure/gpt-5-mini",
+      "kind": "unknown",
+      "canonicalModelId": null,
+      "status": "unknown",
+      "harnessVersions": [
+        "0.86.0"
+      ],
+      "observed": null,
+      "verified": null,
+      "summary": "Model setting shipped with Aider 0.86.0; may be historical and is not a live availability claim.",
+      "useWhen": "Check live provider availability and exact identity before routing.",
+      "sources": [
+        "https://github.com/Aider-AI/aider/blob/a4be6ccd87ebaa59b361f3f028d116ce1761b626/aider/resources/model-settings.yml"
+      ]
+    },
+    {
+      "nativeModelId": "azure/gpt-5-mini-2025-08-07",
+      "kind": "unknown",
+      "canonicalModelId": null,
+      "status": "unknown",
+      "harnessVersions": [
+        "0.86.0"
+      ],
+      "observed": null,
+      "verified": null,
+      "summary": "Model setting shipped with Aider 0.86.0; may be historical and is not a live availability claim.",
+      "useWhen": "Check live provider availability and exact identity before routing.",
+      "sources": [
+        "https://github.com/Aider-AI/aider/blob/a4be6ccd87ebaa59b361f3f028d116ce1761b626/aider/resources/model-settings.yml"
+      ]
+    },
+    {
+      "nativeModelId": "azure/gpt-5-nano",
+      "kind": "unknown",
+      "canonicalModelId": null,
+      "status": "unknown",
+      "harnessVersions": [
+        "0.86.0"
+      ],
+      "observed": null,
+      "verified": null,
+      "summary": "Model setting shipped with Aider 0.86.0; may be historical and is not a live availability claim.",
+      "useWhen": "Check live provider availability and exact identity before routing.",
+      "sources": [
+        "https://github.com/Aider-AI/aider/blob/a4be6ccd87ebaa59b361f3f028d116ce1761b626/aider/resources/model-settings.yml"
+      ]
+    },
+    {
+      "nativeModelId": "azure/gpt-5-nano-2025-08-07",
+      "kind": "unknown",
+      "canonicalModelId": null,
+      "status": "unknown",
+      "harnessVersions": [
+        "0.86.0"
+      ],
+      "observed": null,
+      "verified": null,
+      "summary": "Model setting shipped with Aider 0.86.0; may be historical and is not a live availability claim.",
+      "useWhen": "Check live provider availability and exact identity before routing.",
+      "sources": [
+        "https://github.com/Aider-AI/aider/blob/a4be6ccd87ebaa59b361f3f028d116ce1761b626/aider/resources/model-settings.yml"
+      ]
+    },
+    {
+      "nativeModelId": "azure/gpt-5-chat",
+      "kind": "unknown",
+      "canonicalModelId": null,
+      "status": "unknown",
+      "harnessVersions": [
+        "0.86.0"
+      ],
+      "observed": null,
+      "verified": null,
+      "summary": "Model setting shipped with Aider 0.86.0; may be historical and is not a live availability claim.",
+      "useWhen": "Check live provider availability and exact identity before routing.",
+      "sources": [
+        "https://github.com/Aider-AI/aider/blob/a4be6ccd87ebaa59b361f3f028d116ce1761b626/aider/resources/model-settings.yml"
+      ]
+    },
+    {
+      "nativeModelId": "azure/gpt-5-chat-latest",
+      "kind": "alias",
+      "canonicalModelId": null,
+      "status": "unknown",
+      "harnessVersions": [
+        "0.86.0"
+      ],
+      "observed": null,
+      "verified": null,
+      "summary": "Model setting shipped with Aider 0.86.0; may be historical and is not a live availability claim.",
+      "useWhen": "Check live provider availability and exact identity before routing.",
+      "sources": [
+        "https://github.com/Aider-AI/aider/blob/a4be6ccd87ebaa59b361f3f028d116ce1761b626/aider/resources/model-settings.yml"
+      ]
+    },
+    {
+      "nativeModelId": "openai/gpt-5",
+      "kind": "unknown",
+      "canonicalModelId": null,
+      "status": "unknown",
+      "harnessVersions": [
+        "0.86.0"
+      ],
+      "observed": null,
+      "verified": null,
+      "summary": "Model setting shipped with Aider 0.86.0; may be historical and is not a live availability claim.",
+      "useWhen": "Check live provider availability and exact identity before routing.",
+      "sources": [
+        "https://github.com/Aider-AI/aider/blob/a4be6ccd87ebaa59b361f3f028d116ce1761b626/aider/resources/model-settings.yml"
+      ]
+    },
+    {
+      "nativeModelId": "openai/gpt-5-2025-08-07",
+      "kind": "unknown",
+      "canonicalModelId": null,
+      "status": "unknown",
+      "harnessVersions": [
+        "0.86.0"
+      ],
+      "observed": null,
+      "verified": null,
+      "summary": "Model setting shipped with Aider 0.86.0; may be historical and is not a live availability claim.",
+      "useWhen": "Check live provider availability and exact identity before routing.",
+      "sources": [
+        "https://github.com/Aider-AI/aider/blob/a4be6ccd87ebaa59b361f3f028d116ce1761b626/aider/resources/model-settings.yml"
+      ]
+    },
+    {
+      "nativeModelId": "openai/gpt-5-mini",
+      "kind": "unknown",
+      "canonicalModelId": null,
+      "status": "unknown",
+      "harnessVersions": [
+        "0.86.0"
+      ],
+      "observed": null,
+      "verified": null,
+      "summary": "Model setting shipped with Aider 0.86.0; may be historical and is not a live availability claim.",
+      "useWhen": "Check live provider availability and exact identity before routing.",
+      "sources": [
+        "https://github.com/Aider-AI/aider/blob/a4be6ccd87ebaa59b361f3f028d116ce1761b626/aider/resources/model-settings.yml"
+      ]
+    },
+    {
+      "nativeModelId": "openai/gpt-5-mini-2025-08-07",
+      "kind": "unknown",
+      "canonicalModelId": null,
+      "status": "unknown",
+      "harnessVersions": [
+        "0.86.0"
+      ],
+      "observed": null,
+      "verified": null,
+      "summary": "Model setting shipped with Aider 0.86.0; may be historical and is not a live availability claim.",
+      "useWhen": "Check live provider availability and exact identity before routing.",
+      "sources": [
+        "https://github.com/Aider-AI/aider/blob/a4be6ccd87ebaa59b361f3f028d116ce1761b626/aider/resources/model-settings.yml"
+      ]
+    },
+    {
+      "nativeModelId": "openai/gpt-5-nano",
+      "kind": "unknown",
+      "canonicalModelId": null,
+      "status": "unknown",
+      "harnessVersions": [
+        "0.86.0"
+      ],
+      "observed": null,
+      "verified": null,
+      "summary": "Model setting shipped with Aider 0.86.0; may be historical and is not a live availability claim.",
+      "useWhen": "Check live provider availability and exact identity before routing.",
+      "sources": [
+        "https://github.com/Aider-AI/aider/blob/a4be6ccd87ebaa59b361f3f028d116ce1761b626/aider/resources/model-settings.yml"
+      ]
+    },
+    {
+      "nativeModelId": "openai/gpt-5-nano-2025-08-07",
+      "kind": "unknown",
+      "canonicalModelId": null,
+      "status": "unknown",
+      "harnessVersions": [
+        "0.86.0"
+      ],
+      "observed": null,
+      "verified": null,
+      "summary": "Model setting shipped with Aider 0.86.0; may be historical and is not a live availability claim.",
+      "useWhen": "Check live provider availability and exact identity before routing.",
+      "sources": [
+        "https://github.com/Aider-AI/aider/blob/a4be6ccd87ebaa59b361f3f028d116ce1761b626/aider/resources/model-settings.yml"
+      ]
+    },
+    {
+      "nativeModelId": "openai/gpt-5-chat",
+      "kind": "unknown",
+      "canonicalModelId": null,
+      "status": "unknown",
+      "harnessVersions": [
+        "0.86.0"
+      ],
+      "observed": null,
+      "verified": null,
+      "summary": "Model setting shipped with Aider 0.86.0; may be historical and is not a live availability claim.",
+      "useWhen": "Check live provider availability and exact identity before routing.",
+      "sources": [
+        "https://github.com/Aider-AI/aider/blob/a4be6ccd87ebaa59b361f3f028d116ce1761b626/aider/resources/model-settings.yml"
+      ]
+    },
+    {
+      "nativeModelId": "openai/gpt-5-chat-latest",
+      "kind": "alias",
+      "canonicalModelId": null,
+      "status": "unknown",
+      "harnessVersions": [
+        "0.86.0"
+      ],
+      "observed": null,
+      "verified": null,
+      "summary": "Model setting shipped with Aider 0.86.0; may be historical and is not a live availability claim.",
+      "useWhen": "Check live provider availability and exact identity before routing.",
+      "sources": [
+        "https://github.com/Aider-AI/aider/blob/a4be6ccd87ebaa59b361f3f028d116ce1761b626/aider/resources/model-settings.yml"
+      ]
+    },
+    {
+      "nativeModelId": "openrouter/openai/gpt-5",
+      "kind": "unknown",
+      "canonicalModelId": null,
+      "status": "unknown",
+      "harnessVersions": [
+        "0.86.0"
+      ],
+      "observed": null,
+      "verified": null,
+      "summary": "Model setting shipped with Aider 0.86.0; may be historical and is not a live availability claim.",
+      "useWhen": "Check live provider availability and exact identity before routing.",
+      "sources": [
+        "https://github.com/Aider-AI/aider/blob/a4be6ccd87ebaa59b361f3f028d116ce1761b626/aider/resources/model-settings.yml"
+      ]
+    },
+    {
+      "nativeModelId": "openrouter/openai/gpt-5-2025-08-07",
+      "kind": "unknown",
+      "canonicalModelId": null,
+      "status": "unknown",
+      "harnessVersions": [
+        "0.86.0"
+      ],
+      "observed": null,
+      "verified": null,
+      "summary": "Model setting shipped with Aider 0.86.0; may be historical and is not a live availability claim.",
+      "useWhen": "Check live provider availability and exact identity before routing.",
+      "sources": [
+        "https://github.com/Aider-AI/aider/blob/a4be6ccd87ebaa59b361f3f028d116ce1761b626/aider/resources/model-settings.yml"
+      ]
+    },
+    {
+      "nativeModelId": "openrouter/openai/gpt-5-mini",
+      "kind": "unknown",
+      "canonicalModelId": null,
+      "status": "unknown",
+      "harnessVersions": [
+        "0.86.0"
+      ],
+      "observed": null,
+      "verified": null,
+      "summary": "Model setting shipped with Aider 0.86.0; may be historical and is not a live availability claim.",
+      "useWhen": "Check live provider availability and exact identity before routing.",
+      "sources": [
+        "https://github.com/Aider-AI/aider/blob/a4be6ccd87ebaa59b361f3f028d116ce1761b626/aider/resources/model-settings.yml"
+      ]
+    },
+    {
+      "nativeModelId": "openrouter/openai/gpt-5-mini-2025-08-07",
+      "kind": "unknown",
+      "canonicalModelId": null,
+      "status": "unknown",
+      "harnessVersions": [
+        "0.86.0"
+      ],
+      "observed": null,
+      "verified": null,
+      "summary": "Model setting shipped with Aider 0.86.0; may be historical and is not a live availability claim.",
+      "useWhen": "Check live provider availability and exact identity before routing.",
+      "sources": [
+        "https://github.com/Aider-AI/aider/blob/a4be6ccd87ebaa59b361f3f028d116ce1761b626/aider/resources/model-settings.yml"
+      ]
+    },
+    {
+      "nativeModelId": "openrouter/openai/gpt-5-nano",
+      "kind": "unknown",
+      "canonicalModelId": null,
+      "status": "unknown",
+      "harnessVersions": [
+        "0.86.0"
+      ],
+      "observed": null,
+      "verified": null,
+      "summary": "Model setting shipped with Aider 0.86.0; may be historical and is not a live availability claim.",
+      "useWhen": "Check live provider availability and exact identity before routing.",
+      "sources": [
+        "https://github.com/Aider-AI/aider/blob/a4be6ccd87ebaa59b361f3f028d116ce1761b626/aider/resources/model-settings.yml"
+      ]
+    },
+    {
+      "nativeModelId": "openrouter/openai/gpt-5-nano-2025-08-07",
+      "kind": "unknown",
+      "canonicalModelId": null,
+      "status": "unknown",
+      "harnessVersions": [
+        "0.86.0"
+      ],
+      "observed": null,
+      "verified": null,
+      "summary": "Model setting shipped with Aider 0.86.0; may be historical and is not a live availability claim.",
+      "useWhen": "Check live provider availability and exact identity before routing.",
+      "sources": [
+        "https://github.com/Aider-AI/aider/blob/a4be6ccd87ebaa59b361f3f028d116ce1761b626/aider/resources/model-settings.yml"
+      ]
+    },
+    {
+      "nativeModelId": "openrouter/openai/gpt-5-chat",
+      "kind": "unknown",
+      "canonicalModelId": null,
+      "status": "unknown",
+      "harnessVersions": [
+        "0.86.0"
+      ],
+      "observed": null,
+      "verified": null,
+      "summary": "Model setting shipped with Aider 0.86.0; may be historical and is not a live availability claim.",
+      "useWhen": "Check live provider availability and exact identity before routing.",
+      "sources": [
+        "https://github.com/Aider-AI/aider/blob/a4be6ccd87ebaa59b361f3f028d116ce1761b626/aider/resources/model-settings.yml"
+      ]
+    },
+    {
+      "nativeModelId": "openrouter/openai/gpt-5-chat-latest",
+      "kind": "alias",
+      "canonicalModelId": null,
+      "status": "unknown",
+      "harnessVersions": [
+        "0.86.0"
+      ],
+      "observed": null,
+      "verified": null,
+      "summary": "Model setting shipped with Aider 0.86.0; may be historical and is not a live availability claim.",
+      "useWhen": "Check live provider availability and exact identity before routing.",
+      "sources": [
+        "https://github.com/Aider-AI/aider/blob/a4be6ccd87ebaa59b361f3f028d116ce1761b626/aider/resources/model-settings.yml"
+      ]
+    }
+  ]
 }

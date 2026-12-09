@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "version": "v0.2.0",
+  "sourceCommit": "1b6d6ce0078c457037ea2f9c2e770ce4a8001de7",
+  "upstream": {
+    "url": "https://models.dev/catalog.json",
+    "retrievedAt": "2026-12-08T23:33:28Z",
+    "sourceCommit": null,
+    "sha256": "34f7a810d11a2a05b1b641dc3a594fcf6b06b5c2d059254811c86f97a3495d2e",
+    "license": "MIT"
+  },
+  "artifacts": {
+    "api.json": "2021dfc18265027fc2c25609cd9f15cbd9750fa706c75e5554bb70bd3cd3c1b0",
+    "source.tar.gz": "ad13b6b48740eb4d76e8ea7e24addb069d5cca98bcb93dd75f66a0e3e9f9510a",
+    "models-dev-catalog.json": "34f7a810d11a2a05b1b641dc3a594fcf6b06b5c2d059254811c86f97a3495d2e",
+    "models-dev-LICENSE": "dc2dc41c9fea2fd3c41c21c6f484844cab367800b88ff24781f980ad3a9d160a"
+  }
+}

@@ -33,6 +33,36 @@ for (const patch of [{version:'2'},{entitled:false},{selector:'alias'},{successe
   assert.equal(run('quality',offers.map(o=>({...o,...patch}))).decision,'WAIT');
 }
 assert.equal(run('quality',offers,read(new URL('../api.json',import.meta.url))).decision,'WAIT');
+assert.equal(run('balanced').selectedWorkerId,'b');
+assert.equal(run('capacity').selectedWorkerId,'a');
+const key = input.workers[0].bucketIds[0];
+assert.equal(input.workers[1].bucketIds[0],key);
+input.complexReserve = {[key]:35};
+assert.equal(run('capacity').remainingFraction,0);
+input.complexReserve[key] = 36;
+for (const mode of ['balanced','capacity','quality','speed','efficiency']) {
+  assert.equal(run(mode).decision,'WAIT');
+}
+query.complexity = 'complex';
+assert.equal(run('capacity').remainingFraction,0.35);
+input.request.demand[0].amount = 51;
+assert.equal(run('capacity').decision,'WAIT');
+input.request.demand[0].amount = 15;
+query.complexity = 'standard';
+input.complexReserve[key] = -1;
+assert.equal(run('capacity').decision,'WAIT');
+delete input.complexReserve;
+
+// Separate synthetic seat with additional headroom overrides the slot preference.
+const other = {...input.snapshot.buckets[0],id:'other',subscriptionId:'other',
+  remaining:90,allocatable:80};
+input.snapshot.buckets.push(other);
+input.request.demand.push({...input.request.demand[0],bucketId:'other'});
+Object.assign(input.workers[1],{subscriptionId:'other',bucketIds:['other']});
+assert.equal(run('capacity').selectedWorkerId,'b');
+input.complexReserve = {other:40};
+assert.equal(run('capacity').selectedWorkerId,'a');
+delete input.complexReserve;
 input.workers[1].authorized = false;
 assert.equal(run('efficiency').selectedWorkerId,'a');
 input.workers[0].authorized = false;

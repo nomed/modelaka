@@ -5,42 +5,50 @@ export const content = {
       "skip": "Skip to content",
       "language": "Language",
       "resources": "Resources",
-      "preview": "Website candidate · not deployed",
+      "preview": "Open source · MIT",
       "release": "Published catalog",
       "example": "Illustrative example",
       "read": "Read the technical details",
-      "previous": "Previous",
-      "next": "Next",
       "footer": "Open-source catalog · MIT",
-      "book": "Product documentation",
-      "atlas": "Maturity: release evidence",
-      "explorer": "Explorer documentation",
+      "book": "Source documentation (Book pending)",
+      "atlas": "Release evidence (Atlas pending)",
+      "explorer": "Explorer guide (deployment pending)",
       "github": "GitHub",
       "releases": "Releases",
       "limits": "Product boundaries",
-      "source": "Source",
-      "learn": "Explore the concept",
-      "go": "Continue"
+      "sampleTitle": "What models can you consider for testing?",
+      "sampleIntro": "A real, read-only example drawn from the catalog source of release v0.2.0. All matching candidates are shown in alphabetical order, not ranked.",
+      "sampleQuery": "Software testing · standard complexity · balanced priority",
+      "sampleEvidence": "Vendor guidance · reviewed",
+      "sampleBindings": "Active verified agent bindings",
+      "sampleNoBindings": "None in this release. A candidate is not an executable choice.",
+      "sampleSource": "Evidence source",
+      "sampleOriginal": "Original catalog rationale (English)",
+      "sampleCatalog": "Inspect pinned catalog source",
+      "sampleMethod": "How selection works",
+      "sampleDownload": "Download release",
+      "menu": "Explore Modelaka",
+      "sourceDate": "Review date"
     },
     "pages": [
       {
         "route": "",
         "name": "Home",
         "eyebrow": "Model identity and intelligence",
-        "title": "Understand the models behind AI agents",
-        "intro": "Modelaka is an open catalog for people who use, build or coordinate AI agents. It records model selectors and version-specific evidence, and helps you find model candidates for the work you need to do.",
+        "title": "Find AI models for your work. Understand the agents behind them.",
+        "intro": "Modelaka is an open catalog that helps you find model candidates for a task, inspect the selectors offered by AI agents, and understand the evidence linking the two.",
         "action": [
-          "model-identity",
-          "Understand model identity"
+          "model-intelligence",
+          "Explore model selection"
         ],
         "sections": [
           [
-            "One model, many labels",
-            "The same underlying model may appear under different names in different agents. A familiar name is not proof of identity. An alias can move, and a selector may include execution options."
-          ],
-          [
             "Choose a model for a task",
             "Start with the type of work, its complexity and your priority. Modelaka provides sourced candidate guidance, then separates it from verified agent bindings."
+          ],
+          [
+            "One model, many labels",
+            "The same underlying model may appear under different names in different agents. A familiar name is not proof of identity. An alias can move, and a selector may include execution options."
           ],
           [
             "Know what the evidence supports",
@@ -52,23 +60,23 @@ export const content = {
           ]
         ],
         "flow": {
-          "title": "From the name you see to the identity you can trust",
+          "title": "From the work you need to do to an informed choice",
           "steps": [
             [
-              "Agent selector",
-              "The label offered by a particular agent version."
+              "Describe the task",
+              "Start with the task, complexity and your priority."
             ],
             [
-              "Evidence",
-              "A documented or verified relationship, scoped to that version."
+              "Explore candidates",
+              "Review sourced model guidance; results are not rankings."
             ],
             [
-              "Model identity",
-              "An upstream canonical identifier only when the evidence establishes it."
+              "Inspect agent evidence",
+              "Check the exact selector and version. Verified identity and account access are separate."
             ]
           ]
         },
-        "note": "The published v0.2.0 catalog contains guidance and selector inventory, but no exact verified mappings. The selection audit merged later is source-only. Modelaka does not execute models, route requests or check your subscription.",
+        "note": "Release v0.2.0 provides candidate guidance and selector inventory. It contains no exact verified mappings. Modelaka does not execute models, route requests or check your subscription. The later selection audit is source-only.",
         "links": [
           [
             "Model intelligence",
@@ -82,6 +90,10 @@ export const content = {
             "Evidence and trust",
             "evidence"
           ]
+        ],
+        "secondary": [
+          "model-identity",
+          "Understand model identity"
         ]
       },
       {
@@ -135,8 +147,8 @@ export const content = {
         "title": "Find model candidates for your work",
         "intro": "Begin with the job, not the name of the model. Modelaka records sourced, dated guidance for task types, complexity and priorities.",
         "action": [
-          "integration",
-          "Use the catalog in your application"
+          "@api",
+          "Download the catalog"
         ],
         "sections": [
           [
@@ -175,7 +187,7 @@ export const content = {
         },
         "example": {
           "title": "Choose candidates for a test task",
-          "body": "For standard-complexity testing with balanced priority, ask the catalog for matching guidance. Review the rationale and date, then inspect any verified bindings. This example describes the workflow, not a claim that a particular candidate exists."
+          "body": "The example above is generated from the same model-first discovery function used by the Explorer. Change the task, complexity and priority in the Explorer when it is available; review the rationale and date, then inspect any verified bindings."
         },
         "note": "v0.2.0 has task guidance but no exact mappings. The later offline selection audit on main is not part of that release.",
         "links": [
@@ -387,7 +399,7 @@ export const content = {
             "Download the release or inspect the repository. Development work and released data are separate; the Catalog Explorer has a release-only build contract."
           ]
         ],
-        "note": "The website candidate is not a live deployment. Product Book and Atlas publication remain separate work; canonical source documentation and release evidence are available now.",
+        "note": "Product Book and Atlas remain separate publication work; the source documentation and release evidence are available now.",
         "links": [
           [
             "Repository",
@@ -415,42 +427,50 @@ export const content = {
       "skip": "Vai al contenuto",
       "language": "Lingua",
       "resources": "Risorse",
-      "preview": "Website candidato · non pubblicato",
+      "preview": "Open source · MIT",
       "release": "Catalogo pubblicato",
       "example": "Esempio illustrativo",
       "read": "Approfondisci i dettagli tecnici",
-      "previous": "Precedente",
-      "next": "Successivo",
       "footer": "Catalogo open source · MIT",
-      "book": "Documentazione di prodotto",
-      "atlas": "Maturità: evidenze di release",
-      "explorer": "Documentazione Explorer",
+      "book": "Documentazione sorgente (Book in preparazione)",
+      "atlas": "Evidenze di release (Atlas in preparazione)",
+      "explorer": "Guida Explorer (pubblicazione in preparazione)",
       "github": "GitHub",
       "releases": "Release",
       "limits": "Confini del prodotto",
-      "source": "Fonte",
-      "learn": "Esplora il concetto",
-      "go": "Continua"
+      "sampleTitle": "Quali modelli puoi considerare per il testing?",
+      "sampleIntro": "Un esempio reale, in sola lettura, ricavato dal sorgente del catalogo della release v0.2.0. Tutti i candidati pertinenti sono in ordine alfabetico, non in classifica.",
+      "sampleQuery": "Testing software · complessità standard · priorità bilanciata",
+      "sampleEvidence": "Indicazioni dei produttori · revisione",
+      "sampleBindings": "Corrispondenze attive e verificate con gli agenti",
+      "sampleNoBindings": "Nessuna in questa release. Un candidato non è una scelta eseguibile.",
+      "sampleSource": "Fonte delle indicazioni",
+      "sampleOriginal": "Motivazione originale del catalogo (inglese)",
+      "sampleCatalog": "Consulta il sorgente versionato del catalogo",
+      "sampleMethod": "Come funziona la selezione",
+      "sampleDownload": "Scarica la release",
+      "menu": "Esplora Modelaka",
+      "sourceDate": "Data di revisione"
     },
     "pages": [
       {
         "route": "",
         "name": "Home",
         "eyebrow": "Identità e informazioni sui modelli",
-        "title": "Comprendi quali modelli ci sono dietro gli agenti AI",
-        "intro": "Modelaka è un catalogo aperto per chi usa, sviluppa o coordina agenti AI. Registra i selettori dei modelli e le evidenze legate alle versioni, e ti aiuta a individuare modelli candidati per il lavoro da svolgere.",
+        "title": "Individua i modelli AI per il tuo lavoro. Comprendi attraverso quali agenti utilizzarli.",
+        "intro": "Modelaka è un catalogo aperto che ti aiuta a individuare modelli candidati per un'attività, consultare i selettori degli agenti AI e comprendere le evidenze che li collegano.",
         "action": [
-          "model-identity",
-          "Comprendi l'identità dei modelli"
+          "model-intelligence",
+          "Esplora la scelta dei modelli"
         ],
         "sections": [
           [
-            "Un modello, molti nomi",
-            "Lo stesso modello sottostante può apparire con nomi diversi in agenti differenti. Un nome familiare non dimostra l'identità. Un alias può cambiare destinazione e un selettore può includere opzioni di esecuzione."
-          ],
-          [
             "Scegli un modello per un'attività",
             "Parti dal tipo di lavoro, dalla complessità e dalla priorità. Modelaka propone indicazioni documentate sui candidati e le distingue dalle corrispondenze verificate con gli agenti."
+          ],
+          [
+            "Un modello, molti nomi",
+            "Lo stesso modello sottostante può apparire con nomi diversi in agenti differenti. Un nome familiare non dimostra l'identità. Un alias può cambiare destinazione e un selettore può includere opzioni di esecuzione."
           ],
           [
             "Comprendi cosa dimostrano le evidenze",
@@ -458,27 +478,27 @@ export const content = {
           ],
           [
             "A chi serve",
-            "Chi usa agenti può approfondire i selettori; chi coordina lo sviluppo può valutare i candidati; chi integra applicazioni può consumare un catalogo versionato; chi contribuisce può migliorare le evidenze pubbliche."
+            "Chi usa agenti può approfondire i selettori; chi coordina lo sviluppo può valutare i candidati; chi integra applicazioni può utilizzare un catalogo versionato; chi contribuisce può migliorare le evidenze pubbliche."
           ]
         ],
         "flow": {
-          "title": "Dal nome che vedi all'identità documentata",
+          "title": "Dal lavoro da svolgere a una scelta informata",
           "steps": [
             [
-              "Selettore dell'agente",
-              "Il nome esposto da una specifica versione dell'agente."
+              "Descrivi l'attività",
+              "Parti dal lavoro, dalla complessità e dalla priorità."
             ],
             [
-              "Evidenza",
-              "Una relazione documentata o verificata per quella versione."
+              "Esplora i candidati",
+              "Leggi le indicazioni documentate; non sono classifiche."
             ],
             [
-              "Identità del modello",
-              "Un identificativo canonico a monte, solo quando le evidenze lo dimostrano."
+              "Consulta le evidenze degli agenti",
+              "Controlla selettore e versione. Identità verificata e accesso dell'account sono distinti."
             ]
           ]
         },
-        "note": "Il catalogo pubblicato v0.2.0 contiene indicazioni di scelta e inventario dei selettori, ma nessuna corrispondenza esatta verificata. L'audit di selezione integrato successivamente è solo nel sorgente. Modelaka non esegue modelli, non instrada richieste e non controlla il tuo abbonamento.",
+        "note": "La release v0.2.0 contiene indicazioni di scelta e un inventario dei selettori, ma non ancora corrispondenze esatte verificate. Modelaka non esegue modelli, non instrada richieste e non controlla il tuo abbonamento. L'audit di selezione successivo è solo nel sorgente.",
         "links": [
           [
             "Indicazioni di scelta",
@@ -492,6 +512,10 @@ export const content = {
             "Evidenze e affidabilità",
             "evidence"
           ]
+        ],
+        "secondary": [
+          "model-identity",
+          "Comprendi l'identità dei modelli"
         ]
       },
       {
@@ -515,7 +539,7 @@ export const content = {
           ],
           [
             "Tre stati dell'identità",
-            "Una corrispondenza esatta richiede evidenze che colleghino il selettore a un modello canonico per una versione. Un alias mobile non è mai esatto. Non determinato significa che l'identità non è stabilita."
+            "Una corrispondenza esatta richiede evidenze che colleghino il selettore a un modello canonico per una versione. Un alias che cambia destinazione non è mai esatto. Non determinato significa che l'identità non è stabilita."
           ],
           [
             "Perché conta la versione",
@@ -524,7 +548,7 @@ export const content = {
         ],
         "example": {
           "title": "Due nomi non significano necessariamente due modelli",
-          "body": "Supponi che l'agente A esponga «model-x» e l'agente B «fast-x». Questi nomi inventati potrebbero riferirsi allo stesso modello, a modelli diversi o ad alias mobili. Senza evidenze specifiche per versione, la relazione resta non determinata."
+          "body": "Supponi che l'agente A esponga «model-x» e l'agente B «fast-x». Questi nomi inventati potrebbero riferirsi allo stesso modello, a modelli diversi o ad alias che cambiano destinazione. Senza evidenze specifiche per versione, la relazione resta non determinata."
         },
         "note": "Un selettore osservato non dimostra l'identità, e un'identità verificata non dimostra l'accesso al modello.",
         "links": [
@@ -545,8 +569,8 @@ export const content = {
         "title": "Individua modelli candidati per il tuo lavoro",
         "intro": "Parti dal lavoro, non dal nome del modello. Modelaka registra indicazioni documentate e datate per tipi di attività, complessità e priorità.",
         "action": [
-          "integration",
-          "Usa il catalogo nella tua applicazione"
+          "@api",
+          "Scarica il catalogo"
         ],
         "sections": [
           [
@@ -555,7 +579,7 @@ export const content = {
           ],
           [
             "Leggi le motivazioni",
-            "Il catalogo restituisce candidati non classificati, con motivazione, fonte e data di revisione. Le indicazioni iniziali interpretano la documentazione dei vendor: non sono misurazioni comparative indipendenti."
+            "Il catalogo restituisce candidati senza classifica, con motivazione, fonte e data di revisione. Le indicazioni iniziali interpretano la documentazione dei vendor: non sono misurazioni comparative indipendenti."
           ],
           [
             "Distingui un candidato da una scelta eseguibile",
@@ -585,7 +609,7 @@ export const content = {
         },
         "example": {
           "title": "Individua candidati per un'attività di test",
-          "body": "Per il testing di complessità standard e priorità bilanciata, chiedi al catalogo le indicazioni pertinenti. Valuta motivazioni e data, poi consulta le eventuali corrispondenze verificate. L'esempio descrive il percorso, senza affermare che esista un particolare candidato."
+          "body": "L'esempio sopra è generato con la stessa funzione di ricerca usata dall'Explorer. Quando l'Explorer sarà disponibile, potrai cambiare attività, complessità e priorità; valuta motivazione, data e le eventuali corrispondenze verificate."
         },
         "note": "La v0.2.0 contiene indicazioni di scelta ma nessuna corrispondenza esatta. L'audit offline di selezione presente successivamente in main non fa parte di quella release.",
         "links": [
@@ -797,7 +821,7 @@ export const content = {
             "Scarica una release o consulta il repository. Il lavoro in sviluppo e i dati rilasciati restano distinti; il Catalog Explorer dispone di un contratto di build da release."
           ]
         ],
-        "note": "Il Website candidato non è una pubblicazione live. Product Book e Atlas rimangono incrementi separati; la documentazione sorgente e le evidenze di release sono già consultabili.",
+        "note": "Product Book e Atlas rimangono incrementi separati; la documentazione sorgente e le evidenze di release sono già consultabili.",
         "links": [
           [
             "Repository",
@@ -836,5 +860,6 @@ export const external = {
   "maintainer": "https://github.com/nomed/modelaka/blob/0995020a2ba206dcf4224d6b655dd403e311b16d/docs/maintainer-agent.md",
   "runbook": "https://github.com/nomed/modelaka/blob/0995020a2ba206dcf4224d6b655dd403e311b16d/docs/maintainer-runbook.md",
   "contribute": "https://github.com/nomed/modelaka/blob/0995020a2ba206dcf4224d6b655dd403e311b16d/CONTRIBUTING.md",
-  "license": "https://github.com/nomed/modelaka/blob/0995020a2ba206dcf4224d6b655dd403e311b16d/LICENSE"
+  "license": "https://github.com/nomed/modelaka/blob/0995020a2ba206dcf4224d6b655dd403e311b16d/LICENSE",
+  "releaseSource": "https://github.com/nomed/modelaka/blob/1b6d6ce0078c457037ea2f9c2e770ce4a8001de7/api.json"
 };

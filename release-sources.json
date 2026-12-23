@@ -16,11 +16,11 @@
     "releaseNotes": "https://github.com/google-gemini/gemini-cli/releases"
   },
   "opencode": {
-    "package": "opencode-ai",
+    "package": "@opencode/cli",
     "releaseNotes": "https://github.com/anomalyco/opencode/releases"
   },
   "claude-agent-acp": {
-    "package": "@zed-industries/claude-agent-acp",
-    "releaseNotes": "https://github.com/zed-industries/claude-agent-acp/releases"
+    "package": "@agentclientprotocol/claude-agent-acp",
+    "releaseNotes": "https://github.com/agentclientprotocol/claude-agent-acp/releases"
   }
 }

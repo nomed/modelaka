@@ -36,7 +36,7 @@ The public site is one bundle published unchanged to GitHub Pages (https://nomed
 
 ```sh
 D=$(mktemp -d)
-gh release download v0.2.0 --repo nomed/modelaka \
+gh release download v0.3.0 --repo nomed/modelaka \
   --pattern api.json --pattern manifest.json --pattern SHA256SUMS --dir "$D"
 (cd "$D" && grep -E ' (api|manifest)\.json$' SHA256SUMS | shasum -a 256 -c -)
 node scripts/build-site.mjs "$D/api.json" "$D/manifest.json" "$D/site" --base-url https://nomed.github.io/modelaka/

@@ -1,4 +1,4 @@
-// Derived from the exact api.json Git blob in the published v0.2.0 source commit.
+// Derived from the exact api.json Git blob in the published v0.3.0 source commit.
 // It is a source projection, not a claim that the preview JSON is the released artifact.
 import {readFileSync,writeFileSync} from 'node:fs';
 import {resolve} from 'node:path';
@@ -7,7 +7,7 @@ import {createHash} from 'node:crypto';
 import {execFileSync} from 'node:child_process';
 import {isDeepStrictEqual} from 'node:util';
 import {discover} from '../scripts/discover.mjs';
-export const releaseSource={tag:'v0.2.0',commit:'1b6d6ce0078c457037ea2f9c2e770ce4a8001de7',blob:'46201bf78a5519b58e29e53fc481b17fb309b274'};
+export const releaseSource={tag:'v0.3.0',commit:'c743f300c5782145f6729c531c4469ae24bcb546',blob:'4ffddb26ad833e83e5c4a8f781614ab8ff9394ba'};
 export const query={task:'testing',complexity:'standard',priority:'balanced'};
 export function projectExample(bytes){
  const hash=sourceBlob(bytes);

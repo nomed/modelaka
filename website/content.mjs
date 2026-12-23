@@ -12,12 +12,12 @@ export const content = {
       "footer": "Open-source catalog · MIT",
       "book": "Source documentation (Book pending)",
       "atlas": "Release evidence (Atlas pending)",
-      "explorer": "Catalog Explorer (v0.2.0)",
+      "explorer": "Catalog Explorer (v0.3.0)",
       "github": "GitHub",
       "releases": "Releases",
       "limits": "Product boundaries",
       "sampleTitle": "What models can you consider for testing?",
-      "sampleIntro": "A real, read-only example drawn from the catalog source of release v0.2.0. All matching candidates are shown in alphabetical order, not ranked.",
+      "sampleIntro": "A real, read-only example drawn from the catalog source of release v0.3.0. All matching candidates are shown in alphabetical order, not ranked.",
       "sampleQuery": "Software testing · standard complexity · balanced priority",
       "sampleEvidence": "Vendor guidance · reviewed",
       "sampleBindings": "Active verified agent bindings",
@@ -76,7 +76,7 @@ export const content = {
             ]
           ]
         },
-        "note": "Release v0.2.0 provides candidate guidance and selector inventory. It contains no exact verified mappings. Modelaka does not execute models, route requests or check your subscription. The later selection audit is source-only.",
+        "note": "Release v0.3.0 provides candidate guidance and selector inventory. It contains no exact verified mappings. Modelaka does not execute models, route requests or check your subscription. Its source also includes the offline selection audit.",
         "links": [
           [
             "Model intelligence",
@@ -189,14 +189,14 @@ export const content = {
           "title": "Choose candidates for a test task",
           "body": "The example above is generated from the same model-first discovery function used by the Explorer. In the Catalog Explorer you can change the task, complexity and priority; review the rationale and date, then inspect any verified bindings."
         },
-        "note": "v0.2.0 has task guidance but no exact mappings. The later offline selection audit on main is not part of that release.",
+        "note": "v0.3.0 has task guidance but no exact mappings. Its source includes the offline selection audit, which is a repository script, not a published file.",
         "links": [
           [
             "Model intelligence documentation",
             "@intelligence"
           ],
           [
-            "Open the Catalog Explorer (v0.2.0)",
+            "Open the Catalog Explorer (v0.3.0)",
             "@explorerLive"
           ],
           [
@@ -237,7 +237,7 @@ export const content = {
             "Published releases contain the catalog and its provenance. Development data may include more recent work, but is not a reviewed release artifact."
           ]
         ],
-        "note": "The v0.2.0 release notes report ten harnesses and 282 entries, with zero exact mappings. These figures describe that release, not today's live availability or account entitlement.",
+        "note": "The v0.3.0 release notes report ten harnesses and 321 entries, with zero exact mappings. These figures describe that release, not today's live availability or account entitlement.",
         "links": [
           [
             "Release monitoring",
@@ -248,7 +248,7 @@ export const content = {
             "@data"
           ],
           [
-            "Open the Catalog Explorer (v0.2.0)",
+            "Open the Catalog Explorer (v0.3.0)",
             "@explorerLive"
           ],
           [
@@ -366,7 +366,7 @@ export const content = {
         "note": "The published release is a versioned artifact, not a live service. Do not equate provider API prices with agent subscription costs.",
         "links": [
           [
-            "Download v0.2.0 catalog",
+            "Download v0.3.0 catalog",
             "@api"
           ],
           [
@@ -442,12 +442,12 @@ export const content = {
       "footer": "Catalogo open source · MIT",
       "book": "Documentazione sorgente (Book in preparazione)",
       "atlas": "Evidenze di release (Atlas in preparazione)",
-      "explorer": "Catalog Explorer (v0.2.0)",
+      "explorer": "Catalog Explorer (v0.3.0)",
       "github": "GitHub",
       "releases": "Release",
       "limits": "Confini del prodotto",
       "sampleTitle": "Quali modelli puoi considerare per il testing?",
-      "sampleIntro": "Un esempio reale, in sola lettura, ricavato dal sorgente del catalogo della release v0.2.0. Tutti i candidati pertinenti sono in ordine alfabetico, non in classifica.",
+      "sampleIntro": "Un esempio reale, in sola lettura, ricavato dal sorgente del catalogo della release v0.3.0. Tutti i candidati pertinenti sono in ordine alfabetico, non in classifica.",
       "sampleQuery": "Testing software · complessità standard · priorità bilanciata",
       "sampleEvidence": "Indicazioni dei produttori · revisione",
       "sampleBindings": "Corrispondenze attive e verificate con gli agenti",
@@ -506,7 +506,7 @@ export const content = {
             ]
           ]
         },
-        "note": "La release v0.2.0 contiene indicazioni di scelta e un inventario dei selettori, ma non ancora corrispondenze esatte verificate. Modelaka non esegue modelli, non instrada richieste e non controlla il tuo abbonamento. L'audit di selezione successivo è solo nel sorgente.",
+        "note": "La release v0.3.0 contiene indicazioni di scelta e un inventario dei selettori, ma non ancora corrispondenze esatte verificate. Modelaka non esegue modelli, non instrada richieste e non controlla il tuo abbonamento. Il suo sorgente include anche l'audit di selezione offline.",
         "links": [
           [
             "Indicazioni di scelta",
@@ -619,14 +619,14 @@ export const content = {
           "title": "Individua candidati per un'attività di test",
           "body": "L'esempio sopra è generato con la stessa funzione di ricerca usata dall'Explorer. Nel Catalog Explorer puoi cambiare attività, complessità e priorità; valuta motivazione, data e le eventuali corrispondenze verificate."
         },
-        "note": "La v0.2.0 contiene indicazioni di scelta ma nessuna corrispondenza esatta. L'audit offline di selezione presente successivamente in main non fa parte di quella release.",
+        "note": "La v0.3.0 contiene indicazioni di scelta ma nessuna corrispondenza esatta. Il suo sorgente include l'audit di selezione offline, che è uno script del repository, non un file pubblicato.",
         "links": [
           [
             "Documentazione Model Intelligence",
             "@intelligence"
           ],
           [
-            "Apri il Catalog Explorer (v0.2.0)",
+            "Apri il Catalog Explorer (v0.3.0)",
             "@explorerLive"
           ],
           [
@@ -667,7 +667,7 @@ export const content = {
             "Le release pubblicate contengono il catalogo e la relativa provenienza. I dati in sviluppo possono includere lavoro più recente, ma non costituiscono una release revisionata."
           ]
         ],
-        "note": "Le note della v0.2.0 riportano dieci harness e 282 voci, con zero corrispondenze esatte. Questi valori descrivono quella release, non la disponibilità attuale né l'abilitazione dell'account.",
+        "note": "Le note della v0.3.0 riportano dieci harness e 321 voci, con zero corrispondenze esatte. Questi valori descrivono quella release, non la disponibilità attuale né l'abilitazione dell'account.",
         "links": [
           [
             "Monitoraggio delle release",
@@ -678,7 +678,7 @@ export const content = {
             "@data"
           ],
           [
-            "Apri il Catalog Explorer (v0.2.0)",
+            "Apri il Catalog Explorer (v0.3.0)",
             "@explorerLive"
           ],
           [
@@ -796,7 +796,7 @@ export const content = {
         "note": "La release pubblicata è un artefatto versionato, non un servizio live. I prezzi API dei provider non equivalgono ai costi degli abbonamenti agli agenti.",
         "links": [
           [
-            "Scarica il catalogo v0.2.0",
+            "Scarica il catalogo v0.3.0",
             "@api"
           ],
           [
@@ -862,21 +862,21 @@ export const content = {
 };
 export const external = {
   "repo": "https://github.com/nomed/modelaka",
-  "release": "https://github.com/nomed/modelaka/releases/tag/v0.2.0",
-  "api": "https://github.com/nomed/modelaka/releases/download/v0.2.0/api.json",
-  "design": "https://github.com/nomed/modelaka/blob/0995020a2ba206dcf4224d6b655dd403e311b16d/docs/design.md",
-  "verification": "https://github.com/nomed/modelaka/blob/0995020a2ba206dcf4224d6b655dd403e311b16d/docs/design.md#verification",
-  "consumer": "https://github.com/nomed/modelaka/blob/0995020a2ba206dcf4224d6b655dd403e311b16d/docs/consumer-api.md",
-  "intelligence": "https://github.com/nomed/modelaka/blob/0995020a2ba206dcf4224d6b655dd403e311b16d/docs/model-intelligence.md",
+  "release": "https://github.com/nomed/modelaka/releases/tag/v0.3.0",
+  "api": "https://github.com/nomed/modelaka/releases/download/v0.3.0/api.json",
+  "design": "https://github.com/nomed/modelaka/blob/c743f300c5782145f6729c531c4469ae24bcb546/docs/design.md",
+  "verification": "https://github.com/nomed/modelaka/blob/c743f300c5782145f6729c531c4469ae24bcb546/docs/design.md#verification",
+  "consumer": "https://github.com/nomed/modelaka/blob/c743f300c5782145f6729c531c4469ae24bcb546/docs/consumer-api.md",
+  "intelligence": "https://github.com/nomed/modelaka/blob/c743f300c5782145f6729c531c4469ae24bcb546/docs/model-intelligence.md",
   "explorerLive": "https://nomed.github.io/modelaka/explorer/",
-  "explorer": "https://github.com/nomed/modelaka/blob/0995020a2ba206dcf4224d6b655dd403e311b16d/docs/explorer.md",
-  "monitor": "https://github.com/nomed/modelaka/blob/0995020a2ba206dcf4224d6b655dd403e311b16d/docs/release-monitoring.md",
-  "audit": "https://github.com/nomed/modelaka/blob/0995020a2ba206dcf4224d6b655dd403e311b16d/docs/selection-audit.md",
-  "data": "https://github.com/nomed/modelaka/tree/0995020a2ba206dcf4224d6b655dd403e311b16d/data",
-  "evidence": "https://github.com/nomed/modelaka/tree/0995020a2ba206dcf4224d6b655dd403e311b16d/docs/evidence",
-  "maintainer": "https://github.com/nomed/modelaka/blob/0995020a2ba206dcf4224d6b655dd403e311b16d/docs/maintainer-agent.md",
-  "runbook": "https://github.com/nomed/modelaka/blob/0995020a2ba206dcf4224d6b655dd403e311b16d/docs/maintainer-runbook.md",
-  "contribute": "https://github.com/nomed/modelaka/blob/0995020a2ba206dcf4224d6b655dd403e311b16d/CONTRIBUTING.md",
-  "license": "https://github.com/nomed/modelaka/blob/0995020a2ba206dcf4224d6b655dd403e311b16d/LICENSE",
-  "releaseSource": "https://github.com/nomed/modelaka/blob/1b6d6ce0078c457037ea2f9c2e770ce4a8001de7/api.json"
+  "explorer": "https://github.com/nomed/modelaka/blob/c743f300c5782145f6729c531c4469ae24bcb546/docs/explorer.md",
+  "monitor": "https://github.com/nomed/modelaka/blob/c743f300c5782145f6729c531c4469ae24bcb546/docs/release-monitoring.md",
+  "audit": "https://github.com/nomed/modelaka/blob/c743f300c5782145f6729c531c4469ae24bcb546/docs/selection-audit.md",
+  "data": "https://github.com/nomed/modelaka/tree/c743f300c5782145f6729c531c4469ae24bcb546/data",
+  "evidence": "https://github.com/nomed/modelaka/tree/c743f300c5782145f6729c531c4469ae24bcb546/docs/evidence",
+  "maintainer": "https://github.com/nomed/modelaka/blob/c743f300c5782145f6729c531c4469ae24bcb546/docs/maintainer-agent.md",
+  "runbook": "https://github.com/nomed/modelaka/blob/c743f300c5782145f6729c531c4469ae24bcb546/docs/maintainer-runbook.md",
+  "contribute": "https://github.com/nomed/modelaka/blob/c743f300c5782145f6729c531c4469ae24bcb546/CONTRIBUTING.md",
+  "license": "https://github.com/nomed/modelaka/blob/c743f300c5782145f6729c531c4469ae24bcb546/LICENSE",
+  "releaseSource": "https://github.com/nomed/modelaka/blob/c743f300c5782145f6729c531c4469ae24bcb546/api.json"
 };

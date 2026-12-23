@@ -1,6 +1,6 @@
 # Modelaka Product Book
 
-M04.1 manuscript candidate — source baseline [7231658](https://github.com/nomed/modelaka/tree/723165882ca75bdf6594d6a0179bfc057b13df2b); released data [v0.2.0](https://github.com/nomed/modelaka/releases/tag/v0.2.0). Not a published Book.
+M04.2 navigable candidate — source baseline [7231658](https://github.com/nomed/modelaka/tree/723165882ca75bdf6594d6a0179bfc057b13df2b); released data [v0.2.0](https://github.com/nomed/modelaka/releases/tag/v0.2.0). Not a published Book.
 
 Read [English](en.md) or [Italiano](it.md). Both editions have the same seven stable chapter IDs. The institutional website introduces value; the Book explains concepts and integration; Atlas will report readiness from its own evidence register; Explorer is the real catalog interface.
 
@@ -18,6 +18,6 @@ Read [English](en.md) or [Italiano](it.md). Both editions have the same seven st
 
 Keep all original files and deep links. Source documents contain historical v0.1.0 examples and design-stage language: preserve explicit historical pins, distinguish current released evidence, and never turn a proposed capability into an available one. The Book is an explanatory projection, not a second schema, guidance registry or maturity register.
 
-## Next gate (M04.2)
+## Build and next gate (M04.3)
 
-Create a navigable bilingual static Book from this manuscript, with stable chapter routes, same-chapter locale switch, Website/Book cross-links and real links to canonical references; reuse proven site components where appropriate. Preserve content and Website/Explorer behavior. Then qualify chapter parity, links, code examples, responsive light/dark, keyboard navigation, actual served routes and exact revision. Sponsor review precedes publication. No new hosting, workflows, credentials or releases in M04.1.
+Build the unified static Website and Book with `node website/build.mjs /tmp/modelaka-book-review` and serve with `python3 -m http.server 8080 --directory /tmp/modelaka-book-review`. The Book is at `/book/index.html` and `/it/book/index.html`. Markdown is the single manuscript source; the restricted renderer preserves paragraphs, inline code, bold, links, numbered steps, tables, code blocks and chapter anchors. Source references resolve to the reviewed main commit rather than to imaginary deployment URLs. The original source documents are unchanged. Qualify chapter parity, links, code examples, responsive light/dark, keyboard navigation, actual served routes and exact revision. Sponsor review precedes publication. No new hosting, workflows, credentials or releases in M04.1.

@@ -17,7 +17,7 @@ This Book explains the catalog and its integration contract. It describes the re
 <a id="architecture"></a>
 ## 01 — Architecture and ownership
 
-When several AI agents expose different model selectors, knowing the provider's model catalog alone is insufficient. Modelaka adds the agent layer: which literal selector is documented or observed, for which version, and whether evidence identifies a canonical model. It also supplies independent, sourced task guidance keyed by the canonical model.
+When several AI agents expose different model selectors, knowing the provider's model catalog alone is insufficient. Modelaka adds the agent layer: which literal selector is documented or observed, for which version, and whether evidence identifies a canonical model. It also supplies sourced task guidance independent of native selectors keyed by the canonical model.
 
 Three layers have different responsibilities:
 

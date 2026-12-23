@@ -87,3 +87,7 @@ test('generated historical example is reproducible from the pinned source when p
  // A newer catalog must not change the website's historical projection implicitly.
  else assert.throws(()=>projectExample(bytes),/source changed/);
 });
+test('mobile menu visibility does not depend on CSS :has() support',async()=>{
+ const css=await readFile(new URL('../website/style.css',import.meta.url),'utf8'),js=await readFile(new URL('../website/locale.js',import.meta.url),'utf8');
+ assert.ok(!css.includes(':has('));assert.ok(css.includes('.menu-control.active{'));assert.ok(js.includes("classList.toggle('active'"));
+});

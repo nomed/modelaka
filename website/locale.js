@@ -12,7 +12,7 @@
  if(!toggle||!nav)return;
  const small=matchMedia('(max-width:680px)');
  const setOpen=open=>{nav.hidden=!open;toggle.setAttribute('aria-expanded',String(open));};
- const sync=()=>{toggle.hidden=!small.matches;setOpen(!small.matches);};
+ const sync=()=>{toggle.hidden=!small.matches;toggle.parentElement?.classList.toggle('active',small.matches);setOpen(!small.matches);};
  toggle.addEventListener('click',()=>setOpen(nav.hidden));
  if(small.addEventListener)small.addEventListener('change',sync);else small.addListener?.(sync);
  sync();

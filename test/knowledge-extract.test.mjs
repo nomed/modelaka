@@ -39,10 +39,10 @@ test('durable processing resumes without duplicate proposals; batch rolls back o
  const archive={get db(){return db;},evidence(id){return data.has(id)?{source:'models-dev',scope:'catalog',payload:Buffer.from(JSON.stringify(data.get(id)))}:null;}};
  const delta={validate(){},event(id){return JSON.parse(db.prepare('SELECT body FROM delta_events WHERE receipt_id=?').get(id).body);}};
  try{
-  let j=new ExtractionJournal(archive);
+  let j=new ExtractionJournal(archive,delta);
   assert.throws(()=>j.process('models-dev','catalog','fixture'),/Missing/);assert.equal(j.event('a'),null);
   data.set('e2',catalog({name:'New'}));assert.equal(j.process('models-dev','catalog','fixture',1).events.length,1);
-  db.close();db=new DatabaseSync(path);db.exec('PRAGMA foreign_keys=ON');j=new ExtractionJournal(archive);
+  db.close();db=new DatabaseSync(path);db.exec('PRAGMA foreign_keys=ON');j=new ExtractionJournal(archive,delta);
   assert.equal(j.process('models-dev','catalog','fixture').events.length,1);assert.equal(j.event('b').claims[0].value,'New');
   assert.equal(j.process('models-dev','catalog','fixture').events.length,0);
  }finally{db.close();rmSync(dir,{recursive:true,force:true});}

@@ -4,7 +4,10 @@ export const complexities=['bounded','standard','complex'];
 export const priorities=['quality','balanced','efficiency'];
 export function discover(catalog,query){
   if(!catalog||catalog.schemaVersion!==1||!catalog.taskTypes||!catalog.modelGuidance)throw Error('invalid catalog');
-  if(!query||typeof query!=='object')throw Error('invalid query');
+  if(!query||typeof query!=='object'||Array.isArray(query))throw Error('invalid query');
+  // A misspelled filter must fail, not count as missing and widen the result.
+  const filters=['task','complexity','priority'],unknown=Object.keys(query).find(key=>!filters.includes(key));
+  if(unknown!==undefined&&filters.some(key=>query[key]===undefined))throw Error('unknown filter: '+unknown);
   const {task='all',complexity='all',priority='all'}=query;
   if(task!=='all'&&!Object.hasOwn(catalog.taskTypes,task))throw Error('unknown task');
   if(complexity!=='all'&&!complexities.includes(complexity))throw Error('invalid complexity');

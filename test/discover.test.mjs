@@ -19,6 +19,6 @@ test('a missing or "all" filter matches every value; other unknown values still 
   assert.deepEqual(discover(f,{task:'testing'}).candidates[2].recommendations,[recommendation,other]);
   assert.deepEqual(discover(f,{task:'testing',priority:'quality'}).candidates[0].recommendations,[other]);
   assert.deepEqual(discover(f,{task:'testing'}).query,{task:'testing',complexity:'all',priority:'all'});
-  for(const q of [undefined,null,'all',{task:''},{task:null},{complexity:'ALL'},{priority:'any'},{task:'constructor'}])assert.throws(()=>discover(f,q));
+  for(const q of [undefined,null,'all',{task:''},{task:null},{complexity:'ALL'},{priority:'any'},{task:'constructor'},[],{task:'testing',complexty:'standard',priority:'balanced'}])assert.throws(()=>discover(f,q));
 });
 test('input is not modified',()=>{const f=fixture(),before=JSON.stringify(f);discover(f,query);assert.equal(JSON.stringify(f),before);});

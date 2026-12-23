@@ -14,7 +14,7 @@ Model discovery uses the same discover.mjs function as the CLI: recommendations 
 
 ## Filters and links
 
-- Task, complexity and priority each accept "All" (`all` in the link). A value missing from a link means `all`; an unknown value is ignored. Each option shows how many candidates it would give with the other two filters unchanged.
+- Task, complexity and priority each accept "All" (`all` in the link). A value missing from a link means `all`; an unknown value counts as missing. Each option shows how many candidates match exactly with the other two filters unchanged.
 - When nothing matches exactly, the Explorer shows the guidance recorded for the same task with any complexity and priority, labelled as not matching every filter. If the task has no guidance at all, it says so and offers all tasks. Every recommendation shows its own task, complexity and priority. The fallback belongs to the page: `discover.mjs` returns exact matches only.
 - The agent inventory keeps its filters in the link too: `view=agents`, `agent`, `version`, `kind`, `q` and `page`. Versions can be chosen once an agent is selected, because version numbers of different agents are not comparable. Links describe the published data, so they are not updated while a local file is open.
 

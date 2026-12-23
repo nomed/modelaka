@@ -108,8 +108,8 @@ function load(next,name,imported=false){
   $('source-detail').textContent=(info.sourceCommit?t.commit(info.sourceCommit):t.unversioned)+(imported?t.importedIdentity:'');
   $('metrics').replaceChildren(...[info.agents,info.entries,info.exact,info.models].map((count,i)=>{const x=element('div',undefined,'metric');x.append(element('strong',count),element('span',t.metrics[i],'muted'));return x;}));
   // A partial link means "any" for what it leaves out; without a link start from a task that has guidance.
-  const linked=imported?{}:queryFrom(location.search,next);
-  query=Object.keys(linked).length?{...allQuery,...linked}:defaultQuery(next,'feature-implementation');
+  const linked=!imported&&Object.keys(allQuery).some(key=>new URLSearchParams(location.search).has(key));
+  query=linked?{...allQuery,...queryFrom(location.search,next)}:defaultQuery(next,'feature-implementation');
   setInventory(imported?{}:inventoryFrom(location.search,next));
   if(!imported)showAgents(new URLSearchParams(location.search).get('view')==='agents');
   renderTask();renderInventory();

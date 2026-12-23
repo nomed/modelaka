@@ -1,6 +1,6 @@
 # modelaka
 
-**Model, also known as.** An open model identity and intelligence catalog for AI agents and assistants. It maps documented selectors and product labels (including ChatGPT, Codex CLI, Claude Code and Copilot CLI) to the canonical model behind them, with evidence of how and when each mapping was verified.
+**Model, also known as.** An open model identity and intelligence catalog for AI agents and assistants. It records documented selectors and product labels (including ChatGPT, Codex CLI, Claude Code and Copilot CLI), and establishes canonical model identities only where version-specific evidence supports a verified mapping.
 
 Different agent selectors can refer to the same model. Moving aliases and execution decorations complicate the relationship. Tools routing work across agents need to know which native ID really identifies which model for a specific agent version.
 
@@ -12,11 +12,11 @@ modelaka is a companion to [models.dev](https://github.com/anomalyco/models.dev)
 
 One static `api.json` exposes all agent entries, reviewed release coverage, task types and model guidance. No API key, SDK or server is required.
 
-**Latest published release: [v0.1.0](https://github.com/nomed/modelaka/releases/tag/v0.1.0).**
+**Latest published release at this website candidate: [v0.2.0](https://github.com/nomed/modelaka/releases/tag/v0.2.0).**
 
-- [Download api.json](https://github.com/nomed/modelaka/releases/download/v0.1.0/api.json)
-- [Pinned models.dev snapshot](https://github.com/nomed/modelaka/releases/download/v0.1.0/models-dev-catalog.json)
-- [Manifest](https://github.com/nomed/modelaka/releases/download/v0.1.0/manifest.json) and [SHA-256 checksums](https://github.com/nomed/modelaka/releases/download/v0.1.0/SHA256SUMS)
+- [Download api.json](https://github.com/nomed/modelaka/releases/download/v0.2.0/api.json)
+- [Pinned models.dev snapshot](https://github.com/nomed/modelaka/releases/download/v0.2.0/models-dev-catalog.json)
+- [Manifest](https://github.com/nomed/modelaka/releases/download/v0.2.0/manifest.json) and [SHA-256 checksums](https://github.com/nomed/modelaka/releases/download/v0.2.0/SHA256SUMS)
 
 Pin the release tag, source commit and artifact digests for reproducibility. The [repository api.json](api.json) is a development preview. Join canonical IDs to a separately pinned models.dev snapshot. See the [consumer contract](docs/consumer-api.md) for example lookups, release builds and evidence semantics.
 
@@ -50,6 +50,10 @@ Run `node scripts/find-models.mjs testing standard balanced` to retrieve unranke
 
 The dependency-free [catalog explorer](docs/explorer.md) supports model-first discovery and native selector inventory. Build a static site from a pinned, digest-checked release artifact using `scripts/build-explorer.mjs`. The repository preview is not a production pin. No public explorer deployment is configured yet.
 
+## Institutional website candidate
+
+The [website source](website/) provides a bilingual static institutional site, separate from the Explorer. See [local preview instructions](website/README.md). It is not a published deployment.
+
 ## Verify and contribute
 
 Requires Node.js 22+. No dependencies. Run `node scripts/release-check.mjs` for all release checks, or append `--offline` for local checks only. See [external runner](docs/external-runner.md) for deployment without GitHub Actions.
@@ -65,7 +69,7 @@ Only version-specific vendor documentation or an explicitly maintainer-approved,
 
 ## Status
 
-First public release v0.1.0 is available. The development catalog includes documented selectors from public vendor sources and version-scoped ACP probe attestations. Codex CLI 0.174.0 has version-scoped documented selectors; rolling product labels remain unscoped. Account entitlement is never inferred. Two reported Copilot CLI probe candidates are scoped to prerelease 1.0.121-2 but remain unresolved pending the required public approval reference and review; stable 1.0.122 coverage is missing. The v0.1.0 artifact contains no exact mappings. See [release monitoring](docs/release-monitoring.md) for the read-only scanner. Seven official stable GitHub release records are tracked; OpenCode and Cline have explicit empty inventories until public selector evidence is reviewed. Aider settings and Gemini CLI configuration are indexed from version-specific public source code; these are not live inventories. The repository API is a preview; the release API is versioned. Periodic scheduling is not yet activated.
+The first public release v0.1.0 remains available; v0.2.0 is the latest published release at this revision. It adds guidance and a Catalog Explorer, and reports zero exact mappings. The offline selection audit is merged in main but is not part of v0.2.0. The development catalog includes documented selectors from public vendor sources and version-scoped ACP probe attestations. Codex CLI 0.174.0 has version-scoped documented selectors; rolling product labels remain unscoped. Account entitlement is never inferred. Two reported Copilot CLI probe candidates are scoped to prerelease 1.0.121-2 but remain unresolved pending the required public approval reference and review; stable 1.0.122 coverage is missing. The v0.1.0 artifact contains no exact mappings. See [release monitoring](docs/release-monitoring.md) for the read-only scanner. Seven official stable GitHub release records are tracked; OpenCode and Cline have explicit empty inventories until public selector evidence is reviewed. Aider settings and Gemini CLI configuration are indexed from version-specific public source code; these are not live inventories. The repository API is a preview; the release API is versioned. Periodic scheduling is not yet activated.
 
 ## License
 

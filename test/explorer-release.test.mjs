@@ -1,11 +1,13 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {mkdtempSync,readFileSync,writeFileSync,rmSync,existsSync} from 'node:fs';
+import {mkdtempSync,readFileSync,writeFileSync,rmSync,existsSync,readdirSync} from 'node:fs';
 import {tmpdir} from 'node:os';
-import {join} from 'node:path';
+import {join,dirname,relative} from 'node:path';
 import {createHash} from 'node:crypto';
 import {catalogInfo,inventoryPage} from '../explorer/catalog.mjs';
 import {buildExplorer} from '../scripts/build-explorer.mjs';
+import {buildSite} from '../scripts/build-site.mjs';
+import {external} from '../website/content.mjs';
 const sha='a'.repeat(40);
 function fixture(){return {schemaVersion:1,version:'v0.1.0',sourceCommit:sha,agents:{cli:{entries:[{nativeModelId:'model',kind:'exact',canonicalModelId:'vendor/model',status:'active',harnessVersions:['1.0.0-2'],observed:null,verified:{date:'2026-01-01',method:'provider-documentation'},summary:'Summary',useWhen:'Usage',sources:['https://example.com/model']}] }},taskTypes:{testing:'Test code'},modelGuidance:{'vendor/model':{method:'vendor-guidance',reviewedOn:'2026-01-01',sources:['https://example.com/model'],recommendations:[{task:'testing',complexity:'standard',priority:'balanced',reasoningEffort:null,rationale:'Test changes'}]}}};}
 test('validates release identity and all data consumed by the UI',()=>{
@@ -51,4 +53,27 @@ test('viewer matches supported harness version syntax and rejects unsupported ev
     x=>x.modelGuidance['vendor/model'].recommendations[0].reasoningEffort='invented',
     x=>x.version='v01.0.0'
   ]){const c=fixture();mutate(c);assert.throws(()=>catalogInfo(c));}
+});
+test('mirrored site bundle puts the website at the root and links the Explorer relatively',async()=>{
+  const dir=mkdtempSync(join(tmpdir(),'modelaka-site-'));
+  try{
+    const apiPath=join(dir,'release.json'),manifestPath=join(dir,'manifest.json'),outDir=join(dir,'site');
+    const bytes=Buffer.from(JSON.stringify(fixture()));writeFileSync(apiPath,bytes);
+    writeFileSync(manifestPath,JSON.stringify({schemaVersion:1,version:'v0.1.0',sourceCommit:sha,artifacts:{'api.json':createHash('sha256').update(bytes).digest('hex')}}));
+    await assert.rejects(buildSite({apiPath,manifestPath,outDir,baseUrl:'http://bad/'}),/Base URL/);assert.equal(existsSync(outDir),false);
+    const result=await buildSite({apiPath,manifestPath,outDir,baseUrl:'https://nomed.github.io/modelaka/'});assert.equal(result.sourceCommit,sha);
+    assert.deepEqual(readFileSync(join(outDir,'api.json')),bytes);
+    for(const f of ['explorer/index.html','explorer/app.mjs','scripts/discover.mjs','manifest.json','style.css','favicon.svg','it/index.html'])assert.equal(existsSync(join(outDir,f)),true,f);
+    const home=readFileSync(join(outDir,'index.html'),'utf8');assert.doesNotMatch(home,/http-equiv="refresh"/);assert.match(home,/href="explorer\/index.html"/);
+    const pages=(function walk(d){return readdirSync(d,{withFileTypes:true}).flatMap(x=>x.isDirectory()?walk(join(d,x.name)):x.name.endsWith('.html')?[join(d,x.name)]:[]);})(outDir);
+    assert.ok(pages.length>=15);
+    for(const page of pages){
+      const html=readFileSync(page,'utf8');assert.equal(html.includes(external.explorerLive),false,relative(outDir,page));
+      for(const [,ref] of html.matchAll(/(?:href|src)="([^"]+)"/g)){
+        if(/^(https?:|mailto:|#)/.test(ref))continue;
+        assert.equal(existsSync(join(dirname(page),ref.split('#')[0])),true,relative(outDir,page)+' -> '+ref);
+      }
+    }
+    await assert.rejects(buildSite({apiPath,manifestPath,outDir}));
+  }finally{rmSync(dir,{recursive:true,force:true});}
 });

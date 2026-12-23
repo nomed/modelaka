@@ -141,14 +141,14 @@ function runHead({width=375,blocked=false}={}){
  const toggle={attrs:{},focused:false,setAttribute(k,v){this.attrs[k]=v},focus(){this.focused=true}};
  const media={matches:width<=680,addEventListener(_,fn){media.change=fn}};
  runInNewContext(code,{document:{documentElement:{dataset:{home:'false'},classList:{add(){}}},getElementById:id=>id==='menu-toggle'?toggle:id==='product-nav'?nav:null,addEventListener(t,fn){listeners[t]=fn}},
-  localStorage:{getItem:()=>null,setItem(_,v){if(blocked)throw Error();stored=v}},performance:{getEntriesByType:()=>[{type:'navigate'}]},location:{pathname:'/x/',protocol:'https:'},navigator:{language:'en-US'},matchMedia:()=>media});
+  localStorage:{getItem:()=>null,setItem(_,v){if(blocked)throw Error();stored=v}},performance:{getEntriesByType:()=>[{type:'navigate'}]},location:{pathname:'/x/',protocol:'https:',search:'?task=testing',hash:'#x'},navigator:{language:'en-US'},matchMedia:()=>media});
  const switcher={dataset:{locale:'it'}};switcher.closest=sel=>sel==='a[data-locale]'?switcher:null;
  const button={closest:sel=>sel==='#menu-toggle'?toggle:null},other={closest:()=>null};
  return {nav,toggle,media,listeners,switcher,button,other,open:()=>nav.classes.has('open'),get stored(){return stored}};
 }
 test('language preference is saved only by the switcher (click or middle-click), never by visiting a page',()=>{
  let r=runHead();assert.equal(r.stored,null);r.listeners.click({target:r.other});assert.equal(r.stored,null);
- r.listeners.click({target:r.switcher});assert.equal(r.stored,'it');
+ r.listeners.click({target:r.switcher});assert.equal(r.stored,'it');assert.deepEqual([r.switcher.search,r.switcher.hash],['?task=testing','#x']);
  r=runHead();r.listeners.auxclick({target:r.switcher,button:2});assert.equal(r.stored,null);r.listeners.auxclick({target:r.switcher,button:1});assert.equal(r.stored,'it');
  r=runHead({blocked:true});assert.doesNotThrow(()=>r.listeners.click({target:r.switcher}));
 });

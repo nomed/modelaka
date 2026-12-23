@@ -27,12 +27,12 @@ export function fill(value,tokens){
 function liveSample(locale,ui,catalog,{a,asset,openHref}){
  const t=stringsFor(locale),result=discover(catalog,sampleQuery);
  return '<section class="sample" aria-labelledby="sample-title"><p class="eyebrow">'+e(ui.live)+'</p><h2 id="sample-title">'+e(ui.sampleTitle)+'</h2><p>'+e(ui.sampleIntro)+'</p>'
-  // Disabled until explorer/sample.mjs has loaded the data; hidden without JavaScript.
+  // Disabled until explorer/sample.mjs has loaded the data; hidden without JavaScript or if the module cannot load (file://).
   +'<form class="sample-form" autocomplete="off"><fieldset id="sample-controls" data-version="'+e(catalog.version??'')+'" disabled><legend>'+e(ui.sampleControls)+'</legend>'+sampleControls(locale,catalog)+'</fieldset></form>'
   +'<p id="sample-query" class="query">'+e(queryLabel(locale,sampleQuery))+'</p><p id="sample-count" class="meta" role="status">'+e(t.candidates(result.candidates.length))+'</p>'
   +'<div id="sample-results" class="candidates">'+sampleCandidates(locale,result)+'</div>'
   +'<div class="sample-actions"><a id="sample-open" href="'+e(openHref+queryString(sampleQuery))+'">'+e(t.openInExplorer)+'</a>'+a(ui.sampleCatalog,'@releaseSource')+a(ui.sampleDownload,'@release')+'</div></section>'
-  +'<script type="module" src="'+e(asset('explorer/sample.mjs'))+'"></script>';
+  +'<script type="module" src="'+e(asset('explorer/sample.mjs'))+'" onerror="document.getElementById(\'sample-controls\').hidden=true"></script>';
 }
 export function render(locale,template,{baseUrl='',catalog=previewCatalog()}={}){
  const info=catalogInfo(catalog),tokens=releaseTokens[locale](info),external=externalLinks(info);

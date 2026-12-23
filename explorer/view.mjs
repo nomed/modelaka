@@ -1,40 +1,93 @@
 // Pure HTML views shared by the website build and the browser, so both show the same thing.
 import {stringsFor,taskLabel,valueLabel} from './strings.mjs';
+import {versionOptions} from './catalog.mjs';
+import {discover,complexities,priorities} from '../scripts/discover.mjs';
 export const escape=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const e=escape;
-export const complexities=['bounded','standard','complex'];
-export const priorities=['quality','balanced','efficiency'];
-export const sampleQuery={task:'testing',complexity:'standard',priority:'balanced'};
+export {complexities,priorities};
+export const kinds=['exact','alias','unknown'];
+export const allQuery={task:'all',complexity:'all',priority:'all'};
+// First view of a catalog: the preferred task if it has guidance, otherwise every task, so it is never empty by choice.
+export function defaultQuery(catalog,task){
+  return Object.hasOwn(catalog.taskTypes,task)&&discover(catalog,{task}).candidates.length?{...allQuery,task}:allQuery;
+}
 // Catalog text is published in English; mark it on pages in another language.
 export const dataLang=locale=>locale==='en'?'':' lang="en"';
 
-const option=(value,label,selected)=>'<option value="'+e(value)+'"'+(selected?' selected':'')+'>'+e(label)+'</option>';
+const optionList=(items,selected)=>items.map(([value,label])=>'<option value="'+e(value)+'"'+(value===selected?' selected':'')+'>'+e(label)+'</option>').join('');
 const field=(label,id,options)=>'<label>'+e(label)+'<select id="'+id+'">'+options+'</select></label>';
-const values=(t,items,selected)=>items.map(v=>option(v,valueLabel(t,v),v===selected)).join('');
+// Browser only. Keeps the option elements when just the counts change, so an open or focused select is not rebuilt.
+export function setOptions(select,items,value){
+  if(select.options.length===items.length&&items.every(([v],i)=>select.options[i].value===v))items.forEach(([,label],i)=>{if(select.options[i].textContent!==label)select.options[i].textContent=label;});
+  else select.innerHTML=optionList(items,value);
+  select.value=value;
+}
+// Each option carries the number of candidates it would show with the other two filters unchanged.
+export function filterOptions(locale,catalog,query){
+  const t=stringsFor(locale),values={task:Object.keys(catalog.taskTypes).sort(),complexity:complexities,priority:priorities};
+  return Object.fromEntries(Object.entries(values).map(([key,ids])=>[key,['all',...ids].map(id=>[id,t.option(filterLabel(t,key,id),discover(catalog,{...query,[key]:id}).candidates.length)])]));
+}
+const filterLabel=(t,key,id)=>id==='all'?t.all:key==='task'?taskLabel(t,id):valueLabel(t,id);
+
+// Discovery for people: an empty exact result becomes the guidance for the same task, marked as not matching every filter.
+// discover() itself never widens a query.
+export function lookup(catalog,query){
+  const result=discover(catalog,query);
+  if(result.candidates.length)return {...result,match:'exact'};
+  const near=discover(catalog,{task:result.query.task});
+  if(near.candidates.length)return {...near,query:result.query,match:'closest'};
+  // 'empty': no task has guidance, so there is no wider filter to offer.
+  return {...result,match:discover(catalog,allQuery).candidates.length?'none':'empty'};
+}
+export function resultCount(locale,result){
+  const t=stringsFor(locale),n=result.candidates.length;
+  return result.match==='closest'?t.nearby(n):t.candidates(n);
+}
+// Explains a result that is not an exact match and offers the filters that lead out of it (data-query).
+export function notice(locale,result){
+  if(result.match!=='closest'&&result.candidates.length)return '';
+  const t=stringsFor(locale),{task,complexity,priority}=result.query,every=task==='all';
+  const box=(text,label,query)=>'<div class="notice"><p>'+e(text)+'</p>'+(label?'<button type="button" data-query="'+e(queryString(query))+'">'+e(label)+'</button>':'')+'</div>';
+  if(result.match==='closest')return box(every?t.closestAny:t.closestTask(taskLabel(t,task)),t.widen,{...allQuery,task});
+  return every||result.match==='empty'?box(t.noGuidance):box(t.noTask(taskLabel(t,task)),t.showAllTasks,allQuery);
+}
 
 // Keeps only the parameters that name something in this catalog.
 export function queryFrom(search,catalog){
   const params=new URLSearchParams(search),query={},task=params.get('task'),complexity=params.get('complexity'),priority=params.get('priority');
-  if(task!==null&&Object.hasOwn(catalog.taskTypes,task))query.task=task;
-  if(complexities.includes(complexity))query.complexity=complexity;
-  if(priorities.includes(priority))query.priority=priority;
+  if(task==='all'||(task!==null&&Object.hasOwn(catalog.taskTypes,task)))query.task=task;
+  if(complexity==='all'||complexities.includes(complexity))query.complexity=complexity;
+  if(priority==='all'||priorities.includes(priority))query.priority=priority;
   return query;
 }
 export const queryString=q=>'?'+new URLSearchParams({task:q.task,complexity:q.complexity,priority:q.priority});
-export const queryLabel=(locale,q)=>{const t=stringsFor(locale);return [[t.task,taskLabel(t,q.task)],[t.complexity,valueLabel(t,q.complexity)],[t.priority,valueLabel(t,q.priority)]].map(([k,v])=>k+': '+v).join(' · ');};
+export const queryLabel=(locale,q)=>{const t=stringsFor(locale);return ['task','complexity','priority'].map(key=>t[key]+': '+filterLabel(t,key,q[key])).join(' · ');};
 
-export function sampleControls(locale,catalog,query=sampleQuery){
-  const t=stringsFor(locale);
-  return field(t.task,'sample-task',Object.keys(catalog.taskTypes).sort().map(id=>option(id,taskLabel(t,id),id===query.task)).join(''))
-    +field(t.complexity,'sample-complexity',values(t,complexities,query.complexity))
-    +field(t.priority,'sample-priority',values(t,priorities,query.priority));
+// Inventory filters in the query string: view=agents, agent, version, kind, q, page. Unknown values are ignored.
+export function inventoryFrom(search,catalog){
+  const params=new URLSearchParams(search),pick=(name,known)=>known(params.get(name)??'')?params.get(name):'';
+  const agent=pick('agent',id=>Object.hasOwn(catalog.agents,id)),page=params.get('page')??'';
+  return {agent,version:pick('version',v=>versionOptions(catalog,agent).includes(v)),kind:pick('kind',k=>kinds.includes(k)),search:params.get('q')??'',page:/^[1-9]\d{0,5}$/.test(page)?Number(page):1};
+}
+// The query string for the current Explorer state. Parameters of other pages or tools are kept.
+export function explorerSearch(current,{query,agents,inventory}){
+  const params=new URLSearchParams(current),{agent,version,kind,search,page}=inventory;
+  const own={...query,view:agents?'agents':'',agent,version,kind,q:search.trim(),page:page>1?page:''};
+  for(const [name,value] of Object.entries(own))if(value)params.set(name,value);else params.delete(name);
+  return '?'+params;
+}
+
+export function sampleControls(locale,catalog,query){
+  const t=stringsFor(locale),options=filterOptions(locale,catalog,query);
+  return field(t.task,'sample-task',optionList(options.task,query.task))
+    +field(t.complexity,'sample-complexity',optionList(options.complexity,query.complexity))
+    +field(t.priority,'sample-priority',optionList(options.priority,query.priority));
 }
 export function sampleCandidates(locale,result){
   const t=stringsFor(locale),en=dataLang(locale);
-  if(!result.candidates.length)return '<p class="empty">'+e(t.noCandidates)+'</p>';
   const date=day=>new Intl.DateTimeFormat(locale,{dateStyle:'medium',timeZone:'UTC'}).format(new Date(day+'T00:00:00Z'));
-  return result.candidates.map(item=>'<article class="candidate"><h3>'+e(item.canonicalModelId)+'</h3>'
-    +item.recommendations.map(r=>'<p'+en+'>'+e(r.rationale)+'</p>'+(r.reasoningEffort?'<p class="meta">'+e(t.effort+r.reasoningEffort)+'</p>':'')).join('')
+  return notice(locale,result)+result.candidates.map(item=>'<article class="candidate"><h3>'+e(item.canonicalModelId)+'</h3>'
+    +item.recommendations.map(r=>'<p class="meta">'+e(queryLabel(locale,r))+'</p><p'+en+'>'+e(r.rationale)+'</p>'+(r.reasoningEffort?'<p class="meta">'+e(t.effort+r.reasoningEffort)+'</p>':'')).join('')
     +'<p class="meta">'+e(valueLabel(t,item.evidence.method))+' · '+e(t.reviewed)+' <time datetime="'+e(item.evidence.reviewedOn)+'">'+e(date(item.evidence.reviewedOn))+'</time></p>'
     +'<ul class="evidence-links">'+item.evidence.sources.map((url,i)=>'<li><a href="'+e(url)+'">'+e(t.source(i+1))+'</a></li>').join('')+'</ul>'
     +'<div class="binding">'+(item.verifiedBindings.length?item.verifiedBindings.map(b=>'<p>'+e(b.harness+' · '+b.harnessVersion+(b.harnessVersion.includes('-')?t.prerelease:'')+' · '+b.nativeModelId)+'</p>').join(''):'<p>'+e(t.noBinding)+'</p>')+'<p>'+e(t.runtime)+'</p></div></article>').join('');
@@ -49,11 +102,11 @@ export function explorerMarkup(locale){
     +'<div id="content" hidden><section id="metrics" class="metrics" aria-label="'+e(t.counts)+'"></section>'
     +'<nav class="tabs" aria-label="'+e(t.views)+'"><button id="task-tab" type="button" aria-pressed="true" aria-controls="task-panel">'+e(t.discovery)+'</button><button id="agent-tab" type="button" aria-pressed="false" aria-controls="agent-panel">'+e(t.inventory)+'</button></nav>'
     +'<section id="task-panel" aria-labelledby="task-tab"><h2>'+e(t.findTitle)+'</h2><div class="filters">'
-    +field(t.task,'task','')+field(t.complexity,'complexity',values(t,complexities,'standard'))+field(t.priority,'priority',values(t,priorities,'balanced'))
+    +field(t.task,'task','')+field(t.complexity,'complexity','')+field(t.priority,'priority','')
     +'</div><p id="task-definition" class="muted"'+dataLang(locale)+'></p><p class="note">'+e(t.unranked)+'</p><p id="task-count" role="status" class="muted"></p><div id="task-results" class="results"></div></section>'
     +'<section id="agent-panel" aria-labelledby="agent-tab" hidden><h2>'+e(t.inspectTitle)+'</h2><div class="filters">'
-    +field(t.agent,'agent','')+field(t.version,'version','')+field(t.identity,'kind',option('',t.allKinds,true)+values(t,['exact','alias','unknown']))
-    +'<label>'+e(t.search)+'<input id="search" type="search" placeholder="'+e(t.searchHint)+'"></label></div>'
+    +field(t.agent,'agent','')+field(t.version,'version','')+field(t.identity,'kind','')
+    +'<label>'+e(t.search)+'<input id="search" type="search" placeholder="'+e(t.searchHint)+'"></label></div><p id="version-hint" class="muted">'+e(t.versionHint)+'</p>'
     +'<div id="coverage" class="note" hidden></div><p id="inventory-count" role="status" class="muted"></p><div id="inventory-results" class="results"></div>'
     +'<nav id="pager" class="pager" aria-label="'+e(t.pages)+'" hidden><button id="previous" type="button">'+e(t.previous)+'</button><span id="page-label" role="status"></span><button id="next" type="button">'+e(t.next)+'</button></nav></section></div>';
 }

@@ -34,8 +34,10 @@ const filterLabel=(t,key,id)=>id==='all'?t.all:key==='task'?taskLabel(t,id):valu
 export function lookup(catalog,query){
   const result=discover(catalog,query);
   if(result.candidates.length)return {...result,match:'exact'};
-  const near=discover(catalog,{task:query.task});
-  return near.candidates.length?{...near,query:result.query,match:'closest'}:{...result,match:'none'};
+  const near=discover(catalog,{task:result.query.task});
+  if(near.candidates.length)return {...near,query:result.query,match:'closest'};
+  // 'empty': no task has guidance, so there is no wider filter to offer.
+  return {...result,match:discover(catalog,allQuery).candidates.length?'none':'empty'};
 }
 export function resultCount(locale,result){
   const t=stringsFor(locale),n=result.candidates.length;
@@ -47,7 +49,7 @@ export function notice(locale,result){
   const t=stringsFor(locale),{task,complexity,priority}=result.query,every=task==='all';
   const box=(text,label,query)=>'<div class="notice"><p>'+e(text)+'</p>'+(label?'<button type="button" data-query="'+e(queryString(query))+'">'+e(label)+'</button>':'')+'</div>';
   if(result.match==='closest')return box(every?t.closestAny:t.closestTask(taskLabel(t,task)),t.widen,{...allQuery,task});
-  return every?box(t.noGuidance):box(t.noTask(taskLabel(t,task)),t.showAllTasks,allQuery);
+  return every||result.match==='empty'?box(t.noGuidance):box(t.noTask(taskLabel(t,task)),t.showAllTasks,allQuery);
 }
 
 // Keeps only the parameters that name something in this catalog.

@@ -38,8 +38,10 @@ test('every filter combination shows matching candidates or an explained way for
     }
     assert.deepEqual([...seen].sort(),data===catalog?['closest','exact']:['closest','exact','none']);
   }
-  const empty=lookup({...catalog,modelGuidance:{}},allQuery);
-  assert.ok(notice('en',empty).includes(strings.en.noGuidance));assert.ok(!notice('en',empty).includes('<button'));
+  for(const query of [allQuery,{...allQuery,task:'testing'}]){
+    const empty=notice('en',lookup({...catalog,modelGuidance:{}},query));
+    assert.ok(empty.includes(strings.en.noGuidance));assert.ok(!empty.includes('<button'));
+  }
 });
 
 test('option counts are the candidates each choice would show',()=>{

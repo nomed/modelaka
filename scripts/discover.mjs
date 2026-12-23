@@ -1,5 +1,5 @@
 // Pure model-first discovery. No execution, scoring, or entitlement inference.
-// A filter that is missing or 'all' matches every value; any other unknown value is an error.
+// A filter that is absent or 'all' matches every value; any other unknown value, including undefined, is an error.
 export const complexities=['bounded','standard','complex'];
 export const priorities=['quality','balanced','efficiency'];
 export function discover(catalog,query){
@@ -8,6 +8,9 @@ export function discover(catalog,query){
   // A misspelled filter must fail, not count as missing and widen the result.
   const filters=['task','complexity','priority'],unknown=Object.keys(query).find(key=>!filters.includes(key));
   if(unknown!==undefined&&filters.some(key=>query[key]===undefined))throw Error('unknown filter: '+unknown);
+  // A key set to undefined is a failed classification, not a choice of every value.
+  const unset=filters.find(key=>Object.hasOwn(query,key)&&query[key]===undefined);
+  if(unset)throw Error('undefined '+unset);
   const {task='all',complexity='all',priority='all'}=query;
   if(task!=='all'&&!Object.hasOwn(catalog.taskTypes,task))throw Error('unknown task');
   if(complexity!=='all'&&!complexities.includes(complexity))throw Error('invalid complexity');

@@ -1,8 +1,8 @@
 # Modelaka — Product Book
 
-[English](en.md) · [Perimetro e fonti](README.md) · [Sorgente Website](../website/) · [Catalogo pubblicato v0.2.0](https://github.com/nomed/modelaka/releases/tag/v0.2.0)
+[English](en.md) · [Perimetro e fonti](README.md) · [Sorgente Website](../website/) · [Release pubblicate](https://github.com/nomed/modelaka/releases)
 
-Questo Book spiega il catalogo e il contratto di integrazione. Descrive i dati pubblicati nella v0.2.0 e distingue esplicitamente il lavoro successivo disponibile solo nel sorgente. Non certifica la disponibilità per alcun account.
+Questo Book spiega il catalogo e il contratto di integrazione. Descrive il catalogo pubblicato e distingue esplicitamente il lavoro presente solo nel repository. Non certifica la disponibilità per alcun account.
 
 ## Indice
 
@@ -63,9 +63,9 @@ node scripts/find-models.mjs testing standard balanced
 
 La ricerca restituisce gli identificativi canonici pertinenti, motivazioni, metodo delle evidenze, fonti e data di revisione, oltre alle corrispondenze esatte attive qualificate separatamente. I risultati sono in ordine alfabetico, non in classifica. L'applicazione può considerare i candidati, ma può passare ai controlli di esecuzione solo partendo da una corrispondenza verificata idonea. Nessun risultato significa informazione non disponibile, non modello inadatto; l'assenza di corrispondenze non invalida le indicazioni di scelta.
 
-L'esempio del Website, ricavato dal sorgente v0.2.0, restituisce `google/gemini-4-hydrogen` e `openai/gpt-6.2-sol` con zero corrispondenze verificate. Sono interpretazioni dei contributori delle indicazioni dei produttori, non risultati comparativi misurati indipendentemente. Consulta l'[esempio generato](../website/example.generated.json) per motivazioni ed evidenze esatte; è una proiezione storica, non un catalogo live.
+Il [Website](../website/) esegue questa stessa ricerca sul catalogo pubblicato e il [Catalog Explorer](../explorer/) esegue tutte le altre. Entrambi mostrano motivazioni, fonti e corrispondenze verificate di ogni candidato. Le motivazioni sono interpretazioni dei contributori delle indicazioni dei produttori, non risultati comparativi misurati indipendentemente.
 
-L'[audit di selezione](../docs/selection-audit.md), presente solo nel sorgente, registra 171 ricerche storiche, 146 senza indicazioni, 25 con sole indicazioni e zero con corrispondenze verificate alla revisione indicata. Le somiglianze testuali dei selettori sono spunti da verificare, mai basi per l'instradamento. Gli esempi shadow del repository non sono un motore decisionale di produzione.
+L'[audit di selezione](../docs/selection-audit.md), uno script del repository e non un dato pubblicato, registra 171 ricerche storiche, 146 senza indicazioni, 25 con sole indicazioni e zero con corrispondenze verificate alla revisione indicata. Le somiglianze testuali dei selettori sono spunti da verificare, mai basi per l'instradamento. Gli esempi shadow del repository non sono un motore decisionale di produzione.
 
 **Riferimenti:** [Model Intelligence](../docs/model-intelligence.md), [indicazioni di scelta](../guidance.json), [funzione di ricerca](../scripts/discover.mjs).
 
@@ -74,7 +74,7 @@ L'[audit di selezione](../docs/selection-audit.md), presente solo nel sorgente, 
 
 ### Tutorial: ottenere uno snapshot riproducibile
 
-1. Scarica la [release v0.2.0](https://github.com/nomed/modelaka/releases/tag/v0.2.0), inclusi api.json, manifest, SHA256SUMS e lo snapshot separato di models.dev con licenza.
+1. Scegli una [release pubblicata](https://github.com/nomed/modelaka/releases) e fissane il tag. Scarica api.json, manifest, SHA256SUMS e lo snapshot separato di models.dev con licenza.
 2. Verifica le impronte con `sha256sum --strict -c SHA256SUMS` in un ambiente compatibile; conserva tag, commit sorgente, impronte e provenienza upstream. Non sostituire implicitamente la release con l'anteprima del repository.
 3. Leggi schemaVersion, version e sourceCommit. Lo schema versione 1 raggruppa le voci in agents, definisce taskTypes e indicizza modelGuidance per identificativo canonico.
 4. Collega l'identità del modello all'oggetto models dello snapshot upstream, non alla chiave di un'offerta del provider. Per la scelta per attività, usa il risultato documentato della ricerca.
@@ -84,7 +84,7 @@ Il file api.json nel repository ha version e sourceCommit null: è un'anteprima.
 
 ### Come esplorare il catalogo
 
-Catalog Explorer è un'interfaccia statica con ricerca dei modelli e inventario degli agenti. Servi la radice del repository per lo sviluppo, oppure costruisci il sito con una release verificata tramite impronte secondo la [guida Explorer](../docs/explorer.md). L'anteprima del repository non è una versione fissata per produzione. Le importazioni locali rimangono nel browser e sono dichiarate non autenticate; verifica le impronte separatamente. Non si afferma che l'Explorer sia pubblicato.
+Il [Catalog Explorer](../explorer/) è un'interfaccia statica con ricerca dei modelli e inventario degli agenti, pubblicata come pagina del Website da una release fissata. Per usarne una copia propria, servi la radice del repository per lo sviluppo, oppure costruisci il sito con una release verificata tramite impronte secondo la [guida Explorer](../docs/explorer.md). L'anteprima del repository non è una versione fissata per produzione. Le importazioni locali rimangono nel browser e sono dichiarate non autenticate; verifica le impronte separatamente.
 
 **Riferimenti:** [Schema ed esempi di codice](../docs/consumer-api.md#schema-version-1), [tutorial di integrazione](../docs/consumer-api.md#example-model-first-selection), [contratto di build Explorer](../docs/explorer.md#release-only-deployment).
 
@@ -97,7 +97,7 @@ Lo scanner di release in sola lettura registra tag stabili ufficiali dei pacchet
 
 Il catalogo pubblicato e lo snapshot upstream sono artefatti immutabili. Una nuova revisione produce una nuova release, non la sostituzione di byte già pubblicati. Il validatore online controlla l'attualità degli identificativi canonici upstream, non identità o abilitazione.
 
-Baseline: le note della v0.2.0 riportano dieci harness, 282 voci, 12 modelli con indicazioni di scelta, 45 raccomandazioni e zero corrispondenze esatte. Questi valori descrivono quella release, non la copertura live. La proiezione storica da sorgente è identificata separatamente.
+Valori come il numero di agenti, di voci di selettori e di corrispondenze esatte appartengono a una singola release. Le note di release e il [Website](../website/) li riportano per il catalogo pubblicato; non descrivono mai la copertura live.
 
 **Riferimenti:** [Verifica](../docs/design.md#verification), [monitoraggio release](../docs/release-monitoring.md), [artefatti pubblicati](https://github.com/nomed/modelaka/releases).
 
@@ -124,8 +124,8 @@ La specifica del maintainer descrive un processo schedulato proposto. Raccolta e
 
 Modelaka è un catalogo e una fonte di indicazioni di scelta, non un servizio di inferenza, un motore di instradamento, un collettore di telemetria, un sistema di verifica delle abilitazioni o una soluzione FinOps. I prezzi API dei provider non determinano i costi degli abbonamenti agli agenti. Le applicazioni gestiscono la policy operativa e valutano separatamente se un candidato è eseguibile.
 
-Le possibili evoluzioni indicate nel progetto comprendono l'ampliamento delle indicazioni per attività, un registro separato delle valutazioni indipendenti con configurazioni comparabili e la pubblicazione dell'Explorer da release versionata. Sono direzioni, non dichiarazioni di disponibilità. Evita punteggi universali, estrapolazioni implicite e confronto tra benchmark incompatibili.
+Le possibili evoluzioni indicate nel progetto comprendono l'ampliamento delle indicazioni per attività e un registro separato delle valutazioni indipendenti con configurazioni comparabili. Sono direzioni, non dichiarazioni di disponibilità. Evita punteggi universali, estrapolazioni implicite e confronto tra benchmark incompatibili.
 
-Usa il [Website](../website/) per conoscere il prodotto, questo Book per concetti e integrazione, il futuro Atlas per valutarne la maturità tramite evidenze e l'Explorer reale quando sarà qualificato e pubblicato. Nel frattempo consulta il JSON pubblicato e la documentazione sorgente. La [release v0.2.0](https://github.com/nomed/modelaka/releases/tag/v0.2.0) è la baseline; questo manoscritto non implica alcuna pubblicazione.
+Usa il [Website](../website/) per conoscere il prodotto, questo Book per concetti e integrazione e il [Catalog Explorer](../explorer/) per lavorare con il catalogo reale. Un futuro Atlas ne riporterà la maturità tramite evidenze; nel frattempo consulta le [release pubblicate](https://github.com/nomed/modelaka/releases) e la documentazione sorgente.
 
 **Riferimenti:** [Evoluzione Model Intelligence](../docs/model-intelligence.md#next-increments), [audit di selezione](../docs/selection-audit.md).

@@ -3,8 +3,8 @@ import assert from 'node:assert/strict';
 import {mkdtemp,readFile,rm,stat} from 'node:fs/promises';
 import {tmpdir} from 'node:os';
 import {join,dirname,resolve,sep} from 'node:path';
-import {build,routePath} from '../website/build.mjs';
-import {ids,editions,bookPath,parseBook,renderBody,sourceLink} from '../book/render.mjs';
+import {build,routePath,previewCatalog} from '../website/build.mjs';
+import {ids,editions,bookPath,parseBook,renderBody,renderBook,sourceLink} from '../book/render.mjs';
 test('Book preserves all seven bilingual chapters and substantive blocks',()=>{
  for(const lang of ['en','it']){
   assert.deepEqual(editions[lang].chapters.map(c=>c.id),ids);
@@ -18,7 +18,7 @@ test('Book preserves all seven bilingual chapters and substantive blocks',()=>{
  assert.throws(()=>parseBook('invalid'),/chapters/);
  assert.throws(()=>sourceLink('javascript:alert(1)','en','book/index.html'),/Unsupported/);
 });
-test('combined site builds 30 pages with book links, locale counterparts and chapter anchors',async()=>{
+test('combined site includes 16 Book pages with book links, locale counterparts and chapter anchors',async()=>{
  const temp=await mkdtemp(join(tmpdir(),'modelaka-book-'));
  try{
   const out=await build(join(temp,'site'));
@@ -28,6 +28,7 @@ test('combined site builds 30 pages with book links, locale counterparts and cha
     assert.ok(html.includes('<html lang="'+lang+'"'));assert.equal((html.match(/<h1(?: | >|>)/g)||[]).length,1);
     assert.equal((html.match(/aria-current="page"/g)||[]).length,1);
     if(id)assert.ok(html.includes('id="'+id+'"'));
+    assert.ok(html.includes(lang==='en'?'Development preview':'Anteprima di sviluppo'));
     const other=lang==='en'?'it':'en',alt=html.match(new RegExp('<link rel="alternate" hreflang="'+other+'" href="([^"]+)">'));
     assert.equal(resolve(dirname(path),alt[1]),join(out,bookPath(other,id)));
     for(const [,url] of html.matchAll(/href="([^"]+)"/g)){
@@ -43,4 +44,13 @@ test('combined site builds 30 pages with book links, locale counterparts and cha
   const pub=await build(join(temp,'pub'),{baseUrl:'https://example.org/modelaka/'});const html=await readFile(join(pub,bookPath('it','identity')),'utf8');
   assert.ok(html.includes('rel="canonical" href="https://example.org/modelaka/it/book/identity/"'));
  }finally{await rm(temp,{recursive:true,force:true});}
+});
+test('Book text names no release; label and source links follow the catalog',()=>{
+ const sourceCommit='a'.repeat(40),{agents}=previewCatalog(),catalog={...previewCatalog(),version:'v9.8.7',sourceCommit,agents:Object.fromEntries(Object.keys(agents).map(k=>[k,{...agents[k],entries:[]}]))};
+ for(const lang of ['en','it'])for(const id of ['',...ids]){
+  const preview=renderBook(lang,id,{catalog:previewCatalog()}),release=renderBook(lang,id,{catalog});
+  assert.doesNotMatch(preview,/v\d+\.\d+\.\d+/);assert.ok(release.includes('/releases/tag/v9.8.7">'));
+  assert.doesNotMatch(release,/\/(?:blob|tree)\/(?!a{40}\/)/);
+ }
+ assert.equal(sourceLink('../explorer/','it','it/book/trust/index.html'),'../../explorer/index.html');
 });

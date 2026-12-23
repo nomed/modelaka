@@ -5,59 +5,21 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
   <title>modelaka — Catalog explorer</title>
+  <!-- Development page and Explorer-only build. The published site replaces it with the website's Explorer page (website/build.mjs).
+       Same tokens and base type as website/style.css, which this page cannot reach. -->
+  <style>
+    :root{color-scheme:light dark;--bg:#f7f8fb;--paper:#fff;--text:#172133;--muted:#526079;--line:#d8e0ec;--accent:#2f5fb3;--tint:#e9f0fd;--danger:#a42e40}
+    @media(prefers-color-scheme:dark){:root{--bg:#141923;--paper:#1c2330;--text:#eef3fb;--muted:#b6c1d5;--line:#384356;--accent:#a9c5ff;--tint:#243650;--danger:#ffadb5}}
+    *{box-sizing:border-box}body{max-width:1160px;margin:auto;padding:24px clamp(18px,4vw,48px);background:var(--bg);color:var(--text);font:16px/1.65 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+    a{color:var(--accent)}h1,h2{line-height:1.2;letter-spacing:-.025em}h2{font-size:1.25rem}p{margin:0 0 12px}.eyebrow{font-size:.78rem;color:var(--accent);font-weight:750;letter-spacing:.08em;text-transform:uppercase}[hidden]{display:none!important}
+  </style>
   <link rel="stylesheet" href="style.css">
   <script type="module" src="app.mjs"></script>
 </head>
 <body>
-  <header class="shell masthead">
-    <a class="brand" href="https://github.com/nomed/modelaka">model<span>aka</span></a>
-    <nav aria-label="Resources"><a href="https://github.com/nomed/modelaka/releases">Releases</a><a href="https://github.com/nomed/modelaka">GitHub</a></nav>
-  </header>
-  <main class="shell">
-    <section class="intro">
-      <p class="eyebrow">MODEL IDENTITY / INTELLIGENCE</p>
-      <h1>Find the model.<br>Know the evidence.</h1>
-      <p>Discover candidates by task, or inspect the selectors an agent exposes. Identity, recommendation and runtime availability are separate facts.</p>
-    </section>
-    <section class="source" aria-label="Catalog source">
-      <div><p class="eyebrow">CURRENT DATA</p><p id="source-name" role="status">Loading catalog…</p><p id="source-detail" class="muted"></p></div>
-      <div class="source-actions"><a class="button secondary" href="https://github.com/nomed/modelaka/releases">Download a release</a><label class="button secondary" for="catalog-file">Open JSON file</label><input id="catalog-file" class="visually-hidden" type="file" accept=".json,application/json"></div>
-    </section>
-    <p id="error" class="error" role="alert" hidden></p>
-    <div id="content" hidden>
-      <section id="metrics" class="metrics" aria-label="Catalog counts"></section>
-      <nav class="tabs" aria-label="Explorer views">
-        <button id="task-tab" type="button" aria-pressed="true" aria-controls="task-panel">Model discovery</button>
-        <button id="agent-tab" type="button" aria-pressed="false" aria-controls="agent-panel">Agent inventory</button>
-      </nav>
-      <section id="task-panel" aria-labelledby="task-tab">
-        <h2>Find candidates for a task</h2>
-        <div class="filters">
-          <label>Task<select id="task"></select></label>
-          <label>Complexity<select id="complexity"><option>bounded</option><option selected>standard</option><option>complex</option></select></label>
-          <label>Priority<select id="priority"><option>quality</option><option selected>balanced</option><option>efficiency</option></select></label>
-        </div>
-        <p id="task-definition" class="muted"></p>
-        <p class="note">Evidence-linked recommendations, not rankings. No account eligibility or cost comparison is performed.</p>
-        <p id="task-count" role="status" class="muted"></p>
-        <div id="task-results" class="results"></div>
-      </section>
-      <section id="agent-panel" aria-labelledby="agent-tab" hidden>
-        <h2>Inspect native selectors</h2>
-        <div class="filters">
-          <label>Agent<select id="agent"></select></label>
-          <label>Version<select id="version"></select></label>
-          <label>Identity<select id="kind"><option value="">All kinds</option><option value="exact">Exact</option><option value="alias">Alias</option><option value="unknown">Unknown</option></select></label>
-          <label>Search<input id="search" type="search" placeholder="Selector or model ID"></label>
-        </div>
-        <div id="coverage" class="note" hidden></div>
-        <p id="inventory-count" role="status" class="muted"></p>
-        <div id="inventory-results" class="results"></div>
-        <nav id="pager" class="pager" aria-label="Inventory pages" hidden><button id="previous" type="button">Previous</button><span id="page-label" role="status"></span><button id="next" type="button">Next</button></nav>
-      </section>
-    </div>
-    <noscript>Enable JavaScript to explore the catalog, or download the JSON directly from GitHub Releases.</noscript>
+  <main>
+    <h1>Modelaka catalog explorer</h1>
+    <div id="explorer" class="explorer"><noscript>Enable JavaScript to explore the catalog, or download the JSON directly from <a href="https://github.com/nomed/modelaka/releases">GitHub Releases</a>.</noscript></div>
   </main>
-  <footer class="shell footer"><a href="https://github.com/nomed/modelaka/blob/main/docs/consumer-api.md">Consumer contract</a><span>Open source · MIT · No inference calls</span></footer>
 </body>
 </html>

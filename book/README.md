@@ -1,6 +1,6 @@
 # Modelaka Product Book
 
-M04.2 navigable candidate — source baseline [7231658](https://github.com/nomed/modelaka/tree/723165882ca75bdf6594d6a0179bfc057b13df2b); released data [v0.2.0](https://github.com/nomed/modelaka/releases/tag/v0.2.0). Not a published Book.
+The explanatory manual for the Modelaka catalog, rendered as part of the [website](../website/README.md) build. The text names no release: the version label and source links come from the catalog given to the build.
 
 Read [English](en.md) or [Italiano](it.md). Both editions have the same seven stable chapter IDs. The institutional website introduces value; the Book explains concepts and integration; Atlas will report readiness from its own evidence register; Explorer is the real catalog interface.
 
@@ -16,8 +16,15 @@ Read [English](en.md) or [Italiano](it.md). Both editions have the same seven st
 | 06 Maintain and contribute | [Contributing](../CONTRIBUTING.md), [Maintainer specification](../docs/maintainer-agent.md), [Runbook](../docs/maintainer-runbook.md), [External runner](../docs/external-runner.md) |
 | 07 Boundaries and future work | [Design](../docs/design.md), [Model intelligence](../docs/model-intelligence.md), [Selection audit](../docs/selection-audit.md) |
 
-Keep all original files and deep links. Source documents contain historical v0.1.0 examples and design-stage language: preserve explicit historical pins, distinguish current released evidence, and never turn a proposed capability into an available one. The Book is an explanatory projection, not a second schema, guidance registry or maturity register.
+Keep all original files and deep links. Source documents contain examples pinned to older releases and design-stage language: preserve explicit historical pins, distinguish current released evidence, and never turn a proposed capability into an available one. The Book is an explanatory projection, not a second schema, guidance registry or maturity register.
 
-## Build and next gate (M04.3)
+## Build
 
-Build the unified static Website and Book with `node website/build.mjs /tmp/modelaka-book-review` and serve with `python3 -m http.server 8080 --directory /tmp/modelaka-book-review`. The Book is at `/book/index.html` and `/it/book/index.html`. Markdown is the single manuscript source; the restricted renderer preserves paragraphs, inline code, bold, links, numbered steps, tables, code blocks and chapter anchors. Source references resolve to the reviewed main commit rather than to imaginary deployment URLs. The original source documents are unchanged. Qualify chapter parity, links, code examples, responsive light/dark, keyboard navigation, actual served routes and exact revision. Sponsor review precedes publication. No new hosting, workflows, credentials or releases in M04.1.
+```sh
+node website/build.mjs /tmp/modelaka-book-review
+python3 -m http.server 8080 --directory /tmp/modelaka-book-review
+```
+
+The Book is at `/book/` and `/it/book/`. `scripts/build-site.mjs` adds the same pages to the published bundle. `en.md` and `it.md` are the only manuscript source; `render.mjs` supports paragraphs, inline code, bold, links, numbered steps, tables, code blocks and chapter anchors, and fails on anything else. `../website/` and `../explorer/` become links to those pages; other repository links point at the release's source commit, or at `main` in a preview.
+
+Keep both languages in step and run `node --test test/book.test.mjs`. Before publication, check the served bundle: both languages, same-chapter language switch, light and dark, keyboard, no JavaScript, and mobile widths for tables and code.

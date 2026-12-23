@@ -1,8 +1,8 @@
 # Modelaka — Product Book
 
-[Italiano](it.md) · [Book scope and sources](README.md) · [Website source](../website/) · [Published catalog v0.2.0](https://github.com/nomed/modelaka/releases/tag/v0.2.0)
+[Italiano](it.md) · [Book scope and sources](README.md) · [Website source](../website/) · [Published releases](https://github.com/nomed/modelaka/releases)
 
-This Book explains the catalog and its integration contract. It describes the released v0.2.0 data and explicitly distinguishes later source-only work. It does not certify availability for any account.
+This Book explains the catalog and its integration contract. It describes the published catalog and explicitly distinguishes work that exists only in the repository. It does not certify availability for any account.
 
 ## Contents
 
@@ -63,9 +63,9 @@ node scripts/find-models.mjs testing standard balanced
 
 Discovery returns matching canonical IDs, rationale, evidence method, sources, review date and separately qualified active exact bindings. Results are alphabetical, not ranked. The consumer may consider the candidates, but can only proceed to runtime checks from an eligible verified binding. No match means unknown, not unsuitable; an empty binding list does not invalidate task guidance.
 
-The v0.2.0 source example used in the Website returns `google/gemini-4-hydrogen` and `openai/gpt-6.2-sol` with zero verified bindings. These are contributor interpretations of vendor guidance, not independently measured comparative results. Read the [generated example](../website/example.generated.json) for the exact rationale and evidence; it is a historical projection, not a live catalog.
+The [Website](../website/) runs this same query on the published catalog, and the [Catalog Explorer](../explorer/) runs any other. Both show each candidate's rationale, sources and verified bindings. The rationales are contributor interpretations of vendor guidance, not independently measured comparative results.
 
-The source-only [selection audit](../docs/selection-audit.md) records 171 historical queries, 146 without guidance, 25 with guidance only and zero with verified bindings at its stated revision. Textual selector overlaps are review leads only; never route using them. Shadow examples in the repository are not a production decision engine.
+The [selection audit](../docs/selection-audit.md), a repository script rather than published data, records 171 historical queries, 146 without guidance, 25 with guidance only and zero with verified bindings at its stated revision. Textual selector overlaps are review leads only; never route using them. Shadow examples in the repository are not a production decision engine.
 
 **Reference:** [Model intelligence](../docs/model-intelligence.md), [guidance](../guidance.json), [discovery function](../scripts/discover.mjs).
 
@@ -74,7 +74,7 @@ The source-only [selection audit](../docs/selection-audit.md) records 171 histor
 
 ### Tutorial: obtain a reproducible snapshot
 
-1. Download the [v0.2.0 release](https://github.com/nomed/modelaka/releases/tag/v0.2.0), including api.json, manifest, SHA256SUMS and the separately pinned models.dev snapshot and license.
+1. Choose a [published release](https://github.com/nomed/modelaka/releases) and pin its tag. Download api.json, manifest, SHA256SUMS and the separately pinned models.dev snapshot and license.
 2. Verify digests with `sha256sum --strict -c SHA256SUMS` in a compatible environment; retain tag, source commit, digest and upstream provenance. Do not silently substitute the repository preview.
 3. Read schemaVersion, version and sourceCommit. Schema version 1 groups entries under agents, defines taskTypes and indexes modelGuidance by canonical ID.
 4. Join model identity to the pinned upstream models object, not the provider offering key. For task selection, consume the documented discovery result.
@@ -84,7 +84,7 @@ The checked-in api.json has null version and sourceCommit: it is a preview. Publ
 
 ### How to explore
 
-The Catalog Explorer is a static UI with model discovery and agent inventory. Serve the repository root for development, or build it against a digest-checked release using the [Explorer guide](../docs/explorer.md). The repository preview is not a production pin. Local imports remain in the browser and are labeled unauthenticated; verify checksums separately. There is no public Explorer deployment asserted here.
+The [Catalog Explorer](../explorer/) is a static UI with model discovery and agent inventory, published as a page of the Website from a pinned release. To run your own, serve the repository root for development, or build it against a digest-checked release using the [Explorer guide](../docs/explorer.md). The repository preview is not a production pin. Local imports remain in the browser and are labeled unauthenticated; verify checksums separately.
 
 **Reference:** [Schema and code examples](../docs/consumer-api.md#schema-version-1), [consumer tutorial](../docs/consumer-api.md#example-model-first-selection), [Explorer build contract](../docs/explorer.md#release-only-deployment).
 
@@ -97,7 +97,7 @@ The read-only release scanner records official package stable tags and prereleas
 
 The released catalog and upstream snapshot are immutable artifacts. A new review produces a new release, not replacement of old bytes. The online validator checks upstream canonical IDs for freshness, not identity or entitlement.
 
-Baseline: v0.2.0 release notes report ten harnesses, 282 entries, 12 guided models, 45 recommendations, and zero exact mappings. These figures describe that release, not live coverage. The historical source projection is separately identified.
+Figures such as the number of agents, selector entries and exact mappings belong to one release. The release notes and the [Website](../website/) report them for the published catalog; they never describe live coverage.
 
 **Reference:** [Verification](../docs/design.md#verification), [release monitoring](../docs/release-monitoring.md), [release artifacts](https://github.com/nomed/modelaka/releases).
 
@@ -124,8 +124,8 @@ The maintainer specification describes a proposed scheduled workflow. External c
 
 Modelaka is a catalog and a source of selection guidance, not an inference service, routing engine, telemetry collector, entitlement checker or FinOps system. Provider API prices cannot establish agent subscription costs. Consumers own operational policy and independently assess whether a candidate is executable.
 
-Possible future increments in the source design include expanding task guidance, an independent evaluation evidence registry with comparable configurations and deployment of the pinned Explorer. These are directions, not availability claims. Avoid universal scores, implicit extrapolation or mixing incomparable benchmarks.
+Possible future increments in the source design include expanding task guidance and an independent evaluation evidence registry with comparable configurations. These are directions, not availability claims. Avoid universal scores, implicit extrapolation or mixing incomparable benchmarks.
 
-Use the [Website](../website/) to introduce the product, this Book for concepts and integration, the future Atlas for evidence-based maturity, and the real Explorer when qualified and deployed. Until then use the released JSON and source documentation. [Release v0.2.0](https://github.com/nomed/modelaka/releases/tag/v0.2.0) is the baseline; no publication is implied by this manuscript.
+Use the [Website](../website/) to introduce the product, this Book for concepts and integration, and the [Catalog Explorer](../explorer/) to work with the real catalog. A future Atlas will report evidence-based maturity; until then use the [published releases](https://github.com/nomed/modelaka/releases) and source documentation.
 
 **Reference:** [Model intelligence roadmap](../docs/model-intelligence.md#next-increments), [selection audit](../docs/selection-audit.md).

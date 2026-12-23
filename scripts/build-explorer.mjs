@@ -7,13 +7,14 @@ import {fileURLToPath} from 'node:url';
 import {catalogInfo} from '../explorer/catalog.mjs';
 
 const ROOT=fileURLToPath(new URL('../',import.meta.url));
+export const explorerFiles=['explorer/index.html','explorer/style.css','explorer/app.mjs','explorer/sample.mjs','explorer/view.mjs','explorer/strings.mjs','explorer/catalog.mjs','scripts/discover.mjs'];
 export function buildExplorer({apiPath,manifestPath,outDir,root=ROOT}){
   if(statSync(apiPath).size>20*1024*1024)throw Error('Catalog exceeds the 20 MB limit');
   const bytes=readFileSync(apiPath),manifestBytes=readFileSync(manifestPath);
   const catalog=JSON.parse(bytes.toString('utf8')),manifest=JSON.parse(manifestBytes.toString('utf8'));
   const info=catalogInfo(catalog),digest=createHash('sha256').update(bytes).digest('hex');
   if(!info.version||manifest?.schemaVersion!==1||manifest.version!==info.version||manifest.sourceCommit!==info.sourceCommit||manifest.artifacts?.['api.json']!==digest)throw Error('Release identity or API digest does not match manifest');
-  const files=['explorer/index.html','explorer/style.css','explorer/app.mjs','explorer/catalog.mjs','scripts/discover.mjs'];
+  const files=explorerFiles;
   for(const file of files)if(!statSync(join(root,file)).isFile())throw Error('Missing site file: '+file);
   const out=resolve(outDir);
   // Refuse existing directories: never overwrite an existing deployment or source checkout.

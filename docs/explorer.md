@@ -1,6 +1,6 @@
 # Catalog explorer
 
-A dependency-free static browser UI for the public modelaka contract. From the repository root:
+A dependency-free static browser UI for the public modelaka contract, published as a page of the [website](../website/README.md) in English and Italian. A query such as `?task=testing&complexity=standard&priority=balanced` opens the matching result. To preview it on its own, from the repository root:
 
 ```sh
 python3 -m http.server 8000
@@ -29,3 +29,17 @@ Open http://localhost:8000/. The builder checks release identity and the SHA-256
 The inventory paginates at 24 entries and labels prerelease versions. An invalid imported file leaves the last valid catalog visible. The browser validates the structure it consumes but does not certify identity evidence, release signatures or runtime availability.
 
 Tests: node --test test/explorer.test.mjs test/explorer-release.test.mjs. Browser acceptance: load the preview, switch both views, filter by version and kind, load a downloaded release API, check source links and try an invalid JSON file. Verify mobile width and keyboard navigation. 
+
+## Mirrored site (website + Explorer)
+
+The public site is one bundle published unchanged to GitHub Pages (https://nomed.github.io/modelaka/) and to the private portal. The website sits at the root and the Explorer under explorer/:
+
+```sh
+D=$(mktemp -d)
+gh release download v0.3.0 --repo nomed/modelaka \
+  --pattern api.json --pattern manifest.json --pattern SHA256SUMS --dir "$D"
+(cd "$D" && grep -E ' (api|manifest)\.json$' SHA256SUMS | shasum -a 256 -c -)
+node scripts/build-site.mjs "$D/api.json" "$D/manifest.json" "$D/site" --base-url https://nomed.github.io/modelaka/
+```
+
+scripts/build-site.mjs runs the same release checks as build-explorer.mjs, then adds the website (built with --base-url and the release catalog) at the root. The Explorer is a page of the website, at explorer/ and it/explorer/, with the same navigation and styles; only index.html and explorer/index.html may replace files of the standalone Explorer build. All local links are relative, so the same bytes work on both hosts; the canonical and hreflang links point to GitHub Pages. Version labels come from the release data, so a new release only needs a rebuild from its assets. Publish the whole new directory to both mirrors, never a partial copy.

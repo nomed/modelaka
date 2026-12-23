@@ -46,6 +46,12 @@ export function versionsFor(catalog,agent='') {
   return [...new Set(Object.entries(catalog.agents).filter(([id])=>!agent||id===agent).flatMap(([,a])=>a.entries.flatMap(e=>e.harnessVersions)))].sort((a,b)=>a.localeCompare(b,'en',{numeric:true}));
 }
 
+// Versions belong to one agent: without an agent only the unscoped entries can be filtered.
+export function versionOptions(catalog,agent='') {
+  const unscoped=Object.entries(catalog.agents).some(([id,a])=>(!agent||id===agent)&&a.entries.some(e=>!e.harnessVersions.length));
+  return [...(unscoped?['unscoped']:[]),...(agent?versionsFor(catalog,agent):[])];
+}
+
 export function inventoryPage(rows,page,size=24){
   if(!Number.isInteger(size)||size<1)throw Error('Invalid page size');
   const pages=Math.max(1,Math.ceil(rows.length/size));

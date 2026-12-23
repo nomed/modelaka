@@ -1,17 +1,12 @@
-import {discover} from '../scripts/discover.mjs';
-import {catalogInfo,inventory,versionsFor,evidenceUrl,inventoryPage} from './catalog.mjs';
-import {stringsFor,taskLabel,valueLabel} from './strings.mjs';
-import {explorerMarkup,queryFrom} from './view.mjs';
+import {catalogInfo,inventory,versionOptions,evidenceUrl,inventoryPage} from './catalog.mjs';
+import {stringsFor,valueLabel} from './strings.mjs';
+import {allQuery,defaultQuery,explorerMarkup,explorerSearch,filterOptions,inventoryFrom,kinds,lookup,notice,queryFrom,queryLabel,resultCount,setOptions} from './view.mjs';
 const $=id=>document.getElementById(id);
 const locale=document.documentElement.lang,t=stringsFor(locale),label=id=>valueLabel(t,id);
 if(!$('content'))$('explorer').innerHTML=explorerMarkup(locale);// standalone page; the website ships it in the HTML
-let catalog=null,page=1,loadSequence=0,localImport=false;
+let catalog=null,query=allQuery,page=1,loadSequence=0,localImport=false;
 function element(tag,value,cls){
   const n=document.createElement(tag);if(value!==undefined)n.textContent=String(value);if(cls)n.className=cls;return n;
-}
-function replaceOptions(select,items,preferred=''){
-  select.replaceChildren(...items.map(([v,label])=>{const o=element('option',label);o.value=v;return o;}));
-  if(items.some(([v])=>v===preferred))select.value=preferred;
 }
 function sources(parent,links){
   const line=element('div',undefined,'sources');
@@ -32,14 +27,15 @@ function card(title,kind){
 }
 function renderTask(){
   if(!catalog)return;
-  const query={task:$('task').value,complexity:$('complexity').value,priority:$('priority').value};
-  $('task-definition').textContent=catalog.taskTypes[query.task]??'';
-  const results=discover(catalog,query).candidates;
-  $('task-count').textContent=t.candidates(results.length);
-  const nodes=results.map(result=>{
+  for(const [key,items] of Object.entries(filterOptions(locale,catalog,query)))setOptions($(key),items,query[key]);
+  $('task-definition').textContent=query.task==='all'?'':catalog.taskTypes[query.task];
+  $('task-definition').hidden=query.task==='all';
+  const found=lookup(catalog,query);
+  $('task-count').textContent=resultCount(locale,found);
+  const nodes=found.candidates.map(result=>{
     const row=card(result.canonicalModelId);
     fact(row,label(result.evidence.method)+' · '+t.reviewed+' '+result.evidence.reviewedOn);
-    for(const rec of result.recommendations){data(row,rec.rationale);if(rec.reasoningEffort)fact(row,t.effort+rec.reasoningEffort);}
+    for(const rec of result.recommendations){fact(row,queryLabel(locale,rec));data(row,rec.rationale);if(rec.reasoningEffort)fact(row,t.effort+rec.reasoningEffort);}
     sources(row,result.evidence.sources);
     const binding=element('div',undefined,'binding');
     if(!result.verifiedBindings.length)fact(binding,t.noBinding,'detail');
@@ -47,15 +43,24 @@ function renderTask(){
     fact(binding,localImport?t.importedClaims:t.runtime);
     row.append(binding);return row;
   });
-  $('task-results').replaceChildren(...(nodes.length?nodes:[element('p',t.noCandidates,'note')]));
+  $('task-results').innerHTML=notice(locale,found);
+  $('task-results').append(...nodes);
 }
-function renderVersions(){
-  replaceOptions($('version'),[['',t.allVersions],['unscoped',t.unscoped],...versionsFor(catalog,$('agent').value).map(v=>[v,release(v)])]);
+// Every option carries the number of entries it would show with the other filters unchanged.
+function renderInventoryFilters(filters){
+  const options={
+    agent:[['',t.allAgents],...Object.keys(catalog.agents).sort().map(id=>[id,id])],
+    version:[['',t.allVersions],...versionOptions(catalog,filters.agent).map(v=>[v,v==='unscoped'?t.unscoped:release(v)])],
+    kind:[['',t.allKinds],...kinds.map(k=>[k,label(k)])]
+  };
+  for(const [key,items] of Object.entries(options))setOptions($(key),items.map(([value,text])=>[value,t.option(text,inventory(catalog,{...filters,[key]:value,...(key==='agent'&&value!==filters.agent?{version:''}:{})}).length)]),filters[key]);
+  $('version-hint').hidden=Boolean(filters.agent);
 }
+const inventoryFilters=()=>Object.fromEntries(['agent','version','kind','search'].map(id=>[id,$(id).value]));
 function renderInventory(){
   if(!catalog)return;
-  const agent=$('agent').value;
-  const rows=inventory(catalog,{agent,version:$('version').value,kind:$('kind').value,search:$('search').value});
+  const filters=inventoryFilters(),{agent}=filters,rows=inventory(catalog,filters);
+  renderInventoryFilters(filters);
   const slice=inventoryPage(rows,page);page=slice.page;
   $('inventory-count').textContent=t.entries(rows.length,rows.filter(x=>x.entry.kind==='exact'&&x.entry.verified).length)+(rows.length?t.showing(slice.start,slice.end):'');
   $('pager').hidden=slice.pages===1;
@@ -76,7 +81,25 @@ function renderInventory(){
     data(row,e.useWhen);
     fact(row,t.observedLabel+(e.observed?e.observed.date+' · '+label(e.observed.method):t.notRecorded)+' | '+t.verifiedLabel+(e.verified?e.verified.date+' · '+label(e.verified.method):t.notEstablished));
     sources(row,e.sources);return row;
-  }):[element('p',t.noEntries,'note')]));
+  }):[noEntries(agent)]));
+}
+function noEntries(agent){
+  const box=element('div',undefined,'notice'),button=element('button',t.clearFilters);
+  button.type='button';button.addEventListener('click',()=>{setInventory({});changed(renderInventory);$('agent').focus();});
+  box.append(element('p',agent&&!catalog.agents[agent].entries.length?t.noAgentEntries:t.noEntries),button);return box;
+}
+function setInventory({agent='',version='',kind='',search='',page:wanted=1}){
+  renderInventoryFilters({agent,version,kind,search});$('search').value=search;page=wanted;
+}
+function showAgents(agents){
+  for(const [tab,panel,on] of [['task-tab','task-panel',!agents],['agent-tab','agent-panel',agents]]){$(tab).setAttribute('aria-pressed',String(on));$(panel).hidden=!on;}
+}
+// Renders a change made by the reader and keeps the address shareable. An imported file has no address.
+function changed(render){
+  render();if(localImport)return;
+  const url=new URL(location.href);
+  url.search=explorerSearch(url.search,{query,agents:!$('agent-panel').hidden,inventory:{...inventoryFilters(),page}});
+  try{history.replaceState(history.state,'',url);}catch{}// browsers limit how often this may run
 }
 function load(next,name,imported=false){
   const info=catalogInfo(next);
@@ -84,23 +107,27 @@ function load(next,name,imported=false){
   $('source-name').textContent=(imported?t.localImport:'')+(info.version?t.release+info.version:t.preview)+' · '+name;
   $('source-detail').textContent=(info.sourceCommit?t.commit(info.sourceCommit):t.unversioned)+(imported?t.importedIdentity:'');
   $('metrics').replaceChildren(...[info.agents,info.entries,info.exact,info.models].map((count,i)=>{const x=element('div',undefined,'metric');x.append(element('strong',count),element('span',t.metrics[i],'muted'));return x;}));
-  replaceOptions($('task'),Object.keys(next.taskTypes).sort().map(k=>[k,taskLabel(t,k)]),'feature-implementation');
-  if(!imported)for(const [id,value] of Object.entries(queryFrom(location.search,next)))$(id).value=value;
-  replaceOptions($('agent'),[['',t.allAgents],...Object.keys(next.agents).sort().map(k=>[k,k])]);
-  $('kind').value='';$('search').value='';page=1;renderVersions();renderTask();renderInventory();
+  // A partial link means "any" for what it leaves out; without a link start from a task that has guidance.
+  const linked=!imported&&Object.keys(allQuery).some(key=>new URLSearchParams(location.search).has(key));
+  query=linked?{...allQuery,...queryFrom(location.search,next)}:defaultQuery(next,'feature-implementation');
+  setInventory(imported?{}:inventoryFrom(location.search,next));
+  if(!imported)showAgents(new URLSearchParams(location.search).get('view')==='agents');
+  renderTask();renderInventory();
   $('content').hidden=false;$('error').hidden=true;
 }
 function fail(err){$('error').textContent=t.loadError+err.message+'. '+(catalog?t.keepsPrevious:t.openValid);$('error').hidden=false;}
-function resetInventory(){page=1;renderInventory();}
-for(const id of ['task','complexity','priority'])$(id).addEventListener('change',renderTask);
-$('agent').addEventListener('change',()=>{renderVersions();resetInventory();});
+function resetInventory(){page=1;changed(renderInventory);}
+for(const id of Object.keys(allQuery))$(id).addEventListener('change',()=>{query={...query,[id]:$(id).value};changed(renderTask);});
+$('task-results').addEventListener('click',event=>{
+  const button=event.target.closest('button[data-query]');if(!button)return;
+  query=queryFrom(button.dataset.query,catalog);changed(renderTask);$('task').focus();
+});
+$('agent').addEventListener('change',()=>{$('version').value='';resetInventory();});
 for(const id of ['kind','version'])$(id).addEventListener('change',resetInventory);
 $('search').addEventListener('input',resetInventory);
-$('previous').addEventListener('click',()=>{page--;renderInventory();});
-$('next').addEventListener('click',()=>{page++;renderInventory();});
-for(const [tab,panel,otherTab,otherPanel] of [['task-tab','task-panel','agent-tab','agent-panel'],['agent-tab','agent-panel','task-tab','task-panel']]){
-  $(tab).addEventListener('click',()=>{$(tab).setAttribute('aria-pressed','true');$(otherTab).setAttribute('aria-pressed','false');$(panel).hidden=false;$(otherPanel).hidden=true;});
-}
+$('previous').addEventListener('click',()=>{page--;changed(renderInventory);});
+$('next').addEventListener('click',()=>{page++;changed(renderInventory);});
+for(const [tab,agents] of [['task-tab',false],['agent-tab',true]])$(tab).addEventListener('click',()=>changed(()=>showAgents(agents)));
 $('catalog-file').addEventListener('change',async ev=>{
   const file=ev.target.files?.[0];if(!file)return;
   const sequence=++loadSequence;ev.target.value='';

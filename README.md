@@ -52,7 +52,7 @@ The dependency-free [catalog explorer](docs/explorer.md) supports model-first di
 
 ## Website
 
-The [website source](website/) is a bilingual static site, live at https://nomed.github.io/modelaka/. See [local preview instructions](website/README.md).
+The [website source](website/) is a bilingual static site, live at https://nomed.github.io/modelaka/. See [local preview instructions](website/README.md). It includes the [Product Book](book/README.md), which explains the concepts and the integration contract.
 
 ## Verify and contribute
 

@@ -3499,7 +3499,7 @@
           "state": "partial",
           "verified": 0
         },
-        "lastCheckedAt": "2026-12-08",
+        "lastCheckedAt": "2026-12-23",
         "latestCatalogVersion": "0.86.0",
         "latestReleaseDate": "2025-08-09T17:42:19Z",
         "latestVerifiedVersion": null,
@@ -3707,22 +3707,90 @@
       "release": {
         "coverage": {
           "complete": null,
-          "documented": null,
-          "observed": null,
-          "state": "unknown",
-          "verified": null
+          "documented": 0,
+          "observed": 0,
+          "state": "missing",
+          "verified": 0
         },
-        "lastCheckedAt": null,
+        "lastCheckedAt": "2026-12-23",
         "latestCatalogVersion": null,
-        "latestReleaseDate": null,
+        "latestReleaseDate": "2026-12-22T13:36:21Z",
         "latestVerifiedVersion": null,
-        "latestVersion": null,
-        "releaseSource": null,
-        "requiresInventoryReview": null
+        "latestVersion": "0.119.2",
+        "releaseSource": "https://github.com/agentclientprotocol/claude-agent-acp/releases/tag/v0.119.2",
+        "requiresInventoryReview": true
       }
     },
     "claude-code": {
       "entries": [
+        {
+          "canonicalModelId": null,
+          "harnessVersions": [
+            "2.1.357"
+          ],
+          "kind": "unknown",
+          "nativeModelId": "claude-fable-5-1",
+          "observed": null,
+          "sources": [
+            "https://code.claude.com/docs/en/model-config#work-with-fable",
+            "https://github.com/anthropics/claude-code/blob/v2.1.357/CHANGELOG.md"
+          ],
+          "status": "unknown",
+          "summary": "Full model name documented for Fable 5.1; vendor docs require Claude Code 2.1.257 or later, which includes this version. Not a live account inventory.",
+          "useWhen": "Check plan, provider and organization availability and model identity before routing.",
+          "verified": null
+        },
+        {
+          "canonicalModelId": null,
+          "harnessVersions": [
+            "2.1.357"
+          ],
+          "kind": "unknown",
+          "nativeModelId": "claude-fable-5-2",
+          "observed": null,
+          "sources": [
+            "https://code.claude.com/docs/en/model-config#work-with-fable",
+            "https://github.com/anthropics/claude-code/blob/v2.1.357/CHANGELOG.md"
+          ],
+          "status": "unknown",
+          "summary": "Full model name documented for Fable 5.2; vendor docs require Claude Code 2.1.321 or later, which includes this version. Not a live account inventory.",
+          "useWhen": "Check plan, provider and organization availability and model identity before routing.",
+          "verified": null
+        },
+        {
+          "canonicalModelId": null,
+          "harnessVersions": [
+            "2.1.357"
+          ],
+          "kind": "unknown",
+          "nativeModelId": "claude-opus-5-6",
+          "observed": null,
+          "sources": [
+            "https://code.claude.com/docs/en/model-config",
+            "https://github.com/anthropics/claude-code/blob/v2.1.357/CHANGELOG.md"
+          ],
+          "status": "unknown",
+          "summary": "Full model name documented for Opus 5.6; vendor docs require Claude Code 2.1.354 or later, which includes this version. Not a live account inventory.",
+          "useWhen": "Check plan, provider and organization availability and model identity before routing.",
+          "verified": null
+        },
+        {
+          "canonicalModelId": null,
+          "harnessVersions": [
+            "2.1.357"
+          ],
+          "kind": "unknown",
+          "nativeModelId": "claude-sonnet-5-6",
+          "observed": null,
+          "sources": [
+            "https://code.claude.com/docs/en/model-config",
+            "https://github.com/anthropics/claude-code/blob/v2.1.357/CHANGELOG.md"
+          ],
+          "status": "unknown",
+          "summary": "Full model name documented for Sonnet 5.6; vendor docs require Claude Code 2.1.354 or later, which includes this version. Not a live account inventory.",
+          "useWhen": "Check plan, provider and organization availability and model identity before routing.",
+          "verified": null
+        },
         {
           "canonicalModelId": null,
           "harnessVersions": [],
@@ -3797,17 +3865,17 @@
       "release": {
         "coverage": {
           "complete": null,
-          "documented": 0,
+          "documented": 4,
           "observed": 0,
-          "state": "missing",
+          "state": "partial",
           "verified": 0
         },
-        "lastCheckedAt": "2026-12-08",
-        "latestCatalogVersion": null,
-        "latestReleaseDate": "2026-12-07T21:23:46Z",
+        "lastCheckedAt": "2026-12-23",
+        "latestCatalogVersion": "2.1.357",
+        "latestReleaseDate": "2026-12-23T03:05:04Z",
         "latestVerifiedVersion": null,
-        "latestVersion": "2.1.339",
-        "releaseSource": "https://github.com/anthropics/claude-code/releases/tag/v2.1.339",
+        "latestVersion": "2.1.357",
+        "releaseSource": "https://github.com/anthropics/claude-code/releases/tag/v2.1.357",
         "requiresInventoryReview": true
       }
     },
@@ -3821,12 +3889,12 @@
           "state": "missing",
           "verified": 0
         },
-        "lastCheckedAt": "2026-12-08",
+        "lastCheckedAt": "2026-12-23",
         "latestCatalogVersion": null,
-        "latestReleaseDate": "2026-11-26T09:57:49Z",
+        "latestReleaseDate": "2026-12-16T20:55:44Z",
         "latestVerifiedVersion": null,
-        "latestVersion": "4.1.28",
-        "releaseSource": "https://github.com/cline/cline/releases/tag/v4.1.28",
+        "latestVersion": "4.1.30",
+        "releaseSource": "https://github.com/cline/cline/releases/tag/v4.1.30",
         "requiresInventoryReview": true
       }
     },
@@ -3842,6 +3910,22 @@
           "observed": null,
           "sources": [
             "https://github.com/openai/codex/blob/rust-v0.174.0/codex-rs/models-manager/models.json"
+          ],
+          "status": "unknown",
+          "summary": "Visible selector in the published Codex CLI fallback catalog; not a live account inventory.",
+          "useWhen": "Check current product availability and identity before routing.",
+          "verified": null
+        },
+        {
+          "canonicalModelId": null,
+          "harnessVersions": [
+            "0.180.0"
+          ],
+          "kind": "unknown",
+          "nativeModelId": "gpt-5.5",
+          "observed": null,
+          "sources": [
+            "https://github.com/openai/codex/blob/rust-v0.180.0/codex-rs/models-manager/models.json"
           ],
           "status": "unknown",
           "summary": "Visible selector in the published Codex CLI fallback catalog; not a live account inventory.",
@@ -3867,6 +3951,22 @@
         {
           "canonicalModelId": null,
           "harnessVersions": [
+            "0.180.0"
+          ],
+          "kind": "unknown",
+          "nativeModelId": "gpt-5.6-luna",
+          "observed": null,
+          "sources": [
+            "https://github.com/openai/codex/blob/rust-v0.180.0/codex-rs/models-manager/models.json"
+          ],
+          "status": "unknown",
+          "summary": "Visible selector in the published Codex CLI fallback catalog; not a live account inventory.",
+          "useWhen": "Check current product availability and identity before routing.",
+          "verified": null
+        },
+        {
+          "canonicalModelId": null,
+          "harnessVersions": [
             "0.174.0"
           ],
           "kind": "unknown",
@@ -3874,6 +3974,22 @@
           "observed": null,
           "sources": [
             "https://github.com/openai/codex/blob/rust-v0.174.0/codex-rs/models-manager/models.json"
+          ],
+          "status": "unknown",
+          "summary": "Visible selector in the published Codex CLI fallback catalog; not a live account inventory.",
+          "useWhen": "Check current product availability and identity before routing.",
+          "verified": null
+        },
+        {
+          "canonicalModelId": null,
+          "harnessVersions": [
+            "0.180.0"
+          ],
+          "kind": "unknown",
+          "nativeModelId": "gpt-5.6-sol",
+          "observed": null,
+          "sources": [
+            "https://github.com/openai/codex/blob/rust-v0.180.0/codex-rs/models-manager/models.json"
           ],
           "status": "unknown",
           "summary": "Visible selector in the published Codex CLI fallback catalog; not a live account inventory.",
@@ -3899,6 +4015,22 @@
         {
           "canonicalModelId": null,
           "harnessVersions": [
+            "0.180.0"
+          ],
+          "kind": "unknown",
+          "nativeModelId": "gpt-5.6-terra",
+          "observed": null,
+          "sources": [
+            "https://github.com/openai/codex/blob/rust-v0.180.0/codex-rs/models-manager/models.json"
+          ],
+          "status": "unknown",
+          "summary": "Visible selector in the published Codex CLI fallback catalog; not a live account inventory.",
+          "useWhen": "Check current product availability and identity before routing.",
+          "verified": null
+        },
+        {
+          "canonicalModelId": null,
+          "harnessVersions": [
             "0.174.0"
           ],
           "kind": "unknown",
@@ -3906,6 +4038,22 @@
           "observed": null,
           "sources": [
             "https://github.com/openai/codex/blob/rust-v0.174.0/codex-rs/models-manager/models.json"
+          ],
+          "status": "unknown",
+          "summary": "Visible selector in the published Codex CLI fallback catalog; not a live account inventory.",
+          "useWhen": "Check current product availability and identity before routing.",
+          "verified": null
+        },
+        {
+          "canonicalModelId": null,
+          "harnessVersions": [
+            "0.180.0"
+          ],
+          "kind": "unknown",
+          "nativeModelId": "gpt-6-astra",
+          "observed": null,
+          "sources": [
+            "https://github.com/openai/codex/blob/rust-v0.180.0/codex-rs/models-manager/models.json"
           ],
           "status": "unknown",
           "summary": "Visible selector in the published Codex CLI fallback catalog; not a live account inventory.",
@@ -3931,6 +4079,22 @@
         {
           "canonicalModelId": null,
           "harnessVersions": [
+            "0.180.0"
+          ],
+          "kind": "unknown",
+          "nativeModelId": "gpt-6-luna",
+          "observed": null,
+          "sources": [
+            "https://github.com/openai/codex/blob/rust-v0.180.0/codex-rs/models-manager/models.json"
+          ],
+          "status": "unknown",
+          "summary": "Visible selector in the published Codex CLI fallback catalog; not a live account inventory.",
+          "useWhen": "Check current product availability and identity before routing.",
+          "verified": null
+        },
+        {
+          "canonicalModelId": null,
+          "harnessVersions": [
             "0.174.0"
           ],
           "kind": "unknown",
@@ -3938,6 +4102,22 @@
           "observed": null,
           "sources": [
             "https://github.com/openai/codex/blob/rust-v0.174.0/codex-rs/models-manager/models.json"
+          ],
+          "status": "unknown",
+          "summary": "Visible selector in the published Codex CLI fallback catalog; not a live account inventory.",
+          "useWhen": "Check current product availability and identity before routing.",
+          "verified": null
+        },
+        {
+          "canonicalModelId": null,
+          "harnessVersions": [
+            "0.180.0"
+          ],
+          "kind": "unknown",
+          "nativeModelId": "gpt-6-sol",
+          "observed": null,
+          "sources": [
+            "https://github.com/openai/codex/blob/rust-v0.180.0/codex-rs/models-manager/models.json"
           ],
           "status": "unknown",
           "summary": "Visible selector in the published Codex CLI fallback catalog; not a live account inventory.",
@@ -3963,6 +4143,22 @@
         {
           "canonicalModelId": null,
           "harnessVersions": [
+            "0.180.0"
+          ],
+          "kind": "unknown",
+          "nativeModelId": "gpt-6.1-sol",
+          "observed": null,
+          "sources": [
+            "https://github.com/openai/codex/blob/rust-v0.180.0/codex-rs/models-manager/models.json"
+          ],
+          "status": "unknown",
+          "summary": "Visible selector in the published Codex CLI fallback catalog; not a live account inventory.",
+          "useWhen": "Check current product availability and identity before routing.",
+          "verified": null
+        },
+        {
+          "canonicalModelId": null,
+          "harnessVersions": [
             "0.174.0"
           ],
           "kind": "unknown",
@@ -3970,6 +4166,22 @@
           "observed": null,
           "sources": [
             "https://github.com/openai/codex/blob/rust-v0.174.0/codex-rs/models-manager/models.json"
+          ],
+          "status": "unknown",
+          "summary": "Visible selector in the published Codex CLI fallback catalog; not a live account inventory.",
+          "useWhen": "Check current product availability and identity before routing.",
+          "verified": null
+        },
+        {
+          "canonicalModelId": null,
+          "harnessVersions": [
+            "0.180.0"
+          ],
+          "kind": "unknown",
+          "nativeModelId": "gpt-6.1-terra",
+          "observed": null,
+          "sources": [
+            "https://github.com/openai/codex/blob/rust-v0.180.0/codex-rs/models-manager/models.json"
           ],
           "status": "unknown",
           "summary": "Visible selector in the published Codex CLI fallback catalog; not a live account inventory.",
@@ -3995,6 +4207,22 @@
         {
           "canonicalModelId": null,
           "harnessVersions": [
+            "0.180.0"
+          ],
+          "kind": "unknown",
+          "nativeModelId": "gpt-6.2-astra",
+          "observed": null,
+          "sources": [
+            "https://github.com/openai/codex/blob/rust-v0.180.0/codex-rs/models-manager/models.json"
+          ],
+          "status": "unknown",
+          "summary": "Visible selector in the published Codex CLI fallback catalog; not a live account inventory.",
+          "useWhen": "Check current product availability and identity before routing.",
+          "verified": null
+        },
+        {
+          "canonicalModelId": null,
+          "harnessVersions": [
             "0.174.0"
           ],
           "kind": "unknown",
@@ -4007,22 +4235,54 @@
           "summary": "Visible selector in the published Codex CLI fallback catalog; not a live account inventory.",
           "useWhen": "Check current product availability and identity before routing.",
           "verified": null
+        },
+        {
+          "canonicalModelId": null,
+          "harnessVersions": [
+            "0.180.0"
+          ],
+          "kind": "unknown",
+          "nativeModelId": "gpt-6.2-sol",
+          "observed": null,
+          "sources": [
+            "https://github.com/openai/codex/blob/rust-v0.180.0/codex-rs/models-manager/models.json"
+          ],
+          "status": "unknown",
+          "summary": "Visible selector in the published Codex CLI fallback catalog; not a live account inventory.",
+          "useWhen": "Check current product availability and identity before routing.",
+          "verified": null
+        },
+        {
+          "canonicalModelId": null,
+          "harnessVersions": [
+            "0.180.0"
+          ],
+          "kind": "unknown",
+          "nativeModelId": "gpt-6.3-astra",
+          "observed": null,
+          "sources": [
+            "https://github.com/openai/codex/blob/rust-v0.180.0/codex-rs/models-manager/models.json"
+          ],
+          "status": "unknown",
+          "summary": "Visible selector in the published Codex CLI fallback catalog; not a live account inventory.",
+          "useWhen": "Check current product availability and identity before routing.",
+          "verified": null
         }
       ],
       "release": {
         "coverage": {
           "complete": null,
-          "documented": 11,
+          "documented": 12,
           "observed": 0,
           "state": "partial",
           "verified": 0
         },
-        "lastCheckedAt": "2026-12-07",
-        "latestCatalogVersion": "0.174.0",
-        "latestReleaseDate": "2026-12-04T02:05:06Z",
+        "lastCheckedAt": "2026-12-23",
+        "latestCatalogVersion": "0.180.0",
+        "latestReleaseDate": "2026-12-23T01:47:07Z",
         "latestVerifiedVersion": null,
-        "latestVersion": "0.174.0",
-        "releaseSource": "https://github.com/openai/codex/releases/tag/rust-v0.174.0",
+        "latestVersion": "0.180.0",
+        "releaseSource": "https://github.com/openai/codex/releases/tag/rust-v0.180.0",
         "requiresInventoryReview": true
       }
     },
@@ -4301,6 +4561,20 @@
           "summary": "Selector documented by the vendor; canonical identity not established.",
           "useWhen": "Check current product availability and identity before routing.",
           "verified": null
+        },
+        {
+          "canonicalModelId": null,
+          "harnessVersions": [],
+          "kind": "unknown",
+          "nativeModelId": "gpt-6.3-astra",
+          "observed": null,
+          "sources": [
+            "https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-command-reference"
+          ],
+          "status": "unknown",
+          "summary": "Selector documented by the vendor; canonical identity not established.",
+          "useWhen": "Check current product availability and identity before routing.",
+          "verified": null
         }
       ],
       "release": {
@@ -4311,12 +4585,12 @@
           "state": "missing",
           "verified": 0
         },
-        "lastCheckedAt": "2026-12-08",
+        "lastCheckedAt": "2026-12-23",
         "latestCatalogVersion": null,
-        "latestReleaseDate": "2026-12-07T14:55:03Z",
+        "latestReleaseDate": "2026-12-18T16:21:21Z",
         "latestVerifiedVersion": null,
-        "latestVersion": "1.0.122",
-        "releaseSource": "https://github.com/github/copilot-cli/releases/tag/v1.0.122",
+        "latestVersion": "1.0.129",
+        "releaseSource": "https://github.com/github/copilot-cli/releases/tag/v1.0.129",
         "requiresInventoryReview": true
       }
     },
@@ -4332,6 +4606,22 @@
           "observed": null,
           "sources": [
             "https://github.com/google-gemini/gemini-cli/blob/v0.72.1/packages/core/src/config/models.ts"
+          ],
+          "status": "unknown",
+          "summary": "Versioned Gemini CLI selector with conditional or moving resolution in source.",
+          "useWhen": "Check live provider availability and exact identity before routing.",
+          "verified": null
+        },
+        {
+          "canonicalModelId": null,
+          "harnessVersions": [
+            "0.74.1"
+          ],
+          "kind": "alias",
+          "nativeModelId": "auto",
+          "observed": null,
+          "sources": [
+            "https://github.com/google-gemini/gemini-cli/blob/v0.74.1/packages/core/src/config/models.ts"
           ],
           "status": "unknown",
           "summary": "Versioned Gemini CLI selector with conditional or moving resolution in source.",
@@ -4357,6 +4647,22 @@
         {
           "canonicalModelId": null,
           "harnessVersions": [
+            "0.74.1"
+          ],
+          "kind": "alias",
+          "nativeModelId": "auto-gemini-2.5",
+          "observed": null,
+          "sources": [
+            "https://github.com/google-gemini/gemini-cli/blob/v0.74.1/packages/core/src/config/models.ts"
+          ],
+          "status": "unknown",
+          "summary": "Versioned Gemini CLI selector with conditional or moving resolution in source.",
+          "useWhen": "Check live provider availability and exact identity before routing.",
+          "verified": null
+        },
+        {
+          "canonicalModelId": null,
+          "harnessVersions": [
             "0.72.1"
           ],
           "kind": "alias",
@@ -4364,6 +4670,22 @@
           "observed": null,
           "sources": [
             "https://github.com/google-gemini/gemini-cli/blob/v0.72.1/packages/core/src/config/models.ts"
+          ],
+          "status": "unknown",
+          "summary": "Versioned Gemini CLI selector with conditional or moving resolution in source.",
+          "useWhen": "Check live provider availability and exact identity before routing.",
+          "verified": null
+        },
+        {
+          "canonicalModelId": null,
+          "harnessVersions": [
+            "0.74.1"
+          ],
+          "kind": "alias",
+          "nativeModelId": "auto-gemini-3",
+          "observed": null,
+          "sources": [
+            "https://github.com/google-gemini/gemini-cli/blob/v0.74.1/packages/core/src/config/models.ts"
           ],
           "status": "unknown",
           "summary": "Versioned Gemini CLI selector with conditional or moving resolution in source.",
@@ -4389,6 +4711,22 @@
         {
           "canonicalModelId": null,
           "harnessVersions": [
+            "0.74.1"
+          ],
+          "kind": "alias",
+          "nativeModelId": "flash",
+          "observed": null,
+          "sources": [
+            "https://github.com/google-gemini/gemini-cli/blob/v0.74.1/packages/core/src/config/models.ts"
+          ],
+          "status": "unknown",
+          "summary": "Versioned Gemini CLI selector with conditional or moving resolution in source.",
+          "useWhen": "Check live provider availability and exact identity before routing.",
+          "verified": null
+        },
+        {
+          "canonicalModelId": null,
+          "harnessVersions": [
             "0.72.1"
           ],
           "kind": "alias",
@@ -4396,6 +4734,22 @@
           "observed": null,
           "sources": [
             "https://github.com/google-gemini/gemini-cli/blob/v0.72.1/packages/core/src/config/models.ts"
+          ],
+          "status": "unknown",
+          "summary": "Versioned Gemini CLI selector with conditional or moving resolution in source.",
+          "useWhen": "Check live provider availability and exact identity before routing.",
+          "verified": null
+        },
+        {
+          "canonicalModelId": null,
+          "harnessVersions": [
+            "0.74.1"
+          ],
+          "kind": "alias",
+          "nativeModelId": "flash-lite",
+          "observed": null,
+          "sources": [
+            "https://github.com/google-gemini/gemini-cli/blob/v0.74.1/packages/core/src/config/models.ts"
           ],
           "status": "unknown",
           "summary": "Versioned Gemini CLI selector with conditional or moving resolution in source.",
@@ -4421,6 +4775,22 @@
         {
           "canonicalModelId": null,
           "harnessVersions": [
+            "0.74.1"
+          ],
+          "kind": "unknown",
+          "nativeModelId": "gemini-2.5-pro",
+          "observed": null,
+          "sources": [
+            "https://github.com/google-gemini/gemini-cli/blob/v0.74.1/packages/core/src/config/models.ts"
+          ],
+          "status": "unknown",
+          "summary": "Model identifier referenced by the versioned Gemini CLI configuration; runtime access is not established.",
+          "useWhen": "Check live provider availability and exact identity before routing.",
+          "verified": null
+        },
+        {
+          "canonicalModelId": null,
+          "harnessVersions": [
             "0.72.1"
           ],
           "kind": "alias",
@@ -4428,6 +4798,22 @@
           "observed": null,
           "sources": [
             "https://github.com/google-gemini/gemini-cli/blob/v0.72.1/packages/core/src/config/models.ts"
+          ],
+          "status": "unknown",
+          "summary": "Versioned Gemini CLI selector with conditional or moving resolution in source.",
+          "useWhen": "Check live provider availability and exact identity before routing.",
+          "verified": null
+        },
+        {
+          "canonicalModelId": null,
+          "harnessVersions": [
+            "0.74.1"
+          ],
+          "kind": "alias",
+          "nativeModelId": "gemini-3-flash",
+          "observed": null,
+          "sources": [
+            "https://github.com/google-gemini/gemini-cli/blob/v0.74.1/packages/core/src/config/models.ts"
           ],
           "status": "unknown",
           "summary": "Versioned Gemini CLI selector with conditional or moving resolution in source.",
@@ -4453,6 +4839,22 @@
         {
           "canonicalModelId": null,
           "harnessVersions": [
+            "0.74.1"
+          ],
+          "kind": "alias",
+          "nativeModelId": "gemini-3-flash-preview",
+          "observed": null,
+          "sources": [
+            "https://github.com/google-gemini/gemini-cli/blob/v0.74.1/packages/core/src/config/models.ts"
+          ],
+          "status": "unknown",
+          "summary": "Versioned Gemini CLI selector with conditional or moving resolution in source.",
+          "useWhen": "Check live provider availability and exact identity before routing.",
+          "verified": null
+        },
+        {
+          "canonicalModelId": null,
+          "harnessVersions": [
             "0.72.1"
           ],
           "kind": "alias",
@@ -4460,6 +4862,22 @@
           "observed": null,
           "sources": [
             "https://github.com/google-gemini/gemini-cli/blob/v0.72.1/packages/core/src/config/models.ts"
+          ],
+          "status": "unknown",
+          "summary": "Versioned Gemini CLI selector with conditional or moving resolution in source.",
+          "useWhen": "Check live provider availability and exact identity before routing.",
+          "verified": null
+        },
+        {
+          "canonicalModelId": null,
+          "harnessVersions": [
+            "0.74.1"
+          ],
+          "kind": "alias",
+          "nativeModelId": "gemini-3-pro-preview",
+          "observed": null,
+          "sources": [
+            "https://github.com/google-gemini/gemini-cli/blob/v0.74.1/packages/core/src/config/models.ts"
           ],
           "status": "unknown",
           "summary": "Versioned Gemini CLI selector with conditional or moving resolution in source.",
@@ -4485,6 +4903,22 @@
         {
           "canonicalModelId": null,
           "harnessVersions": [
+            "0.74.1"
+          ],
+          "kind": "alias",
+          "nativeModelId": "gemini-3.1-flash-lite",
+          "observed": null,
+          "sources": [
+            "https://github.com/google-gemini/gemini-cli/blob/v0.74.1/packages/core/src/config/models.ts"
+          ],
+          "status": "unknown",
+          "summary": "Versioned Gemini CLI selector with conditional or moving resolution in source.",
+          "useWhen": "Check live provider availability and exact identity before routing.",
+          "verified": null
+        },
+        {
+          "canonicalModelId": null,
+          "harnessVersions": [
             "0.72.1"
           ],
           "kind": "alias",
@@ -4492,6 +4926,22 @@
           "observed": null,
           "sources": [
             "https://github.com/google-gemini/gemini-cli/blob/v0.72.1/packages/core/src/config/models.ts"
+          ],
+          "status": "unknown",
+          "summary": "Versioned Gemini CLI selector with conditional or moving resolution in source.",
+          "useWhen": "Check live provider availability and exact identity before routing.",
+          "verified": null
+        },
+        {
+          "canonicalModelId": null,
+          "harnessVersions": [
+            "0.74.1"
+          ],
+          "kind": "alias",
+          "nativeModelId": "gemini-3.1-pro-preview",
+          "observed": null,
+          "sources": [
+            "https://github.com/google-gemini/gemini-cli/blob/v0.74.1/packages/core/src/config/models.ts"
           ],
           "status": "unknown",
           "summary": "Versioned Gemini CLI selector with conditional or moving resolution in source.",
@@ -4517,6 +4967,22 @@
         {
           "canonicalModelId": null,
           "harnessVersions": [
+            "0.74.1"
+          ],
+          "kind": "unknown",
+          "nativeModelId": "gemini-3.1-pro-preview-customtools",
+          "observed": null,
+          "sources": [
+            "https://github.com/google-gemini/gemini-cli/blob/v0.74.1/packages/core/src/config/models.ts"
+          ],
+          "status": "unknown",
+          "summary": "Model identifier referenced by the versioned Gemini CLI configuration; runtime access is not established.",
+          "useWhen": "Check live provider availability and exact identity before routing.",
+          "verified": null
+        },
+        {
+          "canonicalModelId": null,
+          "harnessVersions": [
             "0.72.1"
           ],
           "kind": "alias",
@@ -4524,6 +4990,22 @@
           "observed": null,
           "sources": [
             "https://github.com/google-gemini/gemini-cli/blob/v0.72.1/packages/core/src/config/models.ts"
+          ],
+          "status": "unknown",
+          "summary": "Versioned Gemini CLI selector with conditional or moving resolution in source.",
+          "useWhen": "Check live provider availability and exact identity before routing.",
+          "verified": null
+        },
+        {
+          "canonicalModelId": null,
+          "harnessVersions": [
+            "0.74.1"
+          ],
+          "kind": "alias",
+          "nativeModelId": "gemini-3.5-flash",
+          "observed": null,
+          "sources": [
+            "https://github.com/google-gemini/gemini-cli/blob/v0.74.1/packages/core/src/config/models.ts"
           ],
           "status": "unknown",
           "summary": "Versioned Gemini CLI selector with conditional or moving resolution in source.",
@@ -4549,6 +5031,22 @@
         {
           "canonicalModelId": null,
           "harnessVersions": [
+            "0.74.1"
+          ],
+          "kind": "unknown",
+          "nativeModelId": "gemini-3.5-flash-lite",
+          "observed": null,
+          "sources": [
+            "https://github.com/google-gemini/gemini-cli/blob/v0.74.1/packages/core/src/config/models.ts"
+          ],
+          "status": "unknown",
+          "summary": "Model identifier referenced by the versioned Gemini CLI configuration; runtime access is not established.",
+          "useWhen": "Check live provider availability and exact identity before routing.",
+          "verified": null
+        },
+        {
+          "canonicalModelId": null,
+          "harnessVersions": [
             "0.72.1"
           ],
           "kind": "unknown",
@@ -4556,6 +5054,22 @@
           "observed": null,
           "sources": [
             "https://github.com/google-gemini/gemini-cli/blob/v0.72.1/packages/core/src/config/models.ts"
+          ],
+          "status": "unknown",
+          "summary": "Model identifier referenced by the versioned Gemini CLI configuration; runtime access is not established.",
+          "useWhen": "Check live provider availability and exact identity before routing.",
+          "verified": null
+        },
+        {
+          "canonicalModelId": null,
+          "harnessVersions": [
+            "0.74.1"
+          ],
+          "kind": "unknown",
+          "nativeModelId": "gemini-3.8-flash",
+          "observed": null,
+          "sources": [
+            "https://github.com/google-gemini/gemini-cli/blob/v0.74.1/packages/core/src/config/models.ts"
           ],
           "status": "unknown",
           "summary": "Model identifier referenced by the versioned Gemini CLI configuration; runtime access is not established.",
@@ -4581,6 +5095,22 @@
         {
           "canonicalModelId": null,
           "harnessVersions": [
+            "0.74.1"
+          ],
+          "kind": "unknown",
+          "nativeModelId": "gemma-4-26b-a4b-it",
+          "observed": null,
+          "sources": [
+            "https://github.com/google-gemini/gemini-cli/blob/v0.74.1/packages/core/src/config/models.ts"
+          ],
+          "status": "unknown",
+          "summary": "Model identifier referenced by the versioned Gemini CLI configuration; runtime access is not established.",
+          "useWhen": "Check live provider availability and exact identity before routing.",
+          "verified": null
+        },
+        {
+          "canonicalModelId": null,
+          "harnessVersions": [
             "0.72.1"
           ],
           "kind": "unknown",
@@ -4588,6 +5118,22 @@
           "observed": null,
           "sources": [
             "https://github.com/google-gemini/gemini-cli/blob/v0.72.1/packages/core/src/config/models.ts"
+          ],
+          "status": "unknown",
+          "summary": "Model identifier referenced by the versioned Gemini CLI configuration; runtime access is not established.",
+          "useWhen": "Check live provider availability and exact identity before routing.",
+          "verified": null
+        },
+        {
+          "canonicalModelId": null,
+          "harnessVersions": [
+            "0.74.1"
+          ],
+          "kind": "unknown",
+          "nativeModelId": "gemma-4-31b-it",
+          "observed": null,
+          "sources": [
+            "https://github.com/google-gemini/gemini-cli/blob/v0.74.1/packages/core/src/config/models.ts"
           ],
           "status": "unknown",
           "summary": "Model identifier referenced by the versioned Gemini CLI configuration; runtime access is not established.",
@@ -4609,6 +5155,22 @@
           "summary": "Versioned Gemini CLI selector with conditional or moving resolution in source.",
           "useWhen": "Check live provider availability and exact identity before routing.",
           "verified": null
+        },
+        {
+          "canonicalModelId": null,
+          "harnessVersions": [
+            "0.74.1"
+          ],
+          "kind": "alias",
+          "nativeModelId": "pro",
+          "observed": null,
+          "sources": [
+            "https://github.com/google-gemini/gemini-cli/blob/v0.74.1/packages/core/src/config/models.ts"
+          ],
+          "status": "unknown",
+          "summary": "Versioned Gemini CLI selector with conditional or moving resolution in source.",
+          "useWhen": "Check live provider availability and exact identity before routing.",
+          "verified": null
         }
       ],
       "release": {
@@ -4619,12 +5181,12 @@
           "state": "partial",
           "verified": 0
         },
-        "lastCheckedAt": "2026-12-08",
-        "latestCatalogVersion": "0.72.1",
-        "latestReleaseDate": "2026-12-07T09:17:40Z",
+        "lastCheckedAt": "2026-12-23",
+        "latestCatalogVersion": "0.74.1",
+        "latestReleaseDate": "2026-12-17T20:49:21Z",
         "latestVerifiedVersion": null,
-        "latestVersion": "0.72.1",
-        "releaseSource": "https://github.com/google-gemini/gemini-cli/releases/tag/v0.72.1",
+        "latestVersion": "0.74.1",
+        "releaseSource": "https://github.com/google-gemini/gemini-cli/releases/tag/v0.74.1",
         "requiresInventoryReview": true
       }
     },
@@ -4638,12 +5200,12 @@
           "state": "missing",
           "verified": 0
         },
-        "lastCheckedAt": "2026-12-08",
+        "lastCheckedAt": "2026-12-23",
         "latestCatalogVersion": null,
-        "latestReleaseDate": "2026-12-04T23:55:08Z",
+        "latestReleaseDate": "2026-12-22T10:06:34Z",
         "latestVerifiedVersion": null,
-        "latestVersion": "2.4.5",
-        "releaseSource": "https://github.com/anomalyco/opencode/releases/tag/v2.4.5",
+        "latestVersion": "2.6.7",
+        "releaseSource": "https://github.com/anomalyco/opencode/releases/tag/v2.6.7",
         "requiresInventoryReview": true
       }
     }

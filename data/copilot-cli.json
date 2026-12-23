@@ -100,6 +100,20 @@
       ]
     },
     {
+      "nativeModelId": "gpt-6.3-astra",
+      "kind": "unknown",
+      "canonicalModelId": null,
+      "status": "unknown",
+      "harnessVersions": [],
+      "observed": null,
+      "verified": null,
+      "summary": "Selector documented by the vendor; canonical identity not established.",
+      "useWhen": "Check current product availability and identity before routing.",
+      "sources": [
+        "https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-command-reference"
+      ]
+    },
+    {
       "nativeModelId": "gpt-6-astra",
       "kind": "unknown",
       "canonicalModelId": null,

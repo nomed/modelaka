@@ -3732,7 +3732,7 @@
           "nativeModelId": "claude-fable-5-1",
           "observed": null,
           "sources": [
-            "https://github.com/anthropics/claude-code/blob/v2.1.357/CHANGELOG.md"
+            "https://github.com/anthropics/claude-code/blob/v2.1.257/CHANGELOG.md"
           ],
           "status": "unknown",
           "summary": "Full model name for Fable 5.1; the vendor changelog records its addition in Claude Code 2.1.257. Later versions are not claimed. Not a live account inventory.",
@@ -3748,7 +3748,7 @@
           "nativeModelId": "claude-fable-5-2",
           "observed": null,
           "sources": [
-            "https://github.com/anthropics/claude-code/blob/v2.1.357/CHANGELOG.md"
+            "https://github.com/anthropics/claude-code/blob/v2.1.321/CHANGELOG.md"
           ],
           "status": "unknown",
           "summary": "Full model name for Fable 5.2; the vendor changelog records its addition in Claude Code 2.1.321. Later versions are not claimed. Not a live account inventory.",
@@ -3764,10 +3764,42 @@
           "nativeModelId": "claude-haiku-5-5",
           "observed": null,
           "sources": [
-            "https://github.com/anthropics/claude-code/blob/v2.1.357/CHANGELOG.md"
+            "https://github.com/anthropics/claude-code/blob/v2.1.293/CHANGELOG.md"
           ],
           "status": "unknown",
           "summary": "Full model name for Haiku 5.5; the vendor changelog records its addition in Claude Code 2.1.293. Later versions are not claimed. Not a live account inventory.",
+          "useWhen": "Check plan, provider and organization availability and model identity before routing.",
+          "verified": null
+        },
+        {
+          "canonicalModelId": null,
+          "harnessVersions": [
+            "2.1.219"
+          ],
+          "kind": "unknown",
+          "nativeModelId": "claude-opus-5",
+          "observed": null,
+          "sources": [
+            "https://github.com/anthropics/claude-code/blob/v2.1.219/CHANGELOG.md"
+          ],
+          "status": "unknown",
+          "summary": "Full model name for Opus 5; the vendor changelog records its addition in Claude Code 2.1.219. Later versions are not claimed. Not a live account inventory.",
+          "useWhen": "Check plan, provider and organization availability and model identity before routing.",
+          "verified": null
+        },
+        {
+          "canonicalModelId": null,
+          "harnessVersions": [
+            "2.1.280"
+          ],
+          "kind": "unknown",
+          "nativeModelId": "claude-opus-5-5",
+          "observed": null,
+          "sources": [
+            "https://github.com/anthropics/claude-code/blob/v2.1.280/CHANGELOG.md"
+          ],
+          "status": "unknown",
+          "summary": "Full model name for Opus 5.5; the vendor changelog records its addition in Claude Code 2.1.280. Later versions are not claimed. Not a live account inventory.",
           "useWhen": "Check plan, provider and organization availability and model identity before routing.",
           "verified": null
         },
@@ -3780,10 +3812,26 @@
           "nativeModelId": "claude-opus-5-6",
           "observed": null,
           "sources": [
-            "https://github.com/anthropics/claude-code/blob/v2.1.357/CHANGELOG.md"
+            "https://github.com/anthropics/claude-code/blob/v2.1.354/CHANGELOG.md"
           ],
           "status": "unknown",
           "summary": "Full model name for Opus 5.6; the vendor changelog records its addition in Claude Code 2.1.354. Later versions are not claimed. Not a live account inventory.",
+          "useWhen": "Check plan, provider and organization availability and model identity before routing.",
+          "verified": null
+        },
+        {
+          "canonicalModelId": null,
+          "harnessVersions": [
+            "2.1.284"
+          ],
+          "kind": "unknown",
+          "nativeModelId": "claude-sonnet-5-5",
+          "observed": null,
+          "sources": [
+            "https://github.com/anthropics/claude-code/blob/v2.1.284/CHANGELOG.md"
+          ],
+          "status": "unknown",
+          "summary": "Full model name for Sonnet 5.5; the vendor changelog records its addition in Claude Code 2.1.284. Later versions are not claimed. Not a live account inventory.",
           "useWhen": "Check plan, provider and organization availability and model identity before routing.",
           "verified": null
         },
@@ -3796,7 +3844,7 @@
           "nativeModelId": "claude-sonnet-5-6",
           "observed": null,
           "sources": [
-            "https://github.com/anthropics/claude-code/blob/v2.1.357/CHANGELOG.md"
+            "https://github.com/anthropics/claude-code/blob/v2.1.354/CHANGELOG.md"
           ],
           "status": "unknown",
           "summary": "Full model name for Sonnet 5.6; the vendor changelog records its addition in Claude Code 2.1.354. Later versions are not claimed. Not a live account inventory.",

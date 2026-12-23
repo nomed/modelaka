@@ -7,7 +7,8 @@ import {createHash} from 'node:crypto';
 import {catalogInfo,inventoryPage} from '../explorer/catalog.mjs';
 import {buildExplorer} from '../scripts/build-explorer.mjs';
 import {buildSite} from '../scripts/build-site.mjs';
-import {external} from '../website/content.mjs';
+import {discover} from '../scripts/discover.mjs';
+import {sampleCandidates,sampleQuery} from '../explorer/view.mjs';
 const sha='a'.repeat(40);
 function fixture(){return {schemaVersion:1,version:'v0.1.0',sourceCommit:sha,agents:{cli:{entries:[{nativeModelId:'model',kind:'exact',canonicalModelId:'vendor/model',status:'active',harnessVersions:['1.0.0-2'],observed:null,verified:{date:'2026-01-01',method:'provider-documentation'},summary:'Summary',useWhen:'Usage',sources:['https://example.com/model']}] }},taskTypes:{testing:'Test code'},modelGuidance:{'vendor/model':{method:'vendor-guidance',reviewedOn:'2026-01-01',sources:['https://example.com/model'],recommendations:[{task:'testing',complexity:'standard',priority:'balanced',reasoningEffort:null,rationale:'Test changes'}]}}};}
 test('validates release identity and all data consumed by the UI',()=>{
@@ -54,7 +55,7 @@ test('viewer matches supported harness version syntax and rejects unsupported ev
     x=>x.version='v01.0.0'
   ]){const c=fixture();mutate(c);assert.throws(()=>catalogInfo(c));}
 });
-test('mirrored site bundle puts the website at the root and links the Explorer relatively',async()=>{
+test('mirrored site bundle is the website with its own Explorer page, labelled and filled from the release',async()=>{
   const dir=mkdtempSync(join(tmpdir(),'modelaka-site-'));
   try{
     const apiPath=join(dir,'release.json'),manifestPath=join(dir,'manifest.json'),outDir=join(dir,'site');
@@ -63,12 +64,18 @@ test('mirrored site bundle puts the website at the root and links the Explorer r
     await assert.rejects(buildSite({apiPath,manifestPath,outDir,baseUrl:'http://bad/'}),/Base URL/);assert.equal(existsSync(outDir),false);
     const result=await buildSite({apiPath,manifestPath,outDir,baseUrl:'https://nomed.github.io/modelaka/'});assert.equal(result.sourceCommit,sha);
     assert.deepEqual(readFileSync(join(outDir,'api.json')),bytes);
-    for(const f of ['explorer/index.html','explorer/app.mjs','scripts/discover.mjs','manifest.json','style.css','favicon.svg','it/index.html'])assert.equal(existsSync(join(outDir,f)),true,f);
+    for(const f of ['explorer/index.html','explorer/app.mjs','explorer/sample.mjs','explorer/strings.mjs','explorer/view.mjs','it/explorer/index.html','scripts/discover.mjs','manifest.json','style.css','favicon.svg','it/index.html'])assert.equal(existsSync(join(outDir,f)),true,f);
     const home=readFileSync(join(outDir,'index.html'),'utf8');assert.doesNotMatch(home,/http-equiv="refresh"/);assert.match(home,/href="explorer\/index.html"/);
     const pages=(function walk(d){return readdirSync(d,{withFileTypes:true}).flatMap(x=>x.isDirectory()?walk(join(d,x.name)):x.name.endsWith('.html')?[join(d,x.name)]:[]);})(outDir);
-    assert.ok(pages.length>=15);
+    assert.equal(pages.length,16);
+    for(const [lang,file] of [['en','explorer/index.html'],['it','it/explorer/index.html']]){
+      const html=readFileSync(join(outDir,file),'utf8');
+      assert.match(html,new RegExp('^<!doctype html>\\n<html lang="'+lang+'"'));assert.doesNotMatch(html,/http-equiv="refresh"/);
+      for(const part of ['class="shell masthead"','id="product-nav"','class="languages"','class="shell footer"','id="task-results"'])assert.ok(html.includes(part),part);
+    }
+    assert.ok(home.includes(sampleCandidates('en',discover(fixture(),sampleQuery)))&&home.includes('data-version="v0.1.0"')&&home.includes('It contains 1 exact verified mapping.'));
     for(const page of pages){
-      const html=readFileSync(page,'utf8');assert.equal(html.includes(external.explorerLive),false,relative(outDir,page));
+      const html=readFileSync(page,'utf8');assert.deepEqual([...new Set(html.match(/v\d+\.\d+\.\d+/g))],['v0.1.0'],relative(outDir,page));assert.ok(!html.includes('https://nomed.github.io/modelaka/explorer/index.html'));
       for(const [,,ref] of html.matchAll(/(?:href|src)=(["'])([^"']+)\1/g)){
         if(/^(https?:|mailto:|#)/.test(ref))continue;
         assert.doesNotMatch(ref,/^\//,'root-absolute link breaks under a subpath');

@@ -48,11 +48,11 @@ Run `node scripts/find-models.mjs testing standard balanced` to retrieve unranke
 
 ## Catalog explorer
 
-The dependency-free [catalog explorer](docs/explorer.md) supports model-first discovery and native selector inventory. Build a static site from a pinned, digest-checked release artifact using `scripts/build-explorer.mjs`. The repository preview is not a production pin. The v0.3.0 build is live at https://nomed.github.io/modelaka/explorer/. `scripts/build-site.mjs` builds the mirrored public site: website at the root, Explorer under explorer/.
+The dependency-free [catalog explorer](docs/explorer.md) supports model-first discovery and native selector inventory. Build a static site from a pinned, digest-checked release artifact using `scripts/build-explorer.mjs`. The repository preview is not a production pin. It is live, as a page of the website, at https://nomed.github.io/modelaka/explorer/. `scripts/build-site.mjs` builds the mirrored public site: the website, including its Explorer page.
 
-## Institutional website candidate
+## Website
 
-The [website source](website/) provides a bilingual static institutional site, separate from the Explorer. See [local preview instructions](website/README.md). It is not a published deployment.
+The [website source](website/) is a bilingual static site, live at https://nomed.github.io/modelaka/. See [local preview instructions](website/README.md).
 
 ## Verify and contribute
 

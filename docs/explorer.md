@@ -1,6 +1,6 @@
 # Catalog explorer
 
-A dependency-free static browser UI for the public modelaka contract, published as a page of the [website](../website/README.md) in English and Italian. A query such as `?task=testing&complexity=standard&priority=balanced` opens the matching result. To preview it on its own, from the repository root:
+A dependency-free static browser UI for the public modelaka contract, published as a page of the [website](../website/README.md) in English and Italian. A query such as `?task=testing&complexity=all&priority=balanced` opens the matching result. To preview it on its own, from the repository root:
 
 ```sh
 python3 -m http.server 8000
@@ -11,6 +11,12 @@ Open http://localhost:8000/explorer/. Serving the repository root makes api.json
 The default data is the repository's unversioned preview. Download a published api.json from GitHub Releases and use Open JSON file to inspect that version locally. The UI displays the declared release identity but does not verify its file digest; consumers must verify SHA256SUMS independently. Local imports are explicitly labeled unauthenticated, and relative evidence paths in imported previews are not resolved against the host site's unrelated source tree. The selected file stays in the browser. The UI has no accounts, analytics, backend, dependencies or inference calls. Evidence links open separately.
 
 Model discovery uses the same discover.mjs function as the CLI: recommendations are unranked, and active exact bindings remain version-specific. Agent inventory exposes literal selectors, aliases, unresolved identities, lifecycle, evidence and stable release coverage. Missing evidence is not proof of unavailability. No filter makes a binding eligible for execution.
+
+## Filters and links
+
+- Task, complexity and priority each accept "All" (`all` in the link). A value missing from a link means `all`; an unknown value counts as missing. Each option shows how many candidates match exactly with the other two filters unchanged.
+- When nothing matches exactly, the Explorer shows the guidance recorded for the same task with any complexity and priority, labelled as not matching every filter. If the task has no guidance at all, it says so and offers all tasks. Every recommendation shows its own task, complexity and priority. The fallback belongs to the page: `discover.mjs` returns exact matches only.
+- The agent inventory keeps its filters in the link too: `view=agents`, `agent`, `version`, `kind`, `q` and `page`. Versions can be chosen once an agent is selected, because version numbers of different agents are not comparable. Links describe the published data, so they are not updated while a local file is open.
 
 ## Release-only deployment
 

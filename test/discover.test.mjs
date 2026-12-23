@@ -10,4 +10,15 @@ test('model-first discovery returns alphabetic, unranked candidates with provena
 test('only active exact version-scoped verified bindings qualify',()=>{const r=discover(fixture(),query);assert.equal(r.candidates[0].verifiedBindings.length,1);assert.equal(r.candidates[1].verifiedBindings.length,0);});
 test('missing evidence yields empty results without invented fallbacks',()=>{assert.deepEqual(discover(fixture(),{...query,complexity:'complex'}).candidates,[]);});
 test('invalid input fails closed',()=>{for(const q of [{...query,task:'missing'},{...query,priority:'best'},{...query,complexity:'large'}])assert.throws(()=>discover(fixture(),q));});
+test('a missing or "all" filter matches every value; other unknown values still fail',()=>{
+  const f=fixture(),other={...recommendation,complexity:'complex',priority:'quality'};
+  f.modelGuidance['example/c']={...profile,recommendations:[recommendation,other]};
+  const ids=q=>discover(f,q).candidates.map(c=>c.canonicalModelId);
+  assert.deepEqual(ids({}),['example/a','example/b','example/c']);
+  assert.deepEqual(ids({task:'all',complexity:'complex',priority:'all'}),['example/c']);
+  assert.deepEqual(discover(f,{task:'testing'}).candidates[2].recommendations,[recommendation,other]);
+  assert.deepEqual(discover(f,{task:'testing',priority:'quality'}).candidates[0].recommendations,[other]);
+  assert.deepEqual(discover(f,{task:'testing'}).query,{task:'testing',complexity:'all',priority:'all'});
+  for(const q of [undefined,null,'all',{task:''},{task:null},{complexity:'ALL'},{priority:'any'},{task:'constructor'},[],{...query,priority:undefined},{task:undefined},{task:'testing',complexty:'standard',priority:'balanced'}])assert.throws(()=>discover(f,q));
+});
 test('input is not modified',()=>{const f=fixture(),before=JSON.stringify(f);discover(f,query);assert.equal(JSON.stringify(f),before);});

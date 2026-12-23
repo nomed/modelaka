@@ -63,7 +63,7 @@ node scripts/find-models.mjs testing standard balanced
 
 Discovery returns matching canonical IDs, rationale, evidence method, sources, review date and separately qualified active exact bindings. Results are alphabetical, not ranked. The consumer may consider the candidates, but can only proceed to runtime checks from an eligible verified binding. No match means unknown, not unsuitable; an empty binding list does not invalidate task guidance.
 
-The [Website](../website/) runs this same query on the published catalog, and the [Catalog Explorer](../explorer/) runs any other. Both show each candidate's rationale, sources and verified bindings. The rationales are contributor interpretations of vendor guidance, not independently measured comparative results.
+The [Website](../website/) starts from the same task on the published catalog, with complexity and priority set to All, and the [Catalog Explorer](../explorer/) runs any query. When nothing matches every filter, both show the guidance for the same task and say so; the command never widens a query. Both show each candidate's rationale, sources and verified bindings. The rationales are contributor interpretations of vendor guidance, not independently measured comparative results.
 
 The [selection audit](../docs/selection-audit.md), a repository script rather than published data, sorts discovery queries, at its stated revision, into those without guidance, with guidance only and with verified bindings. Textual selector overlaps are review leads only; never route using them. Shadow examples in the repository are not a production decision engine.
 

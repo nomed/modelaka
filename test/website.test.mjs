@@ -7,9 +7,8 @@ import {join,dirname,resolve,sep} from 'node:path';
 import {content,externalLinks,releaseTokens} from '../website/content.mjs';
 import {build,fill,routePath,render,previewCatalog} from '../website/build.mjs';
 import {strings,taskLabel,valueLabel} from '../explorer/strings.mjs';
-import {complexities,priorities,explorerMarkup,queryFrom,queryString,sampleCandidates,sampleQuery} from '../explorer/view.mjs';
+import {complexities,priorities,explorerMarkup,queryFrom,queryString,sampleCandidates,defaultQuery,lookup} from '../explorer/view.mjs';
 import {explorerFiles} from '../scripts/build-explorer.mjs';
-import {discover} from '../scripts/discover.mjs';
 import {runInNewContext} from 'node:vm';
 const external=externalLinks({version:null,sourceCommit:null}),catalog=previewCatalog();
 test('all eight stable routes have equivalent complete EN and IT content',()=>{
@@ -67,7 +66,7 @@ test('development preview emits 16 pages with valid local links, anchors and loc
 });
 
 test('live sample is exactly what discovery returns, with working controls and an Explorer link',()=>{
- const result=discover(catalog,sampleQuery);assert.ok(result.candidates.length);
+ const result=lookup(catalog,defaultQuery(catalog,'testing'));assert.equal(result.match,'exact');assert.ok(result.candidates.length);
  for(const lang of ['en','it'])for(const page of content[lang].pages){
   const html=render(lang,page),has=page.route===''||page.route==='model-intelligence';
   assert.equal(html.includes('id="sample-title"'),has);if(!has)continue;
@@ -77,12 +76,12 @@ test('live sample is exactly what discovery returns, with working controls and a
   assert.match(html,/<fieldset id="sample-controls" data-version="" disabled>/);
   assert.equal((html.match(/<option [^>]*selected/g)||[]).length,3);
   const link=html.match(/id="sample-open" href="([^"]+)"/)[1].replaceAll('&amp;','&');
-  assert.ok(link.endsWith('explorer/index.html?task=testing&complexity=standard&priority=balanced'));
+  assert.ok(link.endsWith('explorer/index.html?task=testing&complexity=all&priority=all'));
  }
 });
 test('sample view covers empty results, verified bindings and unsafe text',()=>{
- for(const lang of ['en','it'])assert.ok(sampleCandidates(lang,{candidates:[]}).includes(strings[lang].noCandidates));
- const html=sampleCandidates('en',{candidates:[{canonicalModelId:'v/<m>',evidence:{method:'vendor-guidance',reviewedOn:'2026-01-02',sources:['https://example.com/a?b=1&c=2']},recommendations:[{rationale:'<b>',reasoningEffort:'high'}],verifiedBindings:[{harness:'cli',harnessVersion:'1.0.0-2',nativeModelId:'m'}]}]});
+ for(const lang of ['en','it'])assert.ok(sampleCandidates(lang,{candidates:[],match:'none',query:{task:'all',complexity:'all',priority:'all'}}).includes(strings[lang].noGuidance));
+ const html=sampleCandidates('en',{candidates:[{canonicalModelId:'v/<m>',evidence:{method:'vendor-guidance',reviewedOn:'2026-01-02',sources:['https://example.com/a?b=1&c=2']},recommendations:[{task:'testing',complexity:'standard',priority:'balanced',rationale:'<b>',reasoningEffort:'high'}],verifiedBindings:[{harness:'cli',harnessVersion:'1.0.0-2',nativeModelId:'m'}]}]});
  assert.ok(html.includes('v/&lt;m&gt;')&&html.includes('&lt;b&gt;')&&!html.includes('<b>'));
  assert.ok(html.includes('cli · 1.0.0-2 (prerelease) · m')&&html.includes('b=1&amp;c=2'));
 });

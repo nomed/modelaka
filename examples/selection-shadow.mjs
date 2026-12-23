@@ -3,6 +3,9 @@
 import { discover } from '../scripts/discover.mjs';
 
 export function eligibleOffers(catalog, query, offers) {
+  // Routing needs a classified task: discovery's 'all' would widen eligibility.
+  for (const key of ['task', 'complexity', 'priority'])
+    if (!query?.[key] || query[key] === 'all') throw Error('routing query needs an exact ' + key);
   const { candidates } = discover(catalog, query);
   return offers.filter(o => o.entitled === true &&
     candidates.some(c => c.canonicalModelId === o.model &&

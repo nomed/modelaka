@@ -29,3 +29,17 @@ Open http://localhost:8000/. The builder checks release identity and the SHA-256
 The inventory paginates at 24 entries and labels prerelease versions. An invalid imported file leaves the last valid catalog visible. The browser validates the structure it consumes but does not certify identity evidence, release signatures or runtime availability.
 
 Tests: node --test test/explorer.test.mjs test/explorer-release.test.mjs. Browser acceptance: load the preview, switch both views, filter by version and kind, load a downloaded release API, check source links and try an invalid JSON file. Verify mobile width and keyboard navigation. 
+
+## Mirrored site (website + Explorer)
+
+The public site is one bundle published unchanged to GitHub Pages (https://nomed.github.io/modelaka/) and to the private portal. The website sits at the root and the Explorer under explorer/:
+
+```sh
+D=$(mktemp -d)
+gh release download v0.3.0 --repo nomed/modelaka \
+  --pattern api.json --pattern manifest.json --pattern SHA256SUMS --dir "$D"
+(cd "$D" && grep -E ' (api|manifest)\.json$' SHA256SUMS | shasum -a 256 -c -)
+node scripts/build-site.mjs "$D/api.json" "$D/manifest.json" "$D/site" --base-url https://nomed.github.io/modelaka/
+```
+
+scripts/build-site.mjs runs the same release checks as build-explorer.mjs, then adds the website (built with --base-url) at the root; the website home replaces the Explorer redirect. In the bundle every website link to the Explorer is relative, so the same bytes work on both hosts; the canonical and hreflang links point to GitHub Pages. A standalone website build keeps the absolute Explorer link. Publish the whole new directory to both mirrors, never a partial copy. With a new release, rebuild from its assets and update the Explorer label in website/content.mjs.

@@ -4,6 +4,7 @@ import {mkdtempSync,rmSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {EvidenceArchive} from '../knowledge/archive.mjs';
+import {DeltaJournal} from '../knowledge/delta.mjs';
 const date=h=>'2026-12-23T'+String(h).padStart(2,'0')+':00:00.000Z';
 const bytes=x=>Buffer.from(JSON.stringify(x));
 const catalog=(id='example/model')=>bytes({models:{[id]:{id}},providers:{}});
@@ -50,4 +51,13 @@ test('consistent backup restores archive and detects evidence corruption',()=>fi
  const restored=new EvidenceArchive(target);
  try{assert.deepEqual(restored.verify(),db.counts());assert.deepEqual(restored.evidence(a.evidenceId).payload,catalog());restored.db.prepare('UPDATE blobs SET payload=?').run(bytes({bad:true}));assert.throws(()=>restored.verify(),/integrity failure/);}finally{restored.close();}
  assert.deepEqual(db.verify(),{attempts:1,evidence:1,blobs:1});
+}));
+
+test('native archive and K04 journal integrate and restore together',()=>fixture((db,dir)=>{
+ db.append(input('a',1));db.append(input('b',2));db.append(input('c',3,{payload:undefined,error:'timeout'}));db.append(input('d',4,{payload:catalog('example/new')}));
+ const journal=new DeltaJournal(db),r=journal.process('models-dev','catalog','fixture');
+ assert.deepEqual(r.events.map(e=>e.kind),['baseline','unchanged','failure','changed']);
+ assert.equal(r.events[3].changes.length,2);
+ const path=join(dir,'journal-backup.db');db.backup(path);const restored=new EvidenceArchive(path);
+ try{const j=new DeltaJournal(restored);assert.deepEqual(j.checkpoint('models-dev','catalog','fixture'),{last_id:'d',baseline_id:'d'});assert.deepEqual(j.event('d'),r.events[3]);assert.equal(j.process('models-dev','catalog','fixture').events.length,0);}finally{restored.close();}
 }));

@@ -1,22 +1,27 @@
 #!/usr/bin/env node
-// Compose one mirrored static bundle: the website at the root and the pinned Explorer under explorer/.
+// Compose one mirrored static bundle: the website, its Explorer page and the pinned release data it reads.
 // The same bytes are published to GitHub Pages and to the private portal, so every local link is relative.
-import {mkdtempSync,rmSync,cpSync,readdirSync} from 'node:fs';
+import {mkdtempSync,mkdirSync,rmSync,copyFileSync,constants,readFileSync,readdirSync} from 'node:fs';
 import {tmpdir} from 'node:os';
-import {join,resolve} from 'node:path';
+import {dirname,join,relative,resolve,sep} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {buildExplorer} from './build-explorer.mjs';
 import {build} from '../website/build.mjs';
 
+// Website pages that replace a file of the standalone Explorer build. Any other overlap is a mistake.
+const replaced=new Set(['index.html','explorer/index.html']);
+const filesIn=dir=>readdirSync(dir,{withFileTypes:true}).flatMap(x=>x.isDirectory()?filesIn(join(dir,x.name)):[join(dir,x.name)]);
 export async function buildSite({apiPath,manifestPath,outDir,baseUrl=''}){
   const tmp=mkdtempSync(join(tmpdir(),'modelaka-site-'));
   try{
     // Build the website first so a bad base URL fails before outDir exists.
-    const web=await build(join(tmp,'web'),{baseUrl,bundle:true});
+    const web=await build(join(tmp,'web'),{baseUrl,catalog:JSON.parse(readFileSync(apiPath,'utf8')),bundle:true});
     const result=buildExplorer({apiPath,manifestPath,outDir});
     try{
-      // Only index.html collides: the website home replaces the Explorer redirect.
-      for(const name of readdirSync(web))cpSync(join(web,name),join(resolve(outDir),name),{recursive:true,force:name==='index.html',errorOnExist:name!=='index.html'});
+      for(const file of filesIn(web)){
+        const name=relative(web,file).split(sep).join('/'),target=join(resolve(outDir),name);
+        mkdirSync(dirname(target),{recursive:true});copyFileSync(file,target,replaced.has(name)?0:constants.COPYFILE_EXCL);
+      }
     }catch(err){rmSync(resolve(outDir),{recursive:true,force:true});throw err;}// never leave a half-built bundle
     if(!baseUrl)console.warn('Note: no --base-url, so no canonical link is emitted (preview build).');
     return {...result,baseUrl};

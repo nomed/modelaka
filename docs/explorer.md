@@ -1,6 +1,6 @@
 # Catalog explorer
 
-A dependency-free static browser UI for the public modelaka contract. From the repository root:
+A dependency-free static browser UI for the public modelaka contract, published as a page of the [website](../website/README.md) in English and Italian. A query such as `?task=testing&complexity=standard&priority=balanced` opens the matching result. To preview it on its own, from the repository root:
 
 ```sh
 python3 -m http.server 8000
@@ -42,4 +42,4 @@ gh release download v0.3.0 --repo nomed/modelaka \
 node scripts/build-site.mjs "$D/api.json" "$D/manifest.json" "$D/site" --base-url https://nomed.github.io/modelaka/
 ```
 
-scripts/build-site.mjs runs the same release checks as build-explorer.mjs, then adds the website (built with --base-url) at the root; the website home replaces the Explorer redirect. In the bundle every website link to the Explorer is relative, so the same bytes work on both hosts; the canonical and hreflang links point to GitHub Pages. A standalone website build keeps the absolute Explorer link. Publish the whole new directory to both mirrors, never a partial copy. With a new release, rebuild from its assets and update the Explorer label in website/content.mjs.
+scripts/build-site.mjs runs the same release checks as build-explorer.mjs, then adds the website (built with --base-url and the release catalog) at the root. The Explorer is a page of the website, at explorer/ and it/explorer/, with the same navigation and styles; only index.html and explorer/index.html may replace files of the standalone Explorer build. All local links are relative, so the same bytes work on both hosts; the canonical and hreflang links point to GitHub Pages. Version labels come from the release data, so a new release only needs a rebuild from its assets. Publish the whole new directory to both mirrors, never a partial copy.

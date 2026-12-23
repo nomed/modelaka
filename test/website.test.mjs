@@ -1,11 +1,12 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {mkdtemp,readFile,rm,stat} from 'node:fs/promises';
+import {readFileSync} from 'node:fs';
 import {tmpdir} from 'node:os';
-import {join,dirname,resolve} from 'node:path';
+import {join,dirname,resolve,sep} from 'node:path';
 import {content,external} from '../website/content.mjs';
 import {build,routePath,render} from '../website/build.mjs';
-import {selectionExample,projectExample,italianRationale,sourceBlob,releaseSource,projection} from '../website/example.mjs';
+import {selectionExample,projectExample,italianRationale,releaseSource,projection} from '../website/example.mjs';
 import {runInNewContext} from 'node:vm';
 test('all seven stable routes have equivalent complete EN and IT content',()=>{
  const routes=['','model-identity','model-intelligence','agent-coverage','evidence','integration','open-source'];
@@ -24,22 +25,35 @@ test('all seven stable routes have equivalent complete EN and IT content',()=>{
   }
  }
 });
-test('static build emits 14 pages with valid local links and locale counterparts',async()=>{
+test('static build emits 14 pages with valid local links, anchors and locale counterparts',async()=>{
  const temp=await mkdtemp(join(tmpdir(),'modelaka-site-'));
  try{
   const out=await build(join(temp,'site'));
   for(const lang of ['en','it'])for(const page of content[lang].pages){
    const path=join(out,routePath(lang,page.route)), html=await readFile(path,'utf8');
-   assert.equal(html,render(lang,page));assert.ok(html.includes('<html lang="'+lang+'"'));
+   assert.ok(html.startsWith('<!doctype html>\n<html lang="'+lang+'"'));
    assert.equal((html.match(/<h1>/g)||[]).length,1);assert.equal((html.match(/aria-current="page"/g)||[]).length,1);
-   assert.ok(html.includes('v0.2.0'));assert.ok(html.includes('href="#main"'));
+   assert.ok(html.includes('href="'+external.release+'"'));
+   const ids=new Set([...html.matchAll(/\sid="([^"]+)"/g)].map(m=>m[1]));
    for(const [,url] of html.matchAll(/(?:href|src)="([^"]+)"/g)){
-    if(url.startsWith('https://')||url.startsWith('#'))continue;
-    const dest=resolve(dirname(path),url);assert.ok(dest.startsWith(out+'/'));assert.ok((await stat(dest)).isFile());
+    if(url.startsWith('https://'))continue;
+    if(url.startsWith('#')){assert.ok(ids.has(url.slice(1)),'missing anchor '+url);continue;}
+    const dest=resolve(dirname(path),url);assert.ok(dest.startsWith(out+sep));assert.ok((await stat(dest)).isFile(),url);
    }
-   const other=lang==='en'?'it':'en';assert.ok(html.includes('hreflang="'+other+'"'));
+   assert.ok(ids.has('main'));
+   const itHome=html.match(/data-it-home="([^"]+)"/)[1];assert.equal(resolve(dirname(path),itHome),join(out,routePath('it','')));
+   for(const alt of ['en','it','x-default']){
+    const m=html.match(new RegExp('<link rel="alternate" hreflang="'+alt+'" href="([^"]+)">'));assert.ok(m,alt);
+    assert.equal(resolve(dirname(path),m[1]),join(out,routePath(alt==='it'?'it':'en',page.route)));
+   }
+   assert.ok(html.includes('<link rel="icon" type="image/svg+xml" href="'));
+   assert.ok(!html.includes('rel="canonical"'));
   }
   await assert.rejects(build(out),/already exists/);
+  const pub=await build(join(temp,'pub'),{baseUrl:'https://example.org/m/'}), html=await readFile(join(pub,'it/evidence/index.html'),'utf8');
+  assert.ok(html.includes('<link rel="canonical" href="https://example.org/m/it/evidence/">'));
+  assert.ok(html.includes('<link rel="alternate" hreflang="x-default" href="https://example.org/m/evidence/">'));
+  await assert.rejects(build(join(temp,'bad'),{baseUrl:'http://example.org/m'}),/Base URL/);
  }finally{await rm(temp,{recursive:true,force:true});}
 });
 
@@ -52,42 +66,50 @@ test('website example uses all pinned, unranked candidates, with explicit no-bin
   const html=render(lang,page);for(const candidate of selectionExample.candidates)assert.ok(html.includes(candidate.canonicalModelId));assert.ok(html.includes('id="sample-title"'));
  }
 });
-test('locale preference only redirects neutral root; explicit links and history win',async()=>{
- const code=await readFile(new URL('../website/locale.js',import.meta.url),'utf8');
- function simulate({path='/',saved='it',lang='en',home=true,type='navigate',protocol='https:',browser='it-IT',blocked=false}={}){
-  let redirect=null,persisted=null;
-  runInNewContext(code,{document:{documentElement:{lang,dataset:{home:String(home),itHome:'it/index.html'}},getElementById:()=>null},localStorage:{getItem(){if(blocked)throw Error();return saved},setItem(_,v){if(blocked)throw Error();persisted=v}},performance:{getEntriesByType:()=>[{type}]},location:{pathname:path,protocol,replace(v){redirect=v}},navigator:{language:browser}});
-  return {redirect,persisted};
+test('neutral-root redirect only; explicit links and history win; query and hash kept',async()=>{
+ const code=await readFile(new URL('../website/redirect.js',import.meta.url),'utf8');
+ function simulate({path='/',saved='it',lang='en',home=true,type='navigate',protocol='https:',browser='it-IT',blocked=false,search='',hash=''}={}){
+  let redirect=null;const classes=new Set();
+  runInNewContext(code,{document:{documentElement:{lang,dataset:{home:String(home),itHome:'it/index.html'},classList:{add:c=>classes.add(c)}}},localStorage:{getItem(){if(blocked)throw Error();return saved}},performance:{getEntriesByType:()=>[{type}]},location:{pathname:path,protocol,search,hash,replace(v){redirect=v}},navigator:{language:browser}});
+  assert.ok(classes.has('js'));return redirect;
  }
- assert.equal(simulate().redirect,'it/index.html');
- assert.equal(simulate({path:'/portal/modelaka/'}).redirect,'it/index.html');
- assert.deepEqual(simulate({path:'/index.html'}),{redirect:null,persisted:'en'});
- assert.deepEqual(simulate({path:'/model-identity/index.html',home:false}),{redirect:null,persisted:'en'});
- assert.deepEqual(simulate({path:'/it/index.html',lang:'it',home:false,saved:'en'}),{redirect:null,persisted:'it'});
- assert.equal(simulate({type:'back_forward'}).redirect,null);
- assert.equal(simulate({protocol:'file:'}).redirect,null);
- assert.equal(simulate({saved:null,browser:'it-IT',blocked:true}).redirect,'it/index.html');
- assert.equal(simulate({saved:'en'}).redirect,null);
+ assert.equal(simulate(),'it/index.html');
+ assert.equal(simulate({path:'/portal/modelaka/'}),'it/index.html');
+ assert.equal(simulate({search:'?utm=x',hash:'#sample-title'}),'it/index.html?utm=x#sample-title');
+ assert.equal(simulate({path:'/index.html'}),null);
+ assert.equal(simulate({path:'/model-identity/',home:false}),null);
+ assert.equal(simulate({type:'back_forward'}),null);
+ assert.equal(simulate({protocol:'file:'}),null);
+ assert.equal(simulate({saved:null,browser:'it-IT',blocked:true}),'it/index.html');
+ assert.equal(simulate({saved:null,browser:'en-US'}),null);
+ assert.equal(simulate({saved:'en'}),null);
 });
-test('mobile menu progressively enhances, restores desktop navigation and exposes expanded state',async()=>{
- const code=await readFile(new URL('../website/locale.js',import.meta.url),'utf8');
- const nav={hidden:false};let click,change,expanded;
- const toggle={hidden:true,addEventListener(_,fn){click=fn},setAttribute(_,v){expanded=v}};
- const media={matches:true,addEventListener(_,fn){change=fn}};
- runInNewContext(code,{document:{documentElement:{lang:'en',dataset:{home:'false'}},getElementById(id){return id==='menu-toggle'?toggle:nav}},localStorage:{getItem:()=>null,setItem(){}},performance:{getEntriesByType:()=>[]},location:{pathname:'/index.html',protocol:'https:'},navigator:{language:'en'},matchMedia:()=>media});
- assert.equal(toggle.hidden,false);assert.equal(nav.hidden,true);assert.equal(expanded,'false');
- click();assert.equal(nav.hidden,false);assert.equal(expanded,'true');
- media.matches=false;change();assert.equal(toggle.hidden,true);assert.equal(nav.hidden,false);
+function runLocale({width=375}={}){
+ const listeners={},doc={},links=[{dataset:{locale:'it'},addEventListener(_,fn){this.click=fn}}];let stored=null;
+ const nav={classList:new Set(),};nav.classList.toggle=(c,on)=>on?nav.classList.add(c):nav.classList.delete(c);nav.classList.contains=c=>nav.classList.has(c);
+ const toggle={attrs:{},focused:false,addEventListener(_,fn){this.click=fn},setAttribute(k,v){this.attrs[k]=v},focus(){this.focused=true}};
+ const media={matches:width<=680,addEventListener(_,fn){media.change=fn}};
+ runInNewContext(readFileSync(new URL('../website/locale.js',import.meta.url),'utf8'),{document:{querySelectorAll:()=>links,getElementById:id=>id==='menu-toggle'?toggle:nav,addEventListener(t,fn){listeners[t]=fn}},localStorage:{setItem(_,v){stored=v}},matchMedia:()=>media});
+ return {links,nav,toggle,media,listeners,get stored(){return stored}};
+}
+test('language preference is saved only by the switcher, never by visiting a page',()=>{
+ const r=runLocale();assert.equal(r.stored,null);r.links[0].click();assert.equal(r.stored,'it');
+});
+test('mobile menu opens, closes with Escape returning focus, and resets on resize',()=>{
+ const r=runLocale();const open=()=>r.nav.classList.contains('open');
+ assert.equal(open(),false);r.toggle.click();assert.equal(open(),true);assert.equal(r.toggle.attrs['aria-expanded'],'true');
+ r.listeners.keydown({key:'Escape'});assert.equal(open(),false);assert.equal(r.toggle.attrs['aria-expanded'],'false');assert.ok(r.toggle.focused);
+ r.toggle.click();r.media.change();assert.equal(open(),false);
 });
 
-test('generated historical example is reproducible from the pinned source when present, without blocking later catalog releases',async()=>{
- const bytes=await readFile(new URL('../api.json',import.meta.url));
+test('historical example is guarded by the pinned source blob, without coupling tests to current discovery code',async()=>{
  assert.deepEqual(projection.source,releaseSource);
- if(sourceBlob(bytes)===releaseSource.blob)assert.deepEqual(projectExample(bytes),selectionExample);
- // A newer catalog must not change the website's historical projection implicitly.
- else assert.throws(()=>projectExample(bytes),/source changed/);
+ // Reproducing the projection with the live discover.mjs is an explicit step: node website/example.mjs --check api.json
+ assert.throws(()=>projectExample(Buffer.from('{}')),/source changed/);
+ const attrs=await readFile(new URL('../.gitattributes',import.meta.url),'utf8');assert.match(attrs,/^api\.json -text$/m);
 });
-test('mobile menu visibility does not depend on CSS :has() support',async()=>{
- const css=await readFile(new URL('../website/style.css',import.meta.url),'utf8'),js=await readFile(new URL('../website/locale.js',import.meta.url),'utf8');
- assert.ok(!css.includes(':has('));assert.ok(css.includes('.menu-control.active{'));assert.ok(js.includes("classList.toggle('active'"));
+test('mobile menu is collapsed by CSS from first paint, without :has() and only with JS',async()=>{
+ const css=await readFile(new URL('../website/style.css',import.meta.url),'utf8');
+ assert.ok(!css.includes(':has('));assert.ok(css.includes('.js .menu-control{'));assert.ok(css.includes('.js .navigation:not(.open){display:none}'));
+ const html=render('en',content.en.pages[1]);assert.ok(html.indexOf('classList.add(\'js\')')<html.indexOf('<body>'));
 });

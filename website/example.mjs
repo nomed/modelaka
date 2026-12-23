@@ -24,7 +24,13 @@ export const projection=cli?null:loadProjection();
 export const selectionExample=projection?.result;
 export function sourceBlob(bytes){return createHash('sha1').update('blob '+bytes.length+'\0').update(bytes).digest('hex');}
 if(cli){
- if(process.argv.length!==4){console.error('Usage: node website/example.mjs <pinned-source-api.json> <output.json>');process.exitCode=1;}
+ if(process.argv.length!==4){console.error('Usage: node website/example.mjs <pinned-source-api.json> <output.json>\n       node website/example.mjs --check <pinned-source-api.json>');process.exitCode=1;}
+ else if(process.argv[2]==='--check'){
+  // Explicit reproducibility step (run when the pin or scripts/discover.mjs changes): the live discovery code must still reproduce the stored projection.
+  const expected=readFileSync(new URL('./example.generated.json',import.meta.url),'utf8'),actual=JSON.stringify({source:releaseSource,result:projectExample(readFileSync(process.argv[3]))},null,2)+'\n';
+  if(actual!==expected){console.error('Website example projection differs from current discovery output; review and regenerate explicitly.');process.exitCode=1;}
+  else console.log('OK: website example reproduces from pinned source '+releaseSource.blob);
+ }
  else{const result=projectExample(readFileSync(process.argv[2]));writeFileSync(process.argv[3],JSON.stringify({source:releaseSource,result},null,2)+'\n');}
 }
 // Italian reader-facing translations of pinned original rationale; the original is always retained.

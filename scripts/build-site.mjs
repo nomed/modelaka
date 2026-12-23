@@ -14,8 +14,11 @@ export async function buildSite({apiPath,manifestPath,outDir,baseUrl=''}){
     // Build the website first so a bad base URL fails before outDir exists.
     const web=await build(join(tmp,'web'),{baseUrl,bundle:true});
     const result=buildExplorer({apiPath,manifestPath,outDir});
-    // Only index.html collides: the website home replaces the Explorer redirect.
-    for(const name of readdirSync(web))cpSync(join(web,name),join(resolve(outDir),name),{recursive:true,force:name==='index.html',errorOnExist:name!=='index.html'});
+    try{
+      // Only index.html collides: the website home replaces the Explorer redirect.
+      for(const name of readdirSync(web))cpSync(join(web,name),join(resolve(outDir),name),{recursive:true,force:name==='index.html',errorOnExist:name!=='index.html'});
+    }catch(err){rmSync(resolve(outDir),{recursive:true,force:true});throw err;}// never leave a half-built bundle
+    if(!baseUrl)console.warn('Note: no --base-url, so no canonical link is emitted (preview build).');
     return {...result,baseUrl};
   }finally{rmSync(tmp,{recursive:true,force:true});}
 }

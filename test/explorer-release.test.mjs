@@ -69,9 +69,10 @@ test('mirrored site bundle puts the website at the root and links the Explorer r
     assert.ok(pages.length>=15);
     for(const page of pages){
       const html=readFileSync(page,'utf8');assert.equal(html.includes(external.explorerLive),false,relative(outDir,page));
-      for(const [,ref] of html.matchAll(/(?:href|src)="([^"]+)"/g)){
+      for(const [,,ref] of html.matchAll(/(?:href|src)=(["'])([^"']+)\1/g)){
         if(/^(https?:|mailto:|#)/.test(ref))continue;
-        assert.equal(existsSync(join(dirname(page),ref.split('#')[0])),true,relative(outDir,page)+' -> '+ref);
+        assert.doesNotMatch(ref,/^\//,'root-absolute link breaks under a subpath');
+        assert.equal(existsSync(join(dirname(page),ref.split(/[?#]/)[0])),true,relative(outDir,page)+' -> '+ref);
       }
     }
     await assert.rejects(buildSite({apiPath,manifestPath,outDir}));

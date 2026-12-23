@@ -10,7 +10,7 @@ export const content = {
       "example": "Illustrative example",
       "read": "Read the technical details",
       "footer": "Open-source catalog · MIT",
-      "book": "Source documentation (Book pending)",
+      "book": "Product Book",
       "atlas": "Release evidence (Atlas pending)",
       "explorer": "Catalog Explorer ({tag})",
       "github": "GitHub",
@@ -425,7 +425,7 @@ export const content = {
             "Download the release or inspect the repository. Development work and released data are separate; the Catalog Explorer has a release-only build contract."
           ]
         ],
-        "note": "Product Book and Atlas remain separate publication work; the source documentation and release evidence are available now.",
+        "note": "Product Book explains the concepts and integration; Atlas remains separate publication work. Source documentation and release evidence are available.",
         "links": [
           [
             "Repository",
@@ -458,7 +458,7 @@ export const content = {
       "example": "Esempio illustrativo",
       "read": "Approfondisci i dettagli tecnici",
       "footer": "Catalogo open source · MIT",
-      "book": "Documentazione sorgente (Book in preparazione)",
+      "book": "Product Book",
       "atlas": "Evidenze di release (Atlas in preparazione)",
       "explorer": "Catalog Explorer ({tag})",
       "github": "GitHub",
@@ -873,7 +873,7 @@ export const content = {
             "Scarica una release o consulta il repository. Il lavoro in sviluppo e i dati rilasciati restano distinti; il Catalog Explorer dispone di un contratto di build da release."
           ]
         ],
-        "note": "Product Book e Atlas rimangono incrementi separati; la documentazione sorgente e le evidenze di release sono già consultabili.",
+        "note": "Il Product Book spiega concetti e integrazione; Atlas rimane un incremento separato. La documentazione sorgente e le evidenze di release sono disponibili.",
         "links": [
           [
             "Repository",

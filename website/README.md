@@ -21,6 +21,10 @@ Open http://localhost:8080/. The standalone build uses the repository `api.json`
 
 The sample block runs `scripts/discover.mjs` on the build's catalog (testing, standard, balanced) and is rendered into the HTML, so it works without JavaScript. With JavaScript its three selectors update the result, and "Open in Explorer" carries the same query (`?task=&complexity=&priority=`).
 
+## Product Book
+
+The same build renders the [Product Book](../book/README.md) from `book/en.md` and `book/it.md`: `/book/` in English and `/it/book/` in Italian, an index and seven chapters each, with the shared styles and links to and from the website. Its release label and source links come from the build's catalog.
+
 ## Behaviour to preserve
 
 - The neutral entry follows the saved or browser language, before content paints, keeping query and fragment. Explicit locale URLs always win, and only the language links save a choice.

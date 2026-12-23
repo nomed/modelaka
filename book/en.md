@@ -65,7 +65,7 @@ Discovery returns matching canonical IDs, rationale, evidence method, sources, r
 
 The [Website](../website/) runs this same query on the published catalog, and the [Catalog Explorer](../explorer/) runs any other. Both show each candidate's rationale, sources and verified bindings. The rationales are contributor interpretations of vendor guidance, not independently measured comparative results.
 
-The [selection audit](../docs/selection-audit.md), a repository script rather than published data, records 171 historical queries, 146 without guidance, 25 with guidance only and zero with verified bindings at its stated revision. Textual selector overlaps are review leads only; never route using them. Shadow examples in the repository are not a production decision engine.
+The [selection audit](../docs/selection-audit.md), a repository script rather than published data, sorts discovery queries, at its stated revision, into those without guidance, with guidance only and with verified bindings. Textual selector overlaps are review leads only; never route using them. Shadow examples in the repository are not a production decision engine.
 
 **Reference:** [Model intelligence](../docs/model-intelligence.md), [guidance](../guidance.json), [discovery function](../scripts/discover.mjs).
 

@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {mkdtemp,readFile,rm,stat} from 'node:fs/promises';
+import {existsSync,readFileSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join,dirname,resolve,sep} from 'node:path';
 import {build,routePath,previewCatalog} from '../website/build.mjs';
@@ -11,7 +12,7 @@ test('Book preserves all seven bilingual chapters and substantive blocks',()=>{
   for(const c of editions[lang].chapters){
    const rendered=renderBody(c.body,lang,bookPath(lang,c.id));
    assert.ok(rendered.length>200);assert.ok(rendered.includes('<p>'));
-   assert.equal((rendered.match(/<pre>/g)||[]).length,(c.body.match(/^```sh$/gm)||[]).length);
+   assert.equal((rendered.match(/<pre /g)||[]).length,(c.body.match(/^```sh$/gm)||[]).length);
    assert.equal((rendered.match(/<table>/g)||[]).length,(c.body.match(/^\| ---/gm)||[]).length);
   }
  }
@@ -53,4 +54,14 @@ test('Book text names no release; label and source links follow the catalog',()=
   assert.doesNotMatch(release,/\/(?:blob|tree)\/(?!a{40}\/)/);
  }
  assert.equal(sourceLink('../explorer/','it','it/book/trust/index.html'),'../../explorer/index.html');
+});
+test('Book rejects Markdown it cannot render',()=>{
+ for(const md of ['> note','* item','+ item','- item','1) item','  indented','text\n> note','an *emphasis*','an _emphasis_','![alt](https://example.com/a.png)','open `code'])assert.throws(()=>renderBody(md,'en','book/index.html'),/Unsupported Book/,md);
+});
+test('Book repository links resolve to files and headings in this tree',()=>{
+ const slug=h=>h.toLowerCase().replace(/[^\p{L}\p{N} _-]/gu,'').replace(/ /g,'-');
+ for(const lang of ['en','it'])for(const [,target] of readFileSync(new URL('../book/'+lang+'.md',import.meta.url),'utf8').matchAll(/\]\((\.\.\/[^)]+)\)/g)){
+  const [path,fragment]=target.split('#'),url=new URL(path,new URL('../book/',import.meta.url));assert.ok(existsSync(url),target);
+  if(fragment)assert.ok([...readFileSync(url,'utf8').matchAll(/^#+ (.+)$/gm)].some(m=>slug(m[1])===fragment),target);
+ }
 });

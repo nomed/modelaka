@@ -65,7 +65,7 @@ La ricerca restituisce gli identificativi canonici pertinenti, motivazioni, meto
 
 Il [Website](../website/) esegue questa stessa ricerca sul catalogo pubblicato e il [Catalog Explorer](../explorer/) esegue tutte le altre. Entrambi mostrano motivazioni, fonti e corrispondenze verificate di ogni candidato. Le motivazioni sono interpretazioni dei contributori delle indicazioni dei produttori, non risultati comparativi misurati indipendentemente.
 
-L'[audit di selezione](../docs/selection-audit.md), uno script del repository e non un dato pubblicato, registra 171 ricerche storiche, 146 senza indicazioni, 25 con sole indicazioni e zero con corrispondenze verificate alla revisione indicata. Le somiglianze testuali dei selettori sono spunti da verificare, mai basi per l'instradamento. Gli esempi shadow del repository non sono un motore decisionale di produzione.
+L'[audit di selezione](../docs/selection-audit.md), uno script del repository e non un dato pubblicato, suddivide le ricerche nel catalogo, alla revisione indicata, tra quelle senza indicazioni, con sole indicazioni e con corrispondenze verificate. Le somiglianze testuali dei selettori sono spunti da verificare, mai basi per l'instradamento. Gli esempi shadow del repository non sono un motore decisionale di produzione.
 
 **Riferimenti:** [Model Intelligence](../docs/model-intelligence.md), [indicazioni di scelta](../guidance.json), [funzione di ricerca](../scripts/discover.mjs).
 

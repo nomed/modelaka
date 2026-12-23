@@ -77,13 +77,12 @@
       "canonicalModelId": null,
       "status": "unknown",
       "harnessVersions": [
-        "2.1.357"
+        "2.1.354"
       ],
       "verified": null,
-      "summary": "Full model name documented for Opus 5.6; version scope rests on the vendor's stated minimum, Claude Code 2.1.354 or later. Not a live account inventory.",
+      "summary": "Full model name for Opus 5.6; the vendor changelog records its addition in Claude Code 2.1.354. Later versions are not claimed. Not a live account inventory.",
       "useWhen": "Check plan, provider and organization availability and model identity before routing.",
       "sources": [
-        "https://code.claude.com/docs/en/model-config",
         "https://github.com/anthropics/claude-code/blob/v2.1.357/CHANGELOG.md"
       ],
       "observed": null
@@ -94,13 +93,12 @@
       "canonicalModelId": null,
       "status": "unknown",
       "harnessVersions": [
-        "2.1.357"
+        "2.1.354"
       ],
       "verified": null,
-      "summary": "Full model name documented for Sonnet 5.6; version scope rests on the vendor's stated minimum, Claude Code 2.1.354 or later. Not a live account inventory.",
+      "summary": "Full model name for Sonnet 5.6; the vendor changelog records its addition in Claude Code 2.1.354. Later versions are not claimed. Not a live account inventory.",
       "useWhen": "Check plan, provider and organization availability and model identity before routing.",
       "sources": [
-        "https://code.claude.com/docs/en/model-config",
         "https://github.com/anthropics/claude-code/blob/v2.1.357/CHANGELOG.md"
       ],
       "observed": null
@@ -111,13 +109,12 @@
       "canonicalModelId": null,
       "status": "unknown",
       "harnessVersions": [
-        "2.1.357"
+        "2.1.293"
       ],
       "verified": null,
-      "summary": "Full model name documented for Haiku 5.5; version scope rests on the vendor changelog, which adds it in Claude Code 2.1.293, and on current docs. Not a live account inventory.",
+      "summary": "Full model name for Haiku 5.5; the vendor changelog records its addition in Claude Code 2.1.293. Later versions are not claimed. Not a live account inventory.",
       "useWhen": "Check plan, provider and organization availability and model identity before routing.",
       "sources": [
-        "https://code.claude.com/docs/en/model-config",
         "https://github.com/anthropics/claude-code/blob/v2.1.357/CHANGELOG.md"
       ],
       "observed": null
@@ -128,13 +125,12 @@
       "canonicalModelId": null,
       "status": "unknown",
       "harnessVersions": [
-        "2.1.357"
+        "2.1.321"
       ],
       "verified": null,
-      "summary": "Full model name documented for Fable 5.2; version scope rests on the vendor's stated minimum, Claude Code 2.1.321 or later. Not a live account inventory.",
+      "summary": "Full model name for Fable 5.2; the vendor changelog records its addition in Claude Code 2.1.321. Later versions are not claimed. Not a live account inventory.",
       "useWhen": "Check plan, provider and organization availability and model identity before routing.",
       "sources": [
-        "https://code.claude.com/docs/en/model-config#work-with-fable",
         "https://github.com/anthropics/claude-code/blob/v2.1.357/CHANGELOG.md"
       ],
       "observed": null
@@ -145,13 +141,12 @@
       "canonicalModelId": null,
       "status": "unknown",
       "harnessVersions": [
-        "2.1.357"
+        "2.1.257"
       ],
       "verified": null,
-      "summary": "Full model name documented for Fable 5.1; version scope rests on the vendor's stated minimum, Claude Code 2.1.257 or later. Not a live account inventory.",
+      "summary": "Full model name for Fable 5.1; the vendor changelog records its addition in Claude Code 2.1.257. Later versions are not claimed. Not a live account inventory.",
       "useWhen": "Check plan, provider and organization availability and model identity before routing.",
       "sources": [
-        "https://code.claude.com/docs/en/model-config#work-with-fable",
         "https://github.com/anthropics/claude-code/blob/v2.1.357/CHANGELOG.md"
       ],
       "observed": null

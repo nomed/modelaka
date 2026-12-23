@@ -5,6 +5,7 @@ import {resolve} from 'node:path';
 import {pathToFileURL} from 'node:url';
 import {createHash} from 'node:crypto';
 import {execFileSync} from 'node:child_process';
+import {isDeepStrictEqual} from 'node:util';
 import {discover} from '../scripts/discover.mjs';
 export const releaseSource={tag:'v0.2.0',commit:'1b6d6ce0078c457037ea2f9c2e770ce4a8001de7',blob:'46201bf78a5519b58e29e53fc481b17fb309b274'};
 export const query={task:'testing',complexity:'standard',priority:'balanced'};
@@ -32,18 +33,21 @@ export function pinnedSource(path){
  try{const bytes=readFileSync(new URL('../api.json',import.meta.url));if(sourceBlob(bytes)===releaseSource.blob)return bytes;}catch{}
  return null;
 }
+// Compares parsed JSON, so line-ending conversion of the stored file does not matter.
 export function reproduces(bytes){
- const expected=readFileSync(new URL('./example.generated.json',import.meta.url),'utf8');
- return JSON.stringify({source:releaseSource,result:projectExample(bytes)},null,2)+'\n'===expected;
+ const expected=JSON.parse(readFileSync(new URL('./example.generated.json',import.meta.url),'utf8'));
+ return isDeepStrictEqual(JSON.parse(JSON.stringify({source:releaseSource,result:projectExample(bytes)})),expected);
 }
 if(cli){
  const usage='Usage: node website/example.mjs <pinned-source-api.json> <output.json>\n       node website/example.mjs --check [pinned-source-api.json]';
  if(process.argv[2]==='--check'&&process.argv.length<=4){
   // Reproducibility check: the live discovery code must still reproduce the stored projection.
-  const bytes=pinnedSource(process.argv[3]);
-  if(!bytes){console.error('Pinned source blob '+releaseSource.blob+' not available; fetch full history or pass the pinned api.json.');process.exitCode=1;}
-  else if(!reproduces(bytes)){console.error('Website example projection differs from current discovery output; review and regenerate explicitly.');process.exitCode=1;}
-  else console.log('OK: website example reproduces from pinned source '+releaseSource.blob);
+  try{
+   const bytes=pinnedSource(process.argv[3]);
+   if(!bytes){console.error('Pinned source blob '+releaseSource.blob+' not available; fetch full history or pass the pinned api.json.');process.exitCode=1;}
+   else if(!reproduces(bytes)){console.error('Website example projection differs from current discovery output; review and regenerate explicitly.');process.exitCode=1;}
+   else console.log('OK: website example reproduces from pinned source '+releaseSource.blob);
+  }catch(error){console.error(error.message);process.exitCode=1;}
  }
  else if(process.argv.length!==4||process.argv[2].startsWith('-')){console.error(usage);process.exitCode=1;}
  else{const result=projectExample(readFileSync(process.argv[2]));writeFileSync(process.argv[3],JSON.stringify({source:releaseSource,result},null,2)+'\n');}

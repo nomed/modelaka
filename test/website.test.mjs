@@ -99,7 +99,7 @@ function runHead({width=375,blocked=false}={}){
 test('language preference is saved only by the switcher (click or middle-click), never by visiting a page',()=>{
  let r=runHead();assert.equal(r.stored,null);r.listeners.click({target:r.other});assert.equal(r.stored,null);
  r.listeners.click({target:r.switcher});assert.equal(r.stored,'it');
- r=runHead();r.listeners.auxclick({target:r.switcher});assert.equal(r.stored,'it');
+ r=runHead();r.listeners.auxclick({target:r.switcher,button:2});assert.equal(r.stored,null);r.listeners.auxclick({target:r.switcher,button:1});assert.equal(r.stored,'it');
  r=runHead({blocked:true});assert.doesNotThrow(()=>r.listeners.click({target:r.switcher}));
 });
 test('mobile menu handlers live with the js class: open, Escape returns focus, resize resets',()=>{
@@ -108,13 +108,15 @@ test('mobile menu handlers live with the js class: open, Escape returns focus, r
  r.listeners.keydown({key:'Escape'});assert.equal(r.open(),false);assert.equal(r.toggle.attrs['aria-expanded'],'false');assert.ok(r.toggle.focused);
  r.listeners.click({target:r.button});r.media.change();assert.equal(r.open(),false);
  const page=render('en',content.en.pages[0]);assert.ok(!/<script[^>]+src=/.test(page),'page behaviour must not depend on a separate script asset');
+ const inline=page.slice(page.indexOf('<script>')+8,page.indexOf('</script>'));assert.ok(inline.includes('auxclick')&&!inline.includes('<!--'),'inline head script must be complete');
 });
 
 test('historical example is guarded by the pinned source blob and still reproduces with the live discovery code',async t=>{
  assert.deepEqual(projection.source,releaseSource);
  assert.throws(()=>projectExample(Buffer.from('{}')),/source changed/);
  const attrs=await readFile(new URL('../.gitattributes',import.meta.url),'utf8');assert.match(attrs,/^api\.json -text$/m);
- const bytes=pinnedSource();if(!bytes)return t.skip('pinned source blob not available in this checkout');
+ const bytes=pinnedSource();
+ if(!bytes){assert.ok(!process.env.CI,'CI must check out full history so the pinned blob is available');return t.skip('pinned source blob not available in this checkout');}
  assert.ok(reproduces(bytes),'stored projection no longer matches scripts/discover.mjs; run node website/example.mjs --check');
 });
 test('mobile menu is collapsed by CSS from first paint, without :has() and only with JS',async()=>{

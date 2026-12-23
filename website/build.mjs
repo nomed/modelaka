@@ -10,6 +10,7 @@ export const escape = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':
 const e=escape;
 // Blocking head script: marks JS support (collapsed mobile menu from first paint) and, on the neutral home only, applies the locale preference.
 const headScript=readFileSync(new URL('./head.js',import.meta.url),'utf8').trim();
+if(/<\/script|<!--/i.test(headScript))throw Error('website/head.js must not contain </script or <!-- because it is inlined');
 export const routePath=(locale,route)=>[locale==='en'?'':locale,route,'index.html'].filter(Boolean).join('/');
 const href=(from,to)=>relative(dirname(from),to).split(sep).join('/');
 export function render(locale,page,baseUrl=''){

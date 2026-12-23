@@ -1,0 +1,51 @@
+# Knowledge Foundation — K01 source governance
+
+Status: candidate design, not operational collection. Baseline: v0.3.0; main 84b56c6ed1c4bf7585543e0f854a9919ac46a5a6. Tracks #29; #26 is UX, #27 is guidance coverage, #15 is Book. Preserve public contract and existing reviewed sources.
+
+## Information we need
+
+| Entity | Key / essential fields | Owner and meaning |
+| --- | --- | --- |
+| Canonical model | upstream lab/model ID, family, exact release, lifecycle, modalities, context and output limits, structured output, tools, reasoning modes, weights/license | models.dev canonical metadata; model cards and official docs are evidence for claims, not silent upstream overrides |
+| Serving offering | provider + offering ID, canonical join if established, region/tier, availability, timestamped price and units | provider / models.dev; OpenRouter-specific facts remain separate; not subscription costs |
+| Agent release | harness slug, surface, exact version or rolling release evidence, release date, supported settings | official release sources |
+| Native selector observation | harness + exact version + literal selector, scope/completeness, method, observedAt | approved catalog observation or documented listing, distinct methods |
+| Identity binding | selector + version + canonical model, evidence and verification status | existing exact mapping contract; aliases and unknown stay distinct; entitlement external |
+| Capability claim | subject, predicate, typed value/unit, conditions, evidence IDs, method, effective time, reviewed status | vendor claim / observation / independent result are distinct; conflict remains visible |
+| Evaluation | benchmark/version/split, exact model, harness/config, tools/reasoning, metric/unit, sample size, uncertainty if available, evaluation date and provenance | benchmark publisher; no comparisons across incompatible protocols |
+| Task guidance | canonical ID, task, complexity, priority, rationale, constraints, evidence IDs, reviewedAt, valid interval | Modelaka authored evidence-linked recommendation; not ranking or executable choice |
+| Source record | id, owner/authority, endpoint, access and use rights, cadence, required schema, parser version, last success and status | registry plus runtime observations; cadence target not evidence of live service |
+
+Do not create a second canonical catalog, vendor pricing database or operational entitlement registry. Two owns agent economics and account context; the execution harness owns actual availability and policy.
+
+## Acquisition and rights
+
+[Source registry](sources.json) is machine-readable. Existing release-sources.json and guidance.json remain canonical inputs for their current fields, referenced instead of copied. The source registry's stage is a design/contract classification, not runtime health. Candidate sources are disabled until endpoint, permission, scope, parser, retention and publication rights are qualified. Public accessibility is not redistribution permission.
+
+Source families: upstream JSON; official release metadata; vendor documents; public model cards; independently published measurements; authorized native observations. Source policy determines whether storage is exact attributed snapshot, link/digest and original factual summary, specific licensed results, restricted internal use, or hold. Do not retain raw restricted payloads in the public repo. No credential provisioning, paid APIs, inference or public redistribution newly authorized here.
+
+Primary references checked 2026-12-23: [models.dev API](https://models.dev/) and [MIT notice](https://github.com/anomalyco/models.dev/blob/dev/LICENSE); [OpenRouter models API](https://openrouter.ai/docs/api/api-reference/models/list-all-models-and-their-properties); [Hugging Face model cards](https://huggingface.co/docs/hub/model-cards); [LiveBench license](https://github.com/LiveBench/LiveBench#license); [SWE-bench results](https://github.com/SWE-bench/experiments); [Artificial Analysis data API rights](https://artificialanalysis.ai/data-api). These document source mechanisms; no collector was executed. LiveBench results are CC BY 4.0 per its README, not its private tasks. Artificial Analysis free access is internal only; do not include it in public builds without explicit rights.
+
+## K02 proposed archive contract
+
+Separate source registry, acquisition attempts, immutable evidence objects, extracted claims, review decisions and published projections. For each attempt record source ID, scoped external key, started/finished UTC, outcome, status/ETag where available, parser version, previous receipt and error class. An evidence record stores stable ID, source URI, published/observed/retrieved timestamps (nullable if unknown), source revision, SHA-256, media type, byte length, rights decision and optional permitted payload location. Store payload by content digest only when rights allow; otherwise record permitted references and original factual summaries. No secret-bearing raw outputs.
+
+A claim references evidence IDs and exact source locator/span where available, subject/predicate/value/unit, conditions, evidence class, effective interval, system recording interval, supersedes/conflicts-with and review state. Evidence is immutable; corrections append events, never overwrite prior knowledge. An unchanged payload can produce a new successful check receipt without duplicated content or a new claim. Failed acquisition is not deletion. Retracted evidence and changed permissions block affected projections and trigger review.
+
+K02 vertical slice: models.dev + one tracked npm release source, using permitted artifacts and deterministic replay. Prefer a small SQLite metadata store with content-addressed files on a durable external runner; keep storage adapter boundary for future object store/DB choice. This is a proposed technology choice, not a deployed service. Backup/restore, idempotency, retries and lineage tests before expansion. Public JSON releases remain deterministic reviewed projections, not the mutable archive.
+
+## Freshness and execution
+
+Cadences in registry are proposed target schedules, maxAgeHours defines stale threshold after last successful check; event-driven sources have no wall-clock SLO until approved version discovery policy. Track last attempt independently from last success. Unknown when never checked, fresh when last success within threshold, stale otherwise, blocked/error as separate condition; no false freshness from failed attempts. Retain prior reviewed data with stale labels. Compare source lag, not release age alone.
+
+Reuse existing check-releases.mjs, maintain.mjs and upstream validator. Runner must be external, controlled, bounded concurrency/rate and cost, single-flight, durable receipts, no execution of fetched content, no private paths or credentials in repository. Proposals are deduplicated and reviewed, not automatic exact mappings. Native validation and human approval precede release/publication. #27 must report coverage by task and evidence class, not fill cells without support.
+
+## K01 acceptance
+
+- Versioned registry with unique IDs, authority, locator, acquisition policy, redistribution policy, proposed cadence and stale threshold.
+- Every existing source family mapped; candidate endpoints and permissions remain explicit gaps.
+- Review licensing/terms before enabling a collector; document evidence and decision per artifact.
+- Entity/field ownership and temporal/evidence contract agreed; no changes to current catalog semantics, website, Explorer, Book or release artifacts.
+- Native registry tests and source review. No claims of active schedules, release or production qualification.
+
+K02–K12 master plan lives in issue #29. K01 does not activate any source.

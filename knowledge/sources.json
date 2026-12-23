@@ -1,0 +1,258 @@
+{
+  "schemaVersion": 1,
+  "baseline": {
+    "sourceCommit": "84b56c6ed1c4bf7585543e0f854a9919ac46a5a6",
+    "release": "v0.3.0",
+    "reviewDate": "2026-12-23"
+  },
+  "policy": {
+    "default": "deny-until-qualified",
+    "cadencesAreTargets": true,
+    "existingContractDoesNotMeanScheduled": true,
+    "publicRightsRequireArtifactScope": true
+  },
+  "sources": [
+    {
+      "id": "models-dev",
+      "kind": "canonical-catalog",
+      "authority": "canonical-model-id-and-provider-metadata",
+      "locator": {
+        "type": "https-json",
+        "url": "https://models.dev/catalog.json",
+        "docs": "https://models.dev/",
+        "license": "https://github.com/anomalyco/models.dev/blob/dev/LICENSE"
+      },
+      "cadenceHours": 1,
+      "maxAgeHours": 6,
+      "access": "public-read",
+      "publication": "attributed-snapshot",
+      "stage": "existing-contract",
+      "notes": "Keep exact upstream bytes, provenance and MIT notice; verify schema; no local overrides of provider facts. Existing online validator is not an ingestion scheduler. Specialized types require an explicit future scope change."
+    },
+    {
+      "id": "npm-agent-releases",
+      "kind": "agent-release",
+      "authority": "npm-distribution-version",
+      "locator": {
+        "type": "registry-reference",
+        "path": "release-sources.json",
+        "selector": "*.package"
+      },
+      "cadenceHours": 1,
+      "maxAgeHours": 6,
+      "access": "public-read",
+      "publication": "facts-and-links",
+      "stage": "existing-contract",
+      "notes": "Existing scanner reads official dist-tags for six tracked packages; no catalog observation or identity implied."
+    },
+    {
+      "id": "agent-release-notes",
+      "kind": "agent-release",
+      "authority": "vendor-documented-release-and-lifecycle",
+      "locator": {
+        "type": "registry-reference",
+        "path": "release-sources.json",
+        "selector": "*.releaseNotes"
+      },
+      "cadenceHours": 1,
+      "maxAgeHours": 6,
+      "access": "public-docs",
+      "publication": "facts-and-links",
+      "stage": "candidate",
+      "notes": "Use vendor GitHub releases/changelog separately; retain commit or release ID. No automated collector evidenced."
+    },
+    {
+      "id": "vendor-guidance-current",
+      "kind": "vendor-documentation",
+      "authority": "vendor-stated-capability-and-positioning",
+      "locator": {
+        "type": "registry-reference",
+        "path": "guidance.json",
+        "selector": "models.*.sources"
+      },
+      "cadenceHours": 24,
+      "maxAgeHours": 72,
+      "access": "public-docs",
+      "publication": "facts-and-links",
+      "stage": "candidate",
+      "notes": "Inventory existing cited sources without duplicating them; each URL must be classified by owner and type. models.dev links corroborate identity only; not task suitability. Review allowed retrieval and terms per endpoint."
+    },
+    {
+      "id": "openai-docs",
+      "kind": "vendor-documentation",
+      "authority": "vendor-stated-capability-and-positioning",
+      "locator": {
+        "type": "docs-index",
+        "url": "https://developers.openai.com/api/docs/guides/model-selection"
+      },
+      "cadenceHours": 24,
+      "maxAgeHours": 72,
+      "access": "public-docs",
+      "publication": "facts-and-links",
+      "stage": "candidate",
+      "notes": "Versioned model documentation and official announcements. Endpoint qualification required before automation."
+    },
+    {
+      "id": "anthropic-docs",
+      "kind": "vendor-documentation",
+      "authority": "vendor-stated-capability-and-positioning",
+      "locator": {
+        "type": "docs-index",
+        "url": "https://www.anthropic.com/news"
+      },
+      "cadenceHours": 24,
+      "maxAgeHours": 72,
+      "access": "public-docs",
+      "publication": "facts-and-links",
+      "stage": "candidate",
+      "notes": "Qualify exact official model docs and announcements before acquisition; separate claimed from independently measured."
+    },
+    {
+      "id": "google-model-docs",
+      "kind": "vendor-documentation",
+      "authority": "vendor-stated-capability-and-positioning",
+      "locator": {
+        "type": "docs-index",
+        "url": "https://ai.google.dev/gemini-api/docs/models"
+      },
+      "cadenceHours": 24,
+      "maxAgeHours": 72,
+      "access": "public-docs",
+      "publication": "facts-and-links",
+      "stage": "candidate",
+      "notes": "Resolve exact model version and official release notes; no extrapolation across variants."
+    },
+    {
+      "id": "additional-labs",
+      "kind": "vendor-documentation",
+      "authority": "vendor-stated-capability-and-positioning",
+      "locator": {
+        "type": "discovery-scope",
+        "labs": [
+          "DeepSeek",
+          "Mistral",
+          "Qwen",
+          "Meta",
+          "Moonshot AI",
+          "xAI"
+        ]
+      },
+      "cadenceHours": 24,
+      "maxAgeHours": 72,
+      "access": "not-qualified",
+      "publication": "hold",
+      "stage": "candidate",
+      "notes": "Prioritize actual model demand and lab-owned documentation. Exact endpoints and rights still to be qualified; no collection from this placeholder."
+    },
+    {
+      "id": "openrouter-models",
+      "kind": "serving-offering",
+      "authority": "openrouter-offering-and-price",
+      "locator": {
+        "type": "https-json",
+        "url": "https://openrouter.ai/api/v1/models",
+        "docs": "https://openrouter.ai/docs/api/api-reference/models/list-all-models-and-their-properties"
+      },
+      "cadenceHours": 1,
+      "maxAgeHours": 6,
+      "access": "auth-and-terms-to-qualify",
+      "publication": "hold",
+      "stage": "candidate",
+      "notes": "Cross-check only; offering-specific pricing is not agent subscription cost. API documentation located, redistribution and access conditions not qualified."
+    },
+    {
+      "id": "huggingface-cards",
+      "kind": "model-card",
+      "authority": "publisher-declared-model-facts",
+      "locator": {
+        "type": "docs-index",
+        "url": "https://huggingface.co/docs/hub/api",
+        "cards": "https://huggingface.co/docs/hub/model-cards"
+      },
+      "cadenceHours": 24,
+      "maxAgeHours": 72,
+      "access": "public-or-gated-per-repo",
+      "publication": "hold",
+      "stage": "candidate",
+      "notes": "Use pinned model-card revision and repository-specific license. No blanket right to redistribute all cards, weights or datasets."
+    },
+    {
+      "id": "livebench-results",
+      "kind": "benchmark",
+      "authority": "published-livebench-measurements",
+      "locator": {
+        "type": "release-discovery",
+        "url": "https://github.com/LiveBench/LiveBench",
+        "results": "https://livebench.ai/"
+      },
+      "cadenceHours": 24,
+      "maxAgeHours": 72,
+      "access": "public-docs",
+      "publication": "attributed-results-only",
+      "stage": "candidate",
+      "notes": "Official README declares published leaderboard results CC BY 4.0; scored tasks private. Qualify result artifact, version and license at ingestion. No task collection."
+    },
+    {
+      "id": "swebench-results",
+      "kind": "benchmark",
+      "authority": "published-swebench-measurements",
+      "locator": {
+        "type": "release-discovery",
+        "url": "https://github.com/SWE-bench/experiments",
+        "results": "https://www.swebench.com/"
+      },
+      "cadenceHours": 24,
+      "maxAgeHours": 72,
+      "access": "public-docs",
+      "publication": "hold",
+      "stage": "candidate",
+      "notes": "Retain dataset split, agent, model, tools, run config and submitter/verification status. Qualify rights for specific artifacts; do not assume repository license covers submissions."
+    },
+    {
+      "id": "arena-results",
+      "kind": "benchmark",
+      "authority": "published-preference-measurements",
+      "locator": {
+        "type": "release-discovery",
+        "url": "https://arena.ai/"
+      },
+      "cadenceHours": 24,
+      "maxAgeHours": 72,
+      "access": "not-qualified",
+      "publication": "hold",
+      "stage": "candidate",
+      "notes": "Discover official leaderboard exports and terms; preference ratings are not interchangeable with task success."
+    },
+    {
+      "id": "artificial-analysis",
+      "kind": "benchmark",
+      "authority": "published-aa-measurements",
+      "locator": {
+        "type": "documented-api",
+        "url": "https://artificialanalysis.ai/data-api/docs",
+        "terms": "https://artificialanalysis.ai/data-api"
+      },
+      "cadenceHours": 24,
+      "maxAgeHours": 72,
+      "access": "credential-and-contract-required",
+      "publication": "restricted-internal-only",
+      "stage": "candidate",
+      "notes": "Free API documented as internal only, no redistribution. No acquisition or derived public data without approved rights; attribution alone is insufficient."
+    },
+    {
+      "id": "native-agent-catalog",
+      "kind": "agent-observation",
+      "authority": "version-scoped-native-selector-observation",
+      "locator": {
+        "type": "approved-adapter",
+        "policy": "docs/maintainer-agent.md"
+      },
+      "cadenceHours": null,
+      "maxAgeHours": null,
+      "access": "explicit-approval",
+      "publication": "sanitized-facts-only",
+      "stage": "candidate",
+      "notes": "Event-driven on new exact agent version. No inference, arbitrary installation or account data; no paid probes without separate approval. Discovery never proves canonical identity."
+    }
+  ]
+}

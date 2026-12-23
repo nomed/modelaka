@@ -34,6 +34,8 @@ test('static build emits 14 pages with valid local links, anchors and locale cou
    assert.ok(html.startsWith('<!doctype html>\n<html lang="'+lang+'"'));
    assert.equal((html.match(/<h1>/g)||[]).length,1);assert.equal((html.match(/aria-current="page"/g)||[]).length,1);
    assert.ok(html.includes('href="'+external.release+'"'));
+   assert.ok(html.includes('href="'+external.explorerLive+'"'),'every page links the live Explorer');
+   assert.ok(!/(deployment pending|pubblicazione in preparazione|when it is available|sarà disponibile)/.test(html));
    const ids=new Set([...html.matchAll(/\sid="([^"]+)"/g)].map(m=>m[1]));
    for(const [,url] of html.matchAll(/(?:href|src)="([^"]+)"/g)){
     if(url.startsWith('https://'))continue;
@@ -123,4 +125,8 @@ test('mobile menu is collapsed by CSS from first paint, without :has() and only 
  const css=await readFile(new URL('../website/style.css',import.meta.url),'utf8');
  assert.ok(!css.includes(':has('));assert.ok(css.includes('.js .menu-control{'));assert.ok(css.includes('.js .navigation:not(.open){display:none}'));
  const html=render('en',content.en.pages[1]);assert.ok(html.indexOf('classList.add(\'js\')')<html.indexOf('<body>'));
+});
+
+test('live Explorer link is the pinned GitHub Pages path',()=>{
+ assert.equal(external.explorerLive,'https://nomed.github.io/modelaka/explorer/');
 });

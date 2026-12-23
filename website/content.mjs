@@ -12,7 +12,7 @@ export const content = {
       "footer": "Open-source catalog · MIT",
       "book": "Source documentation (Book pending)",
       "atlas": "Release evidence (Atlas pending)",
-      "explorer": "Explorer guide (deployment pending)",
+      "explorer": "Catalog Explorer (v0.2.0)",
       "github": "GitHub",
       "releases": "Releases",
       "limits": "Product boundaries",
@@ -187,13 +187,17 @@ export const content = {
         },
         "example": {
           "title": "Choose candidates for a test task",
-          "body": "The example above is generated from the same model-first discovery function used by the Explorer. Change the task, complexity and priority in the Explorer when it is available; review the rationale and date, then inspect any verified bindings."
+          "body": "The example above is generated from the same model-first discovery function used by the Explorer. In the Catalog Explorer you can change the task, complexity and priority; review the rationale and date, then inspect any verified bindings."
         },
         "note": "v0.2.0 has task guidance but no exact mappings. The later offline selection audit on main is not part of that release.",
         "links": [
           [
             "Model intelligence documentation",
             "@intelligence"
+          ],
+          [
+            "Open the Catalog Explorer (v0.2.0)",
+            "@explorerLive"
           ],
           [
             "Explorer documentation",
@@ -242,6 +246,10 @@ export const content = {
           [
             "Data sources",
             "@data"
+          ],
+          [
+            "Open the Catalog Explorer (v0.2.0)",
+            "@explorerLive"
           ],
           [
             "Explorer documentation",
@@ -434,7 +442,7 @@ export const content = {
       "footer": "Catalogo open source · MIT",
       "book": "Documentazione sorgente (Book in preparazione)",
       "atlas": "Evidenze di release (Atlas in preparazione)",
-      "explorer": "Guida Explorer (pubblicazione in preparazione)",
+      "explorer": "Catalog Explorer (v0.2.0)",
       "github": "GitHub",
       "releases": "Release",
       "limits": "Confini del prodotto",
@@ -609,13 +617,17 @@ export const content = {
         },
         "example": {
           "title": "Individua candidati per un'attività di test",
-          "body": "L'esempio sopra è generato con la stessa funzione di ricerca usata dall'Explorer. Quando l'Explorer sarà disponibile, potrai cambiare attività, complessità e priorità; valuta motivazione, data e le eventuali corrispondenze verificate."
+          "body": "L'esempio sopra è generato con la stessa funzione di ricerca usata dall'Explorer. Nel Catalog Explorer puoi cambiare attività, complessità e priorità; valuta motivazione, data e le eventuali corrispondenze verificate."
         },
         "note": "La v0.2.0 contiene indicazioni di scelta ma nessuna corrispondenza esatta. L'audit offline di selezione presente successivamente in main non fa parte di quella release.",
         "links": [
           [
             "Documentazione Model Intelligence",
             "@intelligence"
+          ],
+          [
+            "Apri il Catalog Explorer (v0.2.0)",
+            "@explorerLive"
           ],
           [
             "Documentazione Explorer",
@@ -664,6 +676,10 @@ export const content = {
           [
             "Fonti dei dati",
             "@data"
+          ],
+          [
+            "Apri il Catalog Explorer (v0.2.0)",
+            "@explorerLive"
           ],
           [
             "Documentazione Explorer",
@@ -852,6 +868,7 @@ export const external = {
   "verification": "https://github.com/nomed/modelaka/blob/0995020a2ba206dcf4224d6b655dd403e311b16d/docs/design.md#verification",
   "consumer": "https://github.com/nomed/modelaka/blob/0995020a2ba206dcf4224d6b655dd403e311b16d/docs/consumer-api.md",
   "intelligence": "https://github.com/nomed/modelaka/blob/0995020a2ba206dcf4224d6b655dd403e311b16d/docs/model-intelligence.md",
+  "explorerLive": "https://nomed.github.io/modelaka/explorer/",
   "explorer": "https://github.com/nomed/modelaka/blob/0995020a2ba206dcf4224d6b655dd403e311b16d/docs/explorer.md",
   "monitor": "https://github.com/nomed/modelaka/blob/0995020a2ba206dcf4224d6b655dd403e311b16d/docs/release-monitoring.md",
   "audit": "https://github.com/nomed/modelaka/blob/0995020a2ba206dcf4224d6b655dd403e311b16d/docs/selection-audit.md",

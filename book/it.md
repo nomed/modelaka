@@ -63,7 +63,7 @@ node scripts/find-models.mjs testing standard balanced
 
 La ricerca restituisce gli identificativi canonici pertinenti, motivazioni, metodo delle evidenze, fonti e data di revisione, oltre alle corrispondenze esatte attive qualificate separatamente. I risultati sono in ordine alfabetico, non in classifica. L'applicazione può considerare i candidati, ma può passare ai controlli di esecuzione solo partendo da una corrispondenza verificata idonea. Nessun risultato significa informazione non disponibile, non modello inadatto; l'assenza di corrispondenze non invalida le indicazioni di scelta.
 
-Il [Website](../website/) esegue questa stessa ricerca sul catalogo pubblicato e il [Catalog Explorer](../explorer/) esegue tutte le altre. Entrambi mostrano motivazioni, fonti e corrispondenze verificate di ogni candidato. Le motivazioni sono interpretazioni dei contributori delle indicazioni dei produttori, non risultati comparativi misurati indipendentemente.
+Il [Website](../website/) esegue questa stessa ricerca sul catalogo pubblicato e il [Catalog Explorer](../explorer/) ne esegue qualsiasi altra. Entrambi mostrano motivazioni, fonti e corrispondenze verificate di ogni candidato. Le motivazioni sono interpretazioni dei contributori delle indicazioni dei produttori, non risultati comparativi misurati indipendentemente.
 
 L'[audit di selezione](../docs/selection-audit.md), uno script del repository e non un dato pubblicato, suddivide le ricerche nel catalogo, alla revisione indicata, tra quelle senza indicazioni, con sole indicazioni e con corrispondenze verificate. Le somiglianze testuali dei selettori sono spunti da verificare, mai basi per l'instradamento. Gli esempi shadow del repository non sono un motore decisionale di produzione.
 
@@ -71,6 +71,8 @@ L'[audit di selezione](../docs/selection-audit.md), uno script del repository e 
 
 <a id="integration"></a>
 ## 04 — Utilizzare il catalogo
+
+Questo capitolo mostra come ottenere uno snapshot verificabile del catalogo, leggerlo da un'applicazione ed esplorarlo.
 
 ### Tutorial: ottenere uno snapshot riproducibile
 

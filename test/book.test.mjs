@@ -56,7 +56,7 @@ test('Book text names no release; label and source links follow the catalog',()=
  assert.equal(sourceLink('../explorer/','it','it/book/trust/index.html'),'../../explorer/index.html');
 });
 test('Book rejects Markdown it cannot render',()=>{
- for(const md of ['> note','* item','+ item','- item','1) item','  indented','text\n> note','an *emphasis*','an _emphasis_','![alt](https://example.com/a.png)','open `code'])assert.throws(()=>renderBody(md,'en','book/index.html'),/Unsupported Book/,md);
+ for(const md of ['> note','* item','+ item','- item','1) item','  indented','text\n> note','an *emphasis*','an _emphasis_','![alt](https://example.com/a.png)','open `code','**See [x](https://example.com)**','[*x*](https://example.com)'])assert.throws(()=>renderBody(md,'en','book/index.html'),/Unsupported Book/,md);
 });
 test('Book repository links resolve to files and headings in this tree',()=>{
  const slug=h=>h.toLowerCase().replace(/[^\p{L}\p{N} _-]/gu,'').replace(/ /g,'-');

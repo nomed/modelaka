@@ -36,11 +36,11 @@ export function sourceLink(target,lang,from,ref='main'){
  return github+'/'+(path.endsWith('/')?'tree':'blob')+'/'+ref+'/'+path+(fragment?'#'+fragment:'');
 }
 // Text outside the supported tokens must not carry other Markdown: it would be published literally.
-const plain=t=>{if(/[*\x60]|!\[|(^|\s)_\S/.test(t))throw Error('Unsupported Book inline Markdown: '+t);return e(t);};
+const plain=t=>{if(/[*\x60]|!\[|\]\(|(^|\s)_\S/.test(t))throw Error('Unsupported Book inline Markdown: '+t);return e(t);};
 function inline(s,lang,from,ref){
  // Tokenize supported inline Markdown before escaping; raw HTML is always escaped.
  const re=/\x60([^\x60]+)\x60|\*\*([^*]+)\*\*|\[([^\]]+)\]\(([^)]+)\)/g;let out='',at=0;
- for(const m of s.matchAll(re)){const before=s.slice(at,m.index);if(m[3]&&before.endsWith('!'))throw Error('Unsupported Book image: '+m[0]);out+=plain(before.replace(/!$/,''))+(before.endsWith('!')?'!':'');out+=m[1]?'<code>'+e(m[1])+'</code>':m[2]?'<strong>'+plain(m[2])+'</strong>':anchor(m[3],sourceLink(m[4],lang,from,ref));at=m.index+m[0].length;}
+ for(const m of s.matchAll(re)){const before=s.slice(at,m.index);if(m[3]&&before.endsWith('!'))throw Error('Unsupported Book image: '+m[0]);out+=plain(before.replace(/!$/,''))+(before.endsWith('!')?'!':'');out+=m[1]?'<code>'+e(m[1])+'</code>':m[2]?'<strong>'+plain(m[2])+'</strong>':(plain(m[3]),anchor(m[3],sourceLink(m[4],lang,from,ref)));at=m.index+m[0].length;}
  return out+plain(s.slice(at));
 }
 export function renderBody(md,lang,from,ref){

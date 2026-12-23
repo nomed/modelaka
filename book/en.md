@@ -72,6 +72,8 @@ The [selection audit](../docs/selection-audit.md), a repository script rather th
 <a id="integration"></a>
 ## 04 — Consume the catalog
 
+This chapter shows how to obtain a verifiable catalog snapshot, read it from an application and explore it.
+
 ### Tutorial: obtain a reproducible snapshot
 
 1. Choose a [published release](https://github.com/nomed/modelaka/releases) and pin its tag. Download api.json, manifest, SHA256SUMS and the separately pinned models.dev snapshot and license.

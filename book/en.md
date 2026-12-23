@@ -76,7 +76,7 @@ This chapter shows how to obtain a verifiable catalog snapshot, read it from an 
 
 ### Tutorial: obtain a reproducible snapshot
 
-1. Choose a [published release](https://github.com/nomed/modelaka/releases) and pin its tag. Download api.json, manifest, SHA256SUMS and the separately pinned models.dev snapshot and license.
+1. Choose a [published release](https://github.com/nomed/modelaka/releases) and pin its tag. Download all its assets into one directory: they include api.json, the manifest, SHA256SUMS, the source archive and the separately pinned models.dev snapshot and license.
 2. Verify digests with `sha256sum --strict -c SHA256SUMS` in a compatible environment; retain tag, source commit, digest and upstream provenance. Do not silently substitute the repository preview.
 3. Read schemaVersion, version and sourceCommit. Schema version 1 groups entries under agents, defines taskTypes and indexes modelGuidance by canonical ID.
 4. Join model identity to the pinned upstream models object, not the provider offering key. For task selection, consume the documented discovery result.

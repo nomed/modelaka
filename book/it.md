@@ -76,7 +76,7 @@ Questo capitolo mostra come ottenere uno snapshot verificabile del catalogo, leg
 
 ### Tutorial: ottenere uno snapshot riproducibile
 
-1. Scegli una [release pubblicata](https://github.com/nomed/modelaka/releases) e fissane il tag. Scarica api.json, manifest, SHA256SUMS e lo snapshot separato di models.dev con licenza.
+1. Scegli una [release pubblicata](https://github.com/nomed/modelaka/releases) e fissane il tag. Scarica in un'unica cartella tutti i suoi file: comprendono api.json, il manifest, SHA256SUMS, l'archivio dei sorgenti e lo snapshot separato di models.dev con licenza.
 2. Verifica le impronte con `sha256sum --strict -c SHA256SUMS` in un ambiente compatibile; conserva tag, commit sorgente, impronte e provenienza upstream. Non sostituire implicitamente la release con l'anteprima del repository.
 3. Leggi schemaVersion, version e sourceCommit. Lo schema versione 1 raggruppa le voci in agents, definisce taskTypes e indicizza modelGuidance per identificativo canonico.
 4. Collega l'identità del modello all'oggetto models dello snapshot upstream, non alla chiave di un'offerta del provider. Per la scelta per attività, usa il risultato documentato della ricerca.

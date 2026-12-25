@@ -1,0 +1,800 @@
+{
+  "model": "atlas-ui-model-v1",
+  "product": {
+    "id": "modelaka",
+    "name": {
+      "en": "Modelaka",
+      "it": "Modelaka"
+    },
+    "repository": "https://github.com/nomed/modelaka",
+    "site": "https://nomed.github.io/modelaka/",
+    "accent": {
+      "light": "#2f5fb3"
+    },
+    "summary": {
+      "en": "Inspect the evidence and delivery state of model identity, guidance and catalog integration.",
+      "it": "Esamina evidenze e stato di consegna di identità, indicazioni di scelta e integrazione del catalogo."
+    }
+  },
+  "source": {
+    "branch": "main",
+    "revision": "cb9e84d318b7b148d77224fed48fb0294cdfec01",
+    "date": "2026-12-25",
+    "generatedAt": null
+  },
+  "scope": {
+    "id": "modelaka-atlas-candidate-2026-12-25",
+    "status": "proposed",
+    "previousId": null,
+    "note": {
+      "en": "Initial proposed inventory. Integrated denotes source on main, not feature acceptance; published release is separate.",
+      "it": "Inventario iniziale proposto. Integrato indica sorgente su main, non accettazione della feature; la release pubblicata è separata."
+    }
+  },
+  "families": [
+    {
+      "id": "identity",
+      "name": {
+        "en": "Model identity",
+        "it": "Identità dei modelli"
+      },
+      "capabilities": [
+        {
+          "id": "identity",
+          "name": {
+            "en": "Model identity",
+            "it": "Identità dei modelli"
+          },
+          "implicit": true,
+          "features": [
+            {
+              "id": "ID-01",
+              "name": {
+                "en": "Catalog native selectors by agent and version",
+                "it": "Censisci i selettori per agente e versione"
+              },
+              "state": "integrated",
+              "evidence": {
+                "revision": "cb9e84d318b7b148d77224fed48fb0294cdfec01",
+                "date": "2026-12-25",
+                "status": {
+                  "en": "Candidate assessment based on repository inventory and release notes; no independent feature acceptance.",
+                  "it": "Valutazione candidata basata su inventario e note di release; nessuna accettazione indipendente per feature."
+                },
+                "scope": null,
+                "links": [
+                  {
+                    "label": "data/codex-cli.json",
+                    "url": "https://github.com/nomed/modelaka/blob/cb9e84d318b7b148d77224fed48fb0294cdfec01/data/codex-cli.json"
+                  },
+                  {
+                    "label": "docs/design.md",
+                    "url": "https://github.com/nomed/modelaka/blob/cb9e84d318b7b148d77224fed48fb0294cdfec01/docs/design.md"
+                  },
+                  {
+                    "label": "v0.3.0 release record",
+                    "url": "https://github.com/nomed/modelaka/releases/tag/v0.3.0"
+                  }
+                ]
+              },
+              "issues": [
+                {
+                  "label": "#10",
+                  "url": "https://github.com/nomed/modelaka/issues/10"
+                }
+              ],
+              "prs": [],
+              "criteria": [
+                {
+                  "en": "Look up a literal selector in its recorded version and preserve its kind.",
+                  "it": "Cerca un selettore letterale nella versione registrata e conserva il tipo."
+                }
+              ],
+              "dependencies": [],
+              "limitations": {
+                "en": "321 entries reported in v0.3.0; incomplete version coverage.",
+                "it": "321 elementi dichiarati nella v0.3.0; copertura delle versioni incompleta."
+              },
+              "acceptance": null,
+              "roadmap": null,
+              "manual": null,
+              "history": null
+            },
+            {
+              "id": "ID-02",
+              "name": {
+                "en": "Verify an exact canonical model binding",
+                "it": "Verifica la corrispondenza esatta con il modello canonico"
+              },
+              "state": "unknown",
+              "evidence": {
+                "revision": "cb9e84d318b7b148d77224fed48fb0294cdfec01",
+                "date": "2026-12-25",
+                "status": {
+                  "en": "Candidate assessment based on repository inventory and release notes; no independent feature acceptance.",
+                  "it": "Valutazione candidata basata su inventario e note di release; nessuna accettazione indipendente per feature."
+                },
+                "scope": null,
+                "links": [
+                  {
+                    "label": "docs/design.md",
+                    "url": "https://github.com/nomed/modelaka/blob/cb9e84d318b7b148d77224fed48fb0294cdfec01/docs/design.md"
+                  },
+                  {
+                    "label": "docs/evidence/2026-12-07-acp-catalog.md",
+                    "url": "https://github.com/nomed/modelaka/blob/cb9e84d318b7b148d77224fed48fb0294cdfec01/docs/evidence/2026-12-07-acp-catalog.md"
+                  },
+                  {
+                    "label": "v0.3.0 release record",
+                    "url": "https://github.com/nomed/modelaka/releases/tag/v0.3.0"
+                  }
+                ]
+              },
+              "issues": [
+                {
+                  "label": "#10",
+                  "url": "https://github.com/nomed/modelaka/issues/10"
+                }
+              ],
+              "prs": [],
+              "criteria": [
+                {
+                  "en": "Demonstrate one version-scoped exact binding with admissible evidence and negative alias tests.",
+                  "it": "Dimostra una corrispondenza esatta per versione con prova ammissibile e test negativi sugli alias."
+                }
+              ],
+              "dependencies": [],
+              "limitations": {
+                "en": "Zero exact mappings in v0.3.0; contract is not proof of a binding.",
+                "it": "Zero corrispondenze esatte nella v0.3.0; il contratto non prova una corrispondenza."
+              },
+              "acceptance": null,
+              "roadmap": null,
+              "manual": null,
+              "history": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "intelligence",
+      "name": {
+        "en": "Model intelligence",
+        "it": "Intelligenza sui modelli"
+      },
+      "capabilities": [
+        {
+          "id": "intelligence",
+          "name": {
+            "en": "Model intelligence",
+            "it": "Intelligenza sui modelli"
+          },
+          "implicit": true,
+          "features": [
+            {
+              "id": "INT-01",
+              "name": {
+                "en": "Find sourced task candidates",
+                "it": "Trova candidati per attività con fonti"
+              },
+              "state": "integrated",
+              "evidence": {
+                "revision": "cb9e84d318b7b148d77224fed48fb0294cdfec01",
+                "date": "2026-12-25",
+                "status": {
+                  "en": "Candidate assessment based on repository inventory and release notes; no independent feature acceptance.",
+                  "it": "Valutazione candidata basata su inventario e note di release; nessuna accettazione indipendente per feature."
+                },
+                "scope": null,
+                "links": [
+                  {
+                    "label": "docs/model-intelligence.md",
+                    "url": "https://github.com/nomed/modelaka/blob/cb9e84d318b7b148d77224fed48fb0294cdfec01/docs/model-intelligence.md"
+                  },
+                  {
+                    "label": "guidance.json",
+                    "url": "https://github.com/nomed/modelaka/blob/cb9e84d318b7b148d77224fed48fb0294cdfec01/guidance.json"
+                  },
+                  {
+                    "label": "scripts/find-models.mjs",
+                    "url": "https://github.com/nomed/modelaka/blob/cb9e84d318b7b148d77224fed48fb0294cdfec01/scripts/find-models.mjs"
+                  },
+                  {
+                    "label": "v0.3.0 release record",
+                    "url": "https://github.com/nomed/modelaka/releases/tag/v0.3.0"
+                  }
+                ]
+              },
+              "issues": [
+                {
+                  "label": "#10",
+                  "url": "https://github.com/nomed/modelaka/issues/10"
+                }
+              ],
+              "prs": [],
+              "criteria": [
+                {
+                  "en": "Return unranked candidates for an exact task, complexity and priority with rationale and source.",
+                  "it": "Restituisci candidati non ordinati per attività, complessità e priorità con motivazione e fonte."
+                }
+              ],
+              "dependencies": [],
+              "limitations": {
+                "en": "45 recommendations, 12 models; coverage is sparse, no universal ranking.",
+                "it": "45 raccomandazioni, 12 modelli; copertura limitata, nessuna classifica universale."
+              },
+              "acceptance": null,
+              "roadmap": null,
+              "manual": null,
+              "history": null
+            },
+            {
+              "id": "INT-02",
+              "name": {
+                "en": "Inspect gaps in selection guidance",
+                "it": "Esamina i vuoti nelle indicazioni di scelta"
+              },
+              "state": "integrated",
+              "evidence": {
+                "revision": "cb9e84d318b7b148d77224fed48fb0294cdfec01",
+                "date": "2026-12-25",
+                "status": {
+                  "en": "Candidate assessment based on repository inventory and release notes; no independent feature acceptance.",
+                  "it": "Valutazione candidata basata su inventario e note di release; nessuna accettazione indipendente per feature."
+                },
+                "scope": null,
+                "links": [
+                  {
+                    "label": "docs/selection-audit.md",
+                    "url": "https://github.com/nomed/modelaka/blob/cb9e84d318b7b148d77224fed48fb0294cdfec01/docs/selection-audit.md"
+                  },
+                  {
+                    "label": "scripts/selection-audit.mjs",
+                    "url": "https://github.com/nomed/modelaka/blob/cb9e84d318b7b148d77224fed48fb0294cdfec01/scripts/selection-audit.mjs"
+                  },
+                  {
+                    "label": "test/selection-audit.test.mjs",
+                    "url": "https://github.com/nomed/modelaka/blob/cb9e84d318b7b148d77224fed48fb0294cdfec01/test/selection-audit.test.mjs"
+                  },
+                  {
+                    "label": "v0.3.0 release record",
+                    "url": "https://github.com/nomed/modelaka/releases/tag/v0.3.0"
+                  }
+                ]
+              },
+              "issues": [
+                {
+                  "label": "#10",
+                  "url": "https://github.com/nomed/modelaka/issues/10"
+                }
+              ],
+              "prs": [],
+              "criteria": [
+                {
+                  "en": "Reproduce exact query-cell coverage and separate guidance from verified binding.",
+                  "it": "Riproduci la copertura delle celle esatte e separa indicazioni da binding verificati."
+                }
+              ],
+              "dependencies": [],
+              "limitations": {
+                "en": "25 of 171 exact query cells covered in reported audit; no verified bindings.",
+                "it": "25 celle su 171 coperte nell'audit riportato; nessun binding verificato."
+              },
+              "acceptance": null,
+              "roadmap": null,
+              "manual": null,
+              "history": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "coverage",
+      "name": {
+        "en": "Agent coverage",
+        "it": "Copertura agenti"
+      },
+      "capabilities": [
+        {
+          "id": "coverage",
+          "name": {
+            "en": "Agent coverage",
+            "it": "Copertura agenti"
+          },
+          "implicit": true,
+          "features": [
+            {
+              "id": "COV-01",
+              "name": {
+                "en": "Track versioned agent release metadata",
+                "it": "Traccia le versioni degli agenti"
+              },
+              "state": "integrated",
+              "evidence": {
+                "revision": "cb9e84d318b7b148d77224fed48fb0294cdfec01",
+                "date": "2026-12-25",
+                "status": {
+                  "en": "Candidate assessment based on repository inventory and release notes; no independent feature acceptance.",
+                  "it": "Valutazione candidata basata su inventario e note di release; nessuna accettazione indipendente per feature."
+                },
+                "scope": null,
+                "links": [
+                  {
+                    "label": "release-metadata.json",
+                    "url": "https://github.com/nomed/modelaka/blob/cb9e84d318b7b148d77224fed48fb0294cdfec01/release-metadata.json"
+                  },
+                  {
+                    "label": "release-sources.json",
+                    "url": "https://github.com/nomed/modelaka/blob/cb9e84d318b7b148d77224fed48fb0294cdfec01/release-sources.json"
+                  },
+                  {
+                    "label": "scripts/check-releases.mjs",
+                    "url": "https://github.com/nomed/modelaka/blob/cb9e84d318b7b148d77224fed48fb0294cdfec01/scripts/check-releases.mjs"
+                  },
+                  {
+                    "label": "v0.3.0 release record",
+                    "url": "https://github.com/nomed/modelaka/releases/tag/v0.3.0"
+                  }
+                ]
+              },
+              "issues": [
+                {
+                  "label": "#10",
+                  "url": "https://github.com/nomed/modelaka/issues/10"
+                }
+              ],
+              "prs": [],
+              "criteria": [
+                {
+                  "en": "Detect version changes and distinguish absent scoped evidence from unavailable model.",
+                  "it": "Rileva cambi di versione e distingui assenza di prove da indisponibilità del modello."
+                }
+              ],
+              "dependencies": [],
+              "limitations": {
+                "en": "Ten harnesses in catalog; several current versions lack scoped selectors.",
+                "it": "Dieci harness a catalogo; diverse versioni correnti senza selettori specifici."
+              },
+              "acceptance": null,
+              "roadmap": null,
+              "manual": null,
+              "history": null
+            },
+            {
+              "id": "COV-02",
+              "name": {
+                "en": "Explore catalog coverage interactively",
+                "it": "Esplora la copertura del catalogo"
+              },
+              "state": "integrated",
+              "evidence": {
+                "revision": "cb9e84d318b7b148d77224fed48fb0294cdfec01",
+                "date": "2026-12-25",
+                "status": {
+                  "en": "Candidate assessment based on repository inventory and release notes; no independent feature acceptance.",
+                  "it": "Valutazione candidata basata su inventario e note di release; nessuna accettazione indipendente per feature."
+                },
+                "scope": null,
+                "links": [
+                  {
+                    "label": "explorer/index.html",
+                    "url": "https://github.com/nomed/modelaka/blob/cb9e84d318b7b148d77224fed48fb0294cdfec01/explorer/index.html"
+                  },
+                  {
+                    "label": "explorer/view.mjs",
+                    "url": "https://github.com/nomed/modelaka/blob/cb9e84d318b7b148d77224fed48fb0294cdfec01/explorer/view.mjs"
+                  },
+                  {
+                    "label": "test/discovery-filters.test.mjs",
+                    "url": "https://github.com/nomed/modelaka/blob/cb9e84d318b7b148d77224fed48fb0294cdfec01/test/discovery-filters.test.mjs"
+                  },
+                  {
+                    "label": "v0.3.0 release record",
+                    "url": "https://github.com/nomed/modelaka/releases/tag/v0.3.0"
+                  }
+                ]
+              },
+              "issues": [
+                {
+                  "label": "#10",
+                  "url": "https://github.com/nomed/modelaka/issues/10"
+                }
+              ],
+              "prs": [],
+              "criteria": [
+                {
+                  "en": "Inspect both views, filters, import and empty coverage on a pinned catalog.",
+                  "it": "Verifica entrambe le viste, filtri, import e copertura assente su catalogo fissato."
+                }
+              ],
+              "dependencies": [],
+              "limitations": {
+                "en": "Explorer source and portal publication reported; authenticated browser not independently checked.",
+                "it": "Sorgente Explorer e pubblicazione riportati; browser autenticato non verificato indipendentemente."
+              },
+              "acceptance": null,
+              "roadmap": null,
+              "manual": null,
+              "history": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "evidence",
+      "name": {
+        "en": "Evidence and trust",
+        "it": "Evidenze e affidabilità"
+      },
+      "capabilities": [
+        {
+          "id": "evidence",
+          "name": {
+            "en": "Evidence and trust",
+            "it": "Evidenze e affidabilità"
+          },
+          "implicit": true,
+          "features": [
+            {
+              "id": "EVD-01",
+              "name": {
+                "en": "Preserve provenance and unresolved observations",
+                "it": "Conserva provenienza e osservazioni irrisolte"
+              },
+              "state": "integrated",
+              "evidence": {
+                "revision": "cb9e84d318b7b148d77224fed48fb0294cdfec01",
+                "date": "2026-12-25",
+                "status": {
+                  "en": "Candidate assessment based on repository inventory and release notes; no independent feature acceptance.",
+                  "it": "Valutazione candidata basata su inventario e note di release; nessuna accettazione indipendente per feature."
+                },
+                "scope": null,
+                "links": [
+                  {
+                    "label": "docs/evidence/2026-12-08-copilot-cli-1-0-121-2-acp-probe.md",
+                    "url": "https://github.com/nomed/modelaka/blob/cb9e84d318b7b148d77224fed48fb0294cdfec01/docs/evidence/2026-12-08-copilot-cli-1-0-121-2-acp-probe.md"
+                  },
+                  {
+                    "label": "docs/design.md",
+                    "url": "https://github.com/nomed/modelaka/blob/cb9e84d318b7b148d77224fed48fb0294cdfec01/docs/design.md"
+                  },
+                  {
+                    "label": "v0.3.0 release record",
+                    "url": "https://github.com/nomed/modelaka/releases/tag/v0.3.0"
+                  }
+                ]
+              },
+              "issues": [
+                {
+                  "label": "#10",
+                  "url": "https://github.com/nomed/modelaka/issues/10"
+                }
+              ],
+              "prs": [],
+              "criteria": [
+                {
+                  "en": "Trace a scoped observation and demonstrate it cannot become exact without admissible evidence.",
+                  "it": "Traccia un'osservazione e dimostra che non diventa esatta senza prova ammissibile."
+                }
+              ],
+              "dependencies": [],
+              "limitations": {
+                "en": "Observation is not verification or entitlement.",
+                "it": "Osservazione non equivale a verifica o abilitazione."
+              },
+              "acceptance": null,
+              "roadmap": null,
+              "manual": null,
+              "history": null
+            },
+            {
+              "id": "EVD-02",
+              "name": {
+                "en": "Maintain a durable knowledge archive",
+                "it": "Mantieni un archivio della conoscenza durevole"
+              },
+              "state": "designed",
+              "evidence": {
+                "revision": "cb9e84d318b7b148d77224fed48fb0294cdfec01",
+                "date": "2026-12-25",
+                "status": {
+                  "en": "Candidate assessment based on repository inventory and release notes; no independent feature acceptance.",
+                  "it": "Valutazione candidata basata su inventario e note di release; nessuna accettazione indipendente per feature."
+                },
+                "scope": null,
+                "links": [
+                  {
+                    "label": "#29",
+                    "url": "https://github.com/nomed/modelaka/issues/29"
+                  },
+                  {
+                    "label": "K01 candidate #30",
+                    "url": "https://github.com/nomed/modelaka/pull/30"
+                  }
+                ]
+              },
+              "issues": [
+                {
+                  "label": "#29",
+                  "url": "https://github.com/nomed/modelaka/issues/29"
+                }
+              ],
+              "prs": [
+                {
+                  "label": "#30",
+                  "url": "https://github.com/nomed/modelaka/pull/30"
+                }
+              ],
+              "criteria": [
+                {
+                  "en": "Reference the canonical K01–K12 acceptance evidence; demonstrate archive replay and recovery before claiming operation.",
+                  "it": "Riferisci le prove canoniche K01–K12; dimostra replay e ripristino prima di dichiarare operatività."
+                }
+              ],
+              "dependencies": [],
+              "limitations": {
+                "en": "K01 candidate #30; K02–K12 planned under #29. No operational pipeline evidenced.",
+                "it": "Candidato K01 #30; K02–K12 pianificati nella #29. Nessuna pipeline operativa dimostrata."
+              },
+              "acceptance": null,
+              "roadmap": null,
+              "manual": null,
+              "history": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "integration",
+      "name": {
+        "en": "Catalog integration",
+        "it": "Integrazione catalogo"
+      },
+      "capabilities": [
+        {
+          "id": "integration",
+          "name": {
+            "en": "Catalog integration",
+            "it": "Integrazione catalogo"
+          },
+          "implicit": true,
+          "features": [
+            {
+              "id": "API-01",
+              "name": {
+                "en": "Consume static versioned catalog artifacts",
+                "it": "Consuma artefatti statici versionati"
+              },
+              "state": "integrated",
+              "evidence": {
+                "revision": "cb9e84d318b7b148d77224fed48fb0294cdfec01",
+                "date": "2026-12-25",
+                "status": {
+                  "en": "Candidate assessment based on repository inventory and release notes; no independent feature acceptance.",
+                  "it": "Valutazione candidata basata su inventario e note di release; nessuna accettazione indipendente per feature."
+                },
+                "scope": null,
+                "links": [
+                  {
+                    "label": "docs/consumer-api.md",
+                    "url": "https://github.com/nomed/modelaka/blob/cb9e84d318b7b148d77224fed48fb0294cdfec01/docs/consumer-api.md"
+                  },
+                  {
+                    "label": "scripts/build-api.mjs",
+                    "url": "https://github.com/nomed/modelaka/blob/cb9e84d318b7b148d77224fed48fb0294cdfec01/scripts/build-api.mjs"
+                  },
+                  {
+                    "label": "test/api.test.mjs",
+                    "url": "https://github.com/nomed/modelaka/blob/cb9e84d318b7b148d77224fed48fb0294cdfec01/test/api.test.mjs"
+                  },
+                  {
+                    "label": "v0.3.0 release record",
+                    "url": "https://github.com/nomed/modelaka/releases/tag/v0.3.0"
+                  }
+                ]
+              },
+              "issues": [
+                {
+                  "label": "#10",
+                  "url": "https://github.com/nomed/modelaka/issues/10"
+                }
+              ],
+              "prs": [],
+              "criteria": [
+                {
+                  "en": "Verify published digests, parse the catalog and join the pinned upstream snapshot.",
+                  "it": "Verifica i digest pubblicati, interpreta il catalogo e unisci lo snapshot upstream fissato."
+                }
+              ],
+              "dependencies": [],
+              "limitations": {
+                "en": "v0.3.0 published; no independent feature-level acceptance rerun here.",
+                "it": "v0.3.0 pubblicata; nessuna riesecuzione indipendente di accettazione per feature."
+              },
+              "acceptance": null,
+              "roadmap": null,
+              "manual": null,
+              "history": null
+            },
+            {
+              "id": "API-02",
+              "name": {
+                "en": "Separate identity from account access",
+                "it": "Separa identità e accesso dell'account"
+              },
+              "state": "integrated",
+              "evidence": {
+                "revision": "cb9e84d318b7b148d77224fed48fb0294cdfec01",
+                "date": "2026-12-25",
+                "status": {
+                  "en": "Candidate assessment based on repository inventory and release notes; no independent feature acceptance.",
+                  "it": "Valutazione candidata basata su inventario e note di release; nessuna accettazione indipendente per feature."
+                },
+                "scope": null,
+                "links": [
+                  {
+                    "label": "docs/consumer-api.md",
+                    "url": "https://github.com/nomed/modelaka/blob/cb9e84d318b7b148d77224fed48fb0294cdfec01/docs/consumer-api.md"
+                  },
+                  {
+                    "label": "docs/design.md",
+                    "url": "https://github.com/nomed/modelaka/blob/cb9e84d318b7b148d77224fed48fb0294cdfec01/docs/design.md"
+                  },
+                  {
+                    "label": "v0.3.0 release record",
+                    "url": "https://github.com/nomed/modelaka/releases/tag/v0.3.0"
+                  }
+                ]
+              },
+              "issues": [
+                {
+                  "label": "#10",
+                  "url": "https://github.com/nomed/modelaka/issues/10"
+                }
+              ],
+              "prs": [],
+              "criteria": [
+                {
+                  "en": "Ensure a consumer cannot infer account eligibility from a selector or recommendation.",
+                  "it": "Assicurati che un consumer non deduca l'abilitazione da selettori o raccomandazioni."
+                }
+              ],
+              "dependencies": [],
+              "limitations": {
+                "en": "No entitlement service or execution routing is provided.",
+                "it": "Nessun servizio di abilitazione o routing di esecuzione."
+              },
+              "acceptance": null,
+              "roadmap": null,
+              "manual": null,
+              "history": null
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "journey": {
+    "steps": [
+      {
+        "id": "identity",
+        "who": {
+          "en": "Agent operator",
+          "it": "Operatore agente"
+        },
+        "title": {
+          "en": "Identify the model",
+          "it": "Identifica il modello"
+        },
+        "domains": [
+          "identity"
+        ]
+      },
+      {
+        "id": "intelligence",
+        "who": {
+          "en": "Engineering lead",
+          "it": "Responsabile engineering"
+        },
+        "title": {
+          "en": "Discover candidates for a task",
+          "it": "Scopri candidati per un'attività"
+        },
+        "domains": [
+          "intelligence"
+        ]
+      },
+      {
+        "id": "coverage",
+        "who": {
+          "en": "Catalog maintainer",
+          "it": "Manutentore catalogo"
+        },
+        "title": {
+          "en": "Inspect agent and version coverage",
+          "it": "Esamina la copertura di agenti e versioni"
+        },
+        "domains": [
+          "coverage"
+        ]
+      },
+      {
+        "id": "evidence",
+        "who": {
+          "en": "Catalog maintainer",
+          "it": "Manutentore catalogo"
+        },
+        "title": {
+          "en": "Verify the evidence",
+          "it": "Verifica le evidenze"
+        },
+        "domains": [
+          "evidence"
+        ]
+      },
+      {
+        "id": "integration",
+        "who": {
+          "en": "Integrator",
+          "it": "Integratore"
+        },
+        "title": {
+          "en": "Consume a pinned catalog",
+          "it": "Consuma un catalogo versionato"
+        },
+        "domains": [
+          "integration"
+        ]
+      }
+    ]
+  },
+  "limits": [
+    {
+      "en": "No exact bindings in v0.3.0; no account eligibility, execution or universal rankings.",
+      "it": "Nessuna corrispondenza esatta nella v0.3.0; nessuna abilitazione account, esecuzione o classifica universale."
+    },
+    {
+      "en": "No approved feature denominator or independent acceptance; no authenticated portal browser verification.",
+      "it": "Nessun denominatore approvato né accettazione indipendente; nessuna verifica browser del portale autenticato."
+    },
+    {
+      "en": "Knowledge Foundation is tracked in #29; no duplication of its K01–K12 register.",
+      "it": "Knowledge Foundation è tracciata nella #29; nessuna duplicazione del registro K01–K12."
+    }
+  ],
+  "releases": {
+    "source": null,
+    "published": null,
+    "qualified": null,
+    "deployed": null
+  },
+  "roadmap": null,
+  "progress": {
+    "latest": null,
+    "snapshots": []
+  },
+  "discrepancies": [],
+  "docs": [
+    {
+      "label": "Product Book EN",
+      "url": "https://nomed.github.io/modelaka/book/"
+    },
+    {
+      "label": "Product Book IT",
+      "url": "https://nomed.github.io/modelaka/it/book/"
+    },
+    {
+      "label": "v0.3.0",
+      "url": "https://github.com/nomed/modelaka/releases/tag/v0.3.0"
+    },
+    {
+      "label": "#29",
+      "url": "https://github.com/nomed/modelaka/issues/29"
+    }
+  ]
+}

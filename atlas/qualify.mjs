@@ -22,7 +22,7 @@ const [source,out]=process.argv.slice(2);
 if(!source||process.argv.length>4)throw Error('usage: node atlas/qualify.mjs <Two-repository-root-or-packages/atlas-ui> [new-local-preview-dir]');
 const supplied=resolve(source);
 const repoRoot=existsSync(join(supplied,'packages','atlas-ui'))?supplied:basename(supplied)==='atlas-ui'?resolve(supplied,'../../..'):supplied;
-const workingUI=basename(supplied)==='atlas-ui'?supplied:join(supplied,'packages','atlas-ui');
+const workingUI=basename(supplied)==='atlas-ui'?supplied:join(supplied,'packages/atlas-ui');
 const stage=mkdtempSync(join(tmpdir(),'modelaka-atlas-ui-'));
 const actual={};
 try{
@@ -36,7 +36,7 @@ try{
  for(const [name,expected] of Object.entries(blobs)){
   let bytes=null;
   try{bytes=readFileSync(join(workingUI,name));}catch{}
-  const hash=b=>createHash('sha1').update('blob '+b.length+'\\0').update(b).digest('hex');
+  const hash=b=>createHash('sha1').update('blob '+b.length+'\0').update(b).digest('hex');
   if(!bytes||hash(bytes)!==expected){
    try{bytes=execFileSync('git',['-C',repoRoot,'show',pin+':packages/atlas-ui/'+name]);}
    catch{throw Error('Cannot read pinned shared Atlas file '+name+' from '+pin);}
@@ -66,8 +66,13 @@ try{
   mkdirSync(dest,{recursive:true});mkdirSync(join(dest,'ui'));
   for(const name of Object.keys(blobs))copyFileSync(join(stage,name),join(dest,'ui',name));
   writeFileSync(join(dest,'model.json'),bytes);
-  writeFileSync(join(dest,'index.html'),'<!doctype html>\\n<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta http-equiv="Content-Security-Policy" content="default-src \\'self\\'; script-src \\'self\\'; style-src \\'self\\' \\'unsafe-inline\\'; img-src \\'self\\' data:; connect-src \\'self\\'"><title>Modelaka Atlas — local candidate</title><link rel="stylesheet" href="ui/style.css"></head><body style="margin:0"><p role="note" style="padding:.75rem;margin:0;font:14px system-ui">Local candidate · Candidato locale · not published / non pubblicato</p><div id="atlas" class="atlas-root"></div><script type="module" src="main.mjs"></script></body></html>\\n');
-  writeFileSync(join(dest,'main.mjs'),"import {mount} from './ui/app.mjs';\\nconst root=document.getElementById('atlas');\\ntry{const r=await fetch('./model.json',{cache:'no-store'});if(!r.ok)throw Error('HTTP '+r.status);mount(root,await r.json(),{storageKey:'modelaka-atlas-candidate',appVersion:'0.3.0'});}catch(e){root.textContent='Candidate unavailable / Candidato non disponibile: '+e.message;}\\n");
+  writeFileSync(join(dest,'index.html'), `<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'"><title>Modelaka Atlas — local candidate</title><link rel="stylesheet" href="ui/style.css"></head><body style="margin:0"><p role="note" style="padding:.75rem;margin:0;font:14px system-ui">Local candidate · Candidato locale · not published / non pubblicato</p><div id="atlas" class="atlas-root"></div><script type="module" src="main.mjs"></script></body></html>
+`);
+  writeFileSync(join(dest,'main.mjs'), `import {mount} from './ui/app.mjs';
+const root=document.getElementById('atlas');
+try{const r=await fetch('./model.json',{cache:'no-store'});if(!r.ok)throw Error('HTTP '+r.status);mount(root,await r.json(),{storageKey:'modelaka-atlas-candidate',appVersion:'0.3.0'});}catch(e){root.textContent='Candidate unavailable / Candidato non disponibile: '+e.message;}
+`);
  }
- console.log(JSON.stringify({sharedRevision:pin,sharedBlobs:actual,modelBlob:createHash('sha1').update('blob '+bytes.length+'\\0').update(bytes).digest('hex'),routes:pages.length,renders,preview:out?resolve(out):null},null,2));
+ console.log(JSON.stringify({sharedRevision:pin,sharedBlobs:actual,modelBlob:createHash('sha1').update('blob '+bytes.length+'\0').update(bytes).digest('hex'),routes:pages.length,renders,preview:out?resolve(out):null},null,2));
 }finally{rmSync(stage,{recursive:true,force:true});}

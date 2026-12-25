@@ -47,8 +47,8 @@ try{
  }
  const load=name=>import(pathToFileURL(join(stage,name)).href);
  const {validate,journeyProblems,features,capabilities}=await load('model.mjs');
- const {render,ROUTES,E}=await load('render.mjs');
- const bytes=readFileSync(new URL('./model.json',import.meta.url));
+ const {render,ROUTES,E,parse}=await load('render.mjs');
+ const css=readFileSync(join(stage,'style.css'),'utf8');\n assert.ok(css.includes(':focus-visible'),'shared UI has visible keyboard focus');\n assert.ok(css.includes('@media (max-width'),'shared UI has responsive breakpoints');\n const app=readFileSync(join(stage,'app.mjs'),'utf8');\n for(const token of ['hashchange','data-atlas-lang','data-atlas-theme','data-atlas-filter','ac.abort()','focus({ preventScroll: true })'])assert.ok(app.includes(token),'shared UI interaction contract: '+token);\n const bytes=readFileSync(new URL('./model.json',import.meta.url));
  const m=JSON.parse(bytes);
  assert.deepEqual(validate(m),[]);assert.deepEqual(journeyProblems(m.journey),[]);
  const leaves=features(m);

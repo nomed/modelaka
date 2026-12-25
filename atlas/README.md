@@ -28,6 +28,13 @@ python3 -m http.server 8000 --bind 127.0.0.1 --directory /tmp/modelaka-atlas-pre
 
 Open http://127.0.0.1:8000/ locally. The output directory must not exist. The driver validates and renders all routes, feature pages, domain capability/evidence pages in EN/IT with light/dark/system options, checks that criteria render, and stages the unchanged shared UI for a **local-only** preview. Do not commit the staged shared UI or publish it.
 
+
+## M05.4 — static interaction and accessibility audit
+
+The exact renderer output was additionally inspected across the same 168 combinations. Results: 3,576 anchors; all targets were either internal hash routes or HTTPS, and every internal route parsed to a declared Atlas route. No missing main landmarks or page headings, unnamed anchors/buttons, or missing localized feature names/criteria. All 36 rendered filter forms had three labelled controls each (108 controls total). Shared UI source confirms hash-change navigation, EN/IT and theme controls, filter submission, listener cleanup, and focus transfer to the main landmark after navigation. CSS includes responsive breakpoints and visible keyboard focus.
+
+This is source/render-output static QA, not an actual browser, screen-reader, touch or viewport execution. The Space preview is interactive, but desktop/mobile visual acceptance and keyboard/screen-reader manual checks remain outstanding.
+
 ## Remaining qualification
 
 - Browser QA on desktop/mobile, keyboard and screen-reader behavior, actual viewport screenshots and sponsor acceptance remain pending. The private interactive preview is ready for that review.

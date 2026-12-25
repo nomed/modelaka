@@ -21,7 +21,7 @@ const blobs={
 const [source,out]=process.argv.slice(2);
 if(!source||process.argv.length>4)throw Error('usage: node atlas/qualify.mjs <Two-repository-root-or-packages/atlas-ui> [new-local-preview-dir]');
 const supplied=resolve(source);
-const repoRoot=existsSync(join(supplied,'packages','atlas-ui'))?supplied:basename(supplied)==='atlas-ui'?resolve(supplied,'../../..'):supplied;
+const repoRoot=existsSync(join(supplied,'packages','atlas-ui'))?supplied:basename(supplied)==='atlas-ui'?resolve(supplied,'../..'):supplied;
 const workingUI=basename(supplied)==='atlas-ui'?supplied:join(supplied,'packages/atlas-ui');
 const stage=mkdtempSync(join(tmpdir(),'modelaka-atlas-ui-'));
 const actual={};

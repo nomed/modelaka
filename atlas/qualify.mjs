@@ -48,16 +48,30 @@ try{
  const load=name=>import(pathToFileURL(join(stage,name)).href);
  const {validate,journeyProblems,features,capabilities}=await load('model.mjs');
  const {render,ROUTES,E,parse}=await load('render.mjs');
- const css=readFileSync(join(stage,'style.css'),'utf8');\n assert.ok(css.includes(':focus-visible'),'shared UI has visible keyboard focus');\n assert.ok(css.includes('@media (max-width'),'shared UI has responsive breakpoints');\n const app=readFileSync(join(stage,'app.mjs'),'utf8');\n for(const token of ['hashchange','data-atlas-lang','data-atlas-theme','data-atlas-filter','ac.abort()','focus({ preventScroll: true })'])assert.ok(app.includes(token),'shared UI interaction contract: '+token);\n const bytes=readFileSync(new URL('./model.json',import.meta.url));
+ const css=readFileSync(join(stage,'style.css'),'utf8');
+ assert.ok(css.includes(':focus-visible'),'shared UI has visible keyboard focus');
+ assert.ok(css.includes('@media (max-width'),'shared UI has responsive breakpoints');
+ const app=readFileSync(join(stage,'app.mjs'),'utf8');
+ for(const token of ['hashchange','data-atlas-lang','data-atlas-theme','data-atlas-filter','ac.abort()','focus({ preventScroll: true })'])assert.ok(app.includes(token),'shared UI interaction contract: '+token);
+ const bytes=readFileSync(new URL('./model.json',import.meta.url));
  const m=JSON.parse(bytes);
  assert.deepEqual(validate(m),[]);assert.deepEqual(journeyProblems(m.journey),[]);
  const leaves=features(m);
  const pages=[...ROUTES.map(route=>({route})),...leaves.map(f=>({route:'capabilities',query:{feature:f.id}})),...capabilities(m).filter(c=>!c.implicit).map(c=>({route:'capabilities',query:{cap:c.id}})),...m.families.flatMap(f=>['capabilities','evidence'].map(route=>({route,query:{family:f.id}})))];
- let renders=0;
+ let renders=0,anchors=0,forms=0,controls=0;
  for(const lang of ['en','it'])for(const theme of ['light','dark','system'])for(const p of pages){
   const html=render(m,{...p,lang,theme,today:m.source.date,appVersion:'0.3.0'});
   assert.match(html,/<main id="atlas-main"/);assert.match(html,/<h1[ >]/);
   assert.ok(!html.includes('>undefined<')&&!html.includes('>[object Object]<'));
+  for(const [,attrs,body] of html.matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a>/g)){
+   anchors++;const target=attrs.match(/\bhref="([^"]*)"/)?.[1];const label=attrs.match(/aria-label="([^"]*)"/)?.[1]||attrs.match(/title="([^"]*)"/)?.[1]||body.replace(/<[^>]+>/g,'').trim();
+   assert.ok(target,'anchor has href');assert.ok(target.startsWith('#')||target.startsWith('https://'),'safe link protocol: '+target);assert.ok(label,'anchor has accessible name');
+   if(target.startsWith('#'))assert.ok(ROUTES.includes(parse(target).route),'internal route exists: '+target);
+  }
+  for(const [,attrs,body] of html.matchAll(/<button\b([^>]*)>([\s\S]*?)<\/button>/g))assert.ok(attrs.includes('aria-label')||body.replace(/<[^>]+>/g,'').trim(),'button has accessible name');
+  for(const match of html.matchAll(/<form\b[\s\S]*?<\/form>/g)){
+   forms++;const form=match[0],labels=[...form.matchAll(/<label\b[\s\S]*?<\/label>/g)],fields=[...form.matchAll(/<(?:input|select|textarea)\b/g)];controls+=fields.length;assert.equal(fields.length,labels.length,'each filter control has a label');
+  }
   if(p.query?.feature){const f=leaves.find(f=>f.id===p.query.feature);assert.ok(html.includes(E(f.name[lang])),f.id+' name');for(const c of f.criteria)assert.ok(html.includes(E(c.text[lang])),f.id+' criterion '+lang);}
   renders++;
  }
@@ -74,5 +88,5 @@ const root=document.getElementById('atlas');
 try{const r=await fetch('./model.json',{cache:'no-store'});if(!r.ok)throw Error('HTTP '+r.status);mount(root,await r.json(),{storageKey:'modelaka-atlas-candidate',appVersion:'0.3.0'});}catch(e){root.textContent='Candidate unavailable / Candidato non disponibile: '+e.message;}
 `);
  }
- console.log(JSON.stringify({sharedRevision:pin,sharedBlobs:actual,modelBlob:createHash('sha1').update('blob '+bytes.length+'\0').update(bytes).digest('hex'),routes:pages.length,renders,preview:out?resolve(out):null},null,2));
+ console.log(JSON.stringify({sharedRevision:pin,sharedBlobs:actual,modelBlob:createHash('sha1').update('blob '+bytes.length+'\0').update(bytes).digest('hex'),routes:pages.length,renders,anchors,filterForms:forms,filterControls:controls,accessibility:{namedAnchors:true,namedButtons:true,labelledControls:true,visibleFocus:true,responsive:true},preview:out?resolve(out):null},null,2));
 }finally{rmSync(stage,{recursive:true,force:true});}

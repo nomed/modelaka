@@ -41,3 +41,16 @@ This is source/render-output static QA, not an actual browser, screen-reader, to
 - Confirm scope and individual state assessments against exact source, feature-level evidence and acceptance criteria. The initial ten leaves are not an exhaustive or approved denominator.
 - Coordinate feed admission with the central Atlas owner; keep #29/#30 independent and link future accepted Knowledge Foundation evidence rather than maintaining a parallel K01–K12 inventory.
 - Sponsor review before publication; verify current source revision and artifact digest before upload, preview/stable independently and signed-in portal routes after promotion. No changes to Website, Book, Explorer, CI, permissions or publication in this draft.
+
+
+## ART Projects preview bundle — whole-channel safety
+
+The ART publisher atomically replaces the entire project channel; publishing only `feed/model.json` would remove the existing Website, Product Book and Explorer. Use the wrapper to rebuild the complete v0.3.0 Website/Book/Explorer bundle and append the canonical Atlas feed:
+
+```sh
+node scripts/build-art-preview.mjs ./release/api.json ./release/manifest.json /tmp/modelaka-art-preview
+```
+
+The two inputs are the `api.json` and `manifest.json` assets from the pinned [v0.3.0 release](https://github.com/nomed/modelaka/releases/tag/v0.3.0). The output directory must be new. The wrapper builds the complete site with the existing `build-site.mjs`, requires a root `index.html`, stages only `feed/model.json`, and verifies that the staged bytes equal `atlas/model.json`. It refuses to stage a feed-only directory.
+
+**Publication is still gated.** Modelaka's current syself preview publisher is `adminops`; no new publisher permission is needed for a manual preview. Once #31 and Two #248 are accepted/merged and the sponsor authorizes the proposed Atlas scope, an already-authorized `adminops` operator can publish the complete directory using the existing `nomed-publish publish --source - --project modelaka --channel preview --revision <commit> --repo nomed/modelaka --ref <commit> --source-path atlas/model.json` process. Do not publish the feed alone and do not promote stable. No automatic `nomed-ws-fetch` permission is added.

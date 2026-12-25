@@ -1,6 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readFileSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { stageAtlasFeed } from '../scripts/build-art-preview.mjs';
 const m=JSON.parse(readFileSync(new URL('../atlas/model.json',import.meta.url),'utf8'));
 const fs=m.families.flatMap(f=>f.capabilities.flatMap(c=>c.features));
 const ids=xs=>xs.map(x=>x.id);
@@ -37,4 +40,18 @@ test('source and published catalog have explicit stage evidence; unproven stages
   for(const stage of [qualified,deployed])if(stage!==null){sha(stage.revision);https(stage.url);}
   if(m.scope.status==='proposed')assert.ok(m.scope.note.en.includes('proposed'));
   for(const day of m.progress.snapshots)assert.match(day.date,/^\d{4}-\d{2}-\d{2}$/);
+});
+
+test('ART preview staging requires the complete site and copies only the canonical feed unchanged',()=>{
+  const out=mkdtempSync(join(tmpdir(),'modelaka-art-preview-'));
+  try{
+    assert.throws(()=>stageAtlasFeed(out),/Complete Website bundle required/);
+    writeFileSync(join(out,'index.html'),'<!doctype html><title>Existing site</title>');
+    const staged=stageAtlasFeed(out);
+    const bytes=readFileSync(join(out,'feed/model.json'));
+    assert.equal(staged.path,'feed/model.json');
+    assert.equal(staged.scope,'proposed');
+    assert.equal(staged.features,10);
+    assert.equal(bytes.toString(),readFileSync(new URL('../atlas/model.json',import.meta.url),'utf8'));
+  }finally{rmSync(out,{recursive:true,force:true});}
 });

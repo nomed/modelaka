@@ -1,0 +1,57 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { stageAtlasFeed } from '../scripts/build-art-preview.mjs';
+const m=JSON.parse(readFileSync(new URL('../atlas/model.json',import.meta.url),'utf8'));
+const fs=m.families.flatMap(f=>f.capabilities.flatMap(c=>c.features));
+const ids=xs=>xs.map(x=>x.id);
+const unique=xs=>assert.equal(new Set(xs).size,xs.length);
+const bilingual=x=>assert.ok(x && typeof x.en==='string' && x.en.trim() && typeof x.it==='string' && x.it.trim());
+const sha=x=>assert.match(x,/^[a-f0-9]{40}$/);
+const https=x=>assert.match(x,/^https:\/\//);
+test('Modelaka Atlas has one bilingual inventory and valid journey references',()=>{
+  assert.equal(m.model,'atlas-ui-model-v1'); assert.equal(m.product.id,'modelaka');
+  sha(m.source.revision); bilingual(m.product.name); bilingual(m.product.summary); bilingual(m.scope.note);
+  unique(ids(m.families)); unique(ids(fs)); unique(ids(m.journey.steps));
+  assert.ok(m.journey.steps.length>0&&m.journey.steps.length<=6);
+  for(const f of m.families){bilingual(f.name); for(const c of f.capabilities)bilingual(c.name);}
+  for(const s of m.journey.steps){bilingual(s.who);bilingual(s.title);assert.ok(s.domains.length);for(const d of s.domains)assert.ok(ids(m.families).includes(d));}
+  for(const l of m.limits)bilingual(l);
+});
+test('criteria use the shared renderer text field, and evidence is traceable',()=>{
+  for(const f of fs){
+    bilingual(f.name);bilingual(f.limitations);bilingual(f.evidence.status);
+    assert.ok(f.criteria.length,f.id);for(const c of f.criteria){bilingual(c.text);assert.ok(Array.isArray(c.evidence));}
+    assert.ok(f.evidence.links.length,f.id);for(const l of f.evidence.links){assert.ok(l.label);https(l.url);}
+    if(['implemented','integrated','qualified','released'].includes(f.state)){
+      sha(f.evidence.revision);assert.ok(f.evidence.links.some(l=>l.url.includes('/blob/'+f.evidence.revision+'/')),f.id);
+    }
+    if(['qualified','released'].includes(f.state)){
+      assert.equal(f.evidence.scope,'feature');assert.ok(f.criteria.every(c=>c.evidence.length),f.id);
+    }
+  }
+});
+test('source and published catalog have explicit stage evidence; unproven stages stay empty',()=>{
+  const {source,published,qualified,deployed}=m.releases;
+  assert.equal(source.revision,m.source.revision);sha(source.revision);https(source.url);
+  assert.match(published.version,/^v\d+\.\d+\.\d+$/);sha(published.revision);https(published.url);
+  for(const stage of [qualified,deployed])if(stage!==null){sha(stage.revision);https(stage.url);}
+  if(m.scope.status==='proposed')assert.ok(m.scope.note.en.includes('proposed'));
+  for(const day of m.progress.snapshots)assert.match(day.date,/^\d{4}-\d{2}-\d{2}$/);
+});
+
+test('ART preview staging requires the complete site and copies only the canonical feed unchanged',()=>{
+  const out=mkdtempSync(join(tmpdir(),'modelaka-art-preview-'));
+  try{
+    assert.throws(()=>stageAtlasFeed(out),/Complete Website bundle required/);
+    writeFileSync(join(out,'index.html'),'<!doctype html><title>Existing site</title>');
+    const staged=stageAtlasFeed(out);
+    const bytes=readFileSync(join(out,'feed/model.json'));
+    assert.equal(staged.path,'feed/model.json');
+    assert.equal(staged.scope,'proposed');
+    assert.equal(staged.features,10);
+    assert.equal(bytes.toString(),readFileSync(new URL('../atlas/model.json',import.meta.url),'utf8'));
+  }finally{rmSync(out,{recursive:true,force:true});}
+});

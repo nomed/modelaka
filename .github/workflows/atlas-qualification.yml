@@ -4,6 +4,7 @@ on:
   pull_request:
     paths:
       - 'atlas/**'
+      - 'scripts/build-art-preview.mjs'
       - 'test/atlas-register.test.mjs'
       - '.github/workflows/atlas-qualification.yml'
   push:

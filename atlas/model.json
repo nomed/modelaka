@@ -58,8 +58,8 @@
                 "revision": "cb9e84d318b7b148d77224fed48fb0294cdfec01",
                 "date": "2026-12-25",
                 "status": {
-                  "en": "Candidate assessment based on repository inventory and release notes; no independent feature acceptance.",
-                  "it": "Valutazione candidata basata su inventario e note di release; nessuna accettazione indipendente per feature."
+                  "en": "Source or design evidence inspected; test definitions are not execution receipts.",
+                  "it": "Esaminate evidenze di sorgente o progetto; le definizioni dei test non sono ricevute di esecuzione."
                 },
                 "scope": null,
                 "links": [
@@ -74,6 +74,10 @@
                   {
                     "label": "v0.3.0 release record",
                     "url": "https://github.com/nomed/modelaka/releases/tag/v0.3.0"
+                  },
+                  {
+                    "label": "test-source-inspection · test/validate.test.mjs",
+                    "url": "https://github.com/nomed/modelaka/blob/cb9e84d318b7b148d77224fed48fb0294cdfec01/test/validate.test.mjs"
                   }
                 ]
               },
@@ -86,8 +90,11 @@
               "prs": [],
               "criteria": [
                 {
-                  "en": "Look up a literal selector in its recorded version and preserve its kind.",
-                  "it": "Cerca un selettore letterale nella versione registrata e conserva il tipo."
+                  "text": {
+                    "en": "Look up a literal selector in its recorded version and preserve its kind.",
+                    "it": "Cerca un selettore letterale nella versione registrata e conserva il tipo."
+                  },
+                  "evidence": []
                 }
               ],
               "dependencies": [],
@@ -111,8 +118,8 @@
                 "revision": "cb9e84d318b7b148d77224fed48fb0294cdfec01",
                 "date": "2026-12-25",
                 "status": {
-                  "en": "Candidate assessment based on repository inventory and release notes; no independent feature acceptance.",
-                  "it": "Valutazione candidata basata su inventario e note di release; nessuna accettazione indipendente per feature."
+                  "en": "Source or design evidence inspected; test definitions are not execution receipts.",
+                  "it": "Esaminate evidenze di sorgente o progetto; le definizioni dei test non sono ricevute di esecuzione."
                 },
                 "scope": null,
                 "links": [
@@ -127,6 +134,14 @@
                   {
                     "label": "v0.3.0 release record",
                     "url": "https://github.com/nomed/modelaka/releases/tag/v0.3.0"
+                  },
+                  {
+                    "label": "source-inspection · scripts/validate.mjs",
+                    "url": "https://github.com/nomed/modelaka/blob/cb9e84d318b7b148d77224fed48fb0294cdfec01/scripts/validate.mjs"
+                  },
+                  {
+                    "label": "test-source-inspection · test/validate.test.mjs",
+                    "url": "https://github.com/nomed/modelaka/blob/cb9e84d318b7b148d77224fed48fb0294cdfec01/test/validate.test.mjs"
                   }
                 ]
               },
@@ -139,14 +154,17 @@
               "prs": [],
               "criteria": [
                 {
-                  "en": "Demonstrate one version-scoped exact binding with admissible evidence and negative alias tests.",
-                  "it": "Dimostra una corrispondenza esatta per versione con prova ammissibile e test negativi sugli alias."
+                  "text": {
+                    "en": "Demonstrate one version-scoped exact binding with admissible evidence and negative alias tests.",
+                    "it": "Dimostra una corrispondenza esatta per versione con prova ammissibile e test negativi sugli alias."
+                  },
+                  "evidence": []
                 }
               ],
               "dependencies": [],
               "limitations": {
-                "en": "Zero exact mappings in v0.3.0; contract is not proof of a binding.",
-                "it": "Zero corrispondenze esatte nella v0.3.0; il contratto non prova una corrispondenza."
+                "en": "Validation supports synthetic exact rows and rejects aliases; v0.3.0 contains zero actual exact mappings. Real mapping acceptance is not established.",
+                "it": "La validazione supporta righe esatte sintetiche e respinge gli alias; v0.3.0 contiene zero corrispondenze esatte reali. Accettazione di una corrispondenza reale non dimostrata."
               },
               "acceptance": null,
               "roadmap": null,
@@ -183,8 +201,8 @@
                 "revision": "cb9e84d318b7b148d77224fed48fb0294cdfec01",
                 "date": "2026-12-25",
                 "status": {
-                  "en": "Candidate assessment based on repository inventory and release notes; no independent feature acceptance.",
-                  "it": "Valutazione candidata basata su inventario e note di release; nessuna accettazione indipendente per feature."
+                  "en": "Source or design evidence inspected; test definitions are not execution receipts.",
+                  "it": "Esaminate evidenze di sorgente o progetto; le definizioni dei test non sono ricevute di esecuzione."
                 },
                 "scope": null,
                 "links": [
@@ -203,6 +221,14 @@
                   {
                     "label": "v0.3.0 release record",
                     "url": "https://github.com/nomed/modelaka/releases/tag/v0.3.0"
+                  },
+                  {
+                    "label": "source-inspection · scripts/discover.mjs",
+                    "url": "https://github.com/nomed/modelaka/blob/cb9e84d318b7b148d77224fed48fb0294cdfec01/scripts/discover.mjs"
+                  },
+                  {
+                    "label": "test-source-inspection · test/discover.test.mjs",
+                    "url": "https://github.com/nomed/modelaka/blob/cb9e84d318b7b148d77224fed48fb0294cdfec01/test/discover.test.mjs"
                   }
                 ]
               },
@@ -215,8 +241,11 @@
               "prs": [],
               "criteria": [
                 {
-                  "en": "Return unranked candidates for an exact task, complexity and priority with rationale and source.",
-                  "it": "Restituisci candidati non ordinati per attività, complessità e priorità con motivazione e fonte."
+                  "text": {
+                    "en": "Return unranked candidates for an exact task, complexity and priority with rationale and source.",
+                    "it": "Restituisci candidati non ordinati per attività, complessità e priorità con motivazione e fonte."
+                  },
+                  "evidence": []
                 }
               ],
               "dependencies": [],
@@ -240,8 +269,8 @@
                 "revision": "cb9e84d318b7b148d77224fed48fb0294cdfec01",
                 "date": "2026-12-25",
                 "status": {
-                  "en": "Candidate assessment based on repository inventory and release notes; no independent feature acceptance.",
-                  "it": "Valutazione candidata basata su inventario e note di release; nessuna accettazione indipendente per feature."
+                  "en": "Source or design evidence inspected; test definitions are not execution receipts.",
+                  "it": "Esaminate evidenze di sorgente o progetto; le definizioni dei test non sono ricevute di esecuzione."
                 },
                 "scope": null,
                 "links": [
@@ -260,6 +289,10 @@
                   {
                     "label": "v0.3.0 release record",
                     "url": "https://github.com/nomed/modelaka/releases/tag/v0.3.0"
+                  },
+                  {
+                    "label": "Historical audit report (2026-12-19)",
+                    "url": "https://github.com/nomed/modelaka/blob/cb9e84d318b7b148d77224fed48fb0294cdfec01/docs/selection-audit.md"
                   }
                 ]
               },
@@ -272,14 +305,17 @@
               "prs": [],
               "criteria": [
                 {
-                  "en": "Reproduce exact query-cell coverage and separate guidance from verified binding.",
-                  "it": "Riproduci la copertura delle celle esatte e separa indicazioni da binding verificati."
+                  "text": {
+                    "en": "Reproduce exact query-cell coverage and separate guidance from verified binding.",
+                    "it": "Riproduci la copertura delle celle esatte e separa indicazioni da binding verificati."
+                  },
+                  "evidence": []
                 }
               ],
               "dependencies": [],
               "limitations": {
-                "en": "25 of 171 exact query cells covered in reported audit; no verified bindings.",
-                "it": "25 celle su 171 coperte nell'audit riportato; nessun binding verificato."
+                "en": "The 2026-12-19 audit at c936d80 reported 25 of 171 exact query cells with guidance and zero verified bindings. Historical result, not a live KPI.",
+                "it": "L'audit del 19 dicembre 2026 a c936d80 riportava 25 celle su 171 con indicazioni e zero binding verificati. Dato storico, non KPI in tempo reale."
               },
               "acceptance": null,
               "roadmap": null,
@@ -316,8 +352,8 @@
                 "revision": "cb9e84d318b7b148d77224fed48fb0294cdfec01",
                 "date": "2026-12-25",
                 "status": {
-                  "en": "Candidate assessment based on repository inventory and release notes; no independent feature acceptance.",
-                  "it": "Valutazione candidata basata su inventario e note di release; nessuna accettazione indipendente per feature."
+                  "en": "Source or design evidence inspected; test definitions are not execution receipts.",
+                  "it": "Esaminate evidenze di sorgente o progetto; le definizioni dei test non sono ricevute di esecuzione."
                 },
                 "scope": null,
                 "links": [
@@ -336,6 +372,14 @@
                   {
                     "label": "v0.3.0 release record",
                     "url": "https://github.com/nomed/modelaka/releases/tag/v0.3.0"
+                  },
+                  {
+                    "label": "test-source-inspection · test/release-metadata.test.mjs",
+                    "url": "https://github.com/nomed/modelaka/blob/cb9e84d318b7b148d77224fed48fb0294cdfec01/test/release-metadata.test.mjs"
+                  },
+                  {
+                    "label": "test-source-inspection · test/releases.test.mjs",
+                    "url": "https://github.com/nomed/modelaka/blob/cb9e84d318b7b148d77224fed48fb0294cdfec01/test/releases.test.mjs"
                   }
                 ]
               },
@@ -348,8 +392,11 @@
               "prs": [],
               "criteria": [
                 {
-                  "en": "Detect version changes and distinguish absent scoped evidence from unavailable model.",
-                  "it": "Rileva cambi di versione e distingui assenza di prove da indisponibilità del modello."
+                  "text": {
+                    "en": "Detect version changes and distinguish absent scoped evidence from unavailable model.",
+                    "it": "Rileva cambi di versione e distingui assenza di prove da indisponibilità del modello."
+                  },
+                  "evidence": []
                 }
               ],
               "dependencies": [],
@@ -373,8 +420,8 @@
                 "revision": "cb9e84d318b7b148d77224fed48fb0294cdfec01",
                 "date": "2026-12-25",
                 "status": {
-                  "en": "Candidate assessment based on repository inventory and release notes; no independent feature acceptance.",
-                  "it": "Valutazione candidata basata su inventario e note di release; nessuna accettazione indipendente per feature."
+                  "en": "Source or design evidence inspected; test definitions are not execution receipts.",
+                  "it": "Esaminate evidenze di sorgente o progetto; le definizioni dei test non sono ricevute di esecuzione."
                 },
                 "scope": null,
                 "links": [
@@ -393,6 +440,14 @@
                   {
                     "label": "v0.3.0 release record",
                     "url": "https://github.com/nomed/modelaka/releases/tag/v0.3.0"
+                  },
+                  {
+                    "label": "test-source-inspection · test/explorer-release.test.mjs",
+                    "url": "https://github.com/nomed/modelaka/blob/cb9e84d318b7b148d77224fed48fb0294cdfec01/test/explorer-release.test.mjs"
+                  },
+                  {
+                    "label": "Portal publication record",
+                    "url": "https://github.com/nomed/modelaka/issues/10#issuecomment-7984231096"
                   }
                 ]
               },
@@ -405,14 +460,17 @@
               "prs": [],
               "criteria": [
                 {
-                  "en": "Inspect both views, filters, import and empty coverage on a pinned catalog.",
-                  "it": "Verifica entrambe le viste, filtri, import e copertura assente su catalogo fissato."
+                  "text": {
+                    "en": "Inspect both views, filters, import and empty coverage on a pinned catalog.",
+                    "it": "Verifica entrambe le viste, filtri, import e copertura assente su catalogo fissato."
+                  },
+                  "evidence": []
                 }
               ],
               "dependencies": [],
               "limitations": {
-                "en": "Explorer source and portal publication reported; authenticated browser not independently checked.",
-                "it": "Sorgente Explorer e pubblicazione riportati; browser autenticato non verificato indipendentemente."
+                "en": "Explorer source integrated on main; site publication is reported in #10/#26. Signed-in portal and imported file flows have not been independently rerun in this review.",
+                "it": "Sorgente Explorer integrato su main; pubblicazione del sito riportata nelle #10/#26. Portale autenticato e flussi di import non rieseguiti indipendentemente in questa review."
               },
               "acceptance": null,
               "roadmap": null,
@@ -449,8 +507,8 @@
                 "revision": "cb9e84d318b7b148d77224fed48fb0294cdfec01",
                 "date": "2026-12-25",
                 "status": {
-                  "en": "Candidate assessment based on repository inventory and release notes; no independent feature acceptance.",
-                  "it": "Valutazione candidata basata su inventario e note di release; nessuna accettazione indipendente per feature."
+                  "en": "Source or design evidence inspected; test definitions are not execution receipts.",
+                  "it": "Esaminate evidenze di sorgente o progetto; le definizioni dei test non sono ricevute di esecuzione."
                 },
                 "scope": null,
                 "links": [
@@ -465,6 +523,14 @@
                   {
                     "label": "v0.3.0 release record",
                     "url": "https://github.com/nomed/modelaka/releases/tag/v0.3.0"
+                  },
+                  {
+                    "label": "source-inspection · scripts/validate.mjs",
+                    "url": "https://github.com/nomed/modelaka/blob/cb9e84d318b7b148d77224fed48fb0294cdfec01/scripts/validate.mjs"
+                  },
+                  {
+                    "label": "test-source-inspection · test/validate.test.mjs",
+                    "url": "https://github.com/nomed/modelaka/blob/cb9e84d318b7b148d77224fed48fb0294cdfec01/test/validate.test.mjs"
                   }
                 ]
               },
@@ -477,8 +543,11 @@
               "prs": [],
               "criteria": [
                 {
-                  "en": "Trace a scoped observation and demonstrate it cannot become exact without admissible evidence.",
-                  "it": "Traccia un'osservazione e dimostra che non diventa esatta senza prova ammissibile."
+                  "text": {
+                    "en": "Trace a scoped observation and demonstrate it cannot become exact without admissible evidence.",
+                    "it": "Traccia un'osservazione e dimostra che non diventa esatta senza prova ammissibile."
+                  },
+                  "evidence": []
                 }
               ],
               "dependencies": [],
@@ -497,13 +566,13 @@
                 "en": "Maintain a durable knowledge archive",
                 "it": "Mantieni un archivio della conoscenza durevole"
               },
-              "state": "designed",
+              "state": "unknown",
               "evidence": {
-                "revision": "cb9e84d318b7b148d77224fed48fb0294cdfec01",
+                "revision": null,
                 "date": "2026-12-25",
                 "status": {
-                  "en": "Candidate assessment based on repository inventory and release notes; no independent feature acceptance.",
-                  "it": "Valutazione candidata basata su inventario e note di release; nessuna accettazione indipendente per feature."
+                  "en": "Roadmap and open candidate only; not source on main or an acceptance receipt.",
+                  "it": "Solo roadmap e candidato aperto; non sorgente su main né ricevuta di accettazione."
                 },
                 "scope": null,
                 "links": [
@@ -531,14 +600,17 @@
               ],
               "criteria": [
                 {
-                  "en": "Reference the canonical K01–K12 acceptance evidence; demonstrate archive replay and recovery before claiming operation.",
-                  "it": "Riferisci le prove canoniche K01–K12; dimostra replay e ripristino prima di dichiarare operatività."
+                  "text": {
+                    "en": "Reference the canonical K01–K12 acceptance evidence; demonstrate archive replay and recovery before claiming operation.",
+                    "it": "Riferisci le prove canoniche K01–K12; dimostra replay e ripristino prima di dichiarare operatività."
+                  },
+                  "evidence": []
                 }
               ],
               "dependencies": [],
               "limitations": {
-                "en": "K01 candidate #30; K02–K12 planned under #29. No operational pipeline evidenced.",
-                "it": "Candidato K01 #30; K02–K12 pianificati nella #29. Nessuna pipeline operativa dimostrata."
+                "en": "K01 has an unmerged registry candidate #30; K02–K12 are planned under #29. An operational archive is not evidenced.",
+                "it": "K01 ha un registro candidato non integrato nella #30; K02–K12 sono pianificati nella #29. Un archivio operativo non è dimostrato."
               },
               "acceptance": null,
               "roadmap": null,
@@ -575,8 +647,8 @@
                 "revision": "cb9e84d318b7b148d77224fed48fb0294cdfec01",
                 "date": "2026-12-25",
                 "status": {
-                  "en": "Candidate assessment based on repository inventory and release notes; no independent feature acceptance.",
-                  "it": "Valutazione candidata basata su inventario e note di release; nessuna accettazione indipendente per feature."
+                  "en": "Source or design evidence inspected; test definitions are not execution receipts.",
+                  "it": "Esaminate evidenze di sorgente o progetto; le definizioni dei test non sono ricevute di esecuzione."
                 },
                 "scope": null,
                 "links": [
@@ -607,8 +679,11 @@
               "prs": [],
               "criteria": [
                 {
-                  "en": "Verify published digests, parse the catalog and join the pinned upstream snapshot.",
-                  "it": "Verifica i digest pubblicati, interpreta il catalogo e unisci lo snapshot upstream fissato."
+                  "text": {
+                    "en": "Verify published digests, parse the catalog and join the pinned upstream snapshot.",
+                    "it": "Verifica i digest pubblicati, interpreta il catalogo e unisci lo snapshot upstream fissato."
+                  },
+                  "evidence": []
                 }
               ],
               "dependencies": [],
@@ -624,16 +699,16 @@
             {
               "id": "API-02",
               "name": {
-                "en": "Separate identity from account access",
-                "it": "Separa identità e accesso dell'account"
+                "en": "Keep identity metadata separate from account access",
+                "it": "Mantieni separati metadati di identità e accesso dell'account"
               },
               "state": "integrated",
               "evidence": {
                 "revision": "cb9e84d318b7b148d77224fed48fb0294cdfec01",
                 "date": "2026-12-25",
                 "status": {
-                  "en": "Candidate assessment based on repository inventory and release notes; no independent feature acceptance.",
-                  "it": "Valutazione candidata basata su inventario e note di release; nessuna accettazione indipendente per feature."
+                  "en": "Source or design evidence inspected; test definitions are not execution receipts.",
+                  "it": "Esaminate evidenze di sorgente o progetto; le definizioni dei test non sono ricevute di esecuzione."
                 },
                 "scope": null,
                 "links": [
@@ -648,6 +723,14 @@
                   {
                     "label": "v0.3.0 release record",
                     "url": "https://github.com/nomed/modelaka/releases/tag/v0.3.0"
+                  },
+                  {
+                    "label": "source-inspection · scripts/discover.mjs",
+                    "url": "https://github.com/nomed/modelaka/blob/cb9e84d318b7b148d77224fed48fb0294cdfec01/scripts/discover.mjs"
+                  },
+                  {
+                    "label": "test-source-inspection · test/discover.test.mjs",
+                    "url": "https://github.com/nomed/modelaka/blob/cb9e84d318b7b148d77224fed48fb0294cdfec01/test/discover.test.mjs"
                   }
                 ]
               },
@@ -660,14 +743,17 @@
               "prs": [],
               "criteria": [
                 {
-                  "en": "Ensure a consumer cannot infer account eligibility from a selector or recommendation.",
-                  "it": "Assicurati che un consumer non deduca l'abilitazione da selettori o raccomandazioni."
+                  "text": {
+                    "en": "Discovery identifies candidates and reports that entitlement has not been checked; no account access is inferred.",
+                    "it": "La discovery identifica candidati e dichiara che l'abilitazione non è verificata; non deduce l'accesso all'account."
+                  },
+                  "evidence": []
                 }
               ],
               "dependencies": [],
               "limitations": {
-                "en": "No entitlement service or execution routing is provided.",
-                "it": "Nessun servizio di abilitazione o routing di esecuzione."
+                "en": "Catalog and discovery separate identity from entitlement. No entitlement service or execution routing is provided.",
+                "it": "Catalogo e discovery separano identità e abilitazione. Non offrono servizi di abilitazione né routing di esecuzione."
               },
               "acceptance": null,
               "roadmap": null,
@@ -765,11 +851,27 @@
     {
       "en": "Knowledge Foundation is tracked in #29; no duplication of its K01–K12 register.",
       "it": "Knowledge Foundation è tracciata nella #29; nessuna duplicazione del registro K01–K12."
+    },
+    {
+      "en": "Catalog release v0.3.0 and the Website/Book mirror builds are separate artifacts. No stage is promoted from mirror publication or source presence alone.",
+      "it": "La release catalogo v0.3.0 e i bundle mirror di Website/Book sono artefatti distinti. Nessuno stadio viene promosso dalla sola pubblicazione del mirror o presenza del sorgente."
     }
   ],
   "releases": {
-    "source": null,
-    "published": null,
+    "source": {
+      "branch": "main",
+      "revision": "cb9e84d318b7b148d77224fed48fb0294cdfec01",
+      "date": "2026-12-23",
+      "url": "https://github.com/nomed/modelaka/commit/cb9e84d318b7b148d77224fed48fb0294cdfec01",
+      "label": "Integrated source"
+    },
+    "published": {
+      "version": "v0.3.0",
+      "revision": "c743f300c5782145f6729c531c4469ae24bcb546",
+      "date": "2026-12-23",
+      "url": "https://github.com/nomed/modelaka/releases/tag/v0.3.0",
+      "label": "Published catalog release"
+    },
     "qualified": null,
     "deployed": null
   },

@@ -2,7 +2,7 @@
 // Build a complete ART Projects preview bundle from the existing Website/Book/Explorer
 // and append the single canonical Modelaka Atlas feed. Never publish the feed alone:
 // nomed-publish replaces the whole project channel atomically.
-import {mkdirSync,copyFileSync,readFileSync,existsSync} from 'node:fs';
+import {mkdirSync,copyFileSync,readFileSync,existsSync,rmSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 import {join,resolve,dirname} from 'node:path';
 import {fileURLToPath} from 'node:url';
@@ -29,9 +29,15 @@ export function stageAtlasFeed(outDir){
 }
 
 export async function buildArtPreview({apiPath,manifestPath,outDir,baseUrl=''}){
-  const result=await buildSite({apiPath,manifestPath,outDir,baseUrl});
-  try{return {...result,atlasFeed:stageAtlasFeed(outDir)};}
-  catch(error){throw new Error('Atlas feed staging failed; preview bundle must not be published: '+error.message,{cause:error});}
+  const out=resolve(outDir);
+  if(existsSync(out))throw new Error('Output directory must be new: '+out);
+  try{
+    const result=await buildSite({apiPath,manifestPath,outDir:out,baseUrl});
+    return {...result,atlasFeed:stageAtlasFeed(out)};
+  }catch(error){
+    rmSync(out,{recursive:true,force:true});
+    throw new Error('ART preview build failed; incomplete output removed: '+error.message,{cause:error});
+  }
 }
 
 if(process.argv[1]===fileURLToPath(import.meta.url)){

@@ -1,6 +1,7 @@
 name: publish-container
 
 on:
+  workflow_dispatch:
   push:
     branches: [main]
     paths:
@@ -11,7 +12,6 @@ on:
       - package.json
       - package-lock.json
       - deploy/kubernetes/modelaka/**
-      - .github/workflows/publish-container.yml
 
 permissions:
   contents: read
@@ -108,11 +108,11 @@ jobs:
           {
             echo "## Modelaka runtime image"
             echo
-            echo "- Source revision: `$GITHUB_SHA`"
-            echo "- Image: `ghcr.io/nomed/modelaka@$digest`"
-            echo "- Signature: Cosign keyless, GitHub Actions OIDC verified"
-            echo "- Build: BuildKit provenance and SBOM attached"
-            echo "- Platform: linux/amd64"
+            printf '%s\n' "- Source revision: $GITHUB_SHA"
+            printf '%s\n' "- Image: ghcr.io/nomed/modelaka@$digest"
+            printf '%s\n' "- Signature: Cosign keyless, GitHub Actions OIDC verified"
+            printf '%s\n' "- Build: BuildKit provenance and SBOM attached"
+            printf '%s\n' "- Platform: linux/amd64"
           } >> "$GITHUB_STEP_SUMMARY"
 
       - name: Remove registry credentials

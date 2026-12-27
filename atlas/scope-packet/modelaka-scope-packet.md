@@ -152,3 +152,7 @@ Provisional ratios: implementation 14/15 = 93.3%; accepted 0/15 = 0%; released 0
 ## 11. Sentence for sponsor approval
 
 "I approve scope `modelaka-atlas-candidate-2026-12-27` as the next proposed Modelaka Atlas scope with a denominator of 15 leaves, replacing `modelaka-atlas-candidate-2026-12-25`, with its acceptance criteria still to be reviewed; I do not accept the scope as complete, and I keep PR #31 unmerged and the feed unpublished."
+
+## Addendum: scope accepted (draft register prepared)
+
+Scope `modelaka-atlas-candidate-2026-12-27` (15 leaves) was accepted by sponsor decision 2026-12-27, relayed. `atlas/model.json` on branch `work/10/atlas-accepted-draft` now carries those 15 leaves at main `73c9ace13ce9c592b6bb856878b3d5c0598226d4`: 14 integrated, 1 unknown (ID-02), none promoted. Integrated means only that the cited source is present on main. Acceptance criteria stay proposed. The 2026-12-25 register is kept byte-identical in `atlas/history/`. This addendum does not authorize publication.

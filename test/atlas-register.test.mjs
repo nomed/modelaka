@@ -39,6 +39,7 @@ test('source and published catalog have explicit stage evidence; unproven stages
   assert.match(published.version,/^v\d+\.\d+\.\d+$/);sha(published.revision);https(published.url);
   for(const stage of [qualified,deployed])if(stage!==null){sha(stage.revision);https(stage.url);}
   if(m.scope.status==='proposed')assert.ok(m.scope.note.en.includes('proposed'));
+  if(m.scope.status==='accepted'){assert.ok(m.scope.approval.reference&&m.scope.approval.date);assert.equal(m.scope.approval.denominator,fs.length);assert.ok(m.scope.previousId);}
   for(const day of m.progress.snapshots)assert.match(day.date,/^\d{4}-\d{2}-\d{2}$/);
 });
 
@@ -50,8 +51,21 @@ test('ART preview staging requires the complete site and copies only the canonic
     const staged=stageAtlasFeed(out);
     const bytes=readFileSync(join(out,'feed/model.json'));
     assert.equal(staged.path,'feed/model.json');
-    assert.equal(staged.scope,'proposed');
-    assert.equal(staged.features,10);
+    assert.equal(staged.scope,'accepted');
+    assert.equal(staged.features,15);
     assert.equal(bytes.toString(),readFileSync(new URL('../atlas/model.json',import.meta.url),'utf8'));
   }finally{rmSync(out,{recursive:true,force:true});}
+});
+
+test('accepted scope: 15 approved leaves, no promotion, criteria stay proposed, history kept',()=>{
+  assert.equal(m.scope.id,'modelaka-atlas-candidate-2026-12-27');assert.equal(fs.length,15);
+  const n=s=>fs.filter(f=>f.state===s).length;
+  assert.equal(n('integrated'),14);assert.equal(n('unknown'),1);
+  for(const s of ['implemented','qualified','released','missing','designed','approved-deviation'])assert.equal(n(s),0,s);
+  const impl=['implemented','integrated','qualified','released'];
+  assert.equal(fs.filter(f=>impl.includes(f.state)).length/fs.length,14/15);
+  for(const f of fs){assert.equal(f.evidence.revision,m.source.revision,f.id);for(const c of f.criteria){assert.match(c.text.en,/^Proposed: /);assert.match(c.text.it,/^Proposto: /);}}
+  const h=JSON.parse(readFileSync(new URL('../atlas/history/model-modelaka-atlas-candidate-2026-12-25.json',import.meta.url),'utf8'));
+  assert.equal(h.scope.id,m.scope.previousId);assert.equal(h.scope.status,'proposed');
+  assert.equal(h.families.flatMap(f=>f.capabilities.flatMap(c=>c.features)).length,10);
 });

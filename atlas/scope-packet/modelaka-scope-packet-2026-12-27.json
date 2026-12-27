@@ -512,7 +512,7 @@
     {
       "id": "API-01",
       "name": "Consume static versioned catalog artifacts",
-      "family": "api",
+      "family": "integration",
       "owner": "nomed/modelaka #10",
       "dependencies": [],
       "acceptance": "node scripts/build-api.mjs produces api.json that matches the schema in docs/consumer-api.md, and the same artifact is attached to the published release with a checksum in SHA256SUMS.",
@@ -563,7 +563,7 @@
     {
       "id": "API-02",
       "name": "Keep identity metadata separate from account access",
-      "family": "api",
+      "family": "integration",
       "owner": "nomed/modelaka #10",
       "dependencies": [],
       "acceptance": "No exported artifact contains account, entitlement, credential or subscription fields; a schema test fails if one is added.",
@@ -868,7 +868,7 @@
     {
       "id": "API-03",
       "name": "Consume a versioned public knowledge contract",
-      "family": "api",
+      "family": "integration",
       "owner": "nomed/modelaka #29 (Knowledge Foundation)",
       "dependencies": [],
       "acceptance": "knowledge/contract.mjs yields a deterministic v1 export that contains no live archive, account data, credentials or evaluation receipts, and the contract tests pass; the export is attached to a published release.",

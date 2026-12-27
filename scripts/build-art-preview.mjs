@@ -18,7 +18,8 @@ export function stageAtlasFeed(outDir){
   const bytes=readFileSync(source);
   const model=JSON.parse(bytes);
   if(model.model!=='atlas-ui-model-v1'||model.product?.id!=='modelaka')throw new Error('Wrong Atlas feed identity');
-  if(model.scope?.status!=='proposed')throw new Error('This candidate is no longer proposed; review the publication gate before staging');
+  if(!['proposed','accepted'].includes(model.scope?.status))throw new Error('Unknown scope status; review the publication gate before staging');
+  if(model.scope.status==='accepted'&&!(model.scope.approval?.reference&&model.scope.approval?.date&&Number.isInteger(model.scope.approval?.denominator)))throw new Error('An accepted scope needs an approval reference, date and denominator');
   if(!model.releases?.source?.revision||!model.releases?.published?.version)throw new Error('Source and published release provenance are required');
   const target=join(out,'feed/model.json');
   mkdirSync(dirname(target),{recursive:true});

@@ -1,0 +1,5 @@
+apiVersion: v2
+name: modelaka-knowledge
+description: Scheduled, read-only-source Modelaka knowledge acquisition with persistent SQLite archive
+type: application
+version: 0.1.0

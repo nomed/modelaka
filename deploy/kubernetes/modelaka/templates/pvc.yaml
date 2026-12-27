@@ -1,0 +1,14 @@
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: {{ include "modelaka.fullname" . }}-state
+  labels:
+    {{- include "modelaka.labels" . | nindent 4 }}
+spec:
+  accessModes:
+    - {{ required "storage.accessMode must be explicit" .Values.storage.accessMode }}
+  volumeMode: Filesystem
+  storageClassName: {{ required "storage.storageClassName must name a Five-qualified persistent StorageClass; no cluster default is assumed" .Values.storage.storageClassName | quote }}
+  resources:
+    requests:
+      storage: {{ .Values.storage.size | quote }}

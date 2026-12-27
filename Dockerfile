@@ -1,4 +1,4 @@
-FROM node:22.16.0-bookworm-slim
+FROM node:22.23.2-bookworm-slim
 
 ARG SOURCE_REVISION
 LABEL org.opencontainers.image.title="Modelaka Knowledge Runtime" \

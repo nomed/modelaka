@@ -1,6 +1,7 @@
 name: publish-container
 
 on:
+  workflow_dispatch:
   push:
     branches: [main]
     paths:
@@ -11,7 +12,6 @@ on:
       - package.json
       - package-lock.json
       - deploy/kubernetes/modelaka/**
-      - .github/workflows/publish-container.yml
 
 permissions:
   contents: read

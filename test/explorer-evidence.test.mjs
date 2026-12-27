@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {claimCoverage,claimEvidenceMarkup,sampleCandidates,lookup} from '../explorer/view.mjs';
+import {claimCoverage,claimEvidenceMarkup,sampleCandidates,lookup,qualityMarkup} from '../explorer/view.mjs';
 const catalog=JSON.parse(readFileSync(new URL('../api.json',import.meta.url),'utf8'));
 const rec=catalog.modelGuidance['anthropic/claude-opus-5-6'].recommendations[0];
 test('individual source and limitations render in both locales',()=>{
@@ -31,4 +31,19 @@ test('website sample preserves candidate names, rationales and explicit source l
   for(const item of result.candidates)assert.ok(html.includes(item.canonicalModelId));
   assert.ok(html.includes('https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6'));
  }
+});
+
+test('quality dashboard uses canonical counts in both locales',()=>{
+ for(const locale of ['en','it']){
+  const html=qualityMarkup(locale,catalog,'2026-12-27');
+  assert.match(html,/54\/57/);assert.match(html,/30\/171/);
+  assert.ok(html.includes(locale==='it'?'Qualità della conoscenza':'Knowledge quality'));
+  assert.ok(html.includes('2026-12-27'));
+ }
+});
+test('quality dashboard handles invalid dates and older catalogs without fabricating counts',()=>{
+ assert.match(qualityMarkup('en',catalog,'2026-02-30'),/Quality report unavailable/);
+ const legacy=structuredClone(catalog);
+ for(const p of Object.values(legacy.modelGuidance))for(const r of p.recommendations)delete r.evidence;
+ assert.match(qualityMarkup('it',legacy,'2026-12-27'),/0\/57/);
 });

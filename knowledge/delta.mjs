@@ -46,7 +46,7 @@ export class DeltaJournal{
  }
  validate(source,scope,mode){if(!streams.some(x=>x[0]===source&&x[1]===scope)||!modes.includes(mode))throw Error('Invalid delta stream');}
  receipt(id){return id?this.db.prepare('SELECT * FROM attempts WHERE id=?').get(id):null;}
- checkpoint(source,scope,mode){this.validate(source,scope,mode);return this.db.prepare('SELECT last_id,baseline_id FROM delta_checkpoints WHERE source=? AND scope=? AND mode=?').get(source,scope,mode)??null;}
+ checkpoint(source,scope,mode){this.validate(source,scope,mode);const row=this.db.prepare('SELECT last_id,baseline_id FROM delta_checkpoints WHERE source=? AND scope=? AND mode=?').get(source,scope,mode);return row?{last_id:row.last_id,baseline_id:row.baseline_id}:null;}
  event(id){const r=this.db.prepare('SELECT body,digest FROM delta_events WHERE receipt_id=?').get(id);if(!r)return null;const body=JSON.parse(r.body);if(hash(body)!==r.digest||body.receiptId!==id)throw Error('Delta integrity failure');return body;}
  readEvidence(id){const e=this.archive.evidence(id);if(!e)throw Error('Missing evidence');return JSON.parse(e.payload.toString('utf8'));}
  process(source,scope,mode='live',limit=20){

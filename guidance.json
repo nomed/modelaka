@@ -460,6 +460,68 @@
           "rationale": "Consider for a staged workflow that needs planning and tool-assisted execution; independently assess available controls and newer alternatives."
         }
       ]
+    },
+    "anthropic/claude-opus-5-6": {
+      "method": "vendor-guidance",
+      "reviewedOn": "2026-12-27",
+      "sources": [
+        "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+        "https://platform.claude.com/docs/en/models/opus-5-6/migration-guide"
+      ],
+      "recommendations": [
+        {
+          "task": "feature-implementation",
+          "complexity": "complex",
+          "priority": "quality",
+          "reasoningEffort": "medium",
+          "rationale": "Candidate for difficult multi-file coding; vendor reports stronger coding and checking than Opus 5.5. Validate effort and cost on the actual task."
+        },
+        {
+          "task": "agentic-workflow",
+          "complexity": "complex",
+          "priority": "quality",
+          "reasoningEffort": "medium",
+          "rationale": "Candidate for demanding tool-assisted coding workflows. Check tool-loop compatibility, retention policy and explicit effort before migration."
+        },
+        {
+          "task": "visual-analysis",
+          "complexity": "complex",
+          "priority": "quality",
+          "reasoningEffort": "medium",
+          "rationale": "Candidate for dense charts and documents; vendor reports improved visual and spatial analysis over Opus 5.5."
+        }
+      ]
+    },
+    "anthropic/claude-sonnet-5-6": {
+      "method": "vendor-guidance",
+      "reviewedOn": "2026-12-27",
+      "sources": [
+        "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+        "https://www.anthropic.com/claude/sonnet"
+      ],
+      "recommendations": [
+        {
+          "task": "feature-implementation",
+          "complexity": "standard",
+          "priority": "balanced",
+          "reasoningEffort": null,
+          "rationale": "Candidate for well-scoped everyday coding; vendor describes stronger performance than Sonnet 5.5. Measure acceptance and cost locally."
+        },
+        {
+          "task": "agentic-workflow",
+          "complexity": "standard",
+          "priority": "balanced",
+          "reasoningEffort": null,
+          "rationale": "Candidate for routine agent workflows at scale; vendor reports improved dependability. No account availability is implied."
+        },
+        {
+          "task": "feature-implementation",
+          "complexity": "standard",
+          "priority": "efficiency",
+          "reasoningEffort": "low",
+          "rationale": "Candidate for cost-sensitive scoped coding; vendor reports improved results over Sonnet 5.5 at low effort. Confirm against local acceptance tests."
+        }
+      ]
     }
   }
 }

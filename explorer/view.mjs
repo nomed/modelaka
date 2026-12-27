@@ -1,6 +1,7 @@
 // Pure HTML views shared by the website build and the browser, so both show the same thing.
 import {stringsFor,taskLabel,valueLabel} from './strings.mjs';
 import {versionOptions,evidenceUrl} from './catalog.mjs';
+import {guidanceQuality} from '../knowledge/quality.mjs';
 import {discover,complexities,priorities} from '../scripts/discover.mjs';
 export const escape=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const e=escape;
@@ -93,6 +94,18 @@ export function claimEvidenceMarkup(locale,r){
     +'<p class="meta">'+e(t.claimLocator)+'</p><p'+en+'>'+e(ev.locator)+'</p>'
     +'<p class="meta">'+e(t.claimLimits)+'</p><p'+en+'>'+e(ev.limitations)+'</p></div>';
 }
+export function qualityMarkup(locale,catalog,asOf){
+  const t=stringsFor(locale);
+  const title='<h2 id="quality-title">'+e(t.qualityTitle)+'</h2>';
+  try{
+    const q=guidanceQuality({taskTypes:catalog.taskTypes,models:catalog.modelGuidance},{asOf}),v=q.totals;
+    const metric=(label,value)=>'<div class="metric"><strong>'+e(value)+'</strong><span class="muted">'+e(label)+'</span></div>';
+    return title+'<p class="muted">'+e(t.qualityAsOf)+': <time datetime="'+e(asOf)+'">'+e(asOf)+'</time> · '+e(t.qualityWindow)+'</p>'
+      +'<div class="metrics">'+metric(t.claimCount(v.claimLinked,v.recommendations),v.claimLinked+'/'+v.recommendations)
+      +metric(t.qualityCovered,v.coveredCells+'/'+v.cells)+metric(t.qualityPending,v.profileOnly)+metric(t.qualityOverdue,v.overdueRecommendations)+'</div>'
+      +'<p class="note">'+e(t.qualityNote)+'</p>';
+  }catch{return title+'<p class="note">'+e(t.qualityUnavailable)+'</p>';}
+}
 export function claimCoverage(locale,recommendations){
   return stringsFor(locale).claimCount(recommendations.filter(r=>r.evidence).length,recommendations.length);
 }
@@ -113,6 +126,7 @@ export function explorerMarkup(locale){
     +'<div class="source-actions"><a class="button" href="https://github.com/nomed/modelaka/releases">'+e(t.downloadRelease)+'</a><input id="catalog-file" class="visually-hidden" type="file" accept=".json,application/json"><label class="button" for="catalog-file">'+e(t.openFile)+'</label></div></section>'
     +'<noscript><p class="note">'+e(t.noscript)+' <a href="https://github.com/nomed/modelaka/releases">'+e(t.downloadRelease)+'</a></p></noscript><p id="error" class="error" role="alert" hidden></p>'
     +'<div id="content" hidden><section id="metrics" class="metrics" aria-label="'+e(t.counts)+'"></section>'
+    +'<section id="knowledge-quality" aria-labelledby="quality-title"></section>'
     +'<nav class="tabs" aria-label="'+e(t.views)+'"><button id="task-tab" type="button" aria-pressed="true" aria-controls="task-panel">'+e(t.discovery)+'</button><button id="agent-tab" type="button" aria-pressed="false" aria-controls="agent-panel">'+e(t.inventory)+'</button></nav>'
     +'<section id="task-panel" aria-labelledby="task-tab"><h2>'+e(t.findTitle)+'</h2><div class="filters">'
     +field(t.task,'task','')+field(t.complexity,'complexity','')+field(t.priority,'priority','')

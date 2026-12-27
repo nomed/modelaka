@@ -15,3 +15,9 @@ jobs:
           node-version: 22
       - run: node --test test/*.test.mjs
       - run: node scripts/validate.mjs --online
+      - name: Candidate Chromium qualification (temporary)
+        if: github.event_name == 'pull_request' && github.head_ref == 'work/29-intelligence-explorer'
+        run: |
+          npm install --no-save --no-package-lock --ignore-scripts playwright@1.58.2
+          npx playwright install --with-deps chromium
+          node scripts/browser-qa.mjs

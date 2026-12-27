@@ -23,6 +23,7 @@ RUN set -eu; \
     chmod 0700 /var/lib/modelaka/state; \
     chown -R root:root /opt/modelaka; \
     chmod -R a-w /opt/modelaka; \
+    command -v flock; \
     node --version; \
     node --input-type=module -e "import {DatabaseSync} from 'node:sqlite'; const db=new DatabaseSync(':memory:'); db.close();"
 

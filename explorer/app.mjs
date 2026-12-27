@@ -1,6 +1,6 @@
 import {catalogInfo,inventory,versionOptions,evidenceUrl,inventoryPage} from './catalog.mjs';
 import {stringsFor,valueLabel} from './strings.mjs';
-import {allQuery,claimCoverage,defaultQuery,explorerMarkup,explorerSearch,filterOptions,inventoryFrom,kinds,lookup,notice,queryFrom,queryLabel,resultCount,setOptions} from './view.mjs';
+import {allQuery,claimCoverage,defaultQuery,explorerMarkup,explorerSearch,filterOptions,inventoryFrom,kinds,lookup,notice,qualityMarkup,queryFrom,queryLabel,resultCount,setOptions} from './view.mjs';
 const $=id=>document.getElementById(id);
 const locale=document.documentElement.lang,t=stringsFor(locale),label=id=>valueLabel(t,id);
 if(!$('content'))$('explorer').innerHTML=explorerMarkup(locale);// standalone page; the website ships it in the HTML
@@ -119,6 +119,7 @@ function load(next,name,imported=false){
   $('source-name').textContent=(imported?t.localImport:'')+(info.version?t.release+info.version:t.preview)+' · '+name;
   $('source-detail').textContent=(info.sourceCommit?t.commit(info.sourceCommit):t.unversioned)+(imported?t.importedIdentity:'');
   $('metrics').replaceChildren(...[info.agents,info.entries,info.exact,info.models].map((count,i)=>{const x=element('div',undefined,'metric');x.append(element('strong',count),element('span',t.metrics[i],'muted'));return x;}));
+  $('knowledge-quality').innerHTML=qualityMarkup(locale,next,new Date().toISOString().slice(0,10));
   // A partial link means "any" for what it leaves out; without a link start from a task that has guidance.
   const linked=!imported&&Object.keys(allQuery).some(key=>new URLSearchParams(location.search).has(key));
   query=linked?{...allQuery,...queryFrom(location.search,next)}:defaultQuery(next,'feature-implementation');

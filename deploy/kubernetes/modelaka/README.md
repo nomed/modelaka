@@ -1,6 +1,6 @@
 # Modelaka Knowledge Runtime — Kubernetes
 
-Status: deployment candidate only. OCI image published and Cosign signature verified; no Five StorageClass has been qualified for this workload, and the CronJob defaults to `suspend: true`.
+Status: deployment candidate only. OCI image published and Cosign signature verified; no Five StorageClass has been qualified for this workload, and the CronJob defaults to `suspend: true`. Five's managed PostgreSQL service is also not yet qualified; see [Five #216](https://github.com/retex-iconic/five/issues/216).
 
 ## Published image candidate — 2026-12-27
 

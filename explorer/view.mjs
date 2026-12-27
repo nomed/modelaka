@@ -83,11 +83,25 @@ export function sampleControls(locale,catalog,query){
     +field(t.complexity,'sample-complexity',optionList(options.complexity,query.complexity))
     +field(t.priority,'sample-priority',optionList(options.priority,query.priority));
 }
+export function claimEvidenceMarkup(locale,r){
+  const t=stringsFor(locale),en=dataLang(locale),ev=r.evidence;
+  if(!ev)return '<p class="meta">'+e(t.profileEvidence)+'</p>';
+  // The catalog has already passed catalogInfo; recheck URL at the rendering boundary.
+  let url=null;
+  try{const u=new URL(ev.source);if(u.protocol==='https:'&&!u.username&&!u.password&&!u.search)url=u.href;}catch{}
+  return '<div class="binding"><p class="meta">'+e(t.claimEvidence)+'</p>'
+    +(url?'<p><a href="'+e(url)+'" rel="noopener noreferrer">'+e(t.claimEvidence)+'</a></p>':'')
+    +'<p class="meta">'+e(t.claimLocator)+'</p><p'+en+'>'+e(ev.locator)+'</p>'
+    +'<p class="meta">'+e(t.claimLimits)+'</p><p'+en+'>'+e(ev.limitations)+'</p></div>';
+}
+export function claimCoverage(locale,recommendations){
+  return stringsFor(locale).claimCount(recommendations.filter(r=>r.evidence).length,recommendations.length);
+}
 export function sampleCandidates(locale,result){
   const t=stringsFor(locale),en=dataLang(locale);
   const date=day=>new Intl.DateTimeFormat(locale,{dateStyle:'medium',timeZone:'UTC'}).format(new Date(day+'T00:00:00Z'));
   return notice(locale,result)+result.candidates.map(item=>'<article class="candidate"><h3>'+e(item.canonicalModelId)+'</h3>'
-    +item.recommendations.map(r=>'<p class="meta">'+e(queryLabel(locale,r))+'</p><p'+en+'>'+e(r.rationale)+'</p>'+(r.reasoningEffort?'<p class="meta">'+e(t.effort+r.reasoningEffort)+'</p>':'')).join('')
+    +'<p class="meta">'+e(claimCoverage(locale,item.recommendations))+'</p>'+item.recommendations.map(r=>'<p class="meta">'+e(queryLabel(locale,r))+'</p><p'+en+'>'+e(r.rationale)+'</p>'+(r.reasoningEffort?'<p class="meta">'+e(t.effort+r.reasoningEffort)+'</p>':'')+claimEvidenceMarkup(locale,r)).join('')
     +'<p class="meta">'+e(valueLabel(t,item.evidence.method))+' · '+e(t.reviewed)+' <time datetime="'+e(item.evidence.reviewedOn)+'">'+e(date(item.evidence.reviewedOn))+'</time></p>'
     +'<ul class="evidence-links">'+item.evidence.sources.map((url,i)=>'<li><a href="'+e(url)+'">'+e(t.source(i+1))+'</a></li>').join('')+'</ul>'
     +'<div class="binding">'+(item.verifiedBindings.length?item.verifiedBindings.map(b=>'<p>'+e(b.harness+' · '+b.harnessVersion+(b.harnessVersion.includes('-')?t.prerelease:'')+' · '+b.nativeModelId)+'</p>').join(''):'<p>'+e(t.noBinding)+'</p>')+'<p>'+e(t.runtime)+'</p></div></article>').join('');

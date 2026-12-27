@@ -1,0 +1,118 @@
+{
+  "version": 1,
+  "claims": [
+    {
+      "modelId": "anthropic/claude-opus-5-5",
+      "predicate": "releasedOn",
+      "value": "2026-09-22",
+      "source": "https://platform.claude.com/docs/en/models/opus-5-5/overview",
+      "locator": "Released",
+      "reviewedOn": "2026-12-27"
+    },
+    {
+      "modelId": "anthropic/claude-opus-5-5",
+      "predicate": "status",
+      "value": "active-legacy",
+      "source": "https://platform.claude.com/docs/en/models/opus-5-5/overview",
+      "locator": "Status",
+      "reviewedOn": "2026-12-27"
+    },
+    {
+      "modelId": "anthropic/claude-opus-5-5",
+      "predicate": "retirementNotBefore",
+      "value": "2027-09-22",
+      "source": "https://platform.claude.com/docs/en/models/opus-5-5/overview",
+      "locator": "Retires",
+      "reviewedOn": "2026-12-27"
+    },
+    {
+      "modelId": "anthropic/claude-opus-5-5",
+      "predicate": "migrationTarget",
+      "value": "anthropic/claude-opus-5-6",
+      "source": "https://platform.claude.com/docs/en/models/opus-5-5/overview",
+      "locator": "Migration recommendation",
+      "reviewedOn": "2026-12-27"
+    },
+    {
+      "modelId": "anthropic/claude-opus-5-6",
+      "predicate": "releasedOn",
+      "value": "2026-12-21",
+      "source": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+      "locator": "Publication date and availability",
+      "reviewedOn": "2026-12-27"
+    },
+    {
+      "modelId": "anthropic/claude-sonnet-5-6",
+      "predicate": "releasedOn",
+      "value": "2026-12-21",
+      "source": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+      "locator": "Publication date and availability",
+      "reviewedOn": "2026-12-27"
+    },
+    {
+      "modelId": "anthropic/claude-opus-5-6",
+      "predicate": "status",
+      "value": "active",
+      "source": "https://platform.claude.com/docs/en/models/opus-5-6/overview",
+      "locator": "Status: Active Latest",
+      "reviewedOn": "2026-12-27"
+    },
+    {
+      "modelId": "anthropic/claude-opus-5-6",
+      "predicate": "retirementNotBefore",
+      "value": "2027-12-21",
+      "source": "https://platform.claude.com/docs/en/models/opus-5-6/overview",
+      "locator": "Retires",
+      "reviewedOn": "2026-12-27"
+    },
+    {
+      "modelId": "anthropic/claude-sonnet-5-6",
+      "predicate": "status",
+      "value": "active",
+      "source": "https://platform.claude.com/docs/en/models/sonnet-5-6/overview",
+      "locator": "Status: Active Latest",
+      "reviewedOn": "2026-12-27"
+    },
+    {
+      "modelId": "anthropic/claude-sonnet-5-6",
+      "predicate": "retirementNotBefore",
+      "value": "2027-12-21",
+      "source": "https://platform.claude.com/docs/en/models/sonnet-5-6/overview",
+      "locator": "Retires",
+      "reviewedOn": "2026-12-27"
+    },
+    {
+      "modelId": "anthropic/claude-sonnet-5-5",
+      "predicate": "releasedOn",
+      "value": "2026-09-28",
+      "source": "https://platform.claude.com/docs/en/models/sonnet-5-5/overview",
+      "locator": "Released",
+      "reviewedOn": "2026-12-27"
+    },
+    {
+      "modelId": "anthropic/claude-sonnet-5-5",
+      "predicate": "status",
+      "value": "active-legacy",
+      "source": "https://platform.claude.com/docs/en/models/sonnet-5-5/overview",
+      "locator": "Status",
+      "reviewedOn": "2026-12-27"
+    },
+    {
+      "modelId": "anthropic/claude-sonnet-5-5",
+      "predicate": "retirementNotBefore",
+      "value": "2027-09-28",
+      "source": "https://platform.claude.com/docs/en/models/sonnet-5-5/overview",
+      "locator": "Retires",
+      "reviewedOn": "2026-12-27"
+    },
+    {
+      "modelId": "anthropic/claude-sonnet-5-5",
+      "predicate": "migrationTarget",
+      "value": "anthropic/claude-sonnet-5-6",
+      "source": "https://platform.claude.com/docs/en/models/sonnet-5-5/overview",
+      "locator": "Migration recommendation",
+      "reviewedOn": "2026-12-27"
+    }
+  ],
+  "scope": "anthropic-api"
+}

@@ -4,9 +4,9 @@ Status: deployment candidate only. No image has been published, no Five StorageC
 
 ## Runtime contract
 
-- Node.js 22.16.0 image; immutable source revision stamped at build time. The image contains no Git history and has a read-only application tree.
+- Node.js 22.23.2 image; immutable source revision stamped at build time. The image contains no Git history and has a read-only application tree.
 - One hourly Kubernetes CronJob. `concurrencyPolicy: Forbid` plus the existing host-local `flock` protects the single SQLite writer.
-- One persistent `ReadWriteOnce` PVC. The archive, journal and verified SQLite backups stay on this volume. No service, ingress, ServiceAccount token, credentials or provider account is required for the two currently enabled public sources.
+- One persistent `ReadWriteOnce` PVC. The archive, journal and verified SQLite backups stay on this volume. These same-volume backups do not protect against loss of the PVC, node or cluster; external replication and restore qualification are required before production use. No service, ingress, ServiceAccount token, credentials or provider account is required for the two currently enabled public sources.
 - Runs as UID/GID 10001, read-only root filesystem, dropped Linux capabilities, RuntimeDefault seccomp, memory-backed `/tmp`.
 - Egress is limited to cluster DNS and public HTTPS; ingress is denied. Review the Five CNI's NetworkPolicy enforcement before activation.
 - At 03:00 UTC, the same hourly run performs the existing verified backup path. Only after a successful backup are backup files older than 30 days pruned. Other hours run collection without backup.

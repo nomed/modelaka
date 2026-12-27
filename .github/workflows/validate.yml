@@ -38,7 +38,7 @@ jobs:
           state="$(mktemp -d "$RUNNER_TEMP/modelaka-container.XXXXXXXX")"
           trap 'rm -rf "$state"' EXIT
           sudo chown 10001:10001 "$state"
-          chmod 700 "$state"
+          sudo chmod 700 "$state"
           docker run --rm --read-only --tmpfs /tmp:rw,noexec,nosuid,size=64m -v "$state:/var/lib/modelaka/state" "$IMAGE" --backup > "$RUNNER_TEMP/container-first.json"
           docker run --rm --read-only --tmpfs /tmp:rw,noexec,nosuid,size=64m -v "$state:/var/lib/modelaka/state" "$IMAGE" > "$RUNNER_TEMP/container-second.json"
           docker run --rm --read-only --tmpfs /tmp:rw,noexec,nosuid,size=64m -v "$state:/var/lib/modelaka/state" --entrypoint node "$IMAGE" --input-type=module -e '

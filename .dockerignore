@@ -18,3 +18,4 @@ dist
 .env.*
 backups
 archive
+BUILD_REVISION

@@ -61,6 +61,11 @@ jobs:
           printf '%s' "$GHCR_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
           unset GHCR_TOKEN
 
+      - name: Create isolated BuildKit container driver
+        run: |
+          docker buildx create --name modelaka-builder --driver docker-container --use
+          docker buildx inspect --bootstrap
+
       - name: Build and publish immutable OCI image with SBOM and provenance
         env:
           IMAGE: ghcr.io/nomed/modelaka
@@ -76,7 +81,6 @@ jobs:
             --push \
             --metadata-file "$RUNNER_TEMP/modelaka-image-metadata.json" .
           digest="$(jq -er '."containerimage.digest" | select(test("^sha256:[a-f0-9]{64}$"))' "$RUNNER_TEMP/modelaka-image-metadata.json")"
-          printf 'IMAGE=%s\nDIGEST=%s\n' "$IMAGE" "$digest" >> "$GITHUB_OUTPUT"
           echo "Published $IMAGE@$digest"
 
       - name: Sign immutable image digest with GitHub OIDC
@@ -114,6 +118,7 @@ jobs:
       - name: Remove registry credentials
         if: always()
         run: |
+          docker buildx rm modelaka-builder || true
           if [ -n "${DOCKER_CONFIG:-}" ] && [ -d "$DOCKER_CONFIG" ]; then
             rm -rf "$DOCKER_CONFIG"
           fi

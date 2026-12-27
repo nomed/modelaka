@@ -1,0 +1,913 @@
+{
+  "scopeId": "modelaka-atlas-candidate-2026-12-27",
+  "scopeStatus": "proposed",
+  "previousScopeId": "modelaka-atlas-candidate-2026-12-25",
+  "denominator": 15,
+  "sourceRevision": "73c9ace13ce9c592b6bb856878b3d5c0598226d4",
+  "reviewedAt": "2026-12-27",
+  "integratedMeaning": "integrated means only: source present on main. The shared methodology has no stricter written definition.",
+  "outOfScope": [
+    {
+      "item": "Kubernetes chart, container runner and signed image digest",
+      "reason": "Deployment candidate, suspended by default, no storage qualified; operating tooling, not a reader capability. Tracked under #29 (K10) and the Five deployment."
+    },
+    {
+      "item": "scripts/browser-qa.mjs and run scripts",
+      "reason": "Internal tooling."
+    },
+    {
+      "item": "Guidance growth from 12 to 16 models and 45 to 57 recommendations",
+      "reason": "Data volume; counted inside INT-01."
+    }
+  ],
+  "features": [
+    {
+      "id": "ID-01",
+      "name": "Catalog native selectors by agent and version",
+      "family": "identity",
+      "owner": "nomed/modelaka #10",
+      "dependencies": [],
+      "acceptance": "Every row in data/*.json validates offline (node scripts/validate.mjs exits 0) and each exact-version selector row names one harness version and a source; 0 validator errors on the accepted revision.",
+      "acceptanceStatus": "proposed",
+      "recordedState": "integrated",
+      "proposedState": "integrated",
+      "change": "unchanged",
+      "rationale": "Data unchanged since the 2026-12-25 baseline.",
+      "evidence": [
+        {
+          "path": "data/codex-cli.json",
+          "revision": "73c9ace13ce9c592b6bb856878b3d5c0598226d4",
+          "date": "2026-12-27",
+          "kind": "source"
+        },
+        {
+          "path": "docs/design.md",
+          "revision": "73c9ace13ce9c592b6bb856878b3d5c0598226d4",
+          "date": "2026-12-27",
+          "kind": "design"
+        },
+        {
+          "path": "scripts/validate.mjs",
+          "revision": "73c9ace13ce9c592b6bb856878b3d5c0598226d4",
+          "date": "2026-12-27",
+          "kind": "source"
+        },
+        {
+          "path": "test/validate.test.mjs",
+          "revision": "73c9ace13ce9c592b6bb856878b3d5c0598226d4",
+          "date": "2026-12-27",
+          "kind": "test-declared"
+        },
+        {
+          "path": "test/",
+          "revision": "73c9ace13ce9c592b6bb856878b3d5c0598226d4",
+          "date": "2026-12-27",
+          "kind": "test-executed",
+          "note": "LOCAL agent run of the full suite on origin/main: 184 tests, 179 pass, 0 fail, 5 skipped; validate.mjs offline OK. Not native CI."
+        }
+      ],
+      "gaps": [
+        "Acceptance criterion is proposed, not sponsor-approved.",
+        "Executed only locally; native CI not shown."
+      ]
+    },
+    {
+      "id": "ID-02",
+      "name": "Verify an exact canonical model binding",
+      "family": "identity",
+      "owner": "nomed/modelaka #10",
+      "dependencies": [],
+      "acceptance": "At least 1 exact binding (kind exact, canonicalModelId set, verified date and method) exists in released data and passes validate.mjs, and the identity review queue (knowledge/identity.mjs) never promotes a binding without a human-reviewed packet.",
+      "acceptanceStatus": "proposed",
+      "recordedState": "unknown",
+      "proposedState": "unknown",
+      "change": "extended (K08 identity review queue folded in)",
+      "rationale": "Review queue supports the binding capability; it is not a separate reader feature.",
+      "evidence": [
+        {
+          "path": "docs/design.md",
+          "revision": "73c9ace13ce9c592b6bb856878b3d5c0598226d4",
+          "date": "2026-12-27",
+          "kind": "design"
+        },
+        {
+          "path": "scripts/validate.mjs",
+          "revision": "73c9ace13ce9c592b6bb856878b3d5c0598226d4",
+          "date": "2026-12-27",
+          "kind": "source"
+        },
+        {
+          "path": "knowledge/identity.mjs",
+          "revision": "73c9ace13ce9c592b6bb856878b3d5c0598226d4",
+          "date": "2026-12-27",
+          "kind": "source"
+        },
+        {
+          "path": "test/knowledge-identity.test.mjs",
+          "revision": "73c9ace13ce9c592b6bb856878b3d5c0598226d4",
+          "date": "2026-12-27",
+          "kind": "test-declared"
+        },
+        {
+          "path": "test/validate.test.mjs",
+          "revision": "73c9ace13ce9c592b6bb856878b3d5c0598226d4",
+          "date": "2026-12-27",
+          "kind": "test-declared"
+        },
+        {
+          "path": "test/",
+          "revision": "73c9ace13ce9c592b6bb856878b3d5c0598226d4",
+          "date": "2026-12-27",
+          "kind": "test-executed",
+          "note": "LOCAL agent run of the full suite on origin/main: 184 tests, 179 pass, 0 fail, 5 skipped; validate.mjs offline OK. Not native CI."
+        }
+      ],
+      "gaps": [
+        "Acceptance criterion is proposed, not sponsor-approved.",
+        "Data is unchanged since v0.3.0 and holds no exact binding, so the capability is unproven.",
+        "K08 review queue is source on main but never creates bindings."
+      ]
+    },
+    {
+      "id": "INT-01",
+      "name": "Find sourced task candidates",
+      "family": "intelligence",
+      "owner": "nomed/modelaka #10",
+      "dependencies": [],
+      "acceptance": "node scripts/find-models.mjs returns, for each task in guidance.json, only candidates with at least 1 source URL and a reviewedAt date, and the guidance test suite passes; recommendations never carry an unsourced rating.",
+      "acceptanceStatus": "proposed",
+      "recordedState": "integrated",
+      "proposedState": "integrated",
+      "change": "extended (K09 recommend, Opus and Sonnet suitability, guidance growth)",
+      "rationale": "More data and an evidence-linked projection of the same capability.",
+      "evidence": [
+        {
+          "path": "docs/model-intelligence.md",
+          "revision": "73c9ace13ce9c592b6bb856878b3d5c0598226d4",
+          "date": "2026-12-27",
+          "kind": "design"
+        },
+        {
+          "path": "guidance.json",
+          "revision": "73c9ace13ce9c592b6bb856878b3d5c0598226d4",
+          "date": "2026-12-27",
+          "kind": "source"
+        },
+        {
+          "path": "scripts/find-models.mjs",
+          "revision": "73c9ace13ce9c592b6bb856878b3d5c0598226d4",
+          "date": "2026-12-27",
+          "kind": "source"
+        },
+        {
+          "path": "knowledge/recommend.mjs",
+          "revision": "73c9ace13ce9c592b6bb856878b3d5c0598226d4",
+          "date": "2026-12-27",
+          "kind": "source"
+        },
+        {
+          "path": "test/guidance-coverage.test.mjs",
+          "revision": "73c9ace13ce9c592b6bb856878b3d5c0598226d4",
+          "date": "2026-12-27",
+          "kind": "test-declared"
+        },
+        {
+          "path": "test/opus-guidance.test.mjs",
+          "revision": "73c9ace13ce9c592b6bb856878b3d5c0598226d4",
+          "date": "2026-12-27",
+          "kind": "test-declared"
+        },
+        {
+          "path": "test/knowledge-recommend.test.mjs",
+          "revision": "73c9ace13ce9c592b6bb856878b3d5c0598226d4",
+          "date": "2026-12-27",
+          "kind": "test-declared"
+        },
+        {
+          "path": "test/",
+          "revision": "73c9ace13ce9c592b6bb856878b3d5c0598226d4",
+          "date": "2026-12-27",
+          "kind": "test-executed",
+          "note": "LOCAL agent run of the full suite on origin/main: 184 tests, 179 pass, 0 fail, 5 skipped; validate.mjs offline OK. Not native CI."
+        }
+      ],
+      "gaps": [
+        "Acceptance criterion is proposed, not sponsor-approved.",
+        "Guidance grew from 12 models and 45 recommendations to 16 and 57; growth is data volume and is not a new leaf.",
+        "K09 recommend module is described in source as internal decision support, not routing."
+      ]
+    },
+    {
+      "id": "INT-02",
+      "name": "Inspect gaps in selection guidance",
+      "family": "intelligence",
+      "owner": "nomed/modelaka #10",
+      "dependencies": [],
+      "acceptance": "node scripts/selection-audit.mjs reports every task or model without guidance as a named gap, with 0 gaps silently filled; docs/selection-audit.md and docs/model-intelligence-audit.md match the output.",
+      "acceptanceStatus": "proposed",
+      "recordedState": "integrated",
+      "proposedState": "integrated",
+      "change": "extended (model-intelligence audit)",
+      "rationale": "Audit extended with evidence-debt findings.",
+      "evidence": [
+        {
+          "path": "docs/selection-audit.md",
+          "revision": "73c9ace13ce9c592b6bb856878b3d5c0598226d4",
+          "date": "2026-12-27",
+          "kind": "design"
+        },
+        {
+          "path": "docs/model-intelligence-audit.md",
+          "revision": "73c9ace13ce9c592b6bb856878b3d5c0598226d4",
+          "date": "2026-12-27",
+          "kind": "design"
+        },
+        {
+          "path": "scripts/selection-audit.mjs",
+          "revision": "73c9ace13ce9c592b6bb856878b3d5c0598226d4",
+          "date": "2026-12-27",
+          "kind": "source"
+        },
+        {
+          "path": "test/selection-audit.test.mjs",
+          "revision": "73c9ace13ce9c592b6bb856878b3d5c0598226d4",
+          "date": "2026-12-27",
+          "kind": "test-declared"
+        },
+        {
+          "path": "test/",
+          "revision": "73c9ace13ce9c592b6bb856878b3d5c0598226d4",
+          "date": "2026-12-27",
+          "kind": "test-executed",
+          "note": "LOCAL agent run of the full suite on origin/main: 184 tests, 179 pass, 0 fail, 5 skipped; validate.mjs offline OK. Not native CI."
+        }
+      ],
+      "gaps": [
+        "Acceptance criterion is proposed, not sponsor-approved.",
+        "Executed only locally."
+      ]
+    },
+    {
+      "id": "COV-01",
+      "name": "Track versioned agent release metadata",
+      "family": "coverage",
+      "owner": "nomed/modelaka #10",
+      "dependencies": [],
+      "acceptance": "node scripts/check-releases.mjs --offline succeeds and every release-sources.json entry has a release record with a version and date in release-metadata.json.",
+      "acceptanceStatus": "proposed",
+      "recordedState": "integrated",
+      "proposedState": "integrated",
+      "change": "unchanged",
+      "rationale": "Unchanged.",
+      "evidence": [
+        {
+          "path": "release-metadata.json",
+          "revision": "73c9ace13ce9c592b6bb856878b3d5c0598226d4",
+          "date": "2026-12-27",
+          "kind": "source"
+        },
+        {
+          "path": "release-sources.json",
+          "revision": "73c9ace13ce9c592b6bb856878b3d5c0598226d4",
+          "date": "2026-12-27",
+          "kind": "source"
+        },
+        {
+          "path": "scripts/check-releases.mjs",
+          "revision": "73c9ace13ce9c592b6bb856878b3d5c0598226d4",
+          "date": "2026-12-27",
+          "kind": "source"
+        },
+        {
+          "path": "test/release-metadata.test.mjs",
+          "revision": "73c9ace13ce9c592b6bb856878b3d5c0598226d4",
+          "date": "2026-12-27",
+          "kind": "test-declared"
+        },
+        {
+          "path": "test/releases.test.mjs",
+          "revision": "73c9ace13ce9c592b6bb856878b3d5c0598226d4",
+          "date": "2026-12-27",
+          "kind": "test-declared"
+        },
+        {
+          "path": "test/",
+          "revision": "73c9ace13ce9c592b6bb856878b3d5c0598226d4",
+          "date": "2026-12-27",
+          "kind": "test-executed",
+          "note": "LOCAL agent run of the full suite on origin/main: 184 tests, 179 pass, 0 fail, 5 skipped; validate.mjs offline OK. Not native CI."
+        }
+      ],
+      "gaps": [
+        "Acceptance criterion is proposed, not sponsor-approved.",
+        "No independent feature-level acceptance rerun."
+      ]
+    },
+    {
+      "id": "COV-02",
+      "name": "Explore catalog coverage interactively",
+      "family": "coverage",
+      "owner": "nomed/modelaka #10",
+      "dependencies": [],
+      "acceptance": "The Explorer builds with node scripts/build-explorer.mjs, every filter combination shows a result or an explained empty state, and the Explorer page passes a recorded browser and axe run with 0 violations.",
+      "acceptanceStatus": "proposed",
+      "recordedState": "integrated",
+      "proposedState": "integrated",
+      "change": "unchanged (comparison, lifecycle and evidence views get their own leaves)",
+      "rationale": "Keeps the base discovery view.",
+      "evidence": [
+        {
+          "path": "explorer/index.html",
+          "revision": "73c9ace13ce9c592b6bb856878b3d5c0598226d4",
+          "date": "2026-12-27",
+          "kind": "source"
+        },
+        {
+          "path": "explorer/view.mjs",
+          "revision": "73c9ace13ce9c592b6bb856878b3d5c0598226d4",
+          "date": "2026-12-27",
+          "kind": "source"
+        },
+        {
+          "path": "test/discovery-filters.test.mjs",
+          "revision": "73c9ace13ce9c592b6bb856878b3d5c0598226d4",
+          "date": "2026-12-27",
+          "kind": "test-declared"
+        },
+        {
+          "path": "test/explorer-release.test.mjs",
+          "revision": "73c9ace13ce9c592b6bb856878b3d5c0598226d4",
+          "date": "2026-12-27",
+          "kind": "test-declared"
+        },
+        {
+          "path": "test/explorer.test.mjs",
+          "revision": "73c9ace13ce9c592b6bb856878b3d5c0598226d4",
+          "date": "2026-12-27",
+          "kind": "test-declared"
+        },
+        {
+          "path": "test/",
+          "revision": "73c9ace13ce9c592b6bb856878b3d5c0598226d4",
+          "date": "2026-12-27",
+          "kind": "test-executed",
+          "note": "LOCAL agent run of the full suite on origin/main: 184 tests, 179 pass, 0 fail, 5 skipped; validate.mjs offline OK. Not native CI."
+        }
+      ],
+      "gaps": [
+        "Acceptance criterion is proposed, not sponsor-approved.",
+        "No browser or accessibility run of the Explorer page itself; the local run covered the Atlas UI only.",
+        "No independent feature-level acceptance rerun."
+      ]
+    },
+    {
+      "id": "EVD-01",
+      "name": "Preserve provenance and unresolved observations",
+      "family": "evidence",
+      "owner": "nomed/modelaka #10",
+      "dependencies": [],
+      "acceptance": "Every catalog entry and every extracted claim carries a source locator, and claims that are only source-reported stay labelled as such; validate.mjs and the extract tests pass with 0 failures.",
+      "acceptanceStatus": "proposed",
+      "recordedState": "integrated",
+      "proposedState": "integrated",
+      "change": "extended (K05 extraction of source-reported facts)",
+      "rationale": "Extraction is how provenance is recorded for claims.",
+      "evidence": [
+        {
+          "path": "docs/design.md",
+          "revision": "73c9ace13ce9c592b6bb856878b3d5c0598226d4",
+          "date": "2026-12-27",
+          "kind": "design"
+        },
+        {
+          "path": "docs/evidence/2026-12-08-copilot-cli-1-0-121-2-acp-probe.md",
+          "revision": "73c9ace13ce9c592b6bb856878b3d5c0598226d4",
+          "date": "2026-12-27",
+          "kind": "design"
+        },
+        {
+          "path": "scripts/validate.mjs",
+          "revision": "73c9ace13ce9c592b6bb856878b3d5c0598226d4",
+          "date": "2026-12-27",
+          "kind": "source"
+        },
+        {
+          "path": "knowledge/extract.mjs",
+          "revision": "73c9ace13ce9c592b6bb856878b3d5c0598226d4",
+          "date": "2026-12-27",
+          "kind": "source"
+        },
+        {
+          "path": "test/validate.test.mjs",
+          "revision": "73c9ace13ce9c592b6bb856878b3d5c0598226d4",
+          "date": "2026-12-27",
+          "kind": "test-declared"
+        },
+        {
+          "path": "test/knowledge-extract.test.mjs",
+          "revision": "73c9ace13ce9c592b6bb856878b3d5c0598226d4",
+          "date": "2026-12-27",
+          "kind": "test-declared"
+        },
+        {
+          "path": "test/",
+          "revision": "73c9ace13ce9c592b6bb856878b3d5c0598226d4",
+          "date": "2026-12-27",
+          "kind": "test-executed",
+          "note": "LOCAL agent run of the full suite on origin/main: 184 tests, 179 pass, 0 fail, 5 skipped; validate.mjs offline OK. Not native CI."
+        }
+      ],
+      "gaps": [
+        "Acceptance criterion is proposed, not sponsor-approved.",
+        "Executed only locally."
+      ]
+    },
+    {
+      "id": "EVD-02",
+      "name": "Maintain a durable knowledge archive",
+      "family": "evidence",
+      "owner": "nomed/modelaka #10",
+      "dependencies": [],
+      "acceptance": "A collection run followed by a replay from the archive reproduces the same projection digest, a failed fetch is recorded as a failure and not as absence, and a verified backup restores; the archive, collect, delta, maintenance and container tests pass.",
+      "acceptanceStatus": "proposed",
+      "recordedState": "unknown",
+      "proposedState": "integrated",
+      "change": "extended (K02 archive, K03 collectors, K04 change detection, K10 maintenance)",
+      "rationale": "Internal pipeline steps are folded into the one reader-relevant promise: durable, replayable evidence.",
+      "evidence": [
+        {
+          "path": "knowledge/archive.mjs",
+          "revision": "73c9ace13ce9c592b6bb856878b3d5c0598226d4",
+          "date": "2026-12-27",
+          "kind": "source"
+        },
+        {
+          "path": "knowledge/collect.mjs",
+          "revision": "73c9ace13ce9c592b6bb856878b3d5c0598226d4",
+          "date": "2026-12-27",
+          "kind": "source"
+        },
+        {
+          "path": "knowledge/delta.mjs",
+          "revision": "73c9ace13ce9c592b6bb856878b3d5c0598226d4",
+          "date": "2026-12-27",
+          "kind": "source"
+        },
+        {
+          "path": "knowledge/maintenance.mjs",
+          "revision": "73c9ace13ce9c592b6bb856878b3d5c0598226d4",
+          "date": "2026-12-27",
+          "kind": "source"
+        },
+        {
+          "path": "docs/external-runner.md",
+          "revision": "73c9ace13ce9c592b6bb856878b3d5c0598226d4",
+          "date": "2026-12-27",
+          "kind": "design"
+        },
+        {
+          "path": "test/knowledge-archive.test.mjs",
+          "revision": "73c9ace13ce9c592b6bb856878b3d5c0598226d4",
+          "date": "2026-12-27",
+          "kind": "test-declared"
+        },
+        {
+          "path": "test/knowledge-collect.test.mjs",
+          "revision": "73c9ace13ce9c592b6bb856878b3d5c0598226d4",
+          "date": "2026-12-27",
+          "kind": "test-declared"
+        },
+        {
+          "path": "test/knowledge-delta.test.mjs",
+          "revision": "73c9ace13ce9c592b6bb856878b3d5c0598226d4",
+          "date": "2026-12-27",
+          "kind": "test-declared"
+        },
+        {
+          "path": "test/knowledge-maintenance.test.mjs",
+          "revision": "73c9ace13ce9c592b6bb856878b3d5c0598226d4",
+          "date": "2026-12-27",
+          "kind": "test-declared"
+        },
+        {
+          "path": "test/knowledge-container.test.mjs",
+          "revision": "73c9ace13ce9c592b6bb856878b3d5c0598226d4",
+          "date": "2026-12-27",
+          "kind": "test-declared"
+        },
+        {
+          "path": "test/",
+          "revision": "73c9ace13ce9c592b6bb856878b3d5c0598226d4",
+          "date": "2026-12-27",
+          "kind": "test-executed",
+          "note": "LOCAL agent run of the full suite on origin/main: 184 tests, 179 pass, 0 fail, 5 skipped; validate.mjs offline OK. Not native CI."
+        }
+      ],
+      "gaps": [
+        "Acceptance criterion is proposed, not sponsor-approved.",
+        "Source is a pilot; collection is explicit one-shot and no live schedule is running.",
+        "Recorded as unknown in the 2026-12-25 candidate; now source is present on main."
+      ]
+    },
+    {
+      "id": "API-01",
+      "name": "Consume static versioned catalog artifacts",
+      "family": "integration",
+      "owner": "nomed/modelaka #10",
+      "dependencies": [],
+      "acceptance": "node scripts/build-api.mjs produces api.json that matches the schema in docs/consumer-api.md, and the same artifact is attached to the published release with a checksum in SHA256SUMS.",
+      "acceptanceStatus": "proposed",
+      "recordedState": "integrated",
+      "proposedState": "integrated",
+      "change": "unchanged",
+      "rationale": "Unchanged.",
+      "evidence": [
+        {
+          "path": "docs/consumer-api.md",
+          "revision": "73c9ace13ce9c592b6bb856878b3d5c0598226d4",
+          "date": "2026-12-27",
+          "kind": "design"
+        },
+        {
+          "path": "scripts/build-api.mjs",
+          "revision": "73c9ace13ce9c592b6bb856878b3d5c0598226d4",
+          "date": "2026-12-27",
+          "kind": "source"
+        },
+        {
+          "path": "api.json",
+          "revision": "73c9ace13ce9c592b6bb856878b3d5c0598226d4",
+          "date": "2026-12-27",
+          "kind": "source"
+        },
+        {
+          "path": "test/api.test.mjs",
+          "revision": "73c9ace13ce9c592b6bb856878b3d5c0598226d4",
+          "date": "2026-12-27",
+          "kind": "test-declared"
+        },
+        {
+          "path": "test/",
+          "revision": "73c9ace13ce9c592b6bb856878b3d5c0598226d4",
+          "date": "2026-12-27",
+          "kind": "test-executed",
+          "note": "LOCAL agent run of the full suite on origin/main: 184 tests, 179 pass, 0 fail, 5 skipped; validate.mjs offline OK. Not native CI."
+        }
+      ],
+      "gaps": [
+        "Acceptance criterion is proposed, not sponsor-approved.",
+        "No consumer-side acceptance receipt.",
+        "No release newer than v0.3.0."
+      ]
+    },
+    {
+      "id": "API-02",
+      "name": "Keep identity metadata separate from account access",
+      "family": "integration",
+      "owner": "nomed/modelaka #10",
+      "dependencies": [],
+      "acceptance": "No exported artifact contains account, entitlement, credential or subscription fields; a schema test fails if one is added.",
+      "acceptanceStatus": "proposed",
+      "recordedState": "integrated",
+      "proposedState": "integrated",
+      "change": "unchanged",
+      "rationale": "Unchanged.",
+      "evidence": [
+        {
+          "path": "docs/consumer-api.md",
+          "revision": "73c9ace13ce9c592b6bb856878b3d5c0598226d4",
+          "date": "2026-12-27",
+          "kind": "design"
+        },
+        {
+          "path": "docs/design.md",
+          "revision": "73c9ace13ce9c592b6bb856878b3d5c0598226d4",
+          "date": "2026-12-27",
+          "kind": "design"
+        },
+        {
+          "path": "scripts/discover.mjs",
+          "revision": "73c9ace13ce9c592b6bb856878b3d5c0598226d4",
+          "date": "2026-12-27",
+          "kind": "source"
+        },
+        {
+          "path": "test/discover.test.mjs",
+          "revision": "73c9ace13ce9c592b6bb856878b3d5c0598226d4",
+          "date": "2026-12-27",
+          "kind": "test-declared"
+        },
+        {
+          "path": "test/api.test.mjs",
+          "revision": "73c9ace13ce9c592b6bb856878b3d5c0598226d4",
+          "date": "2026-12-27",
+          "kind": "test-declared"
+        },
+        {
+          "path": "test/",
+          "revision": "73c9ace13ce9c592b6bb856878b3d5c0598226d4",
+          "date": "2026-12-27",
+          "kind": "test-executed",
+          "note": "LOCAL agent run of the full suite on origin/main: 184 tests, 179 pass, 0 fail, 5 skipped; validate.mjs offline OK. Not native CI."
+        }
+      ],
+      "gaps": [
+        "Acceptance criterion is proposed, not sponsor-approved.",
+        "Acceptance depends on adding the proposed schema test."
+      ]
+    },
+    {
+      "id": "EVD-03",
+      "name": "Govern knowledge sources by rights and freshness",
+      "family": "evidence",
+      "owner": "nomed/modelaka #29 (Knowledge Foundation)",
+      "dependencies": [],
+      "acceptance": "knowledge/sources.json lists each source with owner, endpoint, use rights, cadence and maxAgeHours, and the sources test fails for any source missing one of those fields.",
+      "acceptanceStatus": "proposed",
+      "recordedState": null,
+      "proposedState": "integrated",
+      "change": "new leaf (K01)",
+      "rationale": "Reader-facing rule on what may be used and how fresh it is.",
+      "evidence": [
+        {
+          "path": "knowledge/sources.json",
+          "revision": "73c9ace13ce9c592b6bb856878b3d5c0598226d4",
+          "date": "2026-12-27",
+          "kind": "source"
+        },
+        {
+          "path": "knowledge/README.md",
+          "revision": "73c9ace13ce9c592b6bb856878b3d5c0598226d4",
+          "date": "2026-12-27",
+          "kind": "design"
+        },
+        {
+          "path": "test/knowledge-sources.test.mjs",
+          "revision": "73c9ace13ce9c592b6bb856878b3d5c0598226d4",
+          "date": "2026-12-27",
+          "kind": "test-declared"
+        },
+        {
+          "path": "test/",
+          "revision": "73c9ace13ce9c592b6bb856878b3d5c0598226d4",
+          "date": "2026-12-27",
+          "kind": "test-executed",
+          "note": "LOCAL agent run of the full suite on origin/main: 184 tests, 179 pass, 0 fail, 5 skipped; validate.mjs offline OK. Not native CI."
+        }
+      ],
+      "gaps": [
+        "Acceptance criterion is proposed, not sponsor-approved.",
+        "Registry states cadence as proposed targets, not evidence of a live service."
+      ]
+    },
+    {
+      "id": "INT-03",
+      "name": "Compare candidates for one exact workload with evidence",
+      "family": "intelligence",
+      "owner": "nomed/modelaka #29 (Knowledge Foundation)",
+      "dependencies": [],
+      "acceptance": "For one workload, the comparison lists candidates with matched, source-reported observations and economics, never a universal ranking, and shows missing evidence as unknown; the compare, evaluation, benchmarks and profiles tests pass.",
+      "acceptanceStatus": "proposed",
+      "recordedState": null,
+      "proposedState": "integrated",
+      "change": "new leaf (K06, K07, comparative Explorer)",
+      "rationale": "Reader-visible comparison; profiles and benchmarks feed it.",
+      "evidence": [
+        {
+          "path": "knowledge/compare.mjs",
+          "revision": "73c9ace13ce9c592b6bb856878b3d5c0598226d4",
+          "date": "2026-12-27",
+          "kind": "source"
+        },
+        {
+          "path": "knowledge/evaluation.mjs",
+          "revision": "73c9ace13ce9c592b6bb856878b3d5c0598226d4",
+          "date": "2026-12-27",
+          "kind": "source"
+        },
+        {
+          "path": "knowledge/benchmarks.mjs",
+          "revision": "73c9ace13ce9c592b6bb856878b3d5c0598226d4",
+          "date": "2026-12-27",
+          "kind": "source"
+        },
+        {
+          "path": "knowledge/profiles.mjs",
+          "revision": "73c9ace13ce9c592b6bb856878b3d5c0598226d4",
+          "date": "2026-12-27",
+          "kind": "source"
+        },
+        {
+          "path": "explorer/view.mjs",
+          "revision": "73c9ace13ce9c592b6bb856878b3d5c0598226d4",
+          "date": "2026-12-27",
+          "kind": "source"
+        },
+        {
+          "path": "test/knowledge-compare.test.mjs",
+          "revision": "73c9ace13ce9c592b6bb856878b3d5c0598226d4",
+          "date": "2026-12-27",
+          "kind": "test-declared"
+        },
+        {
+          "path": "test/knowledge-evaluation.test.mjs",
+          "revision": "73c9ace13ce9c592b6bb856878b3d5c0598226d4",
+          "date": "2026-12-27",
+          "kind": "test-declared"
+        },
+        {
+          "path": "test/knowledge-benchmarks.test.mjs",
+          "revision": "73c9ace13ce9c592b6bb856878b3d5c0598226d4",
+          "date": "2026-12-27",
+          "kind": "test-declared"
+        },
+        {
+          "path": "test/knowledge-profiles.test.mjs",
+          "revision": "73c9ace13ce9c592b6bb856878b3d5c0598226d4",
+          "date": "2026-12-27",
+          "kind": "test-declared"
+        },
+        {
+          "path": "test/knowledge-measured-comparison.test.mjs",
+          "revision": "73c9ace13ce9c592b6bb856878b3d5c0598226d4",
+          "date": "2026-12-27",
+          "kind": "test-declared"
+        },
+        {
+          "path": "test/explorer-comparison.test.mjs",
+          "revision": "73c9ace13ce9c592b6bb856878b3d5c0598226d4",
+          "date": "2026-12-27",
+          "kind": "test-declared"
+        },
+        {
+          "path": "test/",
+          "revision": "73c9ace13ce9c592b6bb856878b3d5c0598226d4",
+          "date": "2026-12-27",
+          "kind": "test-executed",
+          "note": "LOCAL agent run of the full suite on origin/main: 184 tests, 179 pass, 0 fail, 5 skipped; validate.mjs offline OK. Not native CI."
+        }
+      ],
+      "gaps": [
+        "Acceptance criterion is proposed, not sponsor-approved.",
+        "Evaluation module is described in source as an internal pilot using trusted receipts.",
+        "Comparative Explorer view not browser-tested."
+      ]
+    },
+    {
+      "id": "COV-03",
+      "name": "Show dated provider model lifecycle",
+      "family": "coverage",
+      "owner": "nomed/modelaka #29 (Knowledge Foundation)",
+      "dependencies": [],
+      "acceptance": "The Explorer lifecycle view shows release, replacement and retirement claims with a date and source for each model, keeps historical versions, and shows no inferred retirement; lifecycle tests pass.",
+      "acceptanceStatus": "proposed",
+      "recordedState": null,
+      "proposedState": "integrated",
+      "change": "new leaf (lifecycle)",
+      "rationale": "Reader-visible lifecycle, kept apart from release metadata.",
+      "evidence": [
+        {
+          "path": "knowledge/lifecycle.mjs",
+          "revision": "73c9ace13ce9c592b6bb856878b3d5c0598226d4",
+          "date": "2026-12-27",
+          "kind": "source"
+        },
+        {
+          "path": "knowledge/lifecycle.json",
+          "revision": "73c9ace13ce9c592b6bb856878b3d5c0598226d4",
+          "date": "2026-12-27",
+          "kind": "source"
+        },
+        {
+          "path": "explorer/view.mjs",
+          "revision": "73c9ace13ce9c592b6bb856878b3d5c0598226d4",
+          "date": "2026-12-27",
+          "kind": "source"
+        },
+        {
+          "path": "test/knowledge-lifecycle.test.mjs",
+          "revision": "73c9ace13ce9c592b6bb856878b3d5c0598226d4",
+          "date": "2026-12-27",
+          "kind": "test-declared"
+        },
+        {
+          "path": "test/explorer-comparison.test.mjs",
+          "revision": "73c9ace13ce9c592b6bb856878b3d5c0598226d4",
+          "date": "2026-12-27",
+          "kind": "test-declared"
+        },
+        {
+          "path": "test/",
+          "revision": "73c9ace13ce9c592b6bb856878b3d5c0598226d4",
+          "date": "2026-12-27",
+          "kind": "test-executed",
+          "note": "LOCAL agent run of the full suite on origin/main: 184 tests, 179 pass, 0 fail, 5 skipped; validate.mjs offline OK. Not native CI."
+        }
+      ],
+      "gaps": [
+        "Acceptance criterion is proposed, not sponsor-approved.",
+        "Lifecycle view not browser-tested."
+      ]
+    },
+    {
+      "id": "COV-04",
+      "name": "Show data quality and evidence debt",
+      "family": "coverage",
+      "owner": "nomed/modelaka #29 (Knowledge Foundation)",
+      "dependencies": [],
+      "acceptance": "The quality projection reports coverage and evidence debt per task deterministically (two runs give identical output) and the Explorer evidence view displays it in EN and IT; quality and evidence tests pass.",
+      "acceptanceStatus": "proposed",
+      "recordedState": null,
+      "proposedState": "integrated",
+      "change": "new leaf (K11)",
+      "rationale": "Reader-visible health of the data.",
+      "evidence": [
+        {
+          "path": "knowledge/quality.mjs",
+          "revision": "73c9ace13ce9c592b6bb856878b3d5c0598226d4",
+          "date": "2026-12-27",
+          "kind": "source"
+        },
+        {
+          "path": "explorer/view.mjs",
+          "revision": "73c9ace13ce9c592b6bb856878b3d5c0598226d4",
+          "date": "2026-12-27",
+          "kind": "source"
+        },
+        {
+          "path": "explorer/strings.mjs",
+          "revision": "73c9ace13ce9c592b6bb856878b3d5c0598226d4",
+          "date": "2026-12-27",
+          "kind": "source"
+        },
+        {
+          "path": "test/knowledge-quality.test.mjs",
+          "revision": "73c9ace13ce9c592b6bb856878b3d5c0598226d4",
+          "date": "2026-12-27",
+          "kind": "test-declared"
+        },
+        {
+          "path": "test/explorer-evidence.test.mjs",
+          "revision": "73c9ace13ce9c592b6bb856878b3d5c0598226d4",
+          "date": "2026-12-27",
+          "kind": "test-declared"
+        },
+        {
+          "path": "test/",
+          "revision": "73c9ace13ce9c592b6bb856878b3d5c0598226d4",
+          "date": "2026-12-27",
+          "kind": "test-executed",
+          "note": "LOCAL agent run of the full suite on origin/main: 184 tests, 179 pass, 0 fail, 5 skipped; validate.mjs offline OK. Not native CI."
+        }
+      ],
+      "gaps": [
+        "Acceptance criterion is proposed, not sponsor-approved.",
+        "Evidence view not browser-tested."
+      ]
+    },
+    {
+      "id": "API-03",
+      "name": "Consume a versioned public knowledge contract",
+      "family": "integration",
+      "owner": "nomed/modelaka #29 (Knowledge Foundation)",
+      "dependencies": [],
+      "acceptance": "knowledge/contract.mjs yields a deterministic v1 export that contains no live archive, account data, credentials or evaluation receipts, and the contract tests pass; the export is attached to a published release.",
+      "acceptanceStatus": "proposed",
+      "recordedState": null,
+      "proposedState": "integrated",
+      "change": "new leaf (K12)",
+      "rationale": "Public distribution contract for reviewed knowledge.",
+      "evidence": [
+        {
+          "path": "knowledge/contract.mjs",
+          "revision": "73c9ace13ce9c592b6bb856878b3d5c0598226d4",
+          "date": "2026-12-27",
+          "kind": "source"
+        },
+        {
+          "path": "scripts/knowledge-contract.mjs",
+          "revision": "73c9ace13ce9c592b6bb856878b3d5c0598226d4",
+          "date": "2026-12-27",
+          "kind": "source"
+        },
+        {
+          "path": "test/knowledge-contract.test.mjs",
+          "revision": "73c9ace13ce9c592b6bb856878b3d5c0598226d4",
+          "date": "2026-12-27",
+          "kind": "test-declared"
+        },
+        {
+          "path": "test/",
+          "revision": "73c9ace13ce9c592b6bb856878b3d5c0598226d4",
+          "date": "2026-12-27",
+          "kind": "test-executed",
+          "note": "LOCAL agent run of the full suite on origin/main: 184 tests, 179 pass, 0 fail, 5 skipped; validate.mjs offline OK. Not native CI."
+        }
+      ],
+      "gaps": [
+        "Acceptance criterion is proposed, not sponsor-approved.",
+        "Not part of release v0.3.0; no release carries it, so it is source only."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1234 @@
+{
+  "model": "atlas-ui-model-v1",
+  "product": {
+    "id": "modelaka",
+    "name": {
+      "en": "Modelaka",
+      "it": "Modelaka"
+    },
+    "repository": "https://github.com/nomed/modelaka",
+    "site": "https://nomed.github.io/modelaka/",
+    "accent": {
+      "light": "#2f5fb3"
+    },
+    "summary": {
+      "en": "Inspect the evidence and delivery state of model identity, guidance and catalog integration.",
+      "it": "Esamina evidenze e stato di consegna di identità, indicazioni di scelta e integrazione del catalogo."
+    }
+  },
+  "source": {
+    "branch": "main",
+    "revision": "73c9ace13ce9c592b6bb856878b3d5c0598226d4",
+    "date": "2026-12-27",
+    "generatedAt": null
+  },
+  "scope": {
+    "id": "modelaka-atlas-candidate-2026-12-27",
+    "status": "accepted",
+    "previousId": "modelaka-atlas-candidate-2026-12-25",
+    "approval": {
+      "reference": "https://github.com/nomed/modelaka/issues/10#issuecomment-8127071487",
+      "date": "2026-12-27",
+      "denominator": 15
+    },
+    "note": {
+      "en": "Accepted denominator of 15 features (sponsor decision 2026-12-27, relayed). Integrated means only source present on main; it is not feature acceptance, and published release is separate. Acceptance criteria remain proposed. The 2026-12-25 candidate (10 features) is kept as history.",
+      "it": "Denominatore accettato di 15 funzionalità (decisione dello sponsor 2026-12-27, riportata). Integrato indica solo sorgente presente su main, non accettazione della funzionalità; la release pubblicata è separata. I criteri di accettazione restano proposti. Il candidato del 2026-12-25 (10 funzionalità) è conservato come storico."
+    }
+  },
+  "families": [
+    {
+      "id": "identity",
+      "name": {
+        "en": "Model identity",
+        "it": "Identità dei modelli"
+      },
+      "capabilities": [
+        {
+          "id": "identity",
+          "name": {
+            "en": "Model identity",
+            "it": "Identità dei modelli"
+          },
+          "implicit": true,
+          "features": [
+            {
+              "id": "ID-01",
+              "name": {
+                "en": "Catalog native selectors by agent and version",
+                "it": "Censisci i selettori per agente e versione"
+              },
+              "state": "integrated",
+              "evidence": {
+                "revision": "73c9ace13ce9c592b6bb856878b3d5c0598226d4",
+                "date": "2026-12-27",
+                "status": {
+                  "en": "Source present on main (the only meaning of integrated here). Test definitions are not execution receipts; a local full-suite run is recorded in the packet, not CI.",
+                  "it": "Sorgente presente su main (unico significato di integrato qui). Le definizioni dei test non sono ricevute di esecuzione; una prova locale completa è registrata nel pacchetto, non è CI."
+                },
+                "scope": null,
+                "links": [
+                  {
+                    "label": "data/codex-cli.json",
+                    "url": "https://github.com/nomed/modelaka/blob/73c9ace13ce9c592b6bb856878b3d5c0598226d4/data/codex-cli.json"
+                  },
+                  {
+                    "label": "docs/design.md",
+                    "url": "https://github.com/nomed/modelaka/blob/73c9ace13ce9c592b6bb856878b3d5c0598226d4/docs/design.md"
+                  },
+                  {
+                    "label": "scripts/validate.mjs",
+                    "url": "https://github.com/nomed/modelaka/blob/73c9ace13ce9c592b6bb856878b3d5c0598226d4/scripts/validate.mjs"
+                  },
+                  {
+                    "label": "test/validate.test.mjs",
+                    "url": "https://github.com/nomed/modelaka/blob/73c9ace13ce9c592b6bb856878b3d5c0598226d4/test/validate.test.mjs"
+                  }
+                ]
+              },
+              "issues": [
+                {
+                  "label": "#10",
+                  "url": "https://github.com/nomed/modelaka/issues/10"
+                }
+              ],
+              "prs": [],
+              "criteria": [
+                {
+                  "text": {
+                    "en": "Proposed: Every row in data/*.json validates offline (node scripts/validate.mjs exits 0) and each exact-version selector row names one harness version and a source; 0 validator errors on the accepted revision.",
+                    "it": "Proposto: Ogni riga di data/*.json supera la validazione offline (node scripts/validate.mjs termina con 0); ogni selettore a versione esatta indica una versione dell'agente e una fonte; 0 errori del validatore sulla revisione accettata."
+                  },
+                  "evidence": []
+                }
+              ],
+              "dependencies": [],
+              "limitations": {
+                "en": "Source present on main at the evidence revision; acceptance criterion is proposed; tests executed only in a local agent run, not CI.",
+                "it": "Sorgente presente su main alla revisione di evidenza; il criterio di accettazione è proposto; test eseguiti solo in una prova locale di un agente, non in CI."
+              }
+            },
+            {
+              "id": "ID-02",
+              "name": {
+                "en": "Verify an exact canonical model binding",
+                "it": "Verifica la corrispondenza esatta con il modello canonico"
+              },
+              "state": "unknown",
+              "evidence": {
+                "revision": "73c9ace13ce9c592b6bb856878b3d5c0598226d4",
+                "date": "2026-12-27",
+                "status": {
+                  "en": "Part of the source is present on main, but no exact binding exists to prove the function; state kept unknown. Test definitions are not execution receipts; a local full-suite run is recorded in the packet, not CI.",
+                  "it": "Parte del sorgente è presente su main, ma nessuna corrispondenza esatta dimostra la funzione; stato lasciato sconosciuto. Le definizioni dei test non sono ricevute di esecuzione; una prova locale completa è registrata nel pacchetto, non è CI."
+                },
+                "scope": null,
+                "links": [
+                  {
+                    "label": "docs/design.md",
+                    "url": "https://github.com/nomed/modelaka/blob/73c9ace13ce9c592b6bb856878b3d5c0598226d4/docs/design.md"
+                  },
+                  {
+                    "label": "scripts/validate.mjs",
+                    "url": "https://github.com/nomed/modelaka/blob/73c9ace13ce9c592b6bb856878b3d5c0598226d4/scripts/validate.mjs"
+                  },
+                  {
+                    "label": "knowledge/identity.mjs",
+                    "url": "https://github.com/nomed/modelaka/blob/73c9ace13ce9c592b6bb856878b3d5c0598226d4/knowledge/identity.mjs"
+                  },
+                  {
+                    "label": "test/knowledge-identity.test.mjs",
+                    "url": "https://github.com/nomed/modelaka/blob/73c9ace13ce9c592b6bb856878b3d5c0598226d4/test/knowledge-identity.test.mjs"
+                  },
+                  {
+                    "label": "test/validate.test.mjs",
+                    "url": "https://github.com/nomed/modelaka/blob/73c9ace13ce9c592b6bb856878b3d5c0598226d4/test/validate.test.mjs"
+                  }
+                ]
+              },
+              "issues": [
+                {
+                  "label": "#10",
+                  "url": "https://github.com/nomed/modelaka/issues/10"
+                },
+                {
+                  "label": "#29",
+                  "url": "https://github.com/nomed/modelaka/issues/29"
+                }
+              ],
+              "prs": [],
+              "criteria": [
+                {
+                  "text": {
+                    "en": "Proposed: At least 1 exact binding (kind exact, canonicalModelId set, verified date and method) exists in released data and passes validate.mjs, and the identity review queue (knowledge/identity.mjs) never promotes a binding without a human-reviewed packet.",
+                    "it": "Proposto: Almeno 1 corrispondenza esatta (kind exact, canonicalModelId, data e metodo di verifica) esiste nei dati rilasciati e supera validate.mjs; la coda di revisione dell'identità (knowledge/identity.mjs) non promuove mai una corrispondenza senza un pacchetto rivisto da una persona."
+                  },
+                  "evidence": []
+                }
+              ],
+              "dependencies": [],
+              "limitations": {
+                "en": "No exact binding exists in released data, so the capability is unproven; the review queue never promotes a binding.",
+                "it": "Nessuna corrispondenza esatta nei dati rilasciati: la capacità non è dimostrata; la coda di revisione non promuove mai una corrispondenza."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "intelligence",
+      "name": {
+        "en": "Model intelligence",
+        "it": "Intelligenza sui modelli"
+      },
+      "capabilities": [
+        {
+          "id": "intelligence",
+          "name": {
+            "en": "Model intelligence",
+            "it": "Intelligenza sui modelli"
+          },
+          "implicit": true,
+          "features": [
+            {
+              "id": "INT-01",
+              "name": {
+                "en": "Find sourced task candidates",
+                "it": "Trova candidati per attività con fonti"
+              },
+              "state": "integrated",
+              "evidence": {
+                "revision": "73c9ace13ce9c592b6bb856878b3d5c0598226d4",
+                "date": "2026-12-27",
+                "status": {
+                  "en": "Source present on main (the only meaning of integrated here). Test definitions are not execution receipts; a local full-suite run is recorded in the packet, not CI.",
+                  "it": "Sorgente presente su main (unico significato di integrato qui). Le definizioni dei test non sono ricevute di esecuzione; una prova locale completa è registrata nel pacchetto, non è CI."
+                },
+                "scope": null,
+                "links": [
+                  {
+                    "label": "docs/model-intelligence.md",
+                    "url": "https://github.com/nomed/modelaka/blob/73c9ace13ce9c592b6bb856878b3d5c0598226d4/docs/model-intelligence.md"
+                  },
+                  {
+                    "label": "guidance.json",
+                    "url": "https://github.com/nomed/modelaka/blob/73c9ace13ce9c592b6bb856878b3d5c0598226d4/guidance.json"
+                  },
+                  {
+                    "label": "scripts/find-models.mjs",
+                    "url": "https://github.com/nomed/modelaka/blob/73c9ace13ce9c592b6bb856878b3d5c0598226d4/scripts/find-models.mjs"
+                  },
+                  {
+                    "label": "knowledge/recommend.mjs",
+                    "url": "https://github.com/nomed/modelaka/blob/73c9ace13ce9c592b6bb856878b3d5c0598226d4/knowledge/recommend.mjs"
+                  },
+                  {
+                    "label": "test/guidance-coverage.test.mjs",
+                    "url": "https://github.com/nomed/modelaka/blob/73c9ace13ce9c592b6bb856878b3d5c0598226d4/test/guidance-coverage.test.mjs"
+                  },
+                  {
+                    "label": "test/opus-guidance.test.mjs",
+                    "url": "https://github.com/nomed/modelaka/blob/73c9ace13ce9c592b6bb856878b3d5c0598226d4/test/opus-guidance.test.mjs"
+                  },
+                  {
+                    "label": "test/knowledge-recommend.test.mjs",
+                    "url": "https://github.com/nomed/modelaka/blob/73c9ace13ce9c592b6bb856878b3d5c0598226d4/test/knowledge-recommend.test.mjs"
+                  }
+                ]
+              },
+              "issues": [
+                {
+                  "label": "#10",
+                  "url": "https://github.com/nomed/modelaka/issues/10"
+                },
+                {
+                  "label": "#29",
+                  "url": "https://github.com/nomed/modelaka/issues/29"
+                }
+              ],
+              "prs": [],
+              "criteria": [
+                {
+                  "text": {
+                    "en": "Proposed: node scripts/find-models.mjs returns, for each task in guidance.json, only candidates with at least 1 source URL and a reviewedAt date, and the guidance test suite passes; recommendations never carry an unsourced rating.",
+                    "it": "Proposto: node scripts/find-models.mjs restituisce, per ogni attività in guidance.json, solo candidati con almeno 1 URL di fonte e una data reviewedAt, e i test delle indicazioni passano; nessuna valutazione senza fonte."
+                  },
+                  "evidence": []
+                }
+              ],
+              "dependencies": [],
+              "limitations": {
+                "en": "Source present on main at the evidence revision; acceptance criterion is proposed; tests executed only in a local agent run, not CI.",
+                "it": "Sorgente presente su main alla revisione di evidenza; il criterio di accettazione è proposto; test eseguiti solo in una prova locale di un agente, non in CI."
+              }
+            },
+            {
+              "id": "INT-02",
+              "name": {
+                "en": "Inspect gaps in selection guidance",
+                "it": "Esamina i vuoti nelle indicazioni di scelta"
+              },
+              "state": "integrated",
+              "evidence": {
+                "revision": "73c9ace13ce9c592b6bb856878b3d5c0598226d4",
+                "date": "2026-12-27",
+                "status": {
+                  "en": "Source present on main (the only meaning of integrated here). Test definitions are not execution receipts; a local full-suite run is recorded in the packet, not CI.",
+                  "it": "Sorgente presente su main (unico significato di integrato qui). Le definizioni dei test non sono ricevute di esecuzione; una prova locale completa è registrata nel pacchetto, non è CI."
+                },
+                "scope": null,
+                "links": [
+                  {
+                    "label": "docs/selection-audit.md",
+                    "url": "https://github.com/nomed/modelaka/blob/73c9ace13ce9c592b6bb856878b3d5c0598226d4/docs/selection-audit.md"
+                  },
+                  {
+                    "label": "docs/model-intelligence-audit.md",
+                    "url": "https://github.com/nomed/modelaka/blob/73c9ace13ce9c592b6bb856878b3d5c0598226d4/docs/model-intelligence-audit.md"
+                  },
+                  {
+                    "label": "scripts/selection-audit.mjs",
+                    "url": "https://github.com/nomed/modelaka/blob/73c9ace13ce9c592b6bb856878b3d5c0598226d4/scripts/selection-audit.mjs"
+                  },
+                  {
+                    "label": "test/selection-audit.test.mjs",
+                    "url": "https://github.com/nomed/modelaka/blob/73c9ace13ce9c592b6bb856878b3d5c0598226d4/test/selection-audit.test.mjs"
+                  }
+                ]
+              },
+              "issues": [
+                {
+                  "label": "#10",
+                  "url": "https://github.com/nomed/modelaka/issues/10"
+                }
+              ],
+              "prs": [],
+              "criteria": [
+                {
+                  "text": {
+                    "en": "Proposed: node scripts/selection-audit.mjs reports every task or model without guidance as a named gap, with 0 gaps silently filled; docs/selection-audit.md and docs/model-intelligence-audit.md match the output.",
+                    "it": "Proposto: node scripts/selection-audit.mjs riporta ogni attività o modello senza indicazioni come lacuna nominata, con 0 lacune riempite in silenzio; i documenti di audit corrispondono all'output."
+                  },
+                  "evidence": []
+                }
+              ],
+              "dependencies": [],
+              "limitations": {
+                "en": "Source present on main at the evidence revision; acceptance criterion is proposed; tests executed only in a local agent run, not CI.",
+                "it": "Sorgente presente su main alla revisione di evidenza; il criterio di accettazione è proposto; test eseguiti solo in una prova locale di un agente, non in CI."
+              }
+            },
+            {
+              "id": "INT-03",
+              "name": {
+                "en": "Compare candidates for one exact workload with evidence",
+                "it": "Confronta candidati per un carico di lavoro con evidenze"
+              },
+              "state": "integrated",
+              "evidence": {
+                "revision": "73c9ace13ce9c592b6bb856878b3d5c0598226d4",
+                "date": "2026-12-27",
+                "status": {
+                  "en": "Source present on main (the only meaning of integrated here). Test definitions are not execution receipts; a local full-suite run is recorded in the packet, not CI.",
+                  "it": "Sorgente presente su main (unico significato di integrato qui). Le definizioni dei test non sono ricevute di esecuzione; una prova locale completa è registrata nel pacchetto, non è CI."
+                },
+                "scope": null,
+                "links": [
+                  {
+                    "label": "knowledge/compare.mjs",
+                    "url": "https://github.com/nomed/modelaka/blob/73c9ace13ce9c592b6bb856878b3d5c0598226d4/knowledge/compare.mjs"
+                  },
+                  {
+                    "label": "knowledge/evaluation.mjs",
+                    "url": "https://github.com/nomed/modelaka/blob/73c9ace13ce9c592b6bb856878b3d5c0598226d4/knowledge/evaluation.mjs"
+                  },
+                  {
+                    "label": "knowledge/benchmarks.mjs",
+                    "url": "https://github.com/nomed/modelaka/blob/73c9ace13ce9c592b6bb856878b3d5c0598226d4/knowledge/benchmarks.mjs"
+                  },
+                  {
+                    "label": "knowledge/profiles.mjs",
+                    "url": "https://github.com/nomed/modelaka/blob/73c9ace13ce9c592b6bb856878b3d5c0598226d4/knowledge/profiles.mjs"
+                  },
+                  {
+                    "label": "explorer/view.mjs",
+                    "url": "https://github.com/nomed/modelaka/blob/73c9ace13ce9c592b6bb856878b3d5c0598226d4/explorer/view.mjs"
+                  },
+                  {
+                    "label": "test/knowledge-compare.test.mjs",
+                    "url": "https://github.com/nomed/modelaka/blob/73c9ace13ce9c592b6bb856878b3d5c0598226d4/test/knowledge-compare.test.mjs"
+                  },
+                  {
+                    "label": "test/knowledge-evaluation.test.mjs",
+                    "url": "https://github.com/nomed/modelaka/blob/73c9ace13ce9c592b6bb856878b3d5c0598226d4/test/knowledge-evaluation.test.mjs"
+                  },
+                  {
+                    "label": "test/knowledge-benchmarks.test.mjs",
+                    "url": "https://github.com/nomed/modelaka/blob/73c9ace13ce9c592b6bb856878b3d5c0598226d4/test/knowledge-benchmarks.test.mjs"
+                  },
+                  {
+                    "label": "test/knowledge-profiles.test.mjs",
+                    "url": "https://github.com/nomed/modelaka/blob/73c9ace13ce9c592b6bb856878b3d5c0598226d4/test/knowledge-profiles.test.mjs"
+                  },
+                  {
+                    "label": "test/knowledge-measured-comparison.test.mjs",
+                    "url": "https://github.com/nomed/modelaka/blob/73c9ace13ce9c592b6bb856878b3d5c0598226d4/test/knowledge-measured-comparison.test.mjs"
+                  },
+                  {
+                    "label": "test/explorer-comparison.test.mjs",
+                    "url": "https://github.com/nomed/modelaka/blob/73c9ace13ce9c592b6bb856878b3d5c0598226d4/test/explorer-comparison.test.mjs"
+                  }
+                ]
+              },
+              "issues": [
+                {
+                  "label": "#10",
+                  "url": "https://github.com/nomed/modelaka/issues/10"
+                },
+                {
+                  "label": "#29",
+                  "url": "https://github.com/nomed/modelaka/issues/29"
+                }
+              ],
+              "prs": [],
+              "criteria": [
+                {
+                  "text": {
+                    "en": "Proposed: For one workload, the comparison lists candidates with matched, source-reported observations and economics, never a universal ranking, and shows missing evidence as unknown; the compare, evaluation, benchmarks and profiles tests pass.",
+                    "it": "Proposto: Per un carico di lavoro, il confronto elenca candidati con osservazioni e costi confrontabili dichiarati dalle fonti, mai una classifica universale, e mostra come sconosciuta l'evidenza mancante; passano i test di confronto, valutazione, benchmark e profili."
+                  },
+                  "evidence": []
+                }
+              ],
+              "dependencies": [],
+              "limitations": {
+                "en": "Evaluation module is an internal pilot with trusted receipts; no universal ranking.",
+                "it": "Il modulo di valutazione è un pilota interno con ricevute fidate; nessuna classifica universale."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "coverage",
+      "name": {
+        "en": "Agent coverage",
+        "it": "Copertura agenti"
+      },
+      "capabilities": [
+        {
+          "id": "coverage",
+          "name": {
+            "en": "Agent coverage",
+            "it": "Copertura agenti"
+          },
+          "implicit": true,
+          "features": [
+            {
+              "id": "COV-01",
+              "name": {
+                "en": "Track versioned agent release metadata",
+                "it": "Traccia le versioni degli agenti"
+              },
+              "state": "integrated",
+              "evidence": {
+                "revision": "73c9ace13ce9c592b6bb856878b3d5c0598226d4",
+                "date": "2026-12-27",
+                "status": {
+                  "en": "Source present on main (the only meaning of integrated here). Test definitions are not execution receipts; a local full-suite run is recorded in the packet, not CI.",
+                  "it": "Sorgente presente su main (unico significato di integrato qui). Le definizioni dei test non sono ricevute di esecuzione; una prova locale completa è registrata nel pacchetto, non è CI."
+                },
+                "scope": null,
+                "links": [
+                  {
+                    "label": "release-metadata.json",
+                    "url": "https://github.com/nomed/modelaka/blob/73c9ace13ce9c592b6bb856878b3d5c0598226d4/release-metadata.json"
+                  },
+                  {
+                    "label": "release-sources.json",
+                    "url": "https://github.com/nomed/modelaka/blob/73c9ace13ce9c592b6bb856878b3d5c0598226d4/release-sources.json"
+                  },
+                  {
+                    "label": "scripts/check-releases.mjs",
+                    "url": "https://github.com/nomed/modelaka/blob/73c9ace13ce9c592b6bb856878b3d5c0598226d4/scripts/check-releases.mjs"
+                  },
+                  {
+                    "label": "test/release-metadata.test.mjs",
+                    "url": "https://github.com/nomed/modelaka/blob/73c9ace13ce9c592b6bb856878b3d5c0598226d4/test/release-metadata.test.mjs"
+                  },
+                  {
+                    "label": "test/releases.test.mjs",
+                    "url": "https://github.com/nomed/modelaka/blob/73c9ace13ce9c592b6bb856878b3d5c0598226d4/test/releases.test.mjs"
+                  }
+                ]
+              },
+              "issues": [
+                {
+                  "label": "#10",
+                  "url": "https://github.com/nomed/modelaka/issues/10"
+                }
+              ],
+              "prs": [],
+              "criteria": [
+                {
+                  "text": {
+                    "en": "Proposed: node scripts/check-releases.mjs --offline succeeds and every release-sources.json entry has a release record with a version and date in release-metadata.json.",
+                    "it": "Proposto: node scripts/check-releases.mjs --offline riesce e ogni voce di release-sources.json ha un record di release con versione e data in release-metadata.json."
+                  },
+                  "evidence": []
+                }
+              ],
+              "dependencies": [],
+              "limitations": {
+                "en": "Source present on main at the evidence revision; acceptance criterion is proposed; tests executed only in a local agent run, not CI.",
+                "it": "Sorgente presente su main alla revisione di evidenza; il criterio di accettazione è proposto; test eseguiti solo in una prova locale di un agente, non in CI."
+              }
+            },
+            {
+              "id": "COV-02",
+              "name": {
+                "en": "Explore catalog coverage interactively",
+                "it": "Esplora la copertura del catalogo"
+              },
+              "state": "integrated",
+              "evidence": {
+                "revision": "73c9ace13ce9c592b6bb856878b3d5c0598226d4",
+                "date": "2026-12-27",
+                "status": {
+                  "en": "Source present on main (the only meaning of integrated here). Test definitions are not execution receipts; a local full-suite run is recorded in the packet, not CI.",
+                  "it": "Sorgente presente su main (unico significato di integrato qui). Le definizioni dei test non sono ricevute di esecuzione; una prova locale completa è registrata nel pacchetto, non è CI."
+                },
+                "scope": null,
+                "links": [
+                  {
+                    "label": "explorer/index.html",
+                    "url": "https://github.com/nomed/modelaka/blob/73c9ace13ce9c592b6bb856878b3d5c0598226d4/explorer/index.html"
+                  },
+                  {
+                    "label": "explorer/view.mjs",
+                    "url": "https://github.com/nomed/modelaka/blob/73c9ace13ce9c592b6bb856878b3d5c0598226d4/explorer/view.mjs"
+                  },
+                  {
+                    "label": "test/discovery-filters.test.mjs",
+                    "url": "https://github.com/nomed/modelaka/blob/73c9ace13ce9c592b6bb856878b3d5c0598226d4/test/discovery-filters.test.mjs"
+                  },
+                  {
+                    "label": "test/explorer-release.test.mjs",
+                    "url": "https://github.com/nomed/modelaka/blob/73c9ace13ce9c592b6bb856878b3d5c0598226d4/test/explorer-release.test.mjs"
+                  },
+                  {
+                    "label": "test/explorer.test.mjs",
+                    "url": "https://github.com/nomed/modelaka/blob/73c9ace13ce9c592b6bb856878b3d5c0598226d4/test/explorer.test.mjs"
+                  }
+                ]
+              },
+              "issues": [
+                {
+                  "label": "#10",
+                  "url": "https://github.com/nomed/modelaka/issues/10"
+                }
+              ],
+              "prs": [],
+              "criteria": [
+                {
+                  "text": {
+                    "en": "Proposed: The Explorer builds with node scripts/build-explorer.mjs, every filter combination shows a result or an explained empty state, and the Explorer page passes a recorded browser and axe run with 0 violations.",
+                    "it": "Proposto: L'Explorer si costruisce con node scripts/build-explorer.mjs, ogni combinazione di filtri mostra un risultato o uno stato vuoto spiegato, e la pagina Explorer supera una prova registrata di browser e axe con 0 violazioni."
+                  },
+                  "evidence": []
+                }
+              ],
+              "dependencies": [],
+              "limitations": {
+                "en": "Explorer pages are covered by a local browser run only; no screen reader or other browsers.",
+                "it": "Le pagine Explorer sono coperte solo da una prova locale in browser; nessun lettore di schermo né altri browser."
+              }
+            },
+            {
+              "id": "COV-03",
+              "name": {
+                "en": "Show dated provider model lifecycle",
+                "it": "Mostra il ciclo di vita datato dei modelli"
+              },
+              "state": "integrated",
+              "evidence": {
+                "revision": "73c9ace13ce9c592b6bb856878b3d5c0598226d4",
+                "date": "2026-12-27",
+                "status": {
+                  "en": "Source present on main (the only meaning of integrated here). Test definitions are not execution receipts; a local full-suite run is recorded in the packet, not CI.",
+                  "it": "Sorgente presente su main (unico significato di integrato qui). Le definizioni dei test non sono ricevute di esecuzione; una prova locale completa è registrata nel pacchetto, non è CI."
+                },
+                "scope": null,
+                "links": [
+                  {
+                    "label": "knowledge/lifecycle.mjs",
+                    "url": "https://github.com/nomed/modelaka/blob/73c9ace13ce9c592b6bb856878b3d5c0598226d4/knowledge/lifecycle.mjs"
+                  },
+                  {
+                    "label": "knowledge/lifecycle.json",
+                    "url": "https://github.com/nomed/modelaka/blob/73c9ace13ce9c592b6bb856878b3d5c0598226d4/knowledge/lifecycle.json"
+                  },
+                  {
+                    "label": "explorer/view.mjs",
+                    "url": "https://github.com/nomed/modelaka/blob/73c9ace13ce9c592b6bb856878b3d5c0598226d4/explorer/view.mjs"
+                  },
+                  {
+                    "label": "test/knowledge-lifecycle.test.mjs",
+                    "url": "https://github.com/nomed/modelaka/blob/73c9ace13ce9c592b6bb856878b3d5c0598226d4/test/knowledge-lifecycle.test.mjs"
+                  },
+                  {
+                    "label": "test/explorer-comparison.test.mjs",
+                    "url": "https://github.com/nomed/modelaka/blob/73c9ace13ce9c592b6bb856878b3d5c0598226d4/test/explorer-comparison.test.mjs"
+                  }
+                ]
+              },
+              "issues": [
+                {
+                  "label": "#10",
+                  "url": "https://github.com/nomed/modelaka/issues/10"
+                },
+                {
+                  "label": "#29",
+                  "url": "https://github.com/nomed/modelaka/issues/29"
+                }
+              ],
+              "prs": [],
+              "criteria": [
+                {
+                  "text": {
+                    "en": "Proposed: The Explorer lifecycle view shows release, replacement and retirement claims with a date and source for each model, keeps historical versions, and shows no inferred retirement; lifecycle tests pass.",
+                    "it": "Proposto: La vista ciclo di vita dell'Explorer mostra rilascio, sostituzione e ritiro con data e fonte per ogni modello, conserva le versioni storiche e non mostra ritiri dedotti; passano i test del ciclo di vita."
+                  },
+                  "evidence": []
+                }
+              ],
+              "dependencies": [],
+              "limitations": {
+                "en": "Source present on main at the evidence revision; acceptance criterion is proposed; tests executed only in a local agent run, not CI.",
+                "it": "Sorgente presente su main alla revisione di evidenza; il criterio di accettazione è proposto; test eseguiti solo in una prova locale di un agente, non in CI."
+              }
+            },
+            {
+              "id": "COV-04",
+              "name": {
+                "en": "Show data quality and evidence debt",
+                "it": "Mostra qualità dei dati e debito di evidenza"
+              },
+              "state": "integrated",
+              "evidence": {
+                "revision": "73c9ace13ce9c592b6bb856878b3d5c0598226d4",
+                "date": "2026-12-27",
+                "status": {
+                  "en": "Source present on main (the only meaning of integrated here). Test definitions are not execution receipts; a local full-suite run is recorded in the packet, not CI.",
+                  "it": "Sorgente presente su main (unico significato di integrato qui). Le definizioni dei test non sono ricevute di esecuzione; una prova locale completa è registrata nel pacchetto, non è CI."
+                },
+                "scope": null,
+                "links": [
+                  {
+                    "label": "knowledge/quality.mjs",
+                    "url": "https://github.com/nomed/modelaka/blob/73c9ace13ce9c592b6bb856878b3d5c0598226d4/knowledge/quality.mjs"
+                  },
+                  {
+                    "label": "explorer/view.mjs",
+                    "url": "https://github.com/nomed/modelaka/blob/73c9ace13ce9c592b6bb856878b3d5c0598226d4/explorer/view.mjs"
+                  },
+                  {
+                    "label": "explorer/strings.mjs",
+                    "url": "https://github.com/nomed/modelaka/blob/73c9ace13ce9c592b6bb856878b3d5c0598226d4/explorer/strings.mjs"
+                  },
+                  {
+                    "label": "test/knowledge-quality.test.mjs",
+                    "url": "https://github.com/nomed/modelaka/blob/73c9ace13ce9c592b6bb856878b3d5c0598226d4/test/knowledge-quality.test.mjs"
+                  },
+                  {
+                    "label": "test/explorer-evidence.test.mjs",
+                    "url": "https://github.com/nomed/modelaka/blob/73c9ace13ce9c592b6bb856878b3d5c0598226d4/test/explorer-evidence.test.mjs"
+                  }
+                ]
+              },
+              "issues": [
+                {
+                  "label": "#10",
+                  "url": "https://github.com/nomed/modelaka/issues/10"
+                },
+                {
+                  "label": "#29",
+                  "url": "https://github.com/nomed/modelaka/issues/29"
+                }
+              ],
+              "prs": [],
+              "criteria": [
+                {
+                  "text": {
+                    "en": "Proposed: The quality projection reports coverage and evidence debt per task deterministically (two runs give identical output) and the Explorer evidence view displays it in EN and IT; quality and evidence tests pass.",
+                    "it": "Proposto: La proiezione di qualità riporta copertura e debito di evidenza per attività in modo deterministico (due esecuzioni danno lo stesso output) e la vista evidenze dell'Explorer la mostra in EN e IT; passano i test di qualità ed evidenze."
+                  },
+                  "evidence": []
+                }
+              ],
+              "dependencies": [],
+              "limitations": {
+                "en": "Source present on main at the evidence revision; acceptance criterion is proposed; tests executed only in a local agent run, not CI.",
+                "it": "Sorgente presente su main alla revisione di evidenza; il criterio di accettazione è proposto; test eseguiti solo in una prova locale di un agente, non in CI."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "evidence",
+      "name": {
+        "en": "Evidence and trust",
+        "it": "Evidenze e affidabilità"
+      },
+      "capabilities": [
+        {
+          "id": "evidence",
+          "name": {
+            "en": "Evidence and trust",
+            "it": "Evidenze e affidabilità"
+          },
+          "implicit": true,
+          "features": [
+            {
+              "id": "EVD-01",
+              "name": {
+                "en": "Preserve provenance and unresolved observations",
+                "it": "Conserva provenienza e osservazioni irrisolte"
+              },
+              "state": "integrated",
+              "evidence": {
+                "revision": "73c9ace13ce9c592b6bb856878b3d5c0598226d4",
+                "date": "2026-12-27",
+                "status": {
+                  "en": "Source present on main (the only meaning of integrated here). Test definitions are not execution receipts; a local full-suite run is recorded in the packet, not CI.",
+                  "it": "Sorgente presente su main (unico significato di integrato qui). Le definizioni dei test non sono ricevute di esecuzione; una prova locale completa è registrata nel pacchetto, non è CI."
+                },
+                "scope": null,
+                "links": [
+                  {
+                    "label": "docs/design.md",
+                    "url": "https://github.com/nomed/modelaka/blob/73c9ace13ce9c592b6bb856878b3d5c0598226d4/docs/design.md"
+                  },
+                  {
+                    "label": "docs/evidence/2026-12-08-copilot-cli-1-0-121-2-acp-probe.md",
+                    "url": "https://github.com/nomed/modelaka/blob/73c9ace13ce9c592b6bb856878b3d5c0598226d4/docs/evidence/2026-12-08-copilot-cli-1-0-121-2-acp-probe.md"
+                  },
+                  {
+                    "label": "scripts/validate.mjs",
+                    "url": "https://github.com/nomed/modelaka/blob/73c9ace13ce9c592b6bb856878b3d5c0598226d4/scripts/validate.mjs"
+                  },
+                  {
+                    "label": "knowledge/extract.mjs",
+                    "url": "https://github.com/nomed/modelaka/blob/73c9ace13ce9c592b6bb856878b3d5c0598226d4/knowledge/extract.mjs"
+                  },
+                  {
+                    "label": "test/validate.test.mjs",
+                    "url": "https://github.com/nomed/modelaka/blob/73c9ace13ce9c592b6bb856878b3d5c0598226d4/test/validate.test.mjs"
+                  },
+                  {
+                    "label": "test/knowledge-extract.test.mjs",
+                    "url": "https://github.com/nomed/modelaka/blob/73c9ace13ce9c592b6bb856878b3d5c0598226d4/test/knowledge-extract.test.mjs"
+                  }
+                ]
+              },
+              "issues": [
+                {
+                  "label": "#10",
+                  "url": "https://github.com/nomed/modelaka/issues/10"
+                },
+                {
+                  "label": "#29",
+                  "url": "https://github.com/nomed/modelaka/issues/29"
+                }
+              ],
+              "prs": [],
+              "criteria": [
+                {
+                  "text": {
+                    "en": "Proposed: Every catalog entry and every extracted claim carries a source locator, and claims that are only source-reported stay labelled as such; validate.mjs and the extract tests pass with 0 failures.",
+                    "it": "Proposto: Ogni voce del catalogo e ogni affermazione estratta ha un riferimento alla fonte; le affermazioni solo dichiarate dalla fonte restano etichettate come tali; validate.mjs e i test di estrazione passano con 0 errori."
+                  },
+                  "evidence": []
+                }
+              ],
+              "dependencies": [],
+              "limitations": {
+                "en": "Source present on main at the evidence revision; acceptance criterion is proposed; tests executed only in a local agent run, not CI.",
+                "it": "Sorgente presente su main alla revisione di evidenza; il criterio di accettazione è proposto; test eseguiti solo in una prova locale di un agente, non in CI."
+              }
+            },
+            {
+              "id": "EVD-02",
+              "name": {
+                "en": "Maintain a durable knowledge archive",
+                "it": "Mantieni un archivio della conoscenza durevole"
+              },
+              "state": "integrated",
+              "evidence": {
+                "revision": "73c9ace13ce9c592b6bb856878b3d5c0598226d4",
+                "date": "2026-12-27",
+                "status": {
+                  "en": "Source present on main (the only meaning of integrated here). Test definitions are not execution receipts; a local full-suite run is recorded in the packet, not CI.",
+                  "it": "Sorgente presente su main (unico significato di integrato qui). Le definizioni dei test non sono ricevute di esecuzione; una prova locale completa è registrata nel pacchetto, non è CI."
+                },
+                "scope": null,
+                "links": [
+                  {
+                    "label": "knowledge/archive.mjs",
+                    "url": "https://github.com/nomed/modelaka/blob/73c9ace13ce9c592b6bb856878b3d5c0598226d4/knowledge/archive.mjs"
+                  },
+                  {
+                    "label": "knowledge/collect.mjs",
+                    "url": "https://github.com/nomed/modelaka/blob/73c9ace13ce9c592b6bb856878b3d5c0598226d4/knowledge/collect.mjs"
+                  },
+                  {
+                    "label": "knowledge/delta.mjs",
+                    "url": "https://github.com/nomed/modelaka/blob/73c9ace13ce9c592b6bb856878b3d5c0598226d4/knowledge/delta.mjs"
+                  },
+                  {
+                    "label": "knowledge/maintenance.mjs",
+                    "url": "https://github.com/nomed/modelaka/blob/73c9ace13ce9c592b6bb856878b3d5c0598226d4/knowledge/maintenance.mjs"
+                  },
+                  {
+                    "label": "docs/external-runner.md",
+                    "url": "https://github.com/nomed/modelaka/blob/73c9ace13ce9c592b6bb856878b3d5c0598226d4/docs/external-runner.md"
+                  },
+                  {
+                    "label": "test/knowledge-archive.test.mjs",
+                    "url": "https://github.com/nomed/modelaka/blob/73c9ace13ce9c592b6bb856878b3d5c0598226d4/test/knowledge-archive.test.mjs"
+                  },
+                  {
+                    "label": "test/knowledge-collect.test.mjs",
+                    "url": "https://github.com/nomed/modelaka/blob/73c9ace13ce9c592b6bb856878b3d5c0598226d4/test/knowledge-collect.test.mjs"
+                  },
+                  {
+                    "label": "test/knowledge-delta.test.mjs",
+                    "url": "https://github.com/nomed/modelaka/blob/73c9ace13ce9c592b6bb856878b3d5c0598226d4/test/knowledge-delta.test.mjs"
+                  },
+                  {
+                    "label": "test/knowledge-maintenance.test.mjs",
+                    "url": "https://github.com/nomed/modelaka/blob/73c9ace13ce9c592b6bb856878b3d5c0598226d4/test/knowledge-maintenance.test.mjs"
+                  },
+                  {
+                    "label": "test/knowledge-container.test.mjs",
+                    "url": "https://github.com/nomed/modelaka/blob/73c9ace13ce9c592b6bb856878b3d5c0598226d4/test/knowledge-container.test.mjs"
+                  }
+                ]
+              },
+              "issues": [
+                {
+                  "label": "#10",
+                  "url": "https://github.com/nomed/modelaka/issues/10"
+                },
+                {
+                  "label": "#29",
+                  "url": "https://github.com/nomed/modelaka/issues/29"
+                }
+              ],
+              "prs": [],
+              "criteria": [
+                {
+                  "text": {
+                    "en": "Proposed: A collection run followed by a replay from the archive reproduces the same projection digest, a failed fetch is recorded as a failure and not as absence, and a verified backup restores; the archive, collect, delta, maintenance and container tests pass.",
+                    "it": "Proposto: Una raccolta seguita da una riproduzione dall'archivio ricostruisce lo stesso digest di proiezione, un recupero fallito è registrato come fallimento e non come assenza, e un backup verificato si ripristina; passano i test di archivio, raccolta, delta, manutenzione e container."
+                  },
+                  "evidence": []
+                }
+              ],
+              "dependencies": [],
+              "limitations": {
+                "en": "Source is a pilot with explicit one-shot collection; no live schedule runs. Runner, chart and image are out of scope.",
+                "it": "Il sorgente è un pilota con raccolta esplicita una tantum; nessuna pianificazione attiva. Runner, chart e immagine sono fuori ambito."
+              }
+            },
+            {
+              "id": "EVD-03",
+              "name": {
+                "en": "Govern knowledge sources by rights and freshness",
+                "it": "Governa le fonti per diritti e freschezza"
+              },
+              "state": "integrated",
+              "evidence": {
+                "revision": "73c9ace13ce9c592b6bb856878b3d5c0598226d4",
+                "date": "2026-12-27",
+                "status": {
+                  "en": "Source present on main (the only meaning of integrated here). Test definitions are not execution receipts; a local full-suite run is recorded in the packet, not CI.",
+                  "it": "Sorgente presente su main (unico significato di integrato qui). Le definizioni dei test non sono ricevute di esecuzione; una prova locale completa è registrata nel pacchetto, non è CI."
+                },
+                "scope": null,
+                "links": [
+                  {
+                    "label": "knowledge/sources.json",
+                    "url": "https://github.com/nomed/modelaka/blob/73c9ace13ce9c592b6bb856878b3d5c0598226d4/knowledge/sources.json"
+                  },
+                  {
+                    "label": "knowledge/README.md",
+                    "url": "https://github.com/nomed/modelaka/blob/73c9ace13ce9c592b6bb856878b3d5c0598226d4/knowledge/README.md"
+                  },
+                  {
+                    "label": "test/knowledge-sources.test.mjs",
+                    "url": "https://github.com/nomed/modelaka/blob/73c9ace13ce9c592b6bb856878b3d5c0598226d4/test/knowledge-sources.test.mjs"
+                  }
+                ]
+              },
+              "issues": [
+                {
+                  "label": "#10",
+                  "url": "https://github.com/nomed/modelaka/issues/10"
+                },
+                {
+                  "label": "#29",
+                  "url": "https://github.com/nomed/modelaka/issues/29"
+                }
+              ],
+              "prs": [],
+              "criteria": [
+                {
+                  "text": {
+                    "en": "Proposed: knowledge/sources.json lists each source with owner, endpoint, use rights, cadence and maxAgeHours, and the sources test fails for any source missing one of those fields.",
+                    "it": "Proposto: knowledge/sources.json elenca ogni fonte con titolare, endpoint, diritti d'uso, cadenza e maxAgeHours, e il test sulle fonti fallisce se manca uno di questi campi."
+                  },
+                  "evidence": []
+                }
+              ],
+              "dependencies": [],
+              "limitations": {
+                "en": "Source present on main at the evidence revision; acceptance criterion is proposed; tests executed only in a local agent run, not CI.",
+                "it": "Sorgente presente su main alla revisione di evidenza; il criterio di accettazione è proposto; test eseguiti solo in una prova locale di un agente, non in CI."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "integration",
+      "name": {
+        "en": "Catalog integration",
+        "it": "Integrazione catalogo"
+      },
+      "capabilities": [
+        {
+          "id": "integration",
+          "name": {
+            "en": "Catalog integration",
+            "it": "Integrazione catalogo"
+          },
+          "implicit": true,
+          "features": [
+            {
+              "id": "API-01",
+              "name": {
+                "en": "Consume static versioned catalog artifacts",
+                "it": "Consuma artefatti statici versionati"
+              },
+              "state": "integrated",
+              "evidence": {
+                "revision": "73c9ace13ce9c592b6bb856878b3d5c0598226d4",
+                "date": "2026-12-27",
+                "status": {
+                  "en": "Source present on main (the only meaning of integrated here). Test definitions are not execution receipts; a local full-suite run is recorded in the packet, not CI.",
+                  "it": "Sorgente presente su main (unico significato di integrato qui). Le definizioni dei test non sono ricevute di esecuzione; una prova locale completa è registrata nel pacchetto, non è CI."
+                },
+                "scope": null,
+                "links": [
+                  {
+                    "label": "docs/consumer-api.md",
+                    "url": "https://github.com/nomed/modelaka/blob/73c9ace13ce9c592b6bb856878b3d5c0598226d4/docs/consumer-api.md"
+                  },
+                  {
+                    "label": "scripts/build-api.mjs",
+                    "url": "https://github.com/nomed/modelaka/blob/73c9ace13ce9c592b6bb856878b3d5c0598226d4/scripts/build-api.mjs"
+                  },
+                  {
+                    "label": "api.json",
+                    "url": "https://github.com/nomed/modelaka/blob/73c9ace13ce9c592b6bb856878b3d5c0598226d4/api.json"
+                  },
+                  {
+                    "label": "test/api.test.mjs",
+                    "url": "https://github.com/nomed/modelaka/blob/73c9ace13ce9c592b6bb856878b3d5c0598226d4/test/api.test.mjs"
+                  }
+                ]
+              },
+              "issues": [
+                {
+                  "label": "#10",
+                  "url": "https://github.com/nomed/modelaka/issues/10"
+                }
+              ],
+              "prs": [],
+              "criteria": [
+                {
+                  "text": {
+                    "en": "Proposed: node scripts/build-api.mjs produces api.json that matches the schema in docs/consumer-api.md, and the same artifact is attached to the published release with a checksum in SHA256SUMS.",
+                    "it": "Proposto: node scripts/build-api.mjs produce api.json conforme allo schema di docs/consumer-api.md e lo stesso artefatto è allegato alla release pubblicata con checksum in SHA256SUMS."
+                  },
+                  "evidence": []
+                }
+              ],
+              "dependencies": [],
+              "limitations": {
+                "en": "Source present on main at the evidence revision; acceptance criterion is proposed; tests executed only in a local agent run, not CI.",
+                "it": "Sorgente presente su main alla revisione di evidenza; il criterio di accettazione è proposto; test eseguiti solo in una prova locale di un agente, non in CI."
+              }
+            },
+            {
+              "id": "API-02",
+              "name": {
+                "en": "Keep identity metadata separate from account access",
+                "it": "Mantieni separati metadati di identità e accesso dell'account"
+              },
+              "state": "integrated",
+              "evidence": {
+                "revision": "73c9ace13ce9c592b6bb856878b3d5c0598226d4",
+                "date": "2026-12-27",
+                "status": {
+                  "en": "Source present on main (the only meaning of integrated here). Test definitions are not execution receipts; a local full-suite run is recorded in the packet, not CI.",
+                  "it": "Sorgente presente su main (unico significato di integrato qui). Le definizioni dei test non sono ricevute di esecuzione; una prova locale completa è registrata nel pacchetto, non è CI."
+                },
+                "scope": null,
+                "links": [
+                  {
+                    "label": "docs/consumer-api.md",
+                    "url": "https://github.com/nomed/modelaka/blob/73c9ace13ce9c592b6bb856878b3d5c0598226d4/docs/consumer-api.md"
+                  },
+                  {
+                    "label": "docs/design.md",
+                    "url": "https://github.com/nomed/modelaka/blob/73c9ace13ce9c592b6bb856878b3d5c0598226d4/docs/design.md"
+                  },
+                  {
+                    "label": "scripts/discover.mjs",
+                    "url": "https://github.com/nomed/modelaka/blob/73c9ace13ce9c592b6bb856878b3d5c0598226d4/scripts/discover.mjs"
+                  },
+                  {
+                    "label": "test/discover.test.mjs",
+                    "url": "https://github.com/nomed/modelaka/blob/73c9ace13ce9c592b6bb856878b3d5c0598226d4/test/discover.test.mjs"
+                  },
+                  {
+                    "label": "test/api.test.mjs",
+                    "url": "https://github.com/nomed/modelaka/blob/73c9ace13ce9c592b6bb856878b3d5c0598226d4/test/api.test.mjs"
+                  }
+                ]
+              },
+              "issues": [
+                {
+                  "label": "#10",
+                  "url": "https://github.com/nomed/modelaka/issues/10"
+                }
+              ],
+              "prs": [],
+              "criteria": [
+                {
+                  "text": {
+                    "en": "Proposed: No exported artifact contains account, entitlement, credential or subscription fields; a schema test fails if one is added.",
+                    "it": "Proposto: Nessun artefatto esportato contiene campi di account, abilitazione, credenziali o abbonamento; un test di schema fallisce se ne viene aggiunto uno."
+                  },
+                  "evidence": []
+                }
+              ],
+              "dependencies": [],
+              "limitations": {
+                "en": "Source present on main at the evidence revision; acceptance criterion is proposed; tests executed only in a local agent run, not CI.",
+                "it": "Sorgente presente su main alla revisione di evidenza; il criterio di accettazione è proposto; test eseguiti solo in una prova locale di un agente, non in CI."
+              }
+            },
+            {
+              "id": "API-03",
+              "name": {
+                "en": "Consume a versioned public knowledge contract",
+                "it": "Consuma un contratto di conoscenza pubblico versionato"
+              },
+              "state": "integrated",
+              "evidence": {
+                "revision": "73c9ace13ce9c592b6bb856878b3d5c0598226d4",
+                "date": "2026-12-27",
+                "status": {
+                  "en": "Source present on main (the only meaning of integrated here). Test definitions are not execution receipts; a local full-suite run is recorded in the packet, not CI.",
+                  "it": "Sorgente presente su main (unico significato di integrato qui). Le definizioni dei test non sono ricevute di esecuzione; una prova locale completa è registrata nel pacchetto, non è CI."
+                },
+                "scope": null,
+                "links": [
+                  {
+                    "label": "knowledge/contract.mjs",
+                    "url": "https://github.com/nomed/modelaka/blob/73c9ace13ce9c592b6bb856878b3d5c0598226d4/knowledge/contract.mjs"
+                  },
+                  {
+                    "label": "scripts/knowledge-contract.mjs",
+                    "url": "https://github.com/nomed/modelaka/blob/73c9ace13ce9c592b6bb856878b3d5c0598226d4/scripts/knowledge-contract.mjs"
+                  },
+                  {
+                    "label": "test/knowledge-contract.test.mjs",
+                    "url": "https://github.com/nomed/modelaka/blob/73c9ace13ce9c592b6bb856878b3d5c0598226d4/test/knowledge-contract.test.mjs"
+                  }
+                ]
+              },
+              "issues": [
+                {
+                  "label": "#10",
+                  "url": "https://github.com/nomed/modelaka/issues/10"
+                },
+                {
+                  "label": "#29",
+                  "url": "https://github.com/nomed/modelaka/issues/29"
+                }
+              ],
+              "prs": [],
+              "criteria": [
+                {
+                  "text": {
+                    "en": "Proposed: knowledge/contract.mjs yields a deterministic v1 export that contains no live archive, account data, credentials or evaluation receipts, and the contract tests pass; the export is attached to a published release.",
+                    "it": "Proposto: knowledge/contract.mjs produce un export v1 deterministico senza archivio vivo, dati di account, credenziali o ricevute di valutazione, e i test del contratto passano; l'export è allegato a una release pubblicata."
+                  },
+                  "evidence": []
+                }
+              ],
+              "dependencies": [],
+              "limitations": {
+                "en": "Not part of release v0.3.0; source only until a release carries it.",
+                "it": "Non fa parte della release v0.3.0; solo sorgente finché una release non lo include."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "journey": {
+    "steps": [
+      {
+        "id": "identity",
+        "who": {
+          "en": "Agent operator",
+          "it": "Operatore agente"
+        },
+        "title": {
+          "en": "Identify the model",
+          "it": "Identifica il modello"
+        },
+        "domains": [
+          "identity"
+        ]
+      },
+      {
+        "id": "intelligence",
+        "who": {
+          "en": "Engineering lead",
+          "it": "Responsabile engineering"
+        },
+        "title": {
+          "en": "Discover candidates for a task",
+          "it": "Scopri candidati per un'attività"
+        },
+        "domains": [
+          "intelligence"
+        ]
+      },
+      {
+        "id": "coverage",
+        "who": {
+          "en": "Catalog maintainer",
+          "it": "Manutentore catalogo"
+        },
+        "title": {
+          "en": "Inspect agent and version coverage",
+          "it": "Esamina la copertura di agenti e versioni"
+        },
+        "domains": [
+          "coverage"
+        ]
+      },
+      {
+        "id": "evidence",
+        "who": {
+          "en": "Catalog maintainer",
+          "it": "Manutentore catalogo"
+        },
+        "title": {
+          "en": "Verify the evidence",
+          "it": "Verifica le evidenze"
+        },
+        "domains": [
+          "evidence"
+        ]
+      },
+      {
+        "id": "integration",
+        "who": {
+          "en": "Integrator",
+          "it": "Integratore"
+        },
+        "title": {
+          "en": "Consume a pinned catalog",
+          "it": "Consuma un catalogo versionato"
+        },
+        "domains": [
+          "integration"
+        ]
+      }
+    ]
+  },
+  "limits": [
+    {
+      "en": "No exact bindings in v0.3.0 data; no account eligibility, execution or universal rankings.",
+      "it": "Nessuna corrispondenza esatta nei dati della v0.3.0; nessuna abilitazione account, esecuzione o classifica universale."
+    },
+    {
+      "en": "Denominator of 15 accepted; no feature has independent acceptance and all acceptance criteria are proposed. No authenticated portal browser verification.",
+      "it": "Denominatore di 15 accettato; nessuna funzionalità ha accettazione indipendente e tutti i criteri sono proposti. Nessuna verifica browser del portale autenticato."
+    },
+    {
+      "en": "Knowledge Foundation K01–K12 is delivered through #29; its reader-facing capabilities are leaves here, while runner, chart and image are out of scope.",
+      "it": "La Knowledge Foundation K01–K12 è consegnata tramite #29; le capacità per i lettori sono funzionalità qui, mentre runner, chart e immagine sono fuori ambito."
+    },
+    {
+      "en": "Release v0.3.0 and the Website/Book mirror builds are separate artifacts. Knowledge and Explorer additions on main are in no release. No stage is promoted from source presence alone.",
+      "it": "La release v0.3.0 e le build dei mirror sito/libro sono artefatti separati. Le aggiunte di conoscenza ed Explorer su main non sono in alcuna release. Nessuna fase è promossa dalla sola presenza del sorgente."
+    }
+  ],
+  "releases": {
+    "source": {
+      "branch": "main",
+      "revision": "73c9ace13ce9c592b6bb856878b3d5c0598226d4",
+      "date": "2026-12-27",
+      "url": "https://github.com/nomed/modelaka/commit/73c9ace13ce9c592b6bb856878b3d5c0598226d4",
+      "label": "Integrated source"
+    },
+    "published": {
+      "version": "v0.3.0",
+      "revision": "c743f300c5782145f6729c531c4469ae24bcb546",
+      "date": "2026-12-23",
+      "url": "https://github.com/nomed/modelaka/releases/tag/v0.3.0",
+      "label": "Published catalog release"
+    },
+    "qualified": null,
+    "deployed": null
+  },
+  "roadmap": null,
+  "progress": {
+    "latest": null,
+    "snapshots": []
+  },
+  "discrepancies": [],
+  "docs": [
+    {
+      "label": "Product Book EN",
+      "url": "https://nomed.github.io/modelaka/book/"
+    },
+    {
+      "label": "Product Book IT",
+      "url": "https://nomed.github.io/modelaka/it/book/"
+    },
+    {
+      "label": "v0.3.0",
+      "url": "https://github.com/nomed/modelaka/releases/tag/v0.3.0"
+    },
+    {
+      "label": "#29",
+      "url": "https://github.com/nomed/modelaka/issues/29"
+    }
+  ]
+}

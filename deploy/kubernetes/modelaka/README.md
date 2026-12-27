@@ -46,3 +46,19 @@ helm template modelaka . --namespace modelaka \
 ```
 
 The sample digest and StorageClass are placeholders, not deployable values. Never commit credentials, kubeconfig, archive files or backups.
+
+## Install only after Five storage and image gates
+
+The chart intentionally refuses to render without a real immutable image digest and an explicitly qualified StorageClass. After those two prerequisites, first install it suspended:
+
+```sh
+helm upgrade --install modelaka deploy/kubernetes/modelaka \
+  --namespace modelaka --create-namespace \
+  --set image.digest=sha256:REAL_PUBLISHED_IMAGE_DIGEST \
+  --set storage.storageClassName=REAL_FIVE_STORAGE_CLASS \
+  --set-string imagePullSecrets[0].name=ghcr-readonly
+```
+
+Check the PVC is `Bound`, the pod identity can create the 0700 state directory, and the rendered NetworkPolicy is enforced. Keep `suspend=true` while checking mount ownership, free space, archive integrity, backup restore and outbound source access.
+
+Only after those checks and explicit operational approval, repeat the same command with `--set suspend=false`. Confirm one actual scheduled receipt and the verified backup age before calling the service active. No installation or activation has been performed by this change.

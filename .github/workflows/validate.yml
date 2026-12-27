@@ -36,7 +36,7 @@ jobs:
         run: |
           set -euo pipefail
           state="$(mktemp -d "$RUNNER_TEMP/modelaka-container.XXXXXXXX")"
-          trap 'rm -rf "$state"' EXIT
+          trap 'sudo rm -rf "$state"' EXIT
           sudo chown 10001:10001 "$state"
           sudo chmod 700 "$state"
           docker run --rm --read-only --tmpfs /tmp:rw,noexec,nosuid,size=64m -v "$state:/var/lib/modelaka/state" "$IMAGE" --backup > "$RUNNER_TEMP/container-first.json"

@@ -33,6 +33,10 @@ export function catalogInfo(catalog) {
   if(!Object.keys(catalog.taskTypes).length||!Object.values(catalog.taskTypes).every(text))throw Error('Invalid task types');
   for(const [id,p] of Object.entries(catalog.modelGuidance)){
     if(!canonical(id)||!record(p)||p.method!=='vendor-guidance'||!day(p.reviewedOn)||!texts(p.sources)||!p.sources.every(publicUrl)||!Array.isArray(p.recommendations)||!p.recommendations.length||!p.recommendations.every(r=>record(r)&&text(r.task)&&Object.hasOwn(catalog.taskTypes,r.task)&&['bounded','standard','complex'].includes(r.complexity)&&['quality','balanced','efficiency'].includes(r.priority)&&text(r.rationale)&&[null,'low','medium','high','xhigh','max'].includes(r.reasoningEffort)))throw Error('Invalid model guidance');
+    for(const r of p.recommendations)if(Object.hasOwn(r,'evidence')){
+      const ev=r.evidence;
+      if(!record(ev)||Object.keys(ev).sort().join()!=='limitations,locator,method,source'||ev.method!=='vendor-guidance'||!publicUrl(ev.source)||!p.sources.includes(ev.source)||!text(ev.locator)||ev.locator.length>280||!text(ev.limitations)||ev.limitations.length>500)throw Error('Invalid recommendation evidence');
+    }
   }
   return {agents:agents.length,entries:agents.reduce((n,[,a])=>n+a.entries.length,0),exact:agents.reduce((n,[,a])=>n+a.entries.filter(e=>e.kind==='exact'&&e.verified).length,0),models:Object.keys(catalog.modelGuidance).length,version:catalog.version,sourceCommit:catalog.sourceCommit};
 }

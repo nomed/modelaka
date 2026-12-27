@@ -29,6 +29,12 @@ jobs:
           docker run --rm -v "$GITHUB_WORKSPACE:/work:ro" -w /work/deploy/kubernetes/modelaka alpine/helm:3.17.3 template modelaka . --namespace modelaka --set image.digest=sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa --set storage.storageClassName=five-qualified-placeholder > "$RUNNER_TEMP/modelaka-rendered.yaml"
           grep -q 'suspend: true' "$RUNNER_TEMP/modelaka-rendered.yaml"
           grep -q 'automountServiceAccountToken: false' "$RUNNER_TEMP/modelaka-rendered.yaml"
+          docker run --rm -v "$GITHUB_WORKSPACE:/work:ro" -w /work/deploy/kubernetes/modelaka alpine/helm:3.17.3 lint . -f values.five-candidate.yaml
+          docker run --rm -v "$GITHUB_WORKSPACE:/work:ro" -w /work/deploy/kubernetes/modelaka alpine/helm:3.17.3 template modelaka . --namespace modelaka -f values.five-candidate.yaml > "$RUNNER_TEMP/modelaka-five-candidate.yaml"
+          grep -q 'suspend: true' "$RUNNER_TEMP/modelaka-five-candidate.yaml"
+          grep -q 'five-modelaka-knowledge' "$RUNNER_TEMP/modelaka-five-candidate.yaml"
+          grep -q 'ghcr.io/nomed/modelaka@sha256:9fa3c7d8261801ffd531ff9a14767230d2a40c2e9d1ba497abff0a419d17b183' "$RUNNER_TEMP/modelaka-five-candidate.yaml"
+          grep -q 'ghcr-readonly' "$RUNNER_TEMP/modelaka-five-candidate.yaml"
       - name: Qualify two real container cycles on one persistent mount
         if: github.event_name == 'pull_request' && github.head_ref == 'work/30-container-kubernetes'
         env:

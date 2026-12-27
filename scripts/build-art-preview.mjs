@@ -12,21 +12,24 @@ const root=resolve(dirname(fileURLToPath(import.meta.url)),'..');
 const source=join(root,'atlas/model.json');
 const digest=bytes=>createHash('sha256').update(bytes).digest('hex');
 
-export function stageAtlasFeed(outDir){
+export function stageAtlasFeed(outDir,register=source){
   const out=resolve(outDir);
   if(!existsSync(join(out,'index.html')))throw new Error('Complete Website bundle required: index.html is missing at the output root');
-  const bytes=readFileSync(source);
+  const bytes=readFileSync(register);
   const model=JSON.parse(bytes);
   if(model.model!=='atlas-ui-model-v1'||model.product?.id!=='modelaka')throw new Error('Wrong Atlas feed identity');
   if(!['proposed','accepted'].includes(model.scope?.status))throw new Error('Unknown scope status; review the publication gate before staging');
   if(model.scope.status==='accepted'&&!(model.scope.approval?.reference&&model.scope.approval?.date&&Number.isInteger(model.scope.approval?.denominator)))throw new Error('An accepted scope needs an approval reference, date and denominator');
   if(!model.releases?.source?.revision||!model.releases?.published?.version)throw new Error('Source and published release provenance are required');
+  const features=model.families.reduce((n,f)=>n+f.capabilities.reduce((m,c)=>m+c.features.length,0),0);
+  if(model.scope.status==='accepted'&&model.scope.approval.denominator!==features)throw new Error(`Accepted denominator ${model.scope.approval.denominator} differs from the ${features} registered features`);
   const target=join(out,'feed/model.json');
+  if(existsSync(target))throw new Error('The site bundle already contains feed/model.json; refusing to overwrite it');
   mkdirSync(dirname(target),{recursive:true});
-  copyFileSync(source,target);
+  copyFileSync(register,target);
   const staged=readFileSync(target);
   if(!staged.equals(bytes))throw new Error('Staged feed differs from the canonical Atlas register');
-  return {path:'feed/model.json',bytes:staged.length,sha256:digest(staged),sourceSha256:digest(bytes),features:model.families.reduce((n,f)=>n+f.capabilities.reduce((m,c)=>m+c.features.length,0),0),scope:model.scope.status};
+  return {path:'feed/model.json',bytes:staged.length,sha256:digest(staged),sourceSha256:digest(bytes),features,scope:model.scope.status};
 }
 
 export async function buildArtPreview({apiPath,manifestPath,outDir,baseUrl=''}){

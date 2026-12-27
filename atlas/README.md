@@ -6,7 +6,7 @@ Evidence revision: main `73c9ace13ce9c592b6bb856878b3d5c0598226d4` (2026-12-27).
 
 ## Historical receipts for the 10-leaf candidate
 
-Sections M05.2 to M05.5 describe `modelaka-atlas-candidate-2026-12-25` (10 leaves, PR #31). They are not evidence for the current 15-leaf register, and the linked preview does not show it. For the current register, a local run on 2026-12-27 covered 33 routes and 198 renders with the pinned shared renderer; details are in PR #50.
+Sections M05.2 to M05.5 describe `modelaka-atlas-candidate-2026-12-25` (10 leaves, PR #31). They are not evidence for the current 15-leaf register, and the linked preview does not show it. For the current register, a local run on 2026-12-27 covered 33 routes and 198 renders with the pinned shared renderer; this is a reported local run (PR #50), with no committed receipt.
 
 ## M05.2 — register qualification receipt
 

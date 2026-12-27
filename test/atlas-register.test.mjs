@@ -39,7 +39,7 @@ test('source and published catalog have explicit stage evidence; unproven stages
   assert.match(published.version,/^v\d+\.\d+\.\d+$/);sha(published.revision);https(published.url);
   for(const stage of [qualified,deployed])if(stage!==null){sha(stage.revision);https(stage.url);}
   if(m.scope.status==='proposed')assert.ok(m.scope.note.en.includes('proposed'));
-  if(m.scope.status==='accepted'){assert.ok(m.scope.approval.reference&&m.scope.approval.date);assert.equal(m.scope.approval.denominator,fs.length);assert.ok(m.scope.previousId);}
+  if(m.scope.status==='accepted'){https(m.scope.approval.reference);assert.ok(m.scope.approval.date);assert.equal(m.scope.approval.denominator,fs.length);assert.ok(m.scope.previousId);}
   for(const day of m.progress.snapshots)assert.match(day.date,/^\d{4}-\d{2}-\d{2}$/);
 });
 
@@ -54,6 +54,11 @@ test('ART preview staging requires the complete site and copies only the canonic
     assert.equal(staged.scope,'accepted');
     assert.equal(staged.features,15);
     assert.equal(bytes.toString(),readFileSync(new URL('../atlas/model.json',import.meta.url),'utf8'));
+    assert.throws(()=>stageAtlasFeed(out),/refusing to overwrite/);
+    rmSync(join(out,'feed'),{recursive:true});
+    const drifted=structuredClone(m);drifted.scope.approval.denominator=14;
+    writeFileSync(join(out,'drifted.json'),JSON.stringify(drifted));
+    assert.throws(()=>stageAtlasFeed(out,join(out,'drifted.json')),/Accepted denominator 14 differs from the 15/);
   }finally{rmSync(out,{recursive:true,force:true});}
 });
 

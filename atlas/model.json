@@ -27,7 +27,7 @@
     "status": "accepted",
     "previousId": "modelaka-atlas-candidate-2026-12-25",
     "approval": {
-      "reference": "sponsor decision 2026-12-27, relayed",
+      "reference": "https://github.com/nomed/modelaka/issues/10#issuecomment-8127071487",
       "date": "2026-12-27",
       "denominator": 15
     },

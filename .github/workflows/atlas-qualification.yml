@@ -6,6 +6,9 @@ on:
       - 'atlas/**'
       - 'scripts/build-art-preview.mjs'
       - 'scripts/build-site.mjs'
+      - 'scripts/build-explorer.mjs'
+      - 'website/**'
+      - 'explorer/**'
       - 'test/atlas-register.test.mjs'
       - '.github/workflows/atlas-qualification.yml'
   push:
@@ -15,6 +18,9 @@ on:
       - 'atlas/**'
       - 'scripts/build-art-preview.mjs'
       - 'scripts/build-site.mjs'
+      - 'scripts/build-explorer.mjs'
+      - 'website/**'
+      - 'explorer/**'
       - 'test/atlas-register.test.mjs'
       - '.github/workflows/atlas-qualification.yml'
 

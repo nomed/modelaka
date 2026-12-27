@@ -19,6 +19,7 @@ const blobs={
  'style.css':'7e87273a4a7b0c35d4eac0afd3ec36baca0b3b1b'
 };
 const [source,out]=process.argv.slice(2);
+if(out)assert.ok(!existsSync(resolve(out)),'preview directory already exists');
 if(!source||process.argv.length>4)throw Error('usage: node atlas/qualify.mjs <Two-repository-root-or-packages/atlas-ui> [new-local-preview-dir]');
 const supplied=resolve(source);
 const repoRoot=existsSync(join(supplied,'packages','atlas-ui'))?supplied:basename(supplied)==='atlas-ui'?resolve(supplied,'../..'):supplied;
@@ -81,7 +82,7 @@ try{
   renders++;
  }
  if(out){
-  const dest=resolve(out);assert.ok(!existsSync(dest),'preview directory already exists');
+  const dest=resolve(out);
   mkdirSync(dest,{recursive:true});mkdirSync(join(dest,'ui'));
   for(const name of Object.keys(blobs))copyFileSync(join(stage,name),join(dest,'ui',name));
   writeFileSync(join(dest,'model.json'),bytes);
@@ -93,5 +94,5 @@ const root=document.getElementById('atlas');
 try{const r=await fetch('./model.json',{cache:'no-store'});if(!r.ok)throw Error('HTTP '+r.status);mount(root,await r.json(),{storageKey:'modelaka-atlas-candidate',appVersion:'0.3.0'});}catch(e){root.textContent='Candidate unavailable / Candidato non disponibile: '+e.message;}
 `);
  }
- console.log(JSON.stringify({sharedRevision:pin,sharedBlobs:actual,modelBlob:createHash('sha1').update('blob '+bytes.length+'\0').update(bytes).digest('hex'),routes:pages.length,renders,anchors,filterForms:forms,filterControls:controls,accessibility:{namedAnchors:true,namedButtons:true,labelledControls:true,visibleFocus:true,responsive:true},preview:out?resolve(out):null},null,2));
+ console.log(JSON.stringify({sharedRevision:pin,sharedBlobs:actual,modelBlob:createHash('sha1').update('blob '+bytes.length+'\0').update(bytes).digest('hex'),routes:pages.length,renders,anchors,filterForms:forms,filterControls:controls,preview:out?resolve(out):null},null,2));
 }finally{rmSync(stage,{recursive:true,force:true});}

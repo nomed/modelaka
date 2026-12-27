@@ -1,6 +1,17 @@
 # Modelaka Knowledge Runtime — Kubernetes
 
-Status: deployment candidate only. No image has been published, no Five StorageClass has been qualified for this workload, and the CronJob defaults to `suspend: true`.
+Status: deployment candidate only. OCI image published and Cosign signature verified; no Five StorageClass has been qualified for this workload, and the CronJob defaults to `suspend: true`.
+
+## Published image candidate — 2026-12-27
+
+- Source revision: `cb0859c722263bb4e0c2e0b1974afe785803df6f`
+- Immutable image: `ghcr.io/nomed/modelaka@sha256:28e2184985337e25526b41a6c1869c288d2bc45ca3bd622776d3f883055ebd41`
+- Platform: `linux/amd64`
+- BuildKit SBOM and provenance: attached to the OCI image
+- Signature: Cosign keyless signature; GitHub Actions OIDC identity and issuer verification passed.
+- Publication run: https://github.com/nomed/modelaka/actions/runs/52138199109
+
+Use this digest, not the source-SHA tag, in the deployment values. Package visibility was not changed; configure a read-only image pull secret if the package remains private.
 
 ## Runtime contract
 

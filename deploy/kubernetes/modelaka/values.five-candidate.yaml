@@ -8,7 +8,7 @@ concurrencyPolicy: Forbid
 
 image:
   repository: ghcr.io/nomed/modelaka
-  digest: "sha256:28e2184985337e25526b41a6c1869c288d2bc45ca3bd622776d3f883055ebd41"
+  digest: "sha256:9fa3c7d8261801ffd531ff9a14767230d2a40c2e9d1ba497abff0a419d17b183"
   pullPolicy: IfNotPresent
 
 imagePullSecrets:

@@ -49,7 +49,7 @@ test('claim evidence is specific, bounded and never silently upgraded from profi
   assert.ok(r.evidence.locator.length>0);
   assert.match(r.evidence.limitations,/no matched ART workload measurement/);
  }
- assert.ok(catalog.modelGuidance['anthropic/claude-opus-5-5'].recommendations.every(r=>!Object.hasOwn(r,'evidence')));
+ assert.ok(catalog.modelGuidance['anthropic/claude-opus-5-5'].recommendations.every(r=>r.evidence?.method==='vendor-guidance'));
  for(const mutate of [
   e=>{e.source='https://example.org/unreviewed';},
   e=>{e.method='operationally-validated';},

@@ -57,3 +57,36 @@ test('v1 schema migration preserves pre-existing offline records',()=>fixture(as
  const migrated=new EvidenceArchive(path);
  try{assert.equal(migrated.history('models-dev','catalog','fixture')[0].id,'legacy');assert.equal(migrated.db.prepare('PRAGMA user_version').get().user_version,2);await run(migrated,'live',1,async()=>response(catalog('lab/model')));assert.deepEqual(migrated.verify(),{attempts:2,evidence:1,blobs:1});}finally{migrated.close();}
 }));
+
+test('weak and strong equivalent ETags revalidate with original lineage',()=>fixture(async a=>{
+ const x=await run(a,'a',1,async()=>response(catalog('lab/model'),'W/"one"'));
+ const y=await run(a,'b',2,async(_,o)=>{
+  assert.equal(o.headers['if-none-match'],'W/"one"');
+  return new Response(null,{status:304,headers:{etag:'"one"'}});
+ });
+ assert.equal(y.evidenceId,x.evidenceId);
+ const h=a.history('models-dev','catalog','live');
+ assert.equal(h[1].previous_id,'a');assert.equal(h[1].etag,'W/"one"');assert.equal(h[1].http_status,304);
+ assert.deepEqual(a.verify(),{attempts:2,evidence:1,blobs:1});
+}));
+test('mismatched 304 recovers only through fresh validated 200 with shared timeout',()=>fixture(async a=>{
+ const x=await run(a,'a',1,async()=>response(catalog('lab/model')));
+ let calls=0,signal;
+ const y=await run(a,'b',2,async(_,o)=>{
+  if(++calls===1){signal=o.signal;assert.equal(o.headers['if-none-match'],'"one"');return new Response(null,{status:304,headers:{etag:'"other"'}});}
+  assert.equal(o.signal,signal);assert.equal(o.headers['if-none-match'],undefined);assert.equal(o.headers['cache-control'],'no-cache');assert.equal(o.redirect,'error');
+  return response(catalog('lab/new'),'"other"');
+ });
+ assert.equal(calls,2);assert.notEqual(x.evidenceId,y.evidenceId);
+ const h=a.history('models-dev','catalog','live');assert.equal(h[1].http_status,200);assert.equal(h[1].previous_id,null);
+ assert.deepEqual(a.verify(),{attempts:2,evidence:2,blobs:2});
+}));
+test('repeated or invalid conditional response never refreshes prior evidence',()=>fixture(async a=>{
+ await run(a,'a',1,async()=>response(catalog('lab/model')));
+ let calls=0;
+ await run(a,'b',2,async()=>{calls++;return new Response(null,{status:304,headers:{etag:'"different"'}});});
+ assert.equal(calls,2);
+ const st=a.status('models-dev','catalog',time(2),'live');
+ assert.equal(st.lastAttempt.error,'invalid-payload');assert.equal(st.lastSuccess.id,'a');
+ assert.deepEqual(a.verify(),{attempts:2,evidence:1,blobs:1});
+}));

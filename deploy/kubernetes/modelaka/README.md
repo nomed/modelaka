@@ -4,12 +4,12 @@ Status: deployment candidate only. OCI image published and Cosign signature veri
 
 ## Published image candidate — 2026-12-27
 
-- Source revision: `cb0859c722263bb4e0c2e0b1974afe785803df6f`
-- Immutable image: `ghcr.io/nomed/modelaka@sha256:28e2184985337e25526b41a6c1869c288d2bc45ca3bd622776d3f883055ebd41`
+- Source revision: `e887643700c9c71787d937249c1a54a6731937bb`
+- Immutable image: `ghcr.io/nomed/modelaka@sha256:9fa3c7d8261801ffd531ff9a14767230d2a40c2e9d1ba497abff0a419d17b183`
 - Platform: `linux/amd64`
 - BuildKit SBOM and provenance: attached to the OCI image
 - Signature: Cosign keyless signature; GitHub Actions OIDC identity and issuer verification passed.
-- Publication run: https://github.com/nomed/modelaka/actions/runs/52138199109
+- Publication run: https://github.com/nomed/modelaka/actions/runs/52138920382
 
 Use this digest, not the source-SHA tag, in the deployment values. Package visibility was not changed; configure a read-only image pull secret if the package remains private.
 

@@ -1,6 +1,7 @@
 import {catalogInfo,inventory,versionOptions,evidenceUrl,inventoryPage} from './catalog.mjs';
 import {stringsFor,valueLabel} from './strings.mjs';
-import {allQuery,claimCoverage,defaultQuery,explorerMarkup,explorerSearch,filterOptions,inventoryFrom,kinds,lookup,notice,qualityMarkup,queryFrom,queryLabel,resultCount,setOptions} from './view.mjs';
+import {allQuery,claimCoverage,comparisonMarkup,lifecycleMarkup,defaultQuery,explorerMarkup,explorerSearch,filterOptions,inventoryFrom,kinds,lookup,notice,qualityMarkup,queryFrom,queryLabel,resultCount,setOptions} from './view.mjs';
+import {lifecycleProjection} from '../knowledge/lifecycle.mjs';
 const $=id=>document.getElementById(id);
 const locale=document.documentElement.lang,t=stringsFor(locale),label=id=>valueLabel(t,id);
 if(!$('content'))$('explorer').innerHTML=explorerMarkup(locale);// standalone page; the website ships it in the HTML
@@ -32,6 +33,7 @@ function renderTask(){
   $('task-definition').hidden=query.task==='all';
   const found=lookup(catalog,query);
   $('task-count').textContent=resultCount(locale,found);
+  $('candidate-comparison').innerHTML=comparisonMarkup(locale,found);
   const nodes=found.candidates.map(result=>{
     const row=card(result.canonicalModelId);
     fact(row,label(result.evidence.method)+' · '+t.reviewed+' '+result.evidence.reviewedOn);
@@ -147,3 +149,6 @@ $('catalog-file').addEventListener('change',async ev=>{
   try{if(file.size>20*1024*1024)throw Error(t.tooLarge);const next=JSON.parse(await file.text());if(sequence===loadSequence)load(next,file.name,true);}catch(err){if(sequence===loadSequence)fail(err);}
 });
 (async()=>{const sequence=loadSequence;try{const response=await fetch(new URL('../api.json',import.meta.url));if(!response.ok)throw Error('HTTP '+response.status);const next=await response.json();if(sequence===loadSequence)load(next,t.bundled);}catch(err){if(sequence===loadSequence)fail(err);}})();
+
+// Site knowledge is separate from imported and release catalogs.
+(async()=>{try{const r=await fetch(new URL('../knowledge/lifecycle.json',import.meta.url));if(!r.ok)throw Error('Lifecycle unavailable');const p=lifecycleProjection(await r.json(),{asOf:new Date().toISOString().slice(0,10)});$('provider-lifecycle').innerHTML=lifecycleMarkup(locale,p);}catch{}})();

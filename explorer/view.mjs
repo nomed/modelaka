@@ -106,6 +106,27 @@ export function qualityMarkup(locale,catalog,asOf){
       +'<p class="note">'+e(t.qualityNote)+'</p>';
   }catch{return title+'<p class="note">'+e(t.qualityUnavailable)+'</p>';}
 }
+// Keep each recommendation's effort attached to its own workload, including related results.
+export function comparisonMarkup(locale,result){
+  const t=stringsFor(locale),items=result.candidates;
+  if(!items.length)return '';
+  const row=item=>'<tr><th scope="row">'+e(item.canonicalModelId)+'</th><td>'+item.recommendations.map(r=>'<p>'+e(queryLabel(locale,r))+' · '+e(r.reasoningEffort??t.compareMissing)+'</p>').join('')+'</td><td>'+e(item.recommendations.filter(r=>r.evidence).length+'/'+item.recommendations.length)+'</td><td>'+e(item.verifiedBindings.length)+'</td></tr>';
+  return '<h3>'+e(t.compareTitle)+'</h3><p class="note">'+e(t.compareNote)+' '+e(result.match==='exact'?t.compareExact:t.compareRelated)+'</p>'
+    +'<div class="comparison-scroll" tabindex="0" role="region" aria-label="'+e(t.compareTitle)+'"><table class="comparison"><thead><tr>'+[t.compareModel,t.compareEffort,t.compareEvidence,t.compareBinding].map(x=>'<th scope="col">'+e(x)+'</th>').join('')+'</tr></thead><tbody>'+items.map(row).join('')+'</tbody></table></div><p class="muted">'+e(t.compareMeasurements)+'</p>';
+}
+export function lifecycleMarkup(locale,projection){
+  const t=stringsFor(locale),title='<h2 id="lifecycle-title">'+e(t.lifecycleTitle)+'</h2>';
+  if(!projection)return title+'<p class="note">'+e(t.lifecycleUnavailable)+'</p>';
+  const labels={unknown:t.lifecycleUnknown,conflict:t.lifecycleConflict,'review-overdue':t.lifecycleOverdue,'vendor-reported':t.lifecycleReported};
+  const fields=['releasedOn','status','retirementNotBefore','migrationTarget'];
+  return title+'<p class="note">'+e(t.lifecycleNote)+'</p><p class="muted">'+e(t.qualityAsOf)+': '+e(projection.asOf)+' · '+e(projection.scope)+'</p><div class="results">'+projection.models.map(m=>'<article class="result"><h3>'+e(m.modelId)+'</h3><dl>'+fields.map((key,i)=>{
+    const f=m.facts[key],value=key==='status'?(t.lifecycleValues[f.value]??f.value):f.value;
+    return '<dt>'+e(t.lifecycleFields[i])+'</dt><dd>'+e(value??t.lifecycleUnknown)+' · '+e(labels[f.state])+(f.reviewedOn?' · '+e(f.reviewedOn):'')+f.evidence.map(c=>{
+      const url=evidenceUrl(c.source,null,null);
+      return url?' <a href="'+e(url)+'" rel="noopener noreferrer">'+e(t.claimEvidence)+'</a>':'';
+    }).join('')+'</dd>';
+  }).join('')+'</dl></article>').join('')+'</div>';
+}
 export function claimCoverage(locale,recommendations){
   return stringsFor(locale).claimCount(recommendations.filter(r=>r.evidence).length,recommendations.length);
 }
@@ -127,10 +148,11 @@ export function explorerMarkup(locale){
     +'<noscript><p class="note">'+e(t.noscript)+' <a href="https://github.com/nomed/modelaka/releases">'+e(t.downloadRelease)+'</a></p></noscript><p id="error" class="error" role="alert" hidden></p>'
     +'<div id="content" hidden><section id="metrics" class="metrics" aria-label="'+e(t.counts)+'"></section>'
     +'<section id="knowledge-quality" aria-labelledby="quality-title"></section>'
+    +'<details><summary>'+e(t.lifecycleTitle)+'</summary><section id="provider-lifecycle" aria-labelledby="lifecycle-title">'+lifecycleMarkup(locale,null)+'</section></details>'
     +'<nav class="tabs" aria-label="'+e(t.views)+'"><button id="task-tab" type="button" aria-pressed="true" aria-controls="task-panel">'+e(t.discovery)+'</button><button id="agent-tab" type="button" aria-pressed="false" aria-controls="agent-panel">'+e(t.inventory)+'</button></nav>'
     +'<section id="task-panel" aria-labelledby="task-tab"><h2>'+e(t.findTitle)+'</h2><div class="filters">'
     +field(t.task,'task','')+field(t.complexity,'complexity','')+field(t.priority,'priority','')
-    +'</div><p id="task-definition" class="muted"'+dataLang(locale)+'></p><p class="note">'+e(t.unranked)+'</p><p id="task-count" role="status" class="muted"></p><div id="task-results" class="results"></div></section>'
+    +'</div><p id="task-definition" class="muted"'+dataLang(locale)+'></p><p class="note">'+e(t.unranked)+'</p><p id="task-count" role="status" class="muted"></p><section id="candidate-comparison"></section><div id="task-results" class="results"></div></section>'
     +'<section id="agent-panel" aria-labelledby="agent-tab" hidden><h2>'+e(t.inspectTitle)+'</h2><div class="filters">'
     +field(t.agent,'agent','')+field(t.version,'version','')+field(t.identity,'kind','')
     +'<label>'+e(t.search)+'<input id="search" type="search" placeholder="'+e(t.searchHint)+'"></label></div><p id="version-hint" class="muted">'+e(t.versionHint)+'</p>'

@@ -38,6 +38,12 @@ try{
   assert.match(await page.locator('#knowledge-quality').innerText(),/30\/171/);
   assert.match(await page.locator('#task-results').innerText(),/anthropic\/claude-opus-5-6/);
   assert.match(await page.locator('#task-results').innerText(),locale==='it'?/Limiti delle evidenze/:/Evidence limitations/);
+  assert.match(await page.locator('#candidate-comparison').innerText(),/anthropic\/claude-opus-5-6/);
+  assert.match(await page.locator('#candidate-comparison').innerText(),/openai\/gpt-6.3-astra/);
+  await page.locator('details').filter({has:page.locator('#provider-lifecycle')}).locator('summary').click();
+  await page.locator('#provider-lifecycle article').first().waitFor({state:'visible'});
+  assert.match(await page.locator('#provider-lifecycle').innerText(),/2027-09-22/);
+  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'comparison or lifecycle overflow');
   await page.selectOption('#task','classification');
   assert.match(await page.locator('#task').inputValue(),/classification/);
   await page.locator('#agent-tab').click();

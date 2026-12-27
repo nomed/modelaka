@@ -7,7 +7,7 @@ import {fileURLToPath} from 'node:url';
 import {catalogInfo} from '../explorer/catalog.mjs';
 
 const ROOT=fileURLToPath(new URL('../',import.meta.url));
-export const explorerFiles=['explorer/index.html','explorer/style.css','explorer/app.mjs','explorer/sample.mjs','explorer/view.mjs','explorer/strings.mjs','explorer/catalog.mjs','scripts/discover.mjs','scripts/guidance.mjs','knowledge/quality.mjs'];
+export const explorerFiles=['explorer/index.html','explorer/style.css','explorer/app.mjs','explorer/sample.mjs','explorer/view.mjs','explorer/strings.mjs','explorer/catalog.mjs','scripts/discover.mjs','scripts/guidance.mjs','knowledge/quality.mjs','knowledge/lifecycle.mjs','knowledge/lifecycle.json'];
 export function buildExplorer({apiPath,manifestPath,outDir,root=ROOT}){
   if(statSync(apiPath).size>20*1024*1024)throw Error('Catalog exceeds the 20 MB limit');
   const bytes=readFileSync(apiPath),manifestBytes=readFileSync(manifestPath);

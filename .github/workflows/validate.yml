@@ -22,7 +22,7 @@ jobs:
       - name: Run knowledge suite inside immutable image
         env:
           IMAGE: modelaka-knowledge:${{ github.sha }}
-        run: docker run --rm --read-only --tmpfs /tmp:rw,noexec,nosuid,size=64m --entrypoint /bin/sh "$IMAGE" -ec 'node --test test/knowledge-*.test.mjs'
+        run: docker run --rm --read-only --tmpfs /tmp:rw,nosuid,size=64m --entrypoint /bin/sh "$IMAGE" -ec 'node --test test/knowledge-*.test.mjs'
       - name: Lint and render Kubernetes chart
         run: |
           docker run --rm -v "$GITHUB_WORKSPACE:/work:ro" -w /work/deploy/kubernetes/modelaka alpine/helm:3.17.3 lint . --set image.digest=sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa --set storage.storageClassName=five-qualified-placeholder

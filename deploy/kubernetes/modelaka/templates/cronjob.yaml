@@ -49,6 +49,8 @@ spec:
                   value: {{ .Values.stateDir | quote }}
                 - name: MODELAKA_BACKUP_HOUR_UTC
                   value: {{ .Values.backupHourUtc | quote }}
+                - name: MODELAKA_BACKUP_RETENTION_DAYS
+                  value: {{ .Values.backupRetentionDays | quote }}
               securityContext:
                 allowPrivilegeEscalation: false
                 readOnlyRootFilesystem: true

@@ -23,50 +23,6 @@ jobs:
         env:
           IMAGE: modelaka-knowledge:${{ github.sha }}
         run: docker run --rm --read-only --tmpfs /tmp:rw,noexec,nosuid,size=64m --entrypoint /bin/sh "$IMAGE" -ec 'node --test test/knowledge-*.test.mjs'
-      - name: Lint Kubernetes chart
-        run: |
-          docker run --rm -v "$GITHUB_WORKSPACE:/work:ro" -w /work/deploy/kubernetes/modelaka alpine/helm:3.17.3 lint . --set image.digest=sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa --set storage.storageClassName=five-qualified-placeholder
-          docker run --rm -v "$GITHUB_WORKSPACE:/work:ro" -w /work/deploy/kubernetes/modelaka alpine/helm:3.17.3 template modelaka . --namespace modelaka --set image.digest=sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa --set storage.storageClassName=five-qualified-placeholder > "$RUNNER_TEMP/modelaka-rendered.yaml"
-          grep -q 'suspend: true' "$RUNNER_TEMP/modelaka-rendered.yaml"
-          grep -q 'automountServiceAccountToken: false' "$RUNNER_TEMP/modelaka-rendered.yaml"
-      - name: Qualify two real container cycles on one persistent mount
-        if: github.event_name == 'pull_request' && github.head_ref == 'work/30-container-kubernetes'
-        env:
-          IMAGE: modelaka-knowledge:${{ github.sha }}
-        run: |
-          set -euo pipefail
-          state="$(mktemp -d "$RUNNER_TEMP/modelaka-container.XXXXXXXX")"
-          trap 'rm -rf "$state"' EXIT
-          sudo chown 10001:10001 "$state"
-          chmod 700 "$state"
-          docker run --rm --read-only --tmpfs /tmp:rw,noexec,nosuid,size=64m -v "$state:/var/lib/modelaka/state" "$IMAGE" --backup > "$RUNNER_TEMP/container-first.json"
-          docker run --rm --read-only --tmpfs /tmp:rw,noexec,nosuid,size=64m -v "$state:/var/lib/modelaka/state" "$IMAGE" > "$RUNNER_TEMP/container-second.json"
-          docker run --rm --read-only --tmpfs /tmp:rw,noexec,nosuid,size=64m -v "$state:/var/lib/modelaka/state" --entrypoint node "$IMAGE" --input-type=module -e '
-            import assert from "node:assert/strict";
-            import {EvidenceArchive} from "./knowledge/archive.mjs";
-            import {MaintenanceJournal} from "./knowledge/maintenance.mjs";
-            const a=new EvidenceArchive("/var/lib/modelaka/state/archive.db");
-            try {
-              const j=new MaintenanceJournal(a),counts=a.verify();
-              assert.equal(counts.attempts,4);
-              const runs=a.db.prepare("SELECT id FROM maintenance_runs ORDER BY started_at").all().map(x=>j.receipt(x.id));
-              assert.equal(runs.length,2);
-              for(const r of runs){assert.equal(r.state,"ok");assert.equal(r.mode,"live");assert.equal(r.steps.filter(s=>s.stage==="collect").length,2);for(const s of r.steps.filter(s=>["delta","extract","review"].includes(s.stage)))assert.equal(s.pending,0);}
-              assert.equal(a.db.prepare("SELECT count(*) n FROM maintenance_backups").get().n,1);
-              const backup=JSON.parse(a.db.prepare("SELECT body FROM maintenance_backups").get().body);
-              assert.equal(backup.verified,true);
-              for(const [source,scope] of [["models-dev","catalog"],["npm-agent-releases","codex-cli"]]){const h=a.history(source,scope,"live");assert.equal(h.length,2);assert.equal(h.every(x=>x.outcome==="success"),true);}
-              console.log("CONTAINER LIVE QUALIFICATION PASS",JSON.stringify({counts,runs:runs.map(x=>({id:x.id,state:x.state})),backup}));
-            } finally {a.close();}
-          '
-      - name: Build immutable runtime image
-        env:
-          IMAGE: modelaka-knowledge:${{ github.sha }}
-        run: docker build --build-arg SOURCE_REVISION="$GITHUB_SHA" --label org.opencontainers.image.revision="$GITHUB_SHA" --tag "$IMAGE" .
-      - name: Run knowledge suite inside immutable image
-        env:
-          IMAGE: modelaka-knowledge:${{ github.sha }}
-        run: docker run --rm --read-only --tmpfs /tmp:rw,noexec,nosuid,size=64m --entrypoint /bin/sh "$IMAGE" -ec 'node --test test/knowledge-*.test.mjs'
       - name: Lint and render Kubernetes chart
         run: |
           docker run --rm -v "$GITHUB_WORKSPACE:/work:ro" -w /work/deploy/kubernetes/modelaka alpine/helm:3.17.3 lint . --set image.digest=sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa --set storage.storageClassName=five-qualified-placeholder

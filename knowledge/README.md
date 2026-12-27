@@ -127,3 +127,12 @@ The optional backup is a new local SQLite snapshot taken after the terminal run 
 4. Report schedule installation and actual execution separately from implementation. Do not merge or publish, grant credentials, perform paid probes, or auto-promote any proposals.
 
 No timer is installed by this repository, and no unattended service, PR publisher, additional source, or production deployment is enabled. K10 remains a pilot until exact-checkout and live scheduled execution pass.
+
+
+## K11 guidance quality — first internal slice
+
+Run `node scripts/quality-knowledge.mjs 2026-12-27 30` from the exact reviewed checkout. The report uses the canonical guidance.json input and a required as-of date; the optional review window defaults to 30 days. It accounts for every recommendation and every task/complexity/priority cell, separates claim-linked from profile-only evidence, and reports overdue profile reviews. An empty cell is a knowledge gap, not evidence that no model can perform the task. A single candidate is not a winner. Review age is not source freshness; a claim-linked source is not proof of correctness.
+
+The findings are a reproducible work queue for #27. Review source material individually, record claim-specific provenance and limitations in guidance.json, regenerate the consumer catalog with the canonical builder, and compare reports before and after. Never bulk-promote profile-level sources into claim evidence. Invalid input fails closed; the report does not write or promote classifications.
+
+This slice is CLI/JSON only. Source reachability, actual archive freshness, unresolved extraction conflicts, operational validation, model lifecycle and a bilingual browser dashboard remain separate K11 increments. No active schedule, ranking or entitlement is implied. Run `node --test test/knowledge-quality.test.mjs` and the cumulative native suite before integration.

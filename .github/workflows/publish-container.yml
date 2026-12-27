@@ -1,0 +1,119 @@
+name: publish-container
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - Dockerfile
+      - .dockerignore
+      - knowledge/**
+      - scripts/**
+      - package.json
+      - package-lock.json
+      - deploy/kubernetes/modelaka/**
+      - .github/workflows/publish-container.yml
+
+permissions:
+  contents: read
+
+concurrency:
+  group: modelaka-image-main
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.repository == 'nomed/modelaka' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      packages: write
+      id-token: write
+      attestations: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Set up Go for pinned Cosign
+        uses: actions/setup-go@v6
+        with:
+          go-version: '1.27.3'
+          cache: false
+
+      - name: Install pinned Cosign
+        env:
+          GOPROXY: https://proxy.golang.org
+          GOSUMDB: sum.golang.org
+          GOPRIVATE: ''
+          GONOSUMDB: ''
+        run: |
+          go install github.com/sigstore/cosign/v3/cmd/cosign@v3.1.7
+          "$(go env GOPATH)/bin/cosign" version
+
+      - name: Authenticate to GHCR with job-scoped token
+        env:
+          GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          export DOCKER_CONFIG="$(mktemp -d)"
+          echo "DOCKER_CONFIG=$DOCKER_CONFIG" >> "$GITHUB_ENV"
+          printf '%s' "$GHCR_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          unset GHCR_TOKEN
+
+      - name: Build and publish immutable OCI image with SBOM and provenance
+        env:
+          IMAGE: ghcr.io/nomed/modelaka
+        run: |
+          set -euo pipefail
+          docker buildx build \
+            --platform linux/amd64 \
+            --build-arg SOURCE_REVISION="$GITHUB_SHA" \
+            --label org.opencontainers.image.revision="$GITHUB_SHA" \
+            --tag "$IMAGE:sha-$GITHUB_SHA" \
+            --provenance=mode=max \
+            --sbom=true \
+            --push \
+            --metadata-file "$RUNNER_TEMP/modelaka-image-metadata.json" .
+          digest="$(jq -er '."containerimage.digest" | select(test("^sha256:[a-f0-9]{64}$"))' "$RUNNER_TEMP/modelaka-image-metadata.json")"
+          printf 'IMAGE=%s\nDIGEST=%s\n' "$IMAGE" "$digest" >> "$GITHUB_OUTPUT"
+          echo "Published $IMAGE@$digest"
+
+      - name: Sign immutable image digest with GitHub OIDC
+        env:
+          IMAGE: ghcr.io/nomed/modelaka
+        run: |
+          set -euo pipefail
+          digest="$(jq -er '."containerimage.digest"' "$RUNNER_TEMP/modelaka-image-metadata.json")"
+          "$(go env GOPATH)/bin/cosign" sign --yes "$IMAGE@$digest"
+
+      - name: Verify signature identity and issuer
+        env:
+          IMAGE: ghcr.io/nomed/modelaka
+        run: |
+          set -euo pipefail
+          digest="$(jq -er '."containerimage.digest"' "$RUNNER_TEMP/modelaka-image-metadata.json")"
+          "$(go env GOPATH)/bin/cosign" verify \
+            --certificate-identity "https://github.com/nomed/modelaka/.github/workflows/publish-container.yml@refs/heads/main" \
+            --certificate-oidc-issuer "https://token.actions.githubusercontent.com" \
+            "$IMAGE@$digest"
+
+      - name: Record immutable deployment reference
+        run: |
+          digest="$(jq -er '."containerimage.digest"' "$RUNNER_TEMP/modelaka-image-metadata.json")"
+          {
+            echo "## Modelaka runtime image"
+            echo
+            echo "- Source revision: `$GITHUB_SHA`"
+            echo "- Image: `ghcr.io/nomed/modelaka@$digest`"
+            echo "- Signature: Cosign keyless, GitHub Actions OIDC verified"
+            echo "- Build: BuildKit provenance and SBOM attached"
+            echo "- Platform: linux/amd64"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Remove registry credentials
+        if: always()
+        run: |
+          if [ -n "${DOCKER_CONFIG:-}" ] && [ -d "$DOCKER_CONFIG" ]; then
+            rm -rf "$DOCKER_CONFIG"
+          fi

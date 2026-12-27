@@ -12,7 +12,8 @@ test('legacy is active and a retirement lower bound is not a retirement date',()
  assert.equal(p.status.value,'active-legacy');
  assert.equal(p.retirementNotBefore.value,'2027-09-22');
  assert.equal(p.migrationTarget.value,next);
- assert.equal(model(q,next).facts.status.state,'unknown');
+ assert.equal(model(q,next).facts.status.value,'active');
+ assert.equal(model(q,next).facts.migrationTarget.state,'unknown');
  assert.equal(q.entitlementChecked,false);assert.equal(q.retirementInferred,false);
  const later=query(doc,'2027-10-01');
  assert.equal(model(later,opus).facts.status.value,'active-legacy');

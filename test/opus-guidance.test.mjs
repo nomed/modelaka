@@ -41,3 +41,23 @@ test('historical Opus guidance survives and observed selectors do not imply exac
  assert.equal(observed.verified,null);
  assert.ok(!candidate.verifiedBindings.some(b=>b.harness==='claude-code'&&b.harnessVersion==='2.1.354'));
 });
+
+test('claim evidence is specific, bounded and never silently upgraded from profile evidence',()=>{
+ for(const id of [opus,sonnet])for(const r of catalog.modelGuidance[id].recommendations){
+  assert.equal(r.evidence.method,'vendor-guidance');
+  assert.ok(catalog.modelGuidance[id].sources.includes(r.evidence.source));
+  assert.ok(r.evidence.locator.length>0);
+  assert.match(r.evidence.limitations,/no matched ART workload measurement/);
+ }
+ assert.ok(catalog.modelGuidance['anthropic/claude-opus-5-5'].recommendations.every(r=>!Object.hasOwn(r,'evidence')));
+ for(const mutate of [
+  e=>{e.source='https://example.org/unreviewed';},
+  e=>{e.method='operationally-validated';},
+  e=>{e.locator='';},
+  e=>{delete e.limitations;}
+ ]){
+  const copy=structuredClone(guidance);
+  mutate(copy.models[opus].recommendations[0].evidence);
+  assert.ok(validateGuidance(copy).some(e=>e.includes('recommendation evidence')));
+ }
+});

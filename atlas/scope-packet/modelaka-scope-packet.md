@@ -1,6 +1,6 @@
 # Modelaka Atlas scope decision packet
 
-Status: PROPOSED. Nothing in this packet accepts any scope. All percentages are provisional.
+Status: DECIDED on 2026-12-27. Sections 1 to 11 and both JSON files are the proposal as it was submitted and are kept unchanged as history, including their `proposed` status. The addendum records the decision and supersedes them.
 
 This packet holds two candidates: the recorded 10-leaf candidate of 2026-12-25 (sections 1 to 7, kept as history) and a concrete next candidate of 2026-12-27 (section 10), which the recommendation and the sponsor sentence refer to.
 
@@ -155,4 +155,4 @@ Provisional ratios: implementation 14/15 = 93.3%; accepted 0/15 = 0%; released 0
 
 ## Addendum: scope accepted (draft register prepared)
 
-Scope `modelaka-atlas-candidate-2026-12-27` (15 leaves) was accepted by sponsor decision 2026-12-27, relayed. `atlas/model.json` on branch `work/10/atlas-accepted-draft` now carries those 15 leaves at main `73c9ace13ce9c592b6bb856878b3d5c0598226d4`: 14 integrated, 1 unknown (ID-02), none promoted. Integrated means only that the cited source is present on main. Acceptance criteria stay proposed. The 2026-12-25 register is kept byte-identical in `atlas/history/`. This addendum does not authorize publication.
+Scope `modelaka-atlas-candidate-2026-12-27` (15 leaves) was accepted by sponsor decision 2026-12-27, relayed. The sponsor was asked whether to approve the total of 15 as official and approved it, so the decision goes further than the wording proposed in section 11. It accepts the scope and denominator only: no leaf is accepted, qualified or released. `atlas/model.json` on branch `work/10/atlas-accepted-draft` now carries those 15 leaves at main `73c9ace13ce9c592b6bb856878b3d5c0598226d4`: 14 integrated, 1 unknown (ID-02), none promoted. Integrated means only that the cited source is present on main. Acceptance criteria stay proposed. The 2026-12-25 register is kept byte-identical in `atlas/history/`. This addendum does not authorize publication.

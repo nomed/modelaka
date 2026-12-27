@@ -1,8 +1,12 @@
 # Modelaka Atlas — M05 candidate
 
-`model.json` is the bilingual capability inventory in the shared `atlas-ui-model-v1` format. It is not a second catalog of models or a second Knowledge Foundation register. The five reader steps index the same capabilities. The scope is `modelaka-atlas-candidate-2026-12-27` with status accepted (sponsor decision 2026-12-27, relayed) and a denominator of 15 leaves. This branch is a draft: nothing here is published or released.
+`model.json` is the bilingual capability inventory in the shared `atlas-ui-model-v1` format. It is not a second catalog of models or a second Knowledge Foundation register. The five reader steps index the same capabilities. The scope is `modelaka-atlas-candidate-2026-12-27` with status accepted and a denominator of 15 leaves. The sponsor approved the total of 15 as official on 2026-12-27; that decision was relayed to issue #10. It accepts the scope and its denominator only, not any leaf. Nothing here is published or released.
 
 Evidence revision: main `73c9ace13ce9c592b6bb856878b3d5c0598226d4` (2026-12-27). Published catalog: [v0.3.0](https://github.com/nomed/modelaka/releases/tag/v0.3.0), source `c743f300c5782145f6729c531c4469ae24bcb546`. Integrated means only that the cited source is present on main; it is not a test-execution receipt, and no leaf is qualified or released. Fourteen leaves are integrated and one (ID-02) is unknown, so the generator yields implemented 14/15, accepted 0/15, released 0/15. Acceptance criteria stay marked proposed. The earlier ten-leaf candidate `modelaka-atlas-candidate-2026-12-25` is kept unchanged in `atlas/history/model-modelaka-atlas-candidate-2026-12-25.json`. Source and published release stages are recorded independently; qualified runtime and deployment stages remain null. The site mirror is not the catalog release. No historical snapshots have been fabricated.
+
+## Historical receipts for the 10-leaf candidate
+
+Sections M05.2 to M05.4 describe `modelaka-atlas-candidate-2026-12-25` (10 leaves, PR #31). They are not evidence for the current 15-leaf register, and the linked preview does not show it. For the current register, a local run on 2026-12-27 covered 33 routes and 198 renders with the pinned shared renderer; details are in PR #50.
 
 ## M05.2 — register qualification receipt
 
@@ -37,10 +41,10 @@ This is source/render-output static QA, not an actual browser, screen-reader, to
 
 ## Remaining qualification
 
-- Browser QA on desktop/mobile, keyboard and screen-reader behavior, actual viewport screenshots and sponsor acceptance remain pending. The private interactive preview is ready for that review.
+- Browser QA on desktop/mobile, keyboard and screen-reader behavior, actual viewport screenshots and sponsor acceptance remain pending. The private preview linked above shows the earlier 10-leaf candidate, so it cannot serve for that review.
 - Review the proposed acceptance criteria per leaf, and attach test-execution receipts before any leaf moves beyond integrated. The denominator of 15 is accepted; further leaves need a new scope decision.
 - Coordinate feed admission with the central Atlas owner; keep #29/#30 independent and link future accepted Knowledge Foundation evidence rather than maintaining a parallel K01–K12 inventory.
-- Sponsor review before publication; verify current source revision and artifact digest before upload, preview/stable independently and signed-in portal routes after promotion. No changes to Website, Book, Explorer, CI, permissions or publication in this draft.
+- Sponsor review before publication; verify current source revision and artifact digest before upload, preview/stable independently and signed-in portal routes after promotion. This change adds the Atlas qualification workflow; it does not change Website, Book, Explorer, permissions or publication.
 
 
 ## ART Projects preview bundle — whole-channel safety

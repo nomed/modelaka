@@ -10,9 +10,9 @@ on:
   push:
     branches:
       - main
-      - work/10/atlas-register
     paths:
       - 'atlas/**'
+      - 'scripts/build-art-preview.mjs'
       - 'test/atlas-register.test.mjs'
       - '.github/workflows/atlas-qualification.yml'
 
@@ -34,5 +34,7 @@ jobs:
         run: |
           node --version
           git rev-parse HEAD
+      - name: Qualification driver syntax
+        run: node --check atlas/qualify.mjs
       - name: Atlas register tests
         run: node --test test/atlas-register.test.mjs

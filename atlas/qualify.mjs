@@ -26,18 +26,23 @@ const workingUI=basename(supplied)==='atlas-ui'?supplied:join(supplied,'packages
 const stage=mkdtempSync(join(tmpdir(),'modelaka-atlas-ui-'));
 const actual={};
 try{
- let hasPin=true;
- try{execFileSync('git',['-C',repoRoot,'cat-file','-e',pin+'^{commit}'],{stdio:'ignore'});}
- catch{hasPin=false;}
- if(!hasPin){
-  try{execFileSync('git',['-C',repoRoot,'fetch','origin',pin],{stdio:'inherit'});}
-  catch{throw Error('Pinned Two commit is not present locally and could not be fetched: '+pin);}
- }
+ // Only needed when a working file differs: a checkout with the pinned files qualifies offline.
+ let pinReady=false;
+ const ensurePin=()=>{
+  if(pinReady)return;
+  try{execFileSync('git',['-C',repoRoot,'cat-file','-e',pin+'^{commit}'],{stdio:'ignore'});}
+  catch{
+   try{execFileSync('git',['-C',repoRoot,'fetch','origin',pin],{stdio:['ignore',2,2]});}
+   catch{throw Error('Pinned Two commit is not present locally and could not be fetched: '+pin);}
+  }
+  pinReady=true;
+ };
  for(const [name,expected] of Object.entries(blobs)){
   let bytes=null;
   try{bytes=readFileSync(join(workingUI,name));}catch{}
   const hash=b=>createHash('sha1').update('blob '+b.length+'\0').update(b).digest('hex');
   if(!bytes||hash(bytes)!==expected){
+   ensurePin();
    try{bytes=execFileSync('git',['-C',repoRoot,'show',pin+':packages/atlas-ui/'+name]);}
    catch{throw Error('Cannot read pinned shared Atlas file '+name+' from '+pin);}
   }

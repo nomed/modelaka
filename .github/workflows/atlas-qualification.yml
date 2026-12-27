@@ -1,10 +1,11 @@
-name: Atlas register qualification
+name: Atlas register checks
 
 on:
   pull_request:
     paths:
       - 'atlas/**'
       - 'scripts/build-art-preview.mjs'
+      - 'scripts/build-site.mjs'
       - 'test/atlas-register.test.mjs'
       - '.github/workflows/atlas-qualification.yml'
   push:
@@ -13,6 +14,7 @@ on:
     paths:
       - 'atlas/**'
       - 'scripts/build-art-preview.mjs'
+      - 'scripts/build-site.mjs'
       - 'test/atlas-register.test.mjs'
       - '.github/workflows/atlas-qualification.yml'
 
@@ -34,6 +36,7 @@ jobs:
         run: |
           node --version
           git rev-parse HEAD
+      # The renderer run needs the shared UI from Two, which is private: CI checks only the syntax of its driver.
       - name: Qualification driver syntax
         run: node --check atlas/qualify.mjs
       - name: Atlas register tests

@@ -1,9 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { readFileSync, mkdtempSync, rmSync, writeFileSync, existsSync, mkdirSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { stageAtlasFeed } from '../scripts/build-art-preview.mjs';
+import { stageAtlasFeed, buildArtPreview } from '../scripts/build-art-preview.mjs';
 const m=JSON.parse(readFileSync(new URL('../atlas/model.json',import.meta.url),'utf8'));
 const fs=m.families.flatMap(f=>f.capabilities.flatMap(c=>c.features));
 const ids=xs=>xs.map(x=>x.id);
@@ -68,4 +68,16 @@ test('accepted scope: 15 approved leaves, no promotion, criteria stay proposed, 
   const h=JSON.parse(readFileSync(new URL('../atlas/history/model-modelaka-atlas-candidate-2026-12-25.json',import.meta.url),'utf8'));
   assert.equal(h.scope.id,m.scope.previousId);assert.equal(h.scope.status,'proposed');
   assert.equal(h.families.flatMap(f=>f.capabilities.flatMap(c=>c.features)).length,10);
+});
+
+test('a failed preview build leaves no partial output and never touches an existing directory',async()=>{
+  const root=mkdtempSync(join(tmpdir(),'modelaka-preview-'));
+  try{
+    const outDir=join(root,'new'),missing=join(root,'missing.json');
+    await assert.rejects(buildArtPreview({apiPath:missing,manifestPath:missing,outDir}),/incomplete output removed/);
+    assert.equal(existsSync(outDir),false);
+    const kept=join(root,'kept');mkdirSync(kept);writeFileSync(join(kept,'file.txt'),'keep');
+    await assert.rejects(buildArtPreview({apiPath:missing,manifestPath:missing,outDir:kept}),/must be new/);
+    assert.equal(readFileSync(join(kept,'file.txt'),'utf8'),'keep');
+  }finally{rmSync(root,{recursive:true,force:true});}
 });

@@ -119,8 +119,8 @@
                 "revision": "73c9ace13ce9c592b6bb856878b3d5c0598226d4",
                 "date": "2026-12-27",
                 "status": {
-                  "en": "Source present on main (the only meaning of integrated here). Test definitions are not execution receipts; a local full-suite run is recorded in the packet, not CI.",
-                  "it": "Sorgente presente su main (unico significato di integrato qui). Le definizioni dei test non sono ricevute di esecuzione; una prova locale completa è registrata nel pacchetto, non è CI."
+                  "en": "Part of the source is present on main, but no exact binding exists to prove the function; state kept unknown. Test definitions are not execution receipts; a local full-suite run is recorded in the packet, not CI.",
+                  "it": "Parte del sorgente è presente su main, ma nessuna corrispondenza esatta dimostra la funzione; stato lasciato sconosciuto. Le definizioni dei test non sono ricevute di esecuzione; una prova locale completa è registrata nel pacchetto, non è CI."
                 },
                 "scope": null,
                 "links": [

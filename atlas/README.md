@@ -6,7 +6,7 @@ Evidence revision: main `73c9ace13ce9c592b6bb856878b3d5c0598226d4` (2026-12-27).
 
 ## Historical receipts for the 10-leaf candidate
 
-Sections M05.2 to M05.4 describe `modelaka-atlas-candidate-2026-12-25` (10 leaves, PR #31). They are not evidence for the current 15-leaf register, and the linked preview does not show it. For the current register, a local run on 2026-12-27 covered 33 routes and 198 renders with the pinned shared renderer; details are in PR #50.
+Sections M05.2 to M05.5 describe `modelaka-atlas-candidate-2026-12-25` (10 leaves, PR #31). They are not evidence for the current 15-leaf register, and the linked preview does not show it. For the current register, a local run on 2026-12-27 covered 33 routes and 198 renders with the pinned shared renderer; details are in PR #50.
 
 ## M05.2 — register qualification receipt
 
@@ -33,9 +33,9 @@ python3 -m http.server 8000 --bind 127.0.0.1 --directory /tmp/modelaka-atlas-pre
 Open http://127.0.0.1:8000/ locally. The output directory must not exist. The driver validates and renders all routes, feature pages, domain capability/evidence pages in EN/IT with light/dark/system options, checks that criteria render, and stages the unchanged shared UI for a **local-only** preview. Do not commit the staged shared UI or publish it.
 
 
-## M05.4 — static interaction and accessibility audit
+## M05.5 — static interaction and accessibility audit
 
-The exact renderer output was additionally inspected across the same 168 combinations. Results: 3,576 anchors; all targets were either internal hash routes or HTTPS, and every internal route parsed to a declared Atlas route. No missing main landmarks or page headings, unnamed anchors/buttons, or missing localized feature names/criteria. All 36 rendered filter forms had three labelled controls each (108 controls total). Shared UI source confirms hash-change navigation, EN/IT and theme controls, filter submission, listener cleanup, and focus transfer to the main landmark after navigation. CSS includes responsive breakpoints and visible keyboard focus.
+This audit covers the earlier 10-leaf candidate. The exact renderer output was additionally inspected across the 168 combinations of M05.3. Results: 3,576 anchors; all targets were either internal hash routes or HTTPS, and every internal route parsed to a declared Atlas route. No missing main landmarks or page headings, unnamed anchors/buttons, or missing localized feature names/criteria. All 36 rendered filter forms had three labelled controls each (108 controls total). Shared UI source confirms hash-change navigation, EN/IT and theme controls, filter submission, listener cleanup, and focus transfer to the main landmark after navigation. CSS includes responsive breakpoints and visible keyboard focus.
 
 This is source/render-output static QA, not an actual browser, screen-reader, touch or viewport execution. The Space preview is interactive, but desktop/mobile visual acceptance and keyboard/screen-reader manual checks remain outstanding.
 
@@ -44,7 +44,7 @@ This is source/render-output static QA, not an actual browser, screen-reader, to
 - Browser QA on desktop/mobile, keyboard and screen-reader behavior, actual viewport screenshots and sponsor acceptance remain pending. The private preview linked above shows the earlier 10-leaf candidate, so it cannot serve for that review.
 - Review the proposed acceptance criteria per leaf, and attach test-execution receipts before any leaf moves beyond integrated. The denominator of 15 is accepted; further leaves need a new scope decision.
 - Coordinate feed admission with the central Atlas owner; keep #29/#30 independent and link future accepted Knowledge Foundation evidence rather than maintaining a parallel K01–K12 inventory.
-- Sponsor review before publication; verify current source revision and artifact digest before upload, preview/stable independently and signed-in portal routes after promotion. This change adds the Atlas qualification workflow; it does not change Website, Book, Explorer, permissions or publication.
+- Sponsor review before publication; verify current source revision and artifact digest before upload, preview/stable independently and signed-in portal routes after promotion. This change adds the Atlas register checks workflow, which runs the register tests and does not run the renderer; it does not change Website, Book, Explorer, permissions or publication.
 
 
 ## ART Projects preview bundle — whole-channel safety

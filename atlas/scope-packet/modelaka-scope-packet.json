@@ -1,0 +1,640 @@
+{
+  "scopeId": "modelaka-atlas-candidate-2026-12-25",
+  "scopeStatus": "proposed",
+  "denominator": 10,
+  "sourceRevision": "cb9e84d318b7b148d77224fed48fb0294cdfec01",
+  "registerHeadRevision": "8ed1b801e2384a26f2f457b5f5c25ca7966e5c6c",
+  "mainRevisionChecked": "73c9ace13ce9c592b6bb856878b3d5c0598226d4",
+  "reviewedAt": "2026-12-27",
+  "features": [
+    {
+      "id": "ID-01",
+      "name": "Catalog native selectors by agent and version",
+      "family": "identity",
+      "owner": "nomed/modelaka #10",
+      "dependencies": [],
+      "acceptance": null,
+      "recordedState": "integrated",
+      "proposedState": "integrated",
+      "evidence": [
+        {
+          "path": "data/codex-cli.json",
+          "revision": "cb9e84d318b7b148d77224fed48fb0294cdfec01",
+          "date": "2026-12-25",
+          "kind": "source",
+          "url": "https://github.com/nomed/modelaka/blob/cb9e84d318b7b148d77224fed48fb0294cdfec01/data/codex-cli.json"
+        },
+        {
+          "path": "docs/design.md",
+          "revision": "cb9e84d318b7b148d77224fed48fb0294cdfec01",
+          "date": "2026-12-25",
+          "kind": "design",
+          "url": "https://github.com/nomed/modelaka/blob/cb9e84d318b7b148d77224fed48fb0294cdfec01/docs/design.md"
+        },
+        {
+          "url": "https://github.com/nomed/modelaka/releases/tag/v0.3.0",
+          "label": "v0.3.0 release record",
+          "revision": null,
+          "date": "2026-12-25",
+          "kind": "design"
+        },
+        {
+          "path": "test/validate.test.mjs",
+          "revision": "cb9e84d318b7b148d77224fed48fb0294cdfec01",
+          "date": "2026-12-25",
+          "kind": "test-declared",
+          "url": "https://github.com/nomed/modelaka/blob/cb9e84d318b7b148d77224fed48fb0294cdfec01/test/validate.test.mjs"
+        },
+        {
+          "path": "test/",
+          "revision": "cb9e84d318b7b148d77224fed48fb0294cdfec01",
+          "date": "2026-12-27",
+          "kind": "test-executed",
+          "note": "LOCAL agent run, node --test test/*.test.mjs: 84/84 pass, validate.mjs offline OK. Not native CI."
+        },
+        {
+          "path": "test/",
+          "revision": "73c9ace13ce9c592b6bb856878b3d5c0598226d4",
+          "date": "2026-12-27",
+          "kind": "test-executed",
+          "note": "LOCAL agent run on origin/main: 184 tests, 179 pass, 0 fail, 5 skipped; validate OK."
+        }
+      ],
+      "gaps": [
+        "No acceptance criterion recorded.",
+        "Tests executed only locally by an agent, not in native CI."
+      ]
+    },
+    {
+      "id": "ID-02",
+      "name": "Verify an exact canonical model binding",
+      "family": "identity",
+      "owner": "nomed/modelaka #10",
+      "dependencies": [],
+      "acceptance": null,
+      "recordedState": "unknown",
+      "proposedState": "unknown",
+      "evidence": [
+        {
+          "path": "docs/design.md",
+          "revision": "cb9e84d318b7b148d77224fed48fb0294cdfec01",
+          "date": "2026-12-25",
+          "kind": "design",
+          "url": "https://github.com/nomed/modelaka/blob/cb9e84d318b7b148d77224fed48fb0294cdfec01/docs/design.md"
+        },
+        {
+          "path": "docs/evidence/2026-12-07-acp-catalog.md",
+          "revision": "cb9e84d318b7b148d77224fed48fb0294cdfec01",
+          "date": "2026-12-25",
+          "kind": "source",
+          "url": "https://github.com/nomed/modelaka/blob/cb9e84d318b7b148d77224fed48fb0294cdfec01/docs/evidence/2026-12-07-acp-catalog.md"
+        },
+        {
+          "url": "https://github.com/nomed/modelaka/releases/tag/v0.3.0",
+          "label": "v0.3.0 release record",
+          "revision": null,
+          "date": "2026-12-25",
+          "kind": "design"
+        },
+        {
+          "path": "scripts/validate.mjs",
+          "revision": "cb9e84d318b7b148d77224fed48fb0294cdfec01",
+          "date": "2026-12-25",
+          "kind": "source",
+          "url": "https://github.com/nomed/modelaka/blob/cb9e84d318b7b148d77224fed48fb0294cdfec01/scripts/validate.mjs"
+        },
+        {
+          "path": "test/validate.test.mjs",
+          "revision": "cb9e84d318b7b148d77224fed48fb0294cdfec01",
+          "date": "2026-12-25",
+          "kind": "test-declared",
+          "url": "https://github.com/nomed/modelaka/blob/cb9e84d318b7b148d77224fed48fb0294cdfec01/test/validate.test.mjs"
+        },
+        {
+          "path": "test/",
+          "revision": "cb9e84d318b7b148d77224fed48fb0294cdfec01",
+          "date": "2026-12-27",
+          "kind": "test-executed",
+          "note": "LOCAL agent run, node --test test/*.test.mjs: 84/84 pass, validate.mjs offline OK. Not native CI."
+        },
+        {
+          "path": "test/",
+          "revision": "73c9ace13ce9c592b6bb856878b3d5c0598226d4",
+          "date": "2026-12-27",
+          "kind": "test-executed",
+          "note": "LOCAL agent run on origin/main: 184 tests, 179 pass, 0 fail, 5 skipped; validate OK."
+        }
+      ],
+      "gaps": [
+        "v0.3.0 data holds zero exact canonical mappings, so the capability is not demonstrated.",
+        "No acceptance criterion recorded."
+      ]
+    },
+    {
+      "id": "INT-01",
+      "name": "Find sourced task candidates",
+      "family": "intelligence",
+      "owner": "nomed/modelaka #10",
+      "dependencies": [],
+      "acceptance": null,
+      "recordedState": "integrated",
+      "proposedState": "integrated",
+      "evidence": [
+        {
+          "path": "docs/model-intelligence.md",
+          "revision": "cb9e84d318b7b148d77224fed48fb0294cdfec01",
+          "date": "2026-12-25",
+          "kind": "source",
+          "url": "https://github.com/nomed/modelaka/blob/cb9e84d318b7b148d77224fed48fb0294cdfec01/docs/model-intelligence.md"
+        },
+        {
+          "path": "guidance.json",
+          "revision": "cb9e84d318b7b148d77224fed48fb0294cdfec01",
+          "date": "2026-12-25",
+          "kind": "source",
+          "url": "https://github.com/nomed/modelaka/blob/cb9e84d318b7b148d77224fed48fb0294cdfec01/guidance.json"
+        },
+        {
+          "path": "scripts/find-models.mjs",
+          "revision": "cb9e84d318b7b148d77224fed48fb0294cdfec01",
+          "date": "2026-12-25",
+          "kind": "source",
+          "url": "https://github.com/nomed/modelaka/blob/cb9e84d318b7b148d77224fed48fb0294cdfec01/scripts/find-models.mjs"
+        },
+        {
+          "url": "https://github.com/nomed/modelaka/releases/tag/v0.3.0",
+          "label": "v0.3.0 release record",
+          "revision": null,
+          "date": "2026-12-25",
+          "kind": "design"
+        },
+        {
+          "path": "scripts/discover.mjs",
+          "revision": "cb9e84d318b7b148d77224fed48fb0294cdfec01",
+          "date": "2026-12-25",
+          "kind": "source",
+          "url": "https://github.com/nomed/modelaka/blob/cb9e84d318b7b148d77224fed48fb0294cdfec01/scripts/discover.mjs"
+        },
+        {
+          "path": "test/discover.test.mjs",
+          "revision": "cb9e84d318b7b148d77224fed48fb0294cdfec01",
+          "date": "2026-12-25",
+          "kind": "test-declared",
+          "url": "https://github.com/nomed/modelaka/blob/cb9e84d318b7b148d77224fed48fb0294cdfec01/test/discover.test.mjs"
+        },
+        {
+          "path": "test/",
+          "revision": "cb9e84d318b7b148d77224fed48fb0294cdfec01",
+          "date": "2026-12-27",
+          "kind": "test-executed",
+          "note": "LOCAL agent run, node --test test/*.test.mjs: 84/84 pass, validate.mjs offline OK. Not native CI."
+        },
+        {
+          "path": "test/",
+          "revision": "73c9ace13ce9c592b6bb856878b3d5c0598226d4",
+          "date": "2026-12-27",
+          "kind": "test-executed",
+          "note": "LOCAL agent run on origin/main: 184 tests, 179 pass, 0 fail, 5 skipped; validate OK."
+        }
+      ],
+      "gaps": [
+        "No acceptance criterion recorded.",
+        "Guidance grew on main (16 models, 57 recommendations vs 12 and 45 at the baseline); the leaf is assessed at the baseline only."
+      ]
+    },
+    {
+      "id": "INT-02",
+      "name": "Inspect gaps in selection guidance",
+      "family": "intelligence",
+      "owner": "nomed/modelaka #10",
+      "dependencies": [],
+      "acceptance": null,
+      "recordedState": "integrated",
+      "proposedState": "integrated",
+      "evidence": [
+        {
+          "path": "docs/selection-audit.md",
+          "revision": "cb9e84d318b7b148d77224fed48fb0294cdfec01",
+          "date": "2026-12-25",
+          "kind": "source",
+          "url": "https://github.com/nomed/modelaka/blob/cb9e84d318b7b148d77224fed48fb0294cdfec01/docs/selection-audit.md"
+        },
+        {
+          "path": "scripts/selection-audit.mjs",
+          "revision": "cb9e84d318b7b148d77224fed48fb0294cdfec01",
+          "date": "2026-12-25",
+          "kind": "source",
+          "url": "https://github.com/nomed/modelaka/blob/cb9e84d318b7b148d77224fed48fb0294cdfec01/scripts/selection-audit.mjs"
+        },
+        {
+          "path": "test/selection-audit.test.mjs",
+          "revision": "cb9e84d318b7b148d77224fed48fb0294cdfec01",
+          "date": "2026-12-25",
+          "kind": "test-declared",
+          "url": "https://github.com/nomed/modelaka/blob/cb9e84d318b7b148d77224fed48fb0294cdfec01/test/selection-audit.test.mjs"
+        },
+        {
+          "url": "https://github.com/nomed/modelaka/releases/tag/v0.3.0",
+          "label": "v0.3.0 release record",
+          "revision": null,
+          "date": "2026-12-25",
+          "kind": "design"
+        },
+        {
+          "path": "docs/selection-audit.md",
+          "revision": "cb9e84d318b7b148d77224fed48fb0294cdfec01",
+          "date": "2026-12-25",
+          "kind": "source",
+          "url": "https://github.com/nomed/modelaka/blob/cb9e84d318b7b148d77224fed48fb0294cdfec01/docs/selection-audit.md"
+        },
+        {
+          "path": "test/",
+          "revision": "cb9e84d318b7b148d77224fed48fb0294cdfec01",
+          "date": "2026-12-27",
+          "kind": "test-executed",
+          "note": "LOCAL agent run, node --test test/*.test.mjs: 84/84 pass, validate.mjs offline OK. Not native CI."
+        },
+        {
+          "path": "test/",
+          "revision": "73c9ace13ce9c592b6bb856878b3d5c0598226d4",
+          "date": "2026-12-27",
+          "kind": "test-executed",
+          "note": "LOCAL agent run on origin/main: 184 tests, 179 pass, 0 fail, 5 skipped; validate OK."
+        }
+      ],
+      "gaps": [
+        "No acceptance criterion recorded.",
+        "Audit extended on main (docs/model-intelligence-audit.md); not re-assessed against the leaf."
+      ]
+    },
+    {
+      "id": "COV-01",
+      "name": "Track versioned agent release metadata",
+      "family": "coverage",
+      "owner": "nomed/modelaka #10",
+      "dependencies": [],
+      "acceptance": null,
+      "recordedState": "integrated",
+      "proposedState": "integrated",
+      "evidence": [
+        {
+          "path": "release-metadata.json",
+          "revision": "cb9e84d318b7b148d77224fed48fb0294cdfec01",
+          "date": "2026-12-25",
+          "kind": "source",
+          "url": "https://github.com/nomed/modelaka/blob/cb9e84d318b7b148d77224fed48fb0294cdfec01/release-metadata.json"
+        },
+        {
+          "path": "release-sources.json",
+          "revision": "cb9e84d318b7b148d77224fed48fb0294cdfec01",
+          "date": "2026-12-25",
+          "kind": "source",
+          "url": "https://github.com/nomed/modelaka/blob/cb9e84d318b7b148d77224fed48fb0294cdfec01/release-sources.json"
+        },
+        {
+          "path": "scripts/check-releases.mjs",
+          "revision": "cb9e84d318b7b148d77224fed48fb0294cdfec01",
+          "date": "2026-12-25",
+          "kind": "source",
+          "url": "https://github.com/nomed/modelaka/blob/cb9e84d318b7b148d77224fed48fb0294cdfec01/scripts/check-releases.mjs"
+        },
+        {
+          "url": "https://github.com/nomed/modelaka/releases/tag/v0.3.0",
+          "label": "v0.3.0 release record",
+          "revision": null,
+          "date": "2026-12-25",
+          "kind": "design"
+        },
+        {
+          "path": "test/release-metadata.test.mjs",
+          "revision": "cb9e84d318b7b148d77224fed48fb0294cdfec01",
+          "date": "2026-12-25",
+          "kind": "test-declared",
+          "url": "https://github.com/nomed/modelaka/blob/cb9e84d318b7b148d77224fed48fb0294cdfec01/test/release-metadata.test.mjs"
+        },
+        {
+          "path": "test/releases.test.mjs",
+          "revision": "cb9e84d318b7b148d77224fed48fb0294cdfec01",
+          "date": "2026-12-25",
+          "kind": "test-declared",
+          "url": "https://github.com/nomed/modelaka/blob/cb9e84d318b7b148d77224fed48fb0294cdfec01/test/releases.test.mjs"
+        },
+        {
+          "path": "test/",
+          "revision": "cb9e84d318b7b148d77224fed48fb0294cdfec01",
+          "date": "2026-12-27",
+          "kind": "test-executed",
+          "note": "LOCAL agent run, node --test test/*.test.mjs: 84/84 pass, validate.mjs offline OK. Not native CI."
+        },
+        {
+          "path": "test/",
+          "revision": "73c9ace13ce9c592b6bb856878b3d5c0598226d4",
+          "date": "2026-12-27",
+          "kind": "test-executed",
+          "note": "LOCAL agent run on origin/main: 184 tests, 179 pass, 0 fail, 5 skipped; validate OK."
+        }
+      ],
+      "gaps": [
+        "No acceptance criterion recorded.",
+        "No independent feature-level acceptance rerun."
+      ]
+    },
+    {
+      "id": "COV-02",
+      "name": "Explore catalog coverage interactively",
+      "family": "coverage",
+      "owner": "nomed/modelaka #10",
+      "dependencies": [],
+      "acceptance": null,
+      "recordedState": "integrated",
+      "proposedState": "integrated",
+      "evidence": [
+        {
+          "path": "explorer/index.html",
+          "revision": "cb9e84d318b7b148d77224fed48fb0294cdfec01",
+          "date": "2026-12-25",
+          "kind": "source",
+          "url": "https://github.com/nomed/modelaka/blob/cb9e84d318b7b148d77224fed48fb0294cdfec01/explorer/index.html"
+        },
+        {
+          "path": "explorer/view.mjs",
+          "revision": "cb9e84d318b7b148d77224fed48fb0294cdfec01",
+          "date": "2026-12-25",
+          "kind": "source",
+          "url": "https://github.com/nomed/modelaka/blob/cb9e84d318b7b148d77224fed48fb0294cdfec01/explorer/view.mjs"
+        },
+        {
+          "path": "test/discovery-filters.test.mjs",
+          "revision": "cb9e84d318b7b148d77224fed48fb0294cdfec01",
+          "date": "2026-12-25",
+          "kind": "test-declared",
+          "url": "https://github.com/nomed/modelaka/blob/cb9e84d318b7b148d77224fed48fb0294cdfec01/test/discovery-filters.test.mjs"
+        },
+        {
+          "url": "https://github.com/nomed/modelaka/releases/tag/v0.3.0",
+          "label": "v0.3.0 release record",
+          "revision": null,
+          "date": "2026-12-25",
+          "kind": "design"
+        },
+        {
+          "path": "test/explorer-release.test.mjs",
+          "revision": "cb9e84d318b7b148d77224fed48fb0294cdfec01",
+          "date": "2026-12-25",
+          "kind": "test-declared",
+          "url": "https://github.com/nomed/modelaka/blob/cb9e84d318b7b148d77224fed48fb0294cdfec01/test/explorer-release.test.mjs"
+        },
+        {
+          "url": "https://github.com/nomed/modelaka/issues/10#issuecomment-7984231096",
+          "label": "Portal publication record",
+          "revision": null,
+          "date": "2026-12-25",
+          "kind": "design"
+        },
+        {
+          "path": "test/",
+          "revision": "cb9e84d318b7b148d77224fed48fb0294cdfec01",
+          "date": "2026-12-27",
+          "kind": "test-executed",
+          "note": "LOCAL agent run, node --test test/*.test.mjs: 84/84 pass, validate.mjs offline OK. Not native CI."
+        },
+        {
+          "path": "test/",
+          "revision": "73c9ace13ce9c592b6bb856878b3d5c0598226d4",
+          "date": "2026-12-27",
+          "kind": "test-executed",
+          "note": "LOCAL agent run on origin/main: 184 tests, 179 pass, 0 fail, 5 skipped; validate OK."
+        },
+        {
+          "path": "explorer/index.html",
+          "revision": "73c9ace13ce9c592b6bb856878b3d5c0598226d4",
+          "date": "2026-12-27",
+          "kind": "source",
+          "note": "Explorer extended on main."
+        }
+      ],
+      "gaps": [
+        "No independent feature-level acceptance rerun.",
+        "Explorer gained comparative, lifecycle and evidence views on main that no leaf describes.",
+        "Browser and accessibility run covers the Atlas UI, not the Explorer page."
+      ]
+    },
+    {
+      "id": "EVD-01",
+      "name": "Preserve provenance and unresolved observations",
+      "family": "evidence",
+      "owner": "nomed/modelaka #10",
+      "dependencies": [],
+      "acceptance": null,
+      "recordedState": "integrated",
+      "proposedState": "integrated",
+      "evidence": [
+        {
+          "path": "docs/evidence/2026-12-08-copilot-cli-1-0-121-2-acp-probe.md",
+          "revision": "cb9e84d318b7b148d77224fed48fb0294cdfec01",
+          "date": "2026-12-25",
+          "kind": "source",
+          "url": "https://github.com/nomed/modelaka/blob/cb9e84d318b7b148d77224fed48fb0294cdfec01/docs/evidence/2026-12-08-copilot-cli-1-0-121-2-acp-probe.md"
+        },
+        {
+          "path": "docs/design.md",
+          "revision": "cb9e84d318b7b148d77224fed48fb0294cdfec01",
+          "date": "2026-12-25",
+          "kind": "design",
+          "url": "https://github.com/nomed/modelaka/blob/cb9e84d318b7b148d77224fed48fb0294cdfec01/docs/design.md"
+        },
+        {
+          "url": "https://github.com/nomed/modelaka/releases/tag/v0.3.0",
+          "label": "v0.3.0 release record",
+          "revision": null,
+          "date": "2026-12-25",
+          "kind": "design"
+        },
+        {
+          "path": "scripts/validate.mjs",
+          "revision": "cb9e84d318b7b148d77224fed48fb0294cdfec01",
+          "date": "2026-12-25",
+          "kind": "source",
+          "url": "https://github.com/nomed/modelaka/blob/cb9e84d318b7b148d77224fed48fb0294cdfec01/scripts/validate.mjs"
+        },
+        {
+          "path": "test/validate.test.mjs",
+          "revision": "cb9e84d318b7b148d77224fed48fb0294cdfec01",
+          "date": "2026-12-25",
+          "kind": "test-declared",
+          "url": "https://github.com/nomed/modelaka/blob/cb9e84d318b7b148d77224fed48fb0294cdfec01/test/validate.test.mjs"
+        },
+        {
+          "path": "test/",
+          "revision": "cb9e84d318b7b148d77224fed48fb0294cdfec01",
+          "date": "2026-12-27",
+          "kind": "test-executed",
+          "note": "LOCAL agent run, node --test test/*.test.mjs: 84/84 pass, validate.mjs offline OK. Not native CI."
+        },
+        {
+          "path": "test/",
+          "revision": "73c9ace13ce9c592b6bb856878b3d5c0598226d4",
+          "date": "2026-12-27",
+          "kind": "test-executed",
+          "note": "LOCAL agent run on origin/main: 184 tests, 179 pass, 0 fail, 5 skipped; validate OK."
+        }
+      ],
+      "gaps": [
+        "No acceptance criterion recorded."
+      ]
+    },
+    {
+      "id": "EVD-02",
+      "name": "Maintain a durable knowledge archive",
+      "family": "evidence",
+      "owner": "nomed/modelaka #10",
+      "dependencies": [],
+      "acceptance": null,
+      "recordedState": "unknown",
+      "proposedState": "unknown",
+      "evidence": [
+        {
+          "url": "https://github.com/nomed/modelaka/issues/29",
+          "label": "#29",
+          "revision": null,
+          "date": "2026-12-25",
+          "kind": "design"
+        },
+        {
+          "url": "https://github.com/nomed/modelaka/pull/30",
+          "label": "K01 candidate #30",
+          "revision": null,
+          "date": "2026-12-25",
+          "kind": "design"
+        }
+      ],
+      "gaps": [
+        "Recorded evidence is stale: it calls K01 an unmerged candidate (#30); #30 merged 2026-12-27.",
+        "The archive slice (K02) is not evidenced as delivered; #29 stays open.",
+        "Overlaps Knowledge Foundation K01-K12 owned by #29."
+      ]
+    },
+    {
+      "id": "API-01",
+      "name": "Consume static versioned catalog artifacts",
+      "family": "integration",
+      "owner": "nomed/modelaka #10",
+      "dependencies": [],
+      "acceptance": null,
+      "recordedState": "integrated",
+      "proposedState": "integrated",
+      "evidence": [
+        {
+          "path": "docs/consumer-api.md",
+          "revision": "cb9e84d318b7b148d77224fed48fb0294cdfec01",
+          "date": "2026-12-25",
+          "kind": "source",
+          "url": "https://github.com/nomed/modelaka/blob/cb9e84d318b7b148d77224fed48fb0294cdfec01/docs/consumer-api.md"
+        },
+        {
+          "path": "scripts/build-api.mjs",
+          "revision": "cb9e84d318b7b148d77224fed48fb0294cdfec01",
+          "date": "2026-12-25",
+          "kind": "source",
+          "url": "https://github.com/nomed/modelaka/blob/cb9e84d318b7b148d77224fed48fb0294cdfec01/scripts/build-api.mjs"
+        },
+        {
+          "path": "test/api.test.mjs",
+          "revision": "cb9e84d318b7b148d77224fed48fb0294cdfec01",
+          "date": "2026-12-25",
+          "kind": "test-declared",
+          "url": "https://github.com/nomed/modelaka/blob/cb9e84d318b7b148d77224fed48fb0294cdfec01/test/api.test.mjs"
+        },
+        {
+          "url": "https://github.com/nomed/modelaka/releases/tag/v0.3.0",
+          "label": "v0.3.0 release record",
+          "revision": null,
+          "date": "2026-12-25",
+          "kind": "design"
+        },
+        {
+          "path": "test/",
+          "revision": "cb9e84d318b7b148d77224fed48fb0294cdfec01",
+          "date": "2026-12-27",
+          "kind": "test-executed",
+          "note": "LOCAL agent run, node --test test/*.test.mjs: 84/84 pass, validate.mjs offline OK. Not native CI."
+        },
+        {
+          "path": "test/",
+          "revision": "73c9ace13ce9c592b6bb856878b3d5c0598226d4",
+          "date": "2026-12-27",
+          "kind": "test-executed",
+          "note": "LOCAL agent run on origin/main: 184 tests, 179 pass, 0 fail, 5 skipped; validate OK."
+        }
+      ],
+      "gaps": [
+        "No independent feature-level acceptance rerun.",
+        "Release v0.3.0 assets exist, but no consumer-side acceptance receipt is recorded."
+      ]
+    },
+    {
+      "id": "API-02",
+      "name": "Keep identity metadata separate from account access",
+      "family": "integration",
+      "owner": "nomed/modelaka #10",
+      "dependencies": [],
+      "acceptance": null,
+      "recordedState": "integrated",
+      "proposedState": "integrated",
+      "evidence": [
+        {
+          "path": "docs/consumer-api.md",
+          "revision": "cb9e84d318b7b148d77224fed48fb0294cdfec01",
+          "date": "2026-12-25",
+          "kind": "source",
+          "url": "https://github.com/nomed/modelaka/blob/cb9e84d318b7b148d77224fed48fb0294cdfec01/docs/consumer-api.md"
+        },
+        {
+          "path": "docs/design.md",
+          "revision": "cb9e84d318b7b148d77224fed48fb0294cdfec01",
+          "date": "2026-12-25",
+          "kind": "design",
+          "url": "https://github.com/nomed/modelaka/blob/cb9e84d318b7b148d77224fed48fb0294cdfec01/docs/design.md"
+        },
+        {
+          "url": "https://github.com/nomed/modelaka/releases/tag/v0.3.0",
+          "label": "v0.3.0 release record",
+          "revision": null,
+          "date": "2026-12-25",
+          "kind": "design"
+        },
+        {
+          "path": "scripts/discover.mjs",
+          "revision": "cb9e84d318b7b148d77224fed48fb0294cdfec01",
+          "date": "2026-12-25",
+          "kind": "source",
+          "url": "https://github.com/nomed/modelaka/blob/cb9e84d318b7b148d77224fed48fb0294cdfec01/scripts/discover.mjs"
+        },
+        {
+          "path": "test/discover.test.mjs",
+          "revision": "cb9e84d318b7b148d77224fed48fb0294cdfec01",
+          "date": "2026-12-25",
+          "kind": "test-declared",
+          "url": "https://github.com/nomed/modelaka/blob/cb9e84d318b7b148d77224fed48fb0294cdfec01/test/discover.test.mjs"
+        },
+        {
+          "path": "test/",
+          "revision": "cb9e84d318b7b148d77224fed48fb0294cdfec01",
+          "date": "2026-12-27",
+          "kind": "test-executed",
+          "note": "LOCAL agent run, node --test test/*.test.mjs: 84/84 pass, validate.mjs offline OK. Not native CI."
+        },
+        {
+          "path": "test/",
+          "revision": "73c9ace13ce9c592b6bb856878b3d5c0598226d4",
+          "date": "2026-12-27",
+          "kind": "test-executed",
+          "note": "LOCAL agent run on origin/main: 184 tests, 179 pass, 0 fail, 5 skipped; validate OK."
+        }
+      ],
+      "gaps": [
+        "No acceptance criterion recorded."
+      ]
+    }
+  ]
+}

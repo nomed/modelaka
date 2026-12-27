@@ -24,7 +24,12 @@ test('tampering and unsupported versions are rejected even with recomputed diges
  assert.throws(()=>verifyKnowledgeContract(d),/Unsupported/);
 });
 test('release label does not imply authenticated release or entitlement',()=>{
- const d=buildKnowledgeContract({...c,version:'v1.0.0',sourceCommit:'a'.repeat(40)},l,opts);
+ const release=structuredClone(c);
+ release.version='v1.0.0';release.sourceCommit='a'.repeat(40);
+ const link=s=>s.startsWith('docs/evidence/')?'https://github.com/nomed/modelaka/blob/'+release.sourceCommit+'/'+s:s;
+ for(const a of Object.values(release.agents))for(const e of a.entries){e.sources=e.sources.map(link);if(e.observed)e.observed.source=link(e.observed.source);}
+ assert.throws(()=>buildKnowledgeContract({...c,version:release.version,sourceCommit:release.sourceCommit},l,opts),/Invalid agent catalog/);
+ const d=buildKnowledgeContract(release,l,opts);
  assert.equal(d.catalogIdentity.stage,'release-labelled');
  assert.equal(d.boundaries.releaseAuthenticityChecked,false);
  assert.deepEqual(verifyKnowledgeContract(d),d);

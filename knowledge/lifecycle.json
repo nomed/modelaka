@@ -49,5 +49,6 @@
       "locator": "Publication date and availability",
       "reviewedOn": "2026-12-27"
     }
-  ]
+  ],
+  "scope": "anthropic-api"
 }

@@ -1,6 +1,6 @@
 import {catalogInfo,inventory,versionOptions,evidenceUrl,inventoryPage} from './catalog.mjs';
 import {stringsFor,valueLabel} from './strings.mjs';
-import {allQuery,defaultQuery,explorerMarkup,explorerSearch,filterOptions,inventoryFrom,kinds,lookup,notice,queryFrom,queryLabel,resultCount,setOptions} from './view.mjs';
+import {allQuery,claimCoverage,defaultQuery,explorerMarkup,explorerSearch,filterOptions,inventoryFrom,kinds,lookup,notice,qualityMarkup,queryFrom,queryLabel,resultCount,setOptions} from './view.mjs';
 const $=id=>document.getElementById(id);
 const locale=document.documentElement.lang,t=stringsFor(locale),label=id=>valueLabel(t,id);
 if(!$('content'))$('explorer').innerHTML=explorerMarkup(locale);// standalone page; the website ships it in the HTML
@@ -35,7 +35,19 @@ function renderTask(){
   const nodes=found.candidates.map(result=>{
     const row=card(result.canonicalModelId);
     fact(row,label(result.evidence.method)+' · '+t.reviewed+' '+result.evidence.reviewedOn);
-    for(const rec of result.recommendations){fact(row,queryLabel(locale,rec));data(row,rec.rationale);if(rec.reasoningEffort)fact(row,t.effort+rec.reasoningEffort);}
+    fact(row,claimCoverage(locale,result.recommendations));
+    for(const rec of result.recommendations){
+      fact(row,queryLabel(locale,rec));data(row,rec.rationale);
+      if(rec.reasoningEffort)fact(row,t.effort+rec.reasoningEffort);
+      if(!rec.evidence){fact(row,t.profileEvidence);continue;}
+      const evidence=element('div',undefined,'binding');
+      fact(evidence,t.claimEvidence);
+      const url=evidenceUrl(rec.evidence.source,catalog.sourceCommit,null);
+      if(url){const a=element('a',t.claimEvidence);a.href=url;a.target='_blank';a.rel='noopener noreferrer';evidence.append(a);}
+      fact(evidence,t.claimLocator);data(evidence,rec.evidence.locator);
+      fact(evidence,t.claimLimits);data(evidence,rec.evidence.limitations);
+      row.append(evidence);
+    }
     sources(row,result.evidence.sources);
     const binding=element('div',undefined,'binding');
     if(!result.verifiedBindings.length)fact(binding,t.noBinding,'detail');
@@ -107,6 +119,7 @@ function load(next,name,imported=false){
   $('source-name').textContent=(imported?t.localImport:'')+(info.version?t.release+info.version:t.preview)+' · '+name;
   $('source-detail').textContent=(info.sourceCommit?t.commit(info.sourceCommit):t.unversioned)+(imported?t.importedIdentity:'');
   $('metrics').replaceChildren(...[info.agents,info.entries,info.exact,info.models].map((count,i)=>{const x=element('div',undefined,'metric');x.append(element('strong',count),element('span',t.metrics[i],'muted'));return x;}));
+  $('knowledge-quality').innerHTML=qualityMarkup(locale,next,new Date().toISOString().slice(0,10));
   // A partial link means "any" for what it leaves out; without a link start from a task that has guidance.
   const linked=!imported&&Object.keys(allQuery).some(key=>new URLSearchParams(location.search).has(key));
   query=linked?{...allQuery,...queryFrom(location.search,next)}:defaultQuery(next,'feature-implementation');

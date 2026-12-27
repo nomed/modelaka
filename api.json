@@ -5333,6 +5333,55 @@
         "https://www.anthropic.com/claude-opus-5-5"
       ]
     },
+    "anthropic/claude-opus-5-6": {
+      "method": "vendor-guidance",
+      "recommendations": [
+        {
+          "complexity": "complex",
+          "evidence": {
+            "limitations": "Editorial suitability hypothesis derived from vendor claims; no matched ART workload measurement, verified execution binding or account eligibility. Effort is a proposed starting configuration, not a measured optimum.",
+            "locator": "Vendor announcement: agentic workflows and coding",
+            "method": "vendor-guidance",
+            "source": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6"
+          },
+          "priority": "quality",
+          "rationale": "Candidate for demanding tool-assisted coding workflows. Check tool-loop compatibility, retention policy and explicit effort before migration.",
+          "reasoningEffort": "medium",
+          "task": "agentic-workflow"
+        },
+        {
+          "complexity": "complex",
+          "evidence": {
+            "limitations": "Editorial suitability hypothesis derived from vendor claims; no matched ART workload measurement, verified execution binding or account eligibility. Effort is a proposed starting configuration, not a measured optimum.",
+            "locator": "Vendor announcement: coding performance and effort comparisons",
+            "method": "vendor-guidance",
+            "source": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6"
+          },
+          "priority": "quality",
+          "rationale": "Candidate for difficult multi-file coding; vendor reports stronger coding and checking than Opus 5.5. Validate effort and cost on the actual task.",
+          "reasoningEffort": "medium",
+          "task": "feature-implementation"
+        },
+        {
+          "complexity": "complex",
+          "evidence": {
+            "limitations": "Editorial suitability hypothesis derived from vendor claims; no matched ART workload measurement, verified execution binding or account eligibility. Effort is a proposed starting configuration, not a measured optimum.",
+            "locator": "Vendor announcement: visual and spatial analysis",
+            "method": "vendor-guidance",
+            "source": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6"
+          },
+          "priority": "quality",
+          "rationale": "Candidate for dense charts and documents; vendor reports improved visual and spatial analysis over Opus 5.5.",
+          "reasoningEffort": "medium",
+          "task": "visual-analysis"
+        }
+      ],
+      "reviewedOn": "2026-12-27",
+      "sources": [
+        "https://platform.claude.com/docs/en/models/opus-5-6/migration-guide",
+        "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6"
+      ]
+    },
     "anthropic/claude-sonnet-5": {
       "method": "vendor-guidance",
       "recommendations": [
@@ -5401,6 +5450,55 @@
       "sources": [
         "https://models.dev/models/anthropic/claude-sonnet-5-5/",
         "https://www.anthropic.com/claude-sonnet-5-5"
+      ]
+    },
+    "anthropic/claude-sonnet-5-6": {
+      "method": "vendor-guidance",
+      "recommendations": [
+        {
+          "complexity": "standard",
+          "evidence": {
+            "limitations": "Editorial suitability hypothesis derived from vendor claims; no matched ART workload measurement, verified execution binding or account eligibility. Effort is a proposed starting configuration, not a measured optimum.",
+            "locator": "Vendor announcement: agentic workflows and coding",
+            "method": "vendor-guidance",
+            "source": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6"
+          },
+          "priority": "balanced",
+          "rationale": "Candidate for routine agent workflows at scale; vendor reports improved dependability. No account availability is implied.",
+          "reasoningEffort": null,
+          "task": "agentic-workflow"
+        },
+        {
+          "complexity": "standard",
+          "evidence": {
+            "limitations": "Editorial suitability hypothesis derived from vendor claims; no matched ART workload measurement, verified execution binding or account eligibility. Effort is a proposed starting configuration, not a measured optimum.",
+            "locator": "Vendor announcement: coding performance and effort comparisons",
+            "method": "vendor-guidance",
+            "source": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6"
+          },
+          "priority": "balanced",
+          "rationale": "Candidate for well-scoped everyday coding; vendor describes stronger performance than Sonnet 5.5. Measure acceptance and cost locally.",
+          "reasoningEffort": null,
+          "task": "feature-implementation"
+        },
+        {
+          "complexity": "standard",
+          "evidence": {
+            "limitations": "Editorial suitability hypothesis derived from vendor claims; no matched ART workload measurement, verified execution binding or account eligibility. Effort is a proposed starting configuration, not a measured optimum.",
+            "locator": "Vendor announcement: coding performance and effort comparisons",
+            "method": "vendor-guidance",
+            "source": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6"
+          },
+          "priority": "efficiency",
+          "rationale": "Candidate for cost-sensitive scoped coding; vendor reports improved results over Sonnet 5.5 at low effort. Confirm against local acceptance tests.",
+          "reasoningEffort": "low",
+          "task": "feature-implementation"
+        }
+      ],
+      "reviewedOn": "2026-12-27",
+      "sources": [
+        "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+        "https://www.anthropic.com/claude/sonnet"
       ]
     },
     "google/gemini-4-argon": {

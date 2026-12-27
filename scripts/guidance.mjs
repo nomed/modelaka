@@ -30,12 +30,20 @@ export function validateGuidance(doc, {today = new Date().toISOString().slice(0,
     if (!Array.isArray(p.recommendations) || !p.recommendations.length) { errors.push('guidance: missing recommendations'); continue; }
     const seen = new Set();
     for (const r of p.recommendations) {
-      if (!fields(r,['task','complexity','priority','reasoningEffort','rationale'])) { errors.push('guidance: invalid recommendation fields'); continue; }
+      if (!(fields(r,['task','complexity','priority','reasoningEffort','rationale']) || fields(r,['task','complexity','priority','reasoningEffort','rationale','evidence']))) { errors.push('guidance: invalid recommendation fields'); continue; }
       if (typeof r.task !== 'string' || !Object.hasOwn(doc.taskTypes,r.task)) errors.push('guidance: unknown task');
       if (!['bounded','standard','complex'].includes(r.complexity)) errors.push('guidance: invalid complexity');
       if (!['quality','balanced','efficiency'].includes(r.priority)) errors.push('guidance: invalid priority');
       if (![null,'low','medium','high','xhigh','max'].includes(r.reasoningEffort)) errors.push('guidance: invalid reasoning effort');
       if (!plain(r.rationale,280) || privatePattern.test(r.rationale)) errors.push('guidance: invalid rationale');
+      if (Object.hasOwn(r,'evidence')) {
+        const e=r.evidence;
+        if (!fields(e,['method','source','locator','limitations']) ||
+            e.method!=='vendor-guidance' || !source(e.source) ||
+            !Array.isArray(p.sources) || !p.sources.includes(e.source) ||
+            !plain(e.locator,280) || privatePattern.test(e.locator) ||
+            !plain(e.limitations,500) || privatePattern.test(e.limitations)) errors.push('guidance: invalid recommendation evidence');
+      }
       const key = JSON.stringify([r.task,r.complexity,r.priority]);
       if (seen.has(key)) errors.push('guidance: duplicate recommendation');
       seen.add(key);

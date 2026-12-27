@@ -1,0 +1,36 @@
+schedule: "0 * * * *"
+timeZone: Etc/UTC
+suspend: true
+concurrencyPolicy: Forbid
+startingDeadlineSeconds: 900
+successfulJobsHistoryLimit: 3
+failedJobsHistoryLimit: 6
+backoffLimit: 1
+activeDeadlineSeconds: 900
+ttlSecondsAfterFinished: 86400
+
+image:
+  repository: ghcr.io/nomed/modelaka
+  digest: ""
+  pullPolicy: IfNotPresent
+imagePullSecrets: []
+
+storage:
+  storageClassName: ""
+  size: 10Gi
+  accessMode: ReadWriteOnce
+
+stateDir: /var/lib/modelaka/state
+backupHourUtc: "03"
+backupRetentionDays: 30
+
+networkPolicy:
+  enabled: true
+
+resources:
+  requests:
+    cpu: 100m
+    memory: 256Mi
+  limits:
+    cpu: "1"
+    memory: 1Gi

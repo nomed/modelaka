@@ -24,8 +24,18 @@ jobs:
           chmod 700 "$state"
           trap 'rm -rf "$state"' EXIT
           node scripts/build-api.mjs --check
-          sh scripts/run-knowledge.sh --directory "$state" --backup > "$state/first.json"
-          sh scripts/run-knowledge.sh --directory "$state" > "$state/second.json"
+          run_cycle() {
+            local label="$1"; shift
+            local rc=0
+            sh scripts/run-knowledge.sh --directory "$state" "$@" > "$state/$label.json" || rc=$?
+            echo "CYCLE $label EXIT $rc"
+            if [ -s "$state/$label.json" ]; then
+              node --input-type=module -e 'import {readFileSync} from "node:fs";const x=JSON.parse(readFileSync(process.argv[1],"utf8"));console.log(JSON.stringify(x));' "$state/$label.json"
+            fi
+            return "$rc"
+          }
+          run_cycle first --backup
+          run_cycle second
           STATE="$state" node --input-type=module <<'JS'
           import assert from 'node:assert/strict';
           import {readFileSync} from 'node:fs';

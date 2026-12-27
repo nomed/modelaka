@@ -16,7 +16,7 @@ async function fixture(fn){
 }
 test('hourly container entrypoint runs one ordinary cycle outside backup hour',()=>fixture(async({state,calls,run})=>{
  const r=run();assert.equal(r.status,0,r.stderr);
- assert.match(readFileSync(calls,'utf8'),/--directory .*state$/);
+ assert.match(readFileSync(calls,'utf8').trim(),/--directory .*state$/);
  assert.doesNotMatch(readFileSync(calls,'utf8'),/--backup/);
  assert.equal(statSync(state).mode&0o777,0o700);
 }));

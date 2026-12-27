@@ -7,7 +7,7 @@ import {fileURLToPath} from 'node:url';
 import {catalogInfo} from '../explorer/catalog.mjs';
 
 const ROOT=fileURLToPath(new URL('../',import.meta.url));
-export const explorerFiles=['explorer/index.html','explorer/style.css','explorer/app.mjs','explorer/sample.mjs','explorer/view.mjs','explorer/strings.mjs','explorer/catalog.mjs','scripts/discover.mjs'];
+export const explorerFiles=['explorer/index.html','explorer/style.css','explorer/app.mjs','explorer/sample.mjs','explorer/view.mjs','explorer/strings.mjs','explorer/catalog.mjs','scripts/discover.mjs','scripts/guidance.mjs','knowledge/quality.mjs'];
 export function buildExplorer({apiPath,manifestPath,outDir,root=ROOT}){
   if(statSync(apiPath).size>20*1024*1024)throw Error('Catalog exceeds the 20 MB limit');
   const bytes=readFileSync(apiPath),manifestBytes=readFileSync(manifestPath);
@@ -19,7 +19,7 @@ export function buildExplorer({apiPath,manifestPath,outDir,root=ROOT}){
   const out=resolve(outDir);
   // Refuse existing directories: never overwrite an existing deployment or source checkout.
   mkdirSync(out);
-  mkdirSync(join(out,'explorer'));mkdirSync(join(out,'scripts'));
+  mkdirSync(join(out,'explorer'));mkdirSync(join(out,'scripts'));mkdirSync(join(out,'knowledge'));
   for(const file of files)copyFileSync(join(root,file),join(out,file));
   writeFileSync(join(out,'api.json'),bytes);writeFileSync(join(out,'manifest.json'),manifestBytes);
   writeFileSync(join(out,'index.html'),'<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta http-equiv="refresh" content="0; url=explorer/"><title>modelaka</title><a href="explorer/">Open the catalog explorer</a></html>\n');

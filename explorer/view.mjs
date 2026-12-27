@@ -1,6 +1,6 @@
 // Pure HTML views shared by the website build and the browser, so both show the same thing.
 import {stringsFor,taskLabel,valueLabel} from './strings.mjs';
-import {versionOptions} from './catalog.mjs';
+import {versionOptions,evidenceUrl} from './catalog.mjs';
 import {discover,complexities,priorities} from '../scripts/discover.mjs';
 export const escape=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const e=escape;
@@ -87,8 +87,7 @@ export function claimEvidenceMarkup(locale,r){
   const t=stringsFor(locale),en=dataLang(locale),ev=r.evidence;
   if(!ev)return '<p class="meta">'+e(t.profileEvidence)+'</p>';
   // The catalog has already passed catalogInfo; recheck URL at the rendering boundary.
-  let url=null;
-  try{const u=new URL(ev.source);if(u.protocol==='https:'&&!u.username&&!u.password&&!u.search)url=u.href;}catch{}
+  const url=evidenceUrl(ev.source,null,null);
   return '<div class="binding"><p class="meta">'+e(t.claimEvidence)+'</p>'
     +(url?'<p><a href="'+e(url)+'" rel="noopener noreferrer">'+e(t.claimEvidence)+'</a></p>':'')
     +'<p class="meta">'+e(t.claimLocator)+'</p><p'+en+'>'+e(ev.locator)+'</p>'

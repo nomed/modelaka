@@ -510,7 +510,7 @@
       ],
       "gaps": [
         "Recorded evidence is stale: it calls K01 an unmerged candidate (#30); #30 merged 2026-12-27.",
-        "The archive slice (K02) is not evidenced as delivered; #29 stays open.",
+        "After the baseline, source for the archive (knowledge/archive.mjs, K02) was integrated on main; this assessment stays at the 2026-12-25 baseline and the new candidate re-assesses it.",
         "Overlaps Knowledge Foundation K01-K12 owned by #29."
       ]
     },

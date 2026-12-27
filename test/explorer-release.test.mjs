@@ -63,14 +63,14 @@ test('mirrored site bundle is the website with its own Explorer page, labelled a
     await assert.rejects(buildSite({apiPath,manifestPath,outDir,baseUrl:'http://bad/'}),/Base URL/);assert.equal(existsSync(outDir),false);
     const result=await buildSite({apiPath,manifestPath,outDir,baseUrl:'https://nomed.github.io/modelaka/'});assert.equal(result.sourceCommit,sha);
     assert.deepEqual(readFileSync(join(outDir,'api.json')),bytes);
-    for(const f of ['explorer/index.html','explorer/app.mjs','explorer/sample.mjs','explorer/strings.mjs','explorer/view.mjs','it/explorer/index.html','scripts/discover.mjs','manifest.json','style.css','favicon.svg','it/index.html'])assert.equal(existsSync(join(outDir,f)),true,f);
+    for(const f of ['explorer/index.html','explorer/app.mjs','explorer/sample.mjs','explorer/strings.mjs','explorer/view.mjs','it/explorer/index.html','scripts/discover.mjs','scripts/guidance.mjs','knowledge/quality.mjs','manifest.json','style.css','favicon.svg','it/index.html'])assert.equal(existsSync(join(outDir,f)),true,f);
     const home=readFileSync(join(outDir,'index.html'),'utf8');assert.doesNotMatch(home,/http-equiv="refresh"/);assert.match(home,/href="explorer\/index.html"/);
     const pages=(function walk(d){return readdirSync(d,{withFileTypes:true}).flatMap(x=>x.isDirectory()?walk(join(d,x.name)):x.name.endsWith('.html')?[join(d,x.name)]:[]);})(outDir);
     assert.equal(pages.length,32); // 16 website pages and 16 Product Book pages
     for(const [lang,file] of [['en','explorer/index.html'],['it','it/explorer/index.html']]){
       const html=readFileSync(join(outDir,file),'utf8');
       assert.match(html,new RegExp('^<!doctype html>\\n<html lang="'+lang+'"'));assert.doesNotMatch(html,/http-equiv="refresh"/);
-      for(const part of ['class="shell masthead"','id="product-nav"','class="languages"','class="shell footer"','id="task-results"'])assert.ok(html.includes(part),part);
+      for(const part of ['class="shell masthead"','id="product-nav"','class="languages"','class="shell footer"','id="task-results"','id="knowledge-quality"'])assert.ok(html.includes(part),part);
     }
     assert.ok(home.includes(sampleCandidates('en',lookup(fixture(),defaultQuery(fixture(),'testing'))))&&home.includes('data-version="v0.1.0"')&&home.includes('It contains 1 exact verified mapping.'));
     for(const page of pages){

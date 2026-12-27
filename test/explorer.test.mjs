@@ -28,3 +28,14 @@ test('evidence links reject executable URLs and traversal',()=>{
   assert.equal(evidenceUrl('docs/evidence/a.md',null,base),'https://example.org/docs/evidence/a.md');
   assert.equal(evidenceUrl('docs/evidence/a.md','a'.repeat(40),base),'https://github.com/nomed/modelaka/blob/'+'a'.repeat(40)+'/docs/evidence/a.md');
 });
+
+test('individual provenance is validated while historical profile-only guidance stays compatible',()=>{
+ const id='anthropic/claude-opus-5-6';
+ assert.doesNotThrow(()=>catalogInfo(c));
+ for(const mutate of [e=>e.source='javascript:alert(1)',e=>e.source='https://example.org/unreviewed',e=>e.method='operationally-validated',e=>delete e.limitations,e=>e.locator='']){
+  const d=structuredClone(c);mutate(d.modelGuidance[id].recommendations[0].evidence);
+  assert.throws(()=>catalogInfo(d),/Invalid recommendation evidence/);
+ }
+ const legacy=structuredClone(c);delete legacy.modelGuidance[id].recommendations[0].evidence;
+ assert.doesNotThrow(()=>catalogInfo(legacy));
+});

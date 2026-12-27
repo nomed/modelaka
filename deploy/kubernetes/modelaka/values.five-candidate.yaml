@@ -1,0 +1,35 @@
+# Candidate only: storage class is a proposed name, not installed or qualified.
+# Keep suspend=true until Five issue #209 passes storage and independent backup/restore gates.
+# The referenced OCI image was published and its Cosign OIDC signature was verified.
+schedule: "0 * * * *"
+timeZone: Etc/UTC
+suspend: true
+concurrencyPolicy: Forbid
+
+image:
+  repository: ghcr.io/nomed/modelaka
+  digest: "sha256:9fa3c7d8261801ffd531ff9a14767230d2a40c2e9d1ba497abff0a419d17b183"
+  pullPolicy: IfNotPresent
+
+imagePullSecrets:
+  - name: ghcr-readonly
+
+storage:
+  storageClassName: five-modelaka-knowledge
+  size: 10Gi
+  accessMode: ReadWriteOnce
+
+stateDir: /var/lib/modelaka/state
+backupHourUtc: "03"
+backupRetentionDays: 30
+
+networkPolicy:
+  enabled: true
+
+resources:
+  requests:
+    cpu: 100m
+    memory: 256Mi
+  limits:
+    cpu: "1"
+    memory: 1Gi

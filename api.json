@@ -5276,6 +5276,12 @@
       "recommendations": [
         {
           "complexity": "bounded",
+          "evidence": {
+            "limitations": "Vendor-reported capability supports this editorial candidate, not an optimal effort, comparative ranking, verified binding, or measured ART workload result.",
+            "locator": "Introduction: repetitive classification",
+            "method": "vendor-guidance",
+            "source": "https://www.anthropic.com/claude-haiku-5-5"
+          },
           "priority": "efficiency",
           "rationale": "Consider for repeated labeling jobs with a clear rubric.",
           "reasoningEffort": null,
@@ -5283,6 +5289,12 @@
         },
         {
           "complexity": "bounded",
+          "evidence": {
+            "limitations": "Vendor-reported capability supports this editorial candidate, not an optimal effort, comparative ranking, verified binding, or measured ART workload result.",
+            "locator": "Introduction: coding subagent pairing",
+            "method": "vendor-guidance",
+            "source": "https://www.anthropic.com/claude-haiku-5-5"
+          },
           "priority": "efficiency",
           "rationale": "Consider for narrow delegated work supporting a more capable coding agent.",
           "reasoningEffort": null,
@@ -5290,13 +5302,19 @@
         },
         {
           "complexity": "bounded",
+          "evidence": {
+            "limitations": "Vendor-reported capability supports this editorial candidate, not an optimal effort, comparative ranking, verified binding, or measured ART workload result.",
+            "locator": "Introduction: summaries and compaction",
+            "method": "vendor-guidance",
+            "source": "https://www.anthropic.com/claude-haiku-5-5"
+          },
           "priority": "efficiency",
           "rationale": "Consider for high-volume condensation of text.",
           "reasoningEffort": null,
           "task": "summarization"
         }
       ],
-      "reviewedOn": "2026-12-07",
+      "reviewedOn": "2026-12-27",
       "sources": [
         "https://models.dev/models/anthropic/claude-haiku-5-5/",
         "https://www.anthropic.com/claude-haiku-5-5"
@@ -5307,6 +5325,12 @@
       "recommendations": [
         {
           "complexity": "complex",
+          "evidence": {
+            "limitations": "Vendor-reported capability supports this editorial candidate, not an optimal effort, comparative ranking, verified binding, or measured ART workload result.",
+            "locator": "Introduction: reported large repository migration",
+            "method": "vendor-guidance",
+            "source": "https://www.anthropic.com/claude-opus-5-5"
+          },
           "priority": "quality",
           "rationale": "Consider for migrations spanning many files or subsystems.",
           "reasoningEffort": null,
@@ -5314,6 +5338,12 @@
         },
         {
           "complexity": "complex",
+          "evidence": {
+            "limitations": "Vendor-reported capability supports this editorial candidate, not an optimal effort, comparative ranking, verified binding, or measured ART workload result.",
+            "locator": "Introduction: complex work and careful judgment; review suitability is an extrapolation",
+            "method": "vendor-guidance",
+            "source": "https://www.anthropic.com/claude-opus-5-5"
+          },
           "priority": "quality",
           "rationale": "Consider for broad audits requiring sustained technical judgment.",
           "reasoningEffort": null,
@@ -5321,16 +5351,71 @@
         },
         {
           "complexity": "complex",
+          "evidence": {
+            "limitations": "Vendor-reported capability supports this editorial candidate, not an optimal effort, comparative ranking, verified binding, or measured ART workload result.",
+            "locator": "Introduction: software efficiency and behavioral preservation",
+            "method": "vendor-guidance",
+            "source": "https://www.anthropic.com/claude-opus-5-5"
+          },
           "priority": "quality",
           "rationale": "Consider for large changes intended to improve software without breaking existing behavior.",
           "reasoningEffort": null,
           "task": "refactoring"
         }
       ],
-      "reviewedOn": "2026-12-07",
+      "reviewedOn": "2026-12-27",
       "sources": [
         "https://models.dev/models/anthropic/claude-opus-5-5/",
         "https://www.anthropic.com/claude-opus-5-5"
+      ]
+    },
+    "anthropic/claude-opus-5-6": {
+      "method": "vendor-guidance",
+      "recommendations": [
+        {
+          "complexity": "complex",
+          "evidence": {
+            "limitations": "Editorial suitability hypothesis derived from vendor claims; no matched ART workload measurement, verified execution binding or account eligibility. Effort is a proposed starting configuration, not a measured optimum.",
+            "locator": "Vendor announcement: agentic workflows and coding",
+            "method": "vendor-guidance",
+            "source": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6"
+          },
+          "priority": "quality",
+          "rationale": "Candidate for demanding tool-assisted coding workflows. Check tool-loop compatibility, retention policy and explicit effort before migration.",
+          "reasoningEffort": "medium",
+          "task": "agentic-workflow"
+        },
+        {
+          "complexity": "complex",
+          "evidence": {
+            "limitations": "Editorial suitability hypothesis derived from vendor claims; no matched ART workload measurement, verified execution binding or account eligibility. Effort is a proposed starting configuration, not a measured optimum.",
+            "locator": "Vendor announcement: coding performance and effort comparisons",
+            "method": "vendor-guidance",
+            "source": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6"
+          },
+          "priority": "quality",
+          "rationale": "Candidate for difficult multi-file coding; vendor reports stronger coding and checking than Opus 5.5. Validate effort and cost on the actual task.",
+          "reasoningEffort": "medium",
+          "task": "feature-implementation"
+        },
+        {
+          "complexity": "complex",
+          "evidence": {
+            "limitations": "Editorial suitability hypothesis derived from vendor claims; no matched ART workload measurement, verified execution binding or account eligibility. Effort is a proposed starting configuration, not a measured optimum.",
+            "locator": "Vendor announcement: visual and spatial analysis",
+            "method": "vendor-guidance",
+            "source": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6"
+          },
+          "priority": "quality",
+          "rationale": "Candidate for dense charts and documents; vendor reports improved visual and spatial analysis over Opus 5.5.",
+          "reasoningEffort": "medium",
+          "task": "visual-analysis"
+        }
+      ],
+      "reviewedOn": "2026-12-27",
+      "sources": [
+        "https://platform.claude.com/docs/en/models/opus-5-6/migration-guide",
+        "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6"
       ]
     },
     "anthropic/claude-sonnet-5": {
@@ -5338,6 +5423,12 @@
       "recommendations": [
         {
           "complexity": "complex",
+          "evidence": {
+            "limitations": "Vendor-reported capability supports this editorial candidate, not an optimal effort, comparative ranking, verified binding, or measured ART workload result.",
+            "locator": "Working with Claude Sonnet 5: tool use and effort tradeoffs",
+            "method": "vendor-guidance",
+            "source": "https://www.anthropic.com/news/claude-sonnet-5"
+          },
           "priority": "balanced",
           "rationale": "Consider for a staged workflow that needs planning and tool-assisted execution; independently assess available controls and newer alternatives.",
           "reasoningEffort": null,
@@ -5345,6 +5436,12 @@
         },
         {
           "complexity": "standard",
+          "evidence": {
+            "limitations": "Vendor-reported capability supports this editorial candidate, not an optimal effort, comparative ranking, verified binding, or measured ART workload result.",
+            "locator": "Introduction: coding performance; debugging suitability is an extrapolation",
+            "method": "vendor-guidance",
+            "source": "https://www.anthropic.com/news/claude-sonnet-5"
+          },
           "priority": "balanced",
           "rationale": "Consider for iterative defect investigation with explicit test and verification steps.",
           "reasoningEffort": null,
@@ -5352,13 +5449,19 @@
         },
         {
           "complexity": "standard",
+          "evidence": {
+            "limitations": "Vendor-reported capability supports this editorial candidate, not an optimal effort, comparative ranking, verified binding, or measured ART workload result.",
+            "locator": "Introduction: coding, planning and tool use",
+            "method": "vendor-guidance",
+            "source": "https://www.anthropic.com/news/claude-sonnet-5"
+          },
           "priority": "balanced",
           "rationale": "Consider for repository work that combines coding, planning and tool use, particularly where this version is already supported.",
           "reasoningEffort": null,
           "task": "feature-implementation"
         }
       ],
-      "reviewedOn": "2026-12-08",
+      "reviewedOn": "2026-12-27",
       "sources": [
         "https://github.com/anomalyco/models.dev/blob/67203b3a337288ec4ca6b3d6945699716529f439/models/anthropic/claude-sonnet-5.toml",
         "https://www.anthropic.com/claude/sonnet",
@@ -5370,6 +5473,12 @@
       "recommendations": [
         {
           "complexity": "standard",
+          "evidence": {
+            "limitations": "Vendor-reported capability supports this editorial candidate, not an optimal effort, comparative ranking, verified binding, or measured ART workload result.",
+            "locator": "Introduction: bug fixing",
+            "method": "vendor-guidance",
+            "source": "https://www.anthropic.com/claude-sonnet-5-5"
+          },
           "priority": "balanced",
           "rationale": "Consider for iterative investigation and repair of well-scoped bugs.",
           "reasoningEffort": null,
@@ -5377,6 +5486,12 @@
         },
         {
           "complexity": "standard",
+          "evidence": {
+            "limitations": "Vendor-reported capability supports this editorial candidate, not an optimal effort, comparative ranking, verified binding, or measured ART workload result.",
+            "locator": "Introduction: professional document creation",
+            "method": "vendor-guidance",
+            "source": "https://www.anthropic.com/claude-sonnet-5-5"
+          },
           "priority": "balanced",
           "rationale": "Consider for drafting and refining professional documents.",
           "reasoningEffort": null,
@@ -5384,6 +5499,12 @@
         },
         {
           "complexity": "standard",
+          "evidence": {
+            "limitations": "Vendor-reported capability supports this editorial candidate, not an optimal effort, comparative ranking, verified binding, or measured ART workload result.",
+            "locator": "Introduction: scoped everyday work and fast iteration",
+            "method": "vendor-guidance",
+            "source": "https://www.anthropic.com/claude-sonnet-5-5"
+          },
           "priority": "balanced",
           "rationale": "Consider for everyday development with a defined scope.",
           "reasoningEffort": null,
@@ -5391,16 +5512,71 @@
         },
         {
           "complexity": "standard",
+          "evidence": {
+            "limitations": "Vendor-reported capability supports this editorial candidate, not an optimal effort, comparative ranking, verified binding, or measured ART workload result.",
+            "locator": "Performance: image understanding and chart recognition",
+            "method": "vendor-guidance",
+            "source": "https://www.anthropic.com/claude-sonnet-5-5"
+          },
           "priority": "balanced",
           "rationale": "Consider for work requiring interpretation of design or images.",
           "reasoningEffort": null,
           "task": "visual-analysis"
         }
       ],
-      "reviewedOn": "2026-12-07",
+      "reviewedOn": "2026-12-27",
       "sources": [
         "https://models.dev/models/anthropic/claude-sonnet-5-5/",
         "https://www.anthropic.com/claude-sonnet-5-5"
+      ]
+    },
+    "anthropic/claude-sonnet-5-6": {
+      "method": "vendor-guidance",
+      "recommendations": [
+        {
+          "complexity": "standard",
+          "evidence": {
+            "limitations": "Editorial suitability hypothesis derived from vendor claims; no matched ART workload measurement, verified execution binding or account eligibility. Effort is a proposed starting configuration, not a measured optimum.",
+            "locator": "Vendor announcement: agentic workflows and coding",
+            "method": "vendor-guidance",
+            "source": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6"
+          },
+          "priority": "balanced",
+          "rationale": "Candidate for routine agent workflows at scale; vendor reports improved dependability. No account availability is implied.",
+          "reasoningEffort": null,
+          "task": "agentic-workflow"
+        },
+        {
+          "complexity": "standard",
+          "evidence": {
+            "limitations": "Editorial suitability hypothesis derived from vendor claims; no matched ART workload measurement, verified execution binding or account eligibility. Effort is a proposed starting configuration, not a measured optimum.",
+            "locator": "Vendor announcement: coding performance and effort comparisons",
+            "method": "vendor-guidance",
+            "source": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6"
+          },
+          "priority": "balanced",
+          "rationale": "Candidate for well-scoped everyday coding; vendor describes stronger performance than Sonnet 5.5. Measure acceptance and cost locally.",
+          "reasoningEffort": null,
+          "task": "feature-implementation"
+        },
+        {
+          "complexity": "standard",
+          "evidence": {
+            "limitations": "Editorial suitability hypothesis derived from vendor claims; no matched ART workload measurement, verified execution binding or account eligibility. Effort is a proposed starting configuration, not a measured optimum.",
+            "locator": "Vendor announcement: coding performance and effort comparisons",
+            "method": "vendor-guidance",
+            "source": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6"
+          },
+          "priority": "efficiency",
+          "rationale": "Candidate for cost-sensitive scoped coding; vendor reports improved results over Sonnet 5.5 at low effort. Confirm against local acceptance tests.",
+          "reasoningEffort": "low",
+          "task": "feature-implementation"
+        }
+      ],
+      "reviewedOn": "2026-12-27",
+      "sources": [
+        "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+        "https://www.anthropic.com/claude/sonnet"
       ]
     },
     "google/gemini-4-argon": {
@@ -5408,6 +5584,12 @@
       "recommendations": [
         {
           "complexity": "complex",
+          "evidence": {
+            "limitations": "Editorial candidate derived from documented vendor capabilities; task-specific superiority, optimal effort and actual ART workload economics are unmeasured.",
+            "locator": "Deep reasoning across complex long-horizon workflows",
+            "method": "vendor-guidance",
+            "source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-argon/"
+          },
           "priority": "quality",
           "rationale": "Consider for extended engineering and professional workflows with multiple dependent decisions.",
           "reasoningEffort": null,
@@ -5415,6 +5597,12 @@
         },
         {
           "complexity": "complex",
+          "evidence": {
+            "limitations": "Editorial candidate derived from documented vendor capabilities; task-specific superiority, optimal effort and actual ART workload economics are unmeasured.",
+            "locator": "Complex long-horizon software engineering; migration suitability is an extrapolation",
+            "method": "vendor-guidance",
+            "source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-argon/"
+          },
           "priority": "quality",
           "rationale": "Consider for migrations that involve structural changes, dependency analysis and multi-step verification.",
           "reasoningEffort": null,
@@ -5422,15 +5610,22 @@
         },
         {
           "complexity": "complex",
+          "evidence": {
+            "limitations": "Editorial candidate derived from documented vendor capabilities; task-specific superiority, optimal effort and actual ART workload economics are unmeasured.",
+            "locator": "Complex long-horizon software engineering; refactoring suitability is an extrapolation",
+            "method": "vendor-guidance",
+            "source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-argon/"
+          },
           "priority": "quality",
           "rationale": "Consider for large codebase reorganizations where behavioral preservation requires sustained reasoning.",
           "reasoningEffort": null,
           "task": "refactoring"
         }
       ],
-      "reviewedOn": "2026-12-08",
+      "reviewedOn": "2026-12-27",
       "sources": [
         "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-carbon-now-available/",
+        "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-argon/",
         "https://blog.google/innovation-and-ai/technology/developers-tools/build-with-gemini-4-argon/",
         "https://github.com/anomalyco/models.dev/blob/67203b3a337288ec4ca6b3d6945699716529f439/models/google/gemini-4-argon.toml"
       ]
@@ -5440,6 +5635,12 @@
       "recommendations": [
         {
           "complexity": "complex",
+          "evidence": {
+            "limitations": "Editorial candidate derived from documented vendor capabilities; task-specific superiority, optimal effort and actual ART workload economics are unmeasured.",
+            "locator": "Multi-model coordination and difficult long-horizon reasoning",
+            "method": "vendor-guidance",
+            "source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-hydrogen/"
+          },
           "priority": "quality",
           "rationale": "Consider when prolonged planning, revision and verification are more important than short execution time.",
           "reasoningEffort": null,
@@ -5447,6 +5648,12 @@
         },
         {
           "complexity": "complex",
+          "evidence": {
+            "limitations": "Editorial candidate derived from documented vendor capabilities; task-specific superiority, optimal effort and actual ART workload economics are unmeasured.",
+            "locator": "Unlocking efficiencies in multi-model workloads: architectural judgment",
+            "method": "vendor-guidance",
+            "source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-hydrogen/"
+          },
           "priority": "quality",
           "rationale": "Consider for reasoning through interdependent architectural decisions and evaluating a plan before implementation.",
           "reasoningEffort": null,
@@ -5454,6 +5661,12 @@
         },
         {
           "complexity": "complex",
+          "evidence": {
+            "limitations": "Editorial candidate derived from documented vendor capabilities; task-specific superiority, optimal effort and actual ART workload economics are unmeasured.",
+            "locator": "Deep architectural judgment and verifier coordination; review suitability is an extrapolation",
+            "method": "vendor-guidance",
+            "source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-hydrogen/"
+          },
           "priority": "quality",
           "rationale": "Consider for reviewing consequential changes with a deeper verification pass against requirements and tests.",
           "reasoningEffort": null,
@@ -5461,6 +5674,12 @@
         },
         {
           "complexity": "complex",
+          "evidence": {
+            "limitations": "Editorial candidate derived from documented vendor capabilities; task-specific superiority, optimal effort and actual ART workload economics are unmeasured.",
+            "locator": "Deep reasoning on difficult problems; analytical task suitability is an extrapolation",
+            "method": "vendor-guidance",
+            "source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-hydrogen/"
+          },
           "priority": "quality",
           "rationale": "Consider for difficult analytical investigations that require extended reasoning and checking of competing explanations.",
           "reasoningEffort": null,
@@ -5468,15 +5687,22 @@
         },
         {
           "complexity": "complex",
+          "evidence": {
+            "limitations": "Editorial candidate derived from documented vendor capabilities; task-specific superiority, optimal effort and actual ART workload economics are unmeasured.",
+            "locator": "Unlocking efficiencies in multi-model workloads: subtle bugs",
+            "method": "vendor-guidance",
+            "source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-hydrogen/"
+          },
           "priority": "quality",
           "rationale": "Consider for subtle cross-system failures requiring sustained investigation and repeated verification.",
           "reasoningEffort": null,
           "task": "debugging"
         }
       ],
-      "reviewedOn": "2026-12-08",
+      "reviewedOn": "2026-12-27",
       "sources": [
         "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-carbon-now-available/",
+        "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-hydrogen/",
         "https://blog.google/innovation-and-ai/technology/developers-tools/gemini-4-carbon-developers/",
         "https://blog.google/innovation-and-ai/technology/developers-tools/google-antigravity-varun-mohan/",
         "https://github.com/anomalyco/models.dev/blob/67203b3a337288ec4ca6b3d6945699716529f439/models/google/gemini-4-carbon.toml"
@@ -5487,6 +5713,12 @@
       "recommendations": [
         {
           "complexity": "standard",
+          "evidence": {
+            "limitations": "Editorial candidate derived from documented vendor capabilities; task-specific superiority, optimal effort and actual ART workload economics are unmeasured.",
+            "locator": "Everyday repository debugging; independent verification remains necessary",
+            "method": "vendor-guidance",
+            "source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-hydrogen/"
+          },
           "priority": "balanced",
           "rationale": "Consider for reproducing and correcting localized defects before escalation to deeper investigation.",
           "reasoningEffort": null,
@@ -5494,6 +5726,12 @@
         },
         {
           "complexity": "standard",
+          "evidence": {
+            "limitations": "Editorial candidate derived from documented vendor capabilities; task-specific superiority, optimal effort and actual ART workload economics are unmeasured.",
+            "locator": "Unlocking efficiencies in multi-model workloads: everyday coding",
+            "method": "vendor-guidance",
+            "source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-hydrogen/"
+          },
           "priority": "balanced",
           "rationale": "Consider for well-defined repository changes that benefit from fast implementation cycles.",
           "reasoningEffort": null,
@@ -5501,6 +5739,12 @@
         },
         {
           "complexity": "bounded",
+          "evidence": {
+            "limitations": "Editorial candidate derived from documented vendor capabilities; task-specific superiority, optimal effort and actual ART workload economics are unmeasured.",
+            "locator": "Rapid execution for everyday coding; narrow edits are an editorial application",
+            "method": "vendor-guidance",
+            "source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-hydrogen/"
+          },
           "priority": "efficiency",
           "rationale": "Consider for narrowly specified edits where short iteration time matters.",
           "reasoningEffort": null,
@@ -5508,6 +5752,12 @@
         },
         {
           "complexity": "bounded",
+          "evidence": {
+            "limitations": "Editorial candidate derived from documented vendor capabilities; task-specific superiority, optimal effort and actual ART workload economics are unmeasured.",
+            "locator": "Parallel worker and verifier agents",
+            "method": "vendor-guidance",
+            "source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-hydrogen/"
+          },
           "priority": "efficiency",
           "rationale": "Consider for an isolated implementation or verification assignment within a larger coordinated workflow.",
           "reasoningEffort": null,
@@ -5515,13 +5765,19 @@
         },
         {
           "complexity": "standard",
+          "evidence": {
+            "limitations": "Editorial candidate derived from documented vendor capabilities; task-specific superiority, optimal effort and actual ART workload economics are unmeasured.",
+            "locator": "Unlocking efficiencies in multi-model workloads: running tests and verifier agents",
+            "method": "vendor-guidance",
+            "source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-hydrogen/"
+          },
           "priority": "balanced",
           "rationale": "Consider for writing and running focused tests after implementation, with independent review of failures.",
           "reasoningEffort": null,
           "task": "testing"
         }
       ],
-      "reviewedOn": "2026-12-08",
+      "reviewedOn": "2026-12-27",
       "sources": [
         "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-hydrogen/",
         "https://github.com/anomalyco/models.dev/blob/67203b3a337288ec4ca6b3d6945699716529f439/models/google/gemini-4-hydrogen.toml"
@@ -5532,6 +5788,12 @@
       "recommendations": [
         {
           "complexity": "complex",
+          "evidence": {
+            "limitations": "Editorial candidate derived from documented vendor capabilities; task-specific superiority, optimal effort and actual ART workload economics are unmeasured.",
+            "locator": "Brings efficiency and control to production-grade workflows",
+            "method": "vendor-guidance",
+            "source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/"
+          },
           "priority": "balanced",
           "rationale": "Consider for repeated engineering workflows that require coordination, intermediate checks and timely completion.",
           "reasoningEffort": null,
@@ -5539,6 +5801,12 @@
         },
         {
           "complexity": "complex",
+          "evidence": {
+            "limitations": "Editorial candidate derived from documented vendor capabilities; task-specific superiority, optimal effort and actual ART workload economics are unmeasured.",
+            "locator": "Delivers across enterprise, analytical, and scientific work",
+            "method": "vendor-guidance",
+            "source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/"
+          },
           "priority": "balanced",
           "rationale": "Consider for analytical work combining multiple inputs and iterative interpretation.",
           "reasoningEffort": null,
@@ -5546,6 +5814,12 @@
         },
         {
           "complexity": "complex",
+          "evidence": {
+            "limitations": "Editorial candidate derived from documented vendor capabilities; task-specific superiority, optimal effort and actual ART workload economics are unmeasured.",
+            "locator": "Built for production-ready code",
+            "method": "vendor-guidance",
+            "source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/"
+          },
           "priority": "balanced",
           "rationale": "Consider for a feature spanning multiple components when both reasoning depth and delivery time matter.",
           "reasoningEffort": null,
@@ -5553,17 +5827,71 @@
         },
         {
           "complexity": "complex",
+          "evidence": {
+            "limitations": "Editorial candidate derived from documented vendor capabilities; task-specific superiority, optimal effort and actual ART workload economics are unmeasured.",
+            "locator": "Built for production-ready code; refactoring suitability is an extrapolation",
+            "method": "vendor-guidance",
+            "source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/"
+          },
           "priority": "balanced",
           "rationale": "Consider for cross-module restructuring with a defined behavioral contract and a regression suite.",
           "reasoningEffort": null,
           "task": "refactoring"
         }
       ],
-      "reviewedOn": "2026-12-08",
+      "reviewedOn": "2026-12-27",
       "sources": [
         "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/",
         "https://blog.google/innovation-and-ai/technology/developers-tools/google-antigravity-varun-mohan/",
         "https://github.com/anomalyco/models.dev/blob/67203b3a337288ec4ca6b3d6945699716529f439/models/google/gemini-4-neon.toml"
+      ]
+    },
+    "google/gemini-helium": {
+      "method": "vendor-guidance",
+      "recommendations": [
+        {
+          "complexity": "standard",
+          "evidence": {
+            "limitations": "Vendor-reported results, not independently reproduced. Effort is a pilot starting point; availability and actual cost require verification.",
+            "locator": "Multi-step business workflows and AutomationBench",
+            "method": "vendor-guidance",
+            "source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/"
+          },
+          "priority": "efficiency",
+          "rationale": "Candidate for frequent multi-step business workflows with deterministic acceptance criteria.",
+          "reasoningEffort": null,
+          "task": "routine-automation"
+        },
+        {
+          "complexity": "bounded",
+          "evidence": {
+            "limitations": "Vendor-reported results, not independently reproduced. Effort is a pilot starting point; availability and actual cost require verification.",
+            "locator": "Internal coding results and targeted edits",
+            "method": "vendor-guidance",
+            "source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/"
+          },
+          "priority": "efficiency",
+          "rationale": "Candidate for targeted code edits; verify regressions and cost per accepted change.",
+          "reasoningEffort": "medium",
+          "task": "small-edit"
+        },
+        {
+          "complexity": "bounded",
+          "evidence": {
+            "limitations": "Vendor-reported results, not independently reproduced. Effort is a pilot starting point; availability and actual cost require verification.",
+            "locator": "Introduction: parallel subagents",
+            "method": "vendor-guidance",
+            "source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/"
+          },
+          "priority": "efficiency",
+          "rationale": "Candidate for parallel workers in high-volume workflows.",
+          "reasoningEffort": null,
+          "task": "subagent"
+        }
+      ],
+      "reviewedOn": "2026-12-27",
+      "sources": [
+        "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/"
       ]
     },
     "openai/gpt-6-luna": {
@@ -5571,6 +5899,12 @@
       "recommendations": [
         {
           "complexity": "bounded",
+          "evidence": {
+            "limitations": "Provider guidance for the named model and task. Complexity and priority are editorial interpretations, not a measured optimal configuration or account eligibility.",
+            "locator": "Model and reasoning effort: GPT-6 Luna Low",
+            "method": "vendor-guidance",
+            "source": "https://developers.openai.com/api/docs/guides/model-selection"
+          },
           "priority": "efficiency",
           "rationale": "Consider when the fields to extract are well specified.",
           "reasoningEffort": "low",
@@ -5578,6 +5912,12 @@
         },
         {
           "complexity": "bounded",
+          "evidence": {
+            "limitations": "Provider guidance for the named model and task. Complexity and priority are editorial interpretations, not a measured optimal configuration or account eligibility.",
+            "locator": "Meet the models: triage routine requests",
+            "method": "vendor-guidance",
+            "source": "https://developers.openai.com/api/docs/guides/model-selection"
+          },
           "priority": "efficiency",
           "rationale": "Consider for routine requests that need sorting or prioritization.",
           "reasoningEffort": null,
@@ -5585,6 +5925,12 @@
         },
         {
           "complexity": "bounded",
+          "evidence": {
+            "limitations": "Provider guidance for the named model and task. Complexity and priority are editorial interpretations, not a measured optimal configuration or account eligibility.",
+            "locator": "How to think about models: small repeatable automations",
+            "method": "vendor-guidance",
+            "source": "https://developers.openai.com/api/docs/guides/model-selection"
+          },
           "priority": "efficiency",
           "rationale": "Consider for frequent workflows with a narrow and verifiable outcome.",
           "reasoningEffort": null,
@@ -5592,13 +5938,19 @@
         },
         {
           "complexity": "bounded",
+          "evidence": {
+            "limitations": "Provider guidance for the named model and task. Complexity and priority are editorial interpretations, not a measured optimal configuration or account eligibility.",
+            "locator": "Model and reasoning effort: GPT-6 Luna Low",
+            "method": "vendor-guidance",
+            "source": "https://developers.openai.com/api/docs/guides/model-selection"
+          },
           "priority": "efficiency",
           "rationale": "Consider for localized edits with a clear expected result.",
           "reasoningEffort": "low",
           "task": "small-edit"
         }
       ],
-      "reviewedOn": "2026-12-07",
+      "reviewedOn": "2026-12-27",
       "sources": [
         "https://developers.openai.com/api/docs/guides/model-selection",
         "https://models.dev/models/openai/gpt-6-luna/"
@@ -5609,6 +5961,12 @@
       "recommendations": [
         {
           "complexity": "standard",
+          "evidence": {
+            "limitations": "Provider guidance for the named model and task. Complexity and priority are editorial interpretations, not a measured optimal configuration or account eligibility.",
+            "locator": "Model and reasoning effort: GPT-6.1 Terra Medium",
+            "method": "vendor-guidance",
+            "source": "https://developers.openai.com/api/docs/guides/model-selection"
+          },
           "priority": "balanced",
           "rationale": "Consider for navigation and focused actions in desktop applications.",
           "reasoningEffort": "medium",
@@ -5616,6 +5974,12 @@
         },
         {
           "complexity": "bounded",
+          "evidence": {
+            "limitations": "Provider guidance for the named model and task. Complexity and priority are editorial interpretations, not a measured optimal configuration or account eligibility.",
+            "locator": "Meet the models: concise summaries",
+            "method": "vendor-guidance",
+            "source": "https://developers.openai.com/api/docs/guides/model-selection"
+          },
           "priority": "balanced",
           "rationale": "Consider when a short, clear summary is the desired result.",
           "reasoningEffort": null,
@@ -5623,13 +5987,19 @@
         },
         {
           "complexity": "standard",
+          "evidence": {
+            "limitations": "Provider guidance for the named model and task. Complexity and priority are editorial interpretations, not a measured optimal configuration or account eligibility.",
+            "locator": "How to think about models: charts and screenshots",
+            "method": "vendor-guidance",
+            "source": "https://developers.openai.com/api/docs/guides/model-selection"
+          },
           "priority": "balanced",
           "rationale": "Consider when screenshots or charts are important input.",
           "reasoningEffort": null,
           "task": "visual-analysis"
         }
       ],
-      "reviewedOn": "2026-12-07",
+      "reviewedOn": "2026-12-27",
       "sources": [
         "https://developers.openai.com/api/docs/guides/model-selection",
         "https://models.dev/models/openai/gpt-6.1-terra/"
@@ -5671,6 +6041,12 @@
       "recommendations": [
         {
           "complexity": "complex",
+          "evidence": {
+            "limitations": "Provider guidance for the named model and task. Complexity and priority are editorial interpretations, not a measured optimal configuration or account eligibility.",
+            "locator": "Model and reasoning effort: GPT-6.2 Sol Extra high",
+            "method": "vendor-guidance",
+            "source": "https://developers.openai.com/api/docs/guides/model-selection"
+          },
           "priority": "balanced",
           "rationale": "Consider when a workflow requires repeated checking and revision.",
           "reasoningEffort": "xhigh",
@@ -5678,6 +6054,12 @@
         },
         {
           "complexity": "standard",
+          "evidence": {
+            "limitations": "Provider guidance for the named model and task. Complexity and priority are editorial interpretations, not a measured optimal configuration or account eligibility.",
+            "locator": "Model and reasoning effort: GPT-6.2 Sol Medium",
+            "method": "vendor-guidance",
+            "source": "https://developers.openai.com/api/docs/guides/model-selection"
+          },
           "priority": "balanced",
           "rationale": "Consider for reproducible defects with a manageable scope.",
           "reasoningEffort": "medium",
@@ -5685,6 +6067,12 @@
         },
         {
           "complexity": "standard",
+          "evidence": {
+            "limitations": "Provider guidance for the named model and task. Complexity and priority are editorial interpretations, not a measured optimal configuration or account eligibility.",
+            "locator": "Model and reasoning effort: GPT-6.2 Sol Medium",
+            "method": "vendor-guidance",
+            "source": "https://developers.openai.com/api/docs/guides/model-selection"
+          },
           "priority": "balanced",
           "rationale": "Consider for drafting technical documents intended for review.",
           "reasoningEffort": "medium",
@@ -5692,6 +6080,12 @@
         },
         {
           "complexity": "standard",
+          "evidence": {
+            "limitations": "Provider guidance for the named model and task. Complexity and priority are editorial interpretations, not a measured optimal configuration or account eligibility.",
+            "locator": "Model and reasoning effort: GPT-6.2 Sol Medium",
+            "method": "vendor-guidance",
+            "source": "https://developers.openai.com/api/docs/guides/model-selection"
+          },
           "priority": "balanced",
           "rationale": "A starting point for scoped changes in an existing codebase.",
           "reasoningEffort": "medium",
@@ -5699,16 +6093,70 @@
         },
         {
           "complexity": "standard",
+          "evidence": {
+            "limitations": "Provider guidance for the named model and task. Complexity and priority are editorial interpretations, not a measured optimal configuration or account eligibility.",
+            "locator": "Meet the models: write and test code; medium is a starting point",
+            "method": "vendor-guidance",
+            "source": "https://developers.openai.com/api/docs/guides/model-selection"
+          },
           "priority": "balanced",
           "rationale": "Consider for implementation work that includes writing and running tests.",
           "reasoningEffort": "medium",
           "task": "testing"
         }
       ],
-      "reviewedOn": "2026-12-07",
+      "reviewedOn": "2026-12-27",
       "sources": [
         "https://developers.openai.com/api/docs/guides/model-selection",
         "https://models.dev/models/openai/gpt-6.2-sol/"
+      ]
+    },
+    "openai/gpt-6.3-astra": {
+      "method": "vendor-guidance",
+      "recommendations": [
+        {
+          "complexity": "complex",
+          "evidence": {
+            "limitations": "Research-oriented guidance; no measured optimal effort for ART data workloads.",
+            "locator": "Model and reasoning effort: GPT-6.3 Astra Extra high",
+            "method": "vendor-guidance",
+            "source": "https://developers.openai.com/api/docs/guides/model-selection"
+          },
+          "priority": "quality",
+          "rationale": "Candidate for comparing conflicting research and testing assumptions.",
+          "reasoningEffort": "xhigh",
+          "task": "data-analysis"
+        },
+        {
+          "complexity": "complex",
+          "evidence": {
+            "limitations": "Vendor recommendation, not a measured superiority claim or a verified harness binding.",
+            "locator": "How to think about models: trace a bug across services",
+            "method": "vendor-guidance",
+            "source": "https://developers.openai.com/api/docs/guides/model-selection"
+          },
+          "priority": "quality",
+          "rationale": "Candidate for tracing defects across services; evaluate actual reasoning configuration and regression results.",
+          "reasoningEffort": null,
+          "task": "debugging"
+        },
+        {
+          "complexity": "complex",
+          "evidence": {
+            "limitations": "Scope is interface work; do not generalize to all complex coding tasks. No operational validation.",
+            "locator": "Model and reasoning effort: GPT-6.3 Astra Medium",
+            "method": "vendor-guidance",
+            "source": "https://developers.openai.com/api/docs/guides/model-selection"
+          },
+          "priority": "quality",
+          "rationale": "Candidate for implementing an interface from a mockup while preserving behavior.",
+          "reasoningEffort": "medium",
+          "task": "feature-implementation"
+        }
+      ],
+      "reviewedOn": "2026-12-27",
+      "sources": [
+        "https://developers.openai.com/api/docs/guides/model-selection"
       ]
     }
   },

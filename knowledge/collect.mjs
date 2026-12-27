@@ -21,14 +21,24 @@ export async function collectOne(archive,source,scope,{fetchImpl=fetch,now=()=>n
  const headers={accept:'application/json','user-agent':'modelaka-knowledge-pilot/1'};
  if(conditional)headers['if-none-match']=conditional.etag;
  const failed=(error,httpStatus=null)=>archive.append({...base,finishedAt:now(),httpStatus,error});
+ const signal=AbortSignal.timeout(timeoutMs);
  let response;
- try{response=await fetchImpl(p.uri,{headers,signal:AbortSignal.timeout(timeoutMs),redirect:'error'});}catch(e){return failed(errorClass(e));}
+ try{response=await fetchImpl(p.uri,{headers,signal,redirect:'error'});}catch(e){return failed(errorClass(e));}
  if(response.status===304){
   if(!conditional)return failed('invalid-payload',304);
   const etag=response.headers.get('etag');
-  if(etag!==null&&etag!==conditional.etag)return failed('invalid-payload',304);
-  // Archive checks lineage and stored bytes. Storage errors propagate rather than being misreported.
-  return archive.append({...base,finishedAt:now(),httpStatus:304,etag:conditional.etag,previousId:conditional.id,notModified:true});
+  // If-None-Match uses weak comparison: W/"x" and "x" identify the same
+  // opaque validator. Keep the original sent validator for archive lineage.
+  const weakMatch=etag===null||(validEtag(etag)&&validEtag(conditional.etag)&&etag.replace(/^W\//,'')===conditional.etag.replace(/^W\//,''));
+  if(weakMatch){
+   // Archive checks lineage and stored bytes. Storage errors propagate.
+   return archive.append({...base,finishedAt:now(),httpStatus:304,etag:conditional.etag,previousId:conditional.id,notModified:true});
+  }
+  // An incompatible response validator cannot refresh prior evidence.
+  // One bounded unconditional recovery request may supply actual fresh bytes.
+  const retryHeaders={accept:headers.accept,'user-agent':headers['user-agent'],'cache-control':'no-cache'};
+  try{response=await fetchImpl(p.uri,{headers:retryHeaders,signal,redirect:'error'});}catch(e){return failed(errorClass(e));}
+  if(response.status===304)return failed('invalid-payload',304);
  }
  if(response.status!==200){await response.body?.cancel().catch(()=>{});return failed('http',response.status);}
  const media=response.headers.get('content-type')?.split(';')[0].trim().toLowerCase();

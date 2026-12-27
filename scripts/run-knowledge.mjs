@@ -4,7 +4,7 @@ import {collectOne} from '../knowledge/collect.mjs';
 import {DeltaJournal} from '../knowledge/delta.mjs';
 import {ExtractionJournal} from '../knowledge/extract.mjs';
 import {maintainOnce,MaintenanceJournal} from '../knowledge/maintenance.mjs';
-import {realpathSync,statSync,existsSync} from 'node:fs';
+import {realpathSync,statSync,existsSync,readFileSync} from 'node:fs';
 import {resolve,relative,isAbsolute,sep} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {execFileSync} from 'node:child_process';
@@ -15,8 +15,15 @@ else{
  try{
   const dir=realpathSync(args[1]),root=realpathSync(fileURLToPath(new URL('../',import.meta.url))),rel=relative(root,dir);
   if(!statSync(dir).isDirectory()||(statSync(dir).mode&0o077)!==0||(process.getuid&&statSync(dir).uid!==process.getuid())||rel===''||(!rel.startsWith('..'+sep)&&rel!=='..'&&!isAbsolute(rel)))throw Error('Use directory outside repo');
-  const revision=execFileSync('git',['-C',root,'rev-parse','HEAD'],{encoding:'utf8'}).trim();
-  if(execFileSync('git',['-C',root,'status','--porcelain','--untracked-files=normal'],{encoding:'utf8'}).trim())throw Error('Clean checkout required');
+  const buildRevision=resolve(root,'BUILD_REVISION');
+  let revision;
+  if(existsSync(buildRevision)){
+   revision=readFileSync(buildRevision,'utf8').trim();
+   if(!/^[a-f0-9]{40}$/.test(revision))throw Error('Invalid immutable image revision');
+  }else{
+   revision=execFileSync('git',['-C',root,'rev-parse','HEAD'],{encoding:'utf8'}).trim();
+   if(execFileSync('git',['-C',root,'status','--porcelain','--untracked-files=normal'],{encoding:'utf8'}).trim())throw Error('Clean checkout required');
+  }
   const dbPath=resolve(dir,'archive.db');
   if(existsSync(dbPath)&&realpathSync(dbPath)!==dbPath)throw Error('Archive symlink forbidden');
   archive=new EvidenceArchive(dbPath);

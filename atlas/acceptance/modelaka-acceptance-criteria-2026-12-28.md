@@ -1,15 +1,12 @@
-# Modelaka acceptance criteria: proposal
+# Modelaka acceptance criteria
 
-**Status: PROPOSED.** Owner issue: [#10](https://github.com/nomed/modelaka/issues/10). Prepared 2026-12-28 against main `6c6b427`.
+**Status: APPROVED** by the sponsor on 2026-12-28 ([decision](https://github.com/nomed/modelaka/issues/10#issuecomment-8136007767)). Owner issue: [#10](https://github.com/nomed/modelaka/issues/10). Prepared 2026-12-28 against main `6c6b427`.
 
-This proposes how each of the 15 accepted Atlas functions would be judged. It accepts nothing: `atlas/model.json` is unchanged, every state stays as it is, and the figures remain 14/15 implemented, 0 accepted, 0 released.
+This sets how each of the 15 functions in the accepted Atlas scope is judged. It accepts no function: every state stays as it is, and the figures remain 14/15 implemented, 0 accepted, 0 released.
 
-## Decision requested
+## Decision
 
-1. Approve the common rules.
-2. Approve the 15 criteria, or name the ones to change.
-
-After approval, a separate change copies the wording into `atlas/model.json`. Receipts are then collected, and the product owner accepts functions one at a time.
+The sponsor approved the common rules and all 15 criteria. `atlas/model.json` carries the same wording, and a test keeps the two equal. Receipts are collected next, and the product owner accepts functions one at a time.
 
 ## Common rules
 
@@ -40,12 +37,12 @@ Results are from a local dry run on 2026-12-28 (Node 22, macOS), so they are not
 | EVD-02 Durable archive | **Partly shown** | Linux receipt, replay and restore record |
 | EVD-03 Source rights and freshness | Holds with revised wording | CI receipt |
 | API-01 Versioned artifacts | Holds for v0.3.0 | CI receipt, checksum record |
-| API-02 Identity apart from account access | **Partly shown** | A test on the finished files |
+| API-02 Identity apart from account access | **Partly shown**; the missing test was added afterwards | CI receipt |
 | API-03 Public knowledge contract | Holds with revised wording | CI receipt |
 
-## Proposed criteria
+## Approved criteria
 
-"Change" compares each criterion with the wording now in `atlas/model.json`.
+"Change" compares each criterion with the wording `atlas/model.json` had before this approval.
 
 ### ID-01 Catalog native selectors by agent and version
 
@@ -185,7 +182,7 @@ Results are from a local dry run on 2026-12-28 (Node 22, macOS), so they are not
 - **Criterio (IT):** Nessun file pubblicato contiene campi di account, diritti di accesso, credenziali o abbonamento. L'unico campo ammesso è l'indicazione che l'accesso non è stato controllato. Un test automatico sui file finiti fallisce se ne viene aggiunto un altro.
 - **Checks:**
   - `node --test test/validate.test.mjs test/api.test.mjs test/release-metadata.test.mjs`: 0 failed, 0 skipped
-  - New test that scans the finished `api.json`, `manifest.json` and knowledge export
+  - `node --test test/published-fields.test.mjs`: scans the finished `api.json`, the published v0.3.0 `manifest.json` and the knowledge export. No script here builds a manifest, so a new release needs its own manifest scanned
 - **Dry run:** Tests reject such fields in the input data. A manual scan of field names found none in `api.json` or `manifest.json`, and only `entitlementChecked` in the knowledge export. No test scanning the finished files was found.
 - **Change:** Makes explicit that the finished files are tested, not only the inputs, and allows the `entitlementChecked` flag. This needs one small new test.
 
@@ -199,12 +196,10 @@ Results are from a local dry run on 2026-12-28 (Node 22, macOS), so they are not
 - **Dry run:** Two builds are identical and verify. A scan of field names found only the `entitlementChecked` flag described under API-02.
 - **Change:** Moves "attached to a published release" to the released step. The code is not in v0.3.0.
 
-## Work this would open
-
-None of this has started.
+## Work this opens
 
 - **ID-02:** review and publish a first exact binding. This needs a vendor source that states the mapping.
-- **API-02:** add the test on the finished files.
+- **API-02:** the test on the finished files is added with this approval.
 - **EVD-02:** record one collection, replay and restore.
 - **COV-02, COV-03, COV-04, INT-03:** one reader session can cover all four pages.
 - **All functions:** obtain a CI run on the commit chosen for acceptance.

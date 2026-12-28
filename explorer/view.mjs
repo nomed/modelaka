@@ -102,7 +102,7 @@ export function qualityMarkup(locale,catalog,asOf){
     const metric=(label,value)=>'<div class="metric"><strong>'+e(value)+'</strong><span class="muted">'+e(label)+'</span></div>';
     return title+'<p class="muted">'+e(t.qualityAsOf)+': <time datetime="'+e(asOf)+'">'+e(asOf)+'</time> · '+e(t.qualityWindow)+'</p>'
       +'<div class="metrics">'+metric(t.claimCount(v.claimLinked,v.recommendations),v.claimLinked+'/'+v.recommendations)
-      +metric(t.qualityCovered,v.coveredCells+'/'+v.cells)+metric(t.qualityPending,v.profileOnly)+metric(t.qualityOverdue,v.overdueRecommendations)+'</div>'
+      +metric(t.qualityCovered(v.emptyCells),v.coveredCells+'/'+v.cells)+metric(t.qualityPending,v.profileOnly)+metric(t.qualityOverdue,v.overdueRecommendations)+'</div>'
       +'<p class="note">'+e(t.qualityNote)+'</p>';
   }catch{return title+'<p class="note">'+e(t.qualityUnavailable)+'</p>';}
 }
@@ -114,18 +114,27 @@ export function comparisonMarkup(locale,result){
   return '<h3>'+e(t.compareTitle)+'</h3><p class="note">'+e(t.compareNote)+' '+e(result.match==='exact'?t.compareExact:t.compareRelated)+'</p>'
     +'<div class="comparison-scroll" tabindex="0" role="region" aria-label="'+e(t.compareTitle)+'"><table class="comparison"><thead><tr>'+[t.compareModel,t.compareEffort,t.compareEvidence,t.compareBinding].map(x=>'<th scope="col">'+e(x)+'</th>').join('')+'</tr></thead><tbody>'+items.map(row).join('')+'</tbody></table></div><p class="muted">'+e(t.compareMeasurements)+'</p>';
 }
-export function lifecycleMarkup(locale,projection){
+// modelIds names models to list even when no claim is recorded for them.
+export function lifecycleMarkup(locale,projection,modelIds=[]){
   const t=stringsFor(locale),title='<h2 id="lifecycle-title">'+e(t.lifecycleTitle)+'</h2>';
   if(!projection)return title+'<p class="note">'+e(t.lifecycleUnavailable)+'</p>';
   const labels={unknown:t.lifecycleUnknown,conflict:t.lifecycleConflict,'review-overdue':t.lifecycleOverdue,'vendor-reported':t.lifecycleReported};
   const fields=['releasedOn','status','retirementNotBefore','migrationTarget'];
-  return title+'<p class="note">'+e(t.lifecycleNote)+'</p><p class="muted">'+e(t.qualityAsOf)+': '+e(projection.asOf)+' · '+e(projection.scope)+'</p><div class="results">'+projection.models.map(m=>'<article class="result"><h3>'+e(m.modelId)+'</h3><dl>'+fields.map((key,i)=>{
-    const f=m.facts[key],value=key==='status'?(t.lifecycleValues[f.value]??f.value):f.value;
-    return '<dt>'+e(t.lifecycleFields[i])+'</dt><dd>'+e(value??t.lifecycleUnknown)+' · '+e(labels[f.state])+(f.reviewedOn?' · '+e(f.reviewedOn):'')+f.evidence.map(c=>{
-      const url=evidenceUrl(c.source,null,null);
-      return url?' <a href="'+e(url)+'" rel="noopener noreferrer">'+e(t.claimEvidence)+'</a>':'';
-    }).join('')+'</dd>';
-  }).join('')+'</dl></article>').join('')+'</div>';
+  const text=(key,value)=>e((key==='status'?t.lifecycleValues[value]:null)??value??t.lifecycleUnknown);
+  const link=c=>{
+    const url=evidenceUrl(c.source,null,null);
+    return url?' <a href="'+e(url)+'" rel="noopener noreferrer">'+e(t.claimEvidence)+'</a>':'';
+  };
+  const facts=m=>'<dl>'+fields.map((key,i)=>{
+    const f=m.facts[key];let newer=f.value;// a later review with the same value confirms a claim, it does not replace it
+    const earlier=m.history.filter(c=>c.predicate===key&&c.reviewedOn<f.reviewedOn).reverse().filter(c=>{const replaced=c.value!==newer;newer=c.value;return replaced;});
+    return '<dt>'+e(t.lifecycleFields[i])+'</dt><dd>'+text(key,f.value)+' · '+e(labels[f.state])+(f.reviewedOn?' · '+e(f.reviewedOn):'')+f.evidence.map(link).join('')+'</dd>'
+      +earlier.map(c=>'<dd class="muted">'+e(t.lifecycleEarlier)+': '+text(key,c.value)+' · '+e(c.reviewedOn)+link(c)+'</dd>').join('');
+  }).join('')+'</dl>';
+  const vendor=projection.scope.replace(/-api$/,'/');
+  const known=new Map(projection.models.map(m=>[m.modelId,m])),ids=[...new Set([...known.keys(),...modelIds])].sort();
+  return title+'<p class="note">'+e(t.lifecycleNote)+'</p><p class="muted">'+e(t.qualityAsOf)+': '+e(projection.asOf)+' · '+e(projection.scope)+'</p><div class="results">'
+    +ids.map(id=>'<article class="result"><h3>'+e(id)+'</h3>'+(known.get(id)?.history.length?facts(known.get(id)):'<p class="detail">'+e(id.startsWith(vendor)?t.lifecycleNone:t.lifecycleOutside(projection.scope))+'</p>')+'</article>').join('')+'</div>';
 }
 export function claimCoverage(locale,recommendations){
   return stringsFor(locale).claimCount(recommendations.filter(r=>r.evidence).length,recommendations.length);

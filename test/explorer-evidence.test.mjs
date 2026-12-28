@@ -37,6 +37,7 @@ test('quality dashboard uses canonical counts in both locales',()=>{
  for(const locale of ['en','it']){
   const html=qualityMarkup(locale,catalog,'2026-12-27');
   assert.match(html,/54\/57/);assert.match(html,/30\/171/);
+  assert.ok(html.includes(locale==='it'?'141 senza':'141 without'));
   assert.ok(html.includes(locale==='it'?'Qualità della conoscenza':'Knowledge quality'));
   assert.ok(html.includes('2026-12-27'));
  }

@@ -2,11 +2,11 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
-import {readFileSync} from 'node:fs';
+import {readFileSync,readdirSync} from 'node:fs';
 import {buildKnowledgeContract} from '../knowledge/contract.mjs';
 const bytes=p=>readFileSync(new URL('../'+p,import.meta.url));
 const read=p=>JSON.parse(bytes(p).toString('utf8'));
-const forbidden=/account|entitle|credential|password|passwd|secret|api[-_ ]?key|private[-_ ]?key|subscri|billing|e-?mail|(?:access|auth|bearer|refresh|session|id)[-_ ]?token|^tokens?$|access[-_ ]?(?:right|level|grant)|permission/i;
+const forbidden=/account|entitle|credential|password|passwd|secret|api[-_ ]?key|private[-_ ]?key|subscri|billing|e-?mail|(?:access|auth|bearer|refresh|session|id)[-_ ]?token|^token$|authori[sz]ation|cookie|oauth|jwt|bearer|quota|^(?:plan|tier|seat)s?$|access[-_ ]?(?:right|level|grant)|permission/i;
 function offending(value,path='$'){
   if(Array.isArray(value))return value.flatMap((v,i)=>offending(v,path+'['+i+']'));
   if(value===null||typeof value!=='object')return [];
@@ -16,6 +16,10 @@ function offending(value,path='$'){
 const flags=['$.boundaries.entitlementChecked','$.lifecycle.entitlementChecked'];
 const knowledge=()=>buildKnowledgeContract(read('api.json'),read('knowledge/lifecycle.json'),{asOf:'2026-12-27'});
 test('finished catalog has no account, access or credential field',()=>assert.deepEqual(offending(read('api.json')),[]));
+test('committed inputs behind the published files have none either',()=>{
+  const list=dir=>readdirSync(new URL('../'+dir,import.meta.url)).filter(f=>f.endsWith('.json')).map(f=>dir+f);
+  for(const file of ['release-metadata.json','release-sources.json',...list('data/'),...list('knowledge/')])assert.deepEqual(offending(read(file)),[],file);
+});
 test('published v0.3.0 manifest has no account, access or credential field',()=>{
   const file='test/fixtures/release-v0.3.0-manifest.json';
   // Exact bytes of the published release asset.
@@ -28,7 +32,7 @@ test('knowledge export allows only the flag stating that access was not checked'
   assert.equal(d.boundaries.entitlementChecked,false);assert.equal(d.lifecycle.entitlementChecked,false);
 });
 test('any other such field is caught, at any depth',()=>{
-  for(const key of ['account','accountId','entitlements','credentials','apiKey','api_key','accessToken','subscriptionPlan','billingId','email','password','clientSecret','permissions']){
+  for(const key of ['account','accountId','entitlements','credentials','apiKey','api_key','accessToken','subscriptionPlan','billingId','email','password','clientSecret','permissions','authorization','cookie','oauthClient','plan','quota']){
     const d=knowledge();d.catalog.agents[Object.keys(d.catalog.agents)[0]].entries[0][key]='x';
     assert.equal(offending(d).filter(p=>!flags.includes(p)).length,1,key);
   }

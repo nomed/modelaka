@@ -6,7 +6,11 @@ This sets how each of the 15 functions in the accepted Atlas scope is judged. It
 
 ## Decision
 
-The sponsor approved the common rules and all 15 criteria. `atlas/model.json` carries the same wording, and a test keeps the two equal. Receipts are collected next, and the product owner accepts functions one at a time.
+The sponsor approved the common rules and all 15 criteria. `atlas/model.json` carries the same wording, and a test keeps the two equal.
+
+The approval refers to commit `31cf026`. The criteria and common rules are unchanged since then. Later edits touch only the status text and the checks for COV-01 and API-02, which gained the tests they lacked.
+
+Receipts are collected next, and the product owner accepts functions one at a time.
 
 ## Common rules
 
@@ -20,7 +24,7 @@ The sponsor approved the common rules and all 15 criteria. `atlas/model.json` ca
 
 ## Where each function stands
 
-Results are from a local dry run on 2026-12-28 (Node 22, macOS), so they are not receipts.
+Results are from a local dry run on 2026-12-28 (Node 22, macOS), so they are not receipts. They describe commit `6c6b427`, not the evidence revision `73c9ace` that the register cites.
 
 | Function | Dry run | Still needed for acceptance |
 | --- | --- | --- |
@@ -101,6 +105,7 @@ Results are from a local dry run on 2026-12-28 (Node 22, macOS), so they are not
 - **Checks:**
   - `node scripts/release-check.mjs --offline` exits 0
   - `node --test test/releases.test.mjs test/release-metadata.test.mjs`: 0 failed, 0 skipped
+  - The second file includes the test that every agent in `release-sources.json` has a committed record, added after the dry run
 - **Dry run:** All 6 sources have a record, checked 2026-12-23.
 - **Change:** The current wording runs `check-releases.mjs --offline`. That script ignores the option and queries the npm registry. The option belongs to `release-check.mjs`.
 
@@ -182,9 +187,9 @@ Results are from a local dry run on 2026-12-28 (Node 22, macOS), so they are not
 - **Criterio (IT):** Nessun file pubblicato contiene campi di account, diritti di accesso, credenziali o abbonamento. L'unico campo ammesso è l'indicazione che l'accesso non è stato controllato. Un test automatico sui file finiti fallisce se ne viene aggiunto un altro.
 - **Checks:**
   - `node --test test/validate.test.mjs test/api.test.mjs test/release-metadata.test.mjs`: 0 failed, 0 skipped
-  - `node --test test/published-fields.test.mjs`: scans the finished `api.json`, the published v0.3.0 `manifest.json` and the knowledge export. No script here builds a manifest, so a new release needs its own manifest scanned
-- **Dry run:** Tests reject such fields in the input data. A manual scan of field names found none in `api.json` or `manifest.json`, and only `entitlementChecked` in the knowledge export. No test scanning the finished files was found.
-- **Change:** Makes explicit that the finished files are tested, not only the inputs, and allows the `entitlementChecked` flag. This needs one small new test.
+  - `node --test test/published-fields.test.mjs`: scans the finished `api.json`, its committed inputs, the published v0.3.0 `manifest.json` and the knowledge export. No script here builds a manifest, so a new release needs its own manifest scanned
+- **Dry run:** Tests reject such fields in the input data. A manual scan of field names found none in `api.json` or `manifest.json`, and only `entitlementChecked` in the knowledge export. At that time no test scanned the finished files; `test/published-fields.test.mjs` was added afterwards.
+- **Change:** Makes explicit that the finished files are tested, not only the inputs, and allows the `entitlementChecked` flag. The new test covers this.
 
 ### API-03 Consume a versioned public knowledge contract
 

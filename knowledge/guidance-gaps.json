@@ -1,0 +1,144 @@
+{
+  "version": 1,
+  "models": [
+    {
+      "modelId": "claude-haiku-4.5",
+      "reason": "superseded",
+      "note": "Legacy model; Anthropic recommends Claude Haiku 5.5, which has guidance.",
+      "source": "https://platform.claude.com/docs/en/models/haiku-4-5/overview",
+      "reviewedOn": "2026-12-28"
+    },
+    {
+      "modelId": "gpt-5.3-codex",
+      "reason": "deprecated",
+      "note": "Deprecated by OpenAI, shutdown on 2027-04-01; the recommended replacement GPT-6.2 Sol has guidance.",
+      "source": "https://developers.openai.com/api/docs/deprecations",
+      "reviewedOn": "2026-12-28"
+    },
+    {
+      "modelId": "gemini-2.5-pro",
+      "reason": "deprecated",
+      "note": "Deprecated by Google; requests are routed to Gemini 3.8 Flash, which has guidance.",
+      "source": "https://aistudio.google.com/docs/deprecations",
+      "reviewedOn": "2026-12-28"
+    },
+    {
+      "modelId": "gemini-3-pro-preview",
+      "reason": "shut-down",
+      "note": "Shut down by Google on 2026-03-09; the recommended replacement Gemini 3.1 Pro Preview has guidance.",
+      "source": "https://aistudio.google.com/docs/deprecations",
+      "reviewedOn": "2026-12-28"
+    },
+    {
+      "modelId": "gemini-3-flash",
+      "reason": "not-documented",
+      "note": "No official Google model with this exact ID was found; only gemini-3-flash-preview is documented.",
+      "source": "https://aistudio.google.com/docs/models",
+      "reviewedOn": "2026-12-28"
+    },
+    {
+      "modelId": "gemini-3-flash-preview",
+      "reason": "superseded",
+      "note": "Preview model; Google recommends Gemini 3.6 Flash instead.",
+      "source": "https://aistudio.google.com/docs/deprecations",
+      "reviewedOn": "2026-12-28"
+    },
+    {
+      "modelId": "gemini-3.1-flash-lite",
+      "reason": "superseded",
+      "note": "Google recommends Gemini 3.5 Flash-Lite, which has guidance; shutdown date listed as 2027-05-07.",
+      "source": "https://aistudio.google.com/docs/deprecations",
+      "reviewedOn": "2026-12-28"
+    },
+    {
+      "modelId": "gemini-3.5-flash",
+      "reason": "superseded",
+      "note": "No longer selectable in Google AI Studio; requests are routed to Gemini 3.6 Flash.",
+      "source": "https://aistudio.google.com/docs/deprecations",
+      "reviewedOn": "2026-12-28"
+    },
+    {
+      "modelId": "gemini-3.7-flash",
+      "reason": "superseded",
+      "note": "No longer selectable in Google AI Studio; requests are routed to Gemini 3.8 Flash, which has guidance.",
+      "source": "https://aistudio.google.com/docs/deprecations",
+      "reviewedOn": "2026-12-28"
+    },
+    {
+      "modelId": "GPT-5.6 Sol Pro",
+      "reason": "product-label",
+      "note": "Product label shown in ChatGPT. No official model page with this exact name was found, so it is not matched to an API model.",
+      "source": null,
+      "reviewedOn": "2026-12-28"
+    },
+    {
+      "modelId": "GPT-6",
+      "reason": "product-label",
+      "note": "Product label shown in ChatGPT. No official model page with this exact name was found, so it is not matched to an API model.",
+      "source": null,
+      "reviewedOn": "2026-12-28"
+    },
+    {
+      "modelId": "GPT-6 Pro",
+      "reason": "product-label",
+      "note": "Product label shown in ChatGPT. No official model page with this exact name was found, so it is not matched to an API model.",
+      "source": null,
+      "reviewedOn": "2026-12-28"
+    },
+    {
+      "modelId": "GPT-6.2",
+      "reason": "product-label",
+      "note": "Product label shown in ChatGPT. No official model page with this exact name was found, so it is not matched to an API model.",
+      "source": null,
+      "reviewedOn": "2026-12-28"
+    }
+  ],
+  "agents": [
+    {
+      "agent": "aider",
+      "harnessVersion": "0.86.0",
+      "entries": 218,
+      "listDigest": "7c1f929d",
+      "reason": "historical",
+      "note": "Settings list shipped with Aider 0.86.0. It is historical and does not show which models are available today, so its names are not reviewed one by one.",
+      "source": "https://github.com/Aider-AI/aider/blob/a4be6ccd87ebaa59b361f3f028d116ce1761b626/aider/resources/model-settings.yml",
+      "reviewedOn": "2026-12-28"
+    }
+  ],
+  "selectors": [
+    {
+      "agent": "chatgpt-chat",
+      "names": [
+        "Latest"
+      ]
+    },
+    {
+      "agent": "claude-code",
+      "names": [
+        "default",
+        "fable",
+        "haiku",
+        "opus",
+        "sonnet"
+      ]
+    },
+    {
+      "agent": "copilot-cli",
+      "names": [
+        "auto",
+        "fusion"
+      ]
+    },
+    {
+      "agent": "gemini-cli",
+      "names": [
+        "auto",
+        "auto-gemini-2.5",
+        "auto-gemini-3",
+        "flash",
+        "flash-lite",
+        "pro"
+      ]
+    }
+  ]
+}

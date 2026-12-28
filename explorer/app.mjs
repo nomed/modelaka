@@ -2,10 +2,11 @@ import {catalogInfo,inventory,versionOptions,evidenceUrl,inventoryPage} from './
 import {stringsFor,valueLabel} from './strings.mjs';
 import {allQuery,claimCoverage,comparisonMarkup,lifecycleMarkup,defaultQuery,explorerMarkup,explorerSearch,filterOptions,inventoryFrom,kinds,lookup,notice,qualityMarkup,queryFrom,queryLabel,resultCount,setOptions} from './view.mjs';
 import {lifecycleProjection} from '../knowledge/lifecycle.mjs';
+import {validateGaps} from '../knowledge/coverage.mjs';
 const $=id=>document.getElementById(id);
 const locale=document.documentElement.lang,t=stringsFor(locale),label=id=>valueLabel(t,id);
 if(!$('content'))$('explorer').innerHTML=explorerMarkup(locale);// standalone page; the website ships it in the HTML
-let catalog=null,query=allQuery,page=1,loadSequence=0,localImport=false,lifecycle=null,siteModels=[];
+let catalog=null,query=allQuery,page=1,loadSequence=0,localImport=false,lifecycle=null,siteModels=[],gaps=false;
 function element(tag,value,cls){
   const n=document.createElement(tag);if(value!==undefined)n.textContent=String(value);if(cls)n.className=cls;return n;
 }
@@ -116,6 +117,8 @@ function changed(render){
   try{history.replaceState(history.state,'',url);}catch{}// browsers limit how often this may run
 }
 function renderLifecycle(){if(lifecycle)$('provider-lifecycle').innerHTML=lifecycleMarkup(locale,lifecycle,siteModels);}
+// The reasons were reviewed for the bundled catalog only, so an imported one gets no coverage section.
+function renderQuality(){$('knowledge-quality').innerHTML=qualityMarkup(locale,catalog,new Date().toISOString().slice(0,10),localImport?false:gaps);}
 function load(next,name,imported=false){
   const info=catalogInfo(next);
   if(!imported){siteModels=Object.keys(next.modelGuidance);renderLifecycle();}
@@ -123,7 +126,7 @@ function load(next,name,imported=false){
   $('source-name').textContent=(imported?t.localImport:'')+(info.version?t.release+info.version:t.preview)+' · '+name;
   $('source-detail').textContent=(info.sourceCommit?t.commit(info.sourceCommit):t.unversioned)+(imported?t.importedIdentity:'');
   $('metrics').replaceChildren(...[info.agents,info.entries,info.exact,info.models].map((count,i)=>{const x=element('div',undefined,'metric');x.append(element('strong',count),element('span',t.metrics[i],'muted'));return x;}));
-  $('knowledge-quality').innerHTML=qualityMarkup(locale,next,new Date().toISOString().slice(0,10));
+  renderQuality();
   // A partial link means "any" for what it leaves out; without a link start from a task that has guidance.
   const linked=!imported&&Object.keys(allQuery).some(key=>new URLSearchParams(location.search).has(key));
   query=linked?{...allQuery,...queryFrom(location.search,next)}:defaultQuery(next,'feature-implementation');
@@ -154,3 +157,4 @@ $('catalog-file').addEventListener('change',async ev=>{
 
 // Site knowledge is separate from imported catalogs. The bundled catalog only names the models to list.
 (async()=>{try{const r=await fetch(new URL('../knowledge/lifecycle.json',import.meta.url));if(!r.ok)throw Error('Lifecycle unavailable');lifecycle=lifecycleProjection(await r.json(),{asOf:new Date().toISOString().slice(0,10)});renderLifecycle();}catch{}})();
+(async()=>{try{const r=await fetch(new URL('../knowledge/guidance-gaps.json',import.meta.url));if(!r.ok)throw Error('Guidance gaps unavailable');const doc=await r.json();if(validateGaps(doc,{today:'9999-12-31'}).length)throw Error('Invalid guidance gaps');gaps=doc;}catch{gaps=null;}if(catalog)renderQuality();})();

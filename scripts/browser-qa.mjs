@@ -6,6 +6,7 @@ import {tmpdir} from 'node:os';
 import {join,resolve,extname,sep} from 'node:path';
 import {createServer} from 'node:http';
 import {build} from '../website/build.mjs';
+import {guidanceQuality} from '../knowledge/quality.mjs';
 const tmp=await mkdtemp(join(tmpdir(),'modelaka-browser-'));
 const root=join(tmp,'site');
 let server,browser;
@@ -24,6 +25,7 @@ try{
  const base='http://127.0.0.1:'+server.address().port;
  browser=await chromium.launch({headless:true});
  const catalog=JSON.parse(await readFile(join(root,'api.json'),'utf8'));
+ const {totals}=guidanceQuality({taskTypes:catalog.taskTypes,models:catalog.modelGuidance},{asOf:new Date().toISOString().slice(0,10)});
  for(const locale of ['en','it'])for(const width of [390,1440])for(const colorScheme of ['light','dark']){
   const page=await browser.newPage({viewport:{width,height:900},colorScheme});
   const errors=[];
@@ -34,8 +36,13 @@ try{
   await page.locator('#content').waitFor({state:'visible'});
   assert.equal(await page.locator('html').getAttribute('lang'),locale);
   assert.equal(await page.locator('#error').isVisible(),false);
-  assert.match(await page.locator('#knowledge-quality').innerText(),/54\/57/);
-  assert.match(await page.locator('#knowledge-quality').innerText(),/30\/171/);
+  assert.match(await page.locator('#knowledge-quality').innerText(),new RegExp(totals.claimLinked+'/'+totals.recommendations));
+  assert.match(await page.locator('#knowledge-quality').innerText(),new RegExp(totals.coveredCells+'/'+totals.cells));
+  const gapList=page.locator('#knowledge-quality details');
+  await gapList.locator('summary').click();
+  assert.match(await gapList.innerText(),/gemini-2\.5-pro/);
+  assert.match(await gapList.innerText(),/aider/);
+  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'guidance gap overflow');
   assert.match(await page.locator('#task-results').innerText(),/anthropic\/claude-opus-5-6/);
   assert.match(await page.locator('#task-results').innerText(),locale==='it'?/Limiti delle evidenze/:/Evidence limitations/);
   assert.match(await page.locator('#candidate-comparison').innerText(),/anthropic\/claude-opus-5-6/);
@@ -56,12 +63,13 @@ try{
   const legacy=structuredClone(catalog);
   for(const p of Object.values(legacy.modelGuidance))for(const r of p.recommendations)delete r.evidence;
   await page.locator('#catalog-file').setInputFiles({name:'legacy.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(legacy))});
-  await page.waitForFunction(()=>document.querySelector('#knowledge-quality').textContent.includes('0/57'));
+  await page.waitForFunction(n=>document.querySelector('#knowledge-quality strong')?.textContent==='0/'+n,totals.recommendations);
+  assert.equal(await page.locator('#knowledge-quality details').count(),0,'imported catalog must not show site reasons');
   assert.equal(await page.locator('#error').isVisible(),false);
   const bad=structuredClone(catalog);bad.modelGuidance['anthropic/claude-opus-5-6'].recommendations[0].evidence.source='javascript:alert(1)';
   await page.locator('#catalog-file').setInputFiles({name:'bad.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(bad))});
   await page.locator('#error').waitFor({state:'visible'});
-  assert.match(await page.locator('#knowledge-quality').innerText(),/0\/57/);
+  assert.match(await page.locator('#knowledge-quality').innerText(),new RegExp('\\b0/'+totals.recommendations));
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'horizontal overflow');
   assert.deepEqual(errors,[]);
   console.log('BROWSER PASS',locale,width,colorScheme);

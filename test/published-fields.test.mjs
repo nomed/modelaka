@@ -15,7 +15,7 @@ function offending(value,path='$'){
 }
 // The same flag is reported by the export and by its lifecycle section.
 const flags=['$.boundaries.entitlementChecked','$.lifecycle.entitlementChecked'];
-const knowledge=()=>buildKnowledgeContract(read('api.json'),read('knowledge/lifecycle.json'),{asOf:'2026-12-27'});
+const knowledge=()=>buildKnowledgeContract(read('api.json'),read('knowledge/lifecycle.json'),{asOf:'2026-12-28'});
 test('finished catalog has no account, access or credential field',()=>assert.deepEqual(offending(read('api.json')),[]));
 test('committed inputs behind the published files have none either',()=>{
   const list=dir=>readdirSync(new URL('../'+dir,import.meta.url)).filter(f=>f.endsWith('.json')).map(f=>dir+f);

@@ -2,6 +2,7 @@
 import {stringsFor,taskLabel,valueLabel} from './strings.mjs';
 import {versionOptions,evidenceUrl} from './catalog.mjs';
 import {guidanceQuality} from '../knowledge/quality.mjs';
+import {guidanceCoverage} from '../knowledge/coverage.mjs';
 import {discover,complexities,priorities} from '../scripts/discover.mjs';
 export const escape=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const e=escape;
@@ -94,7 +95,30 @@ export function claimEvidenceMarkup(locale,r){
     +'<p class="meta">'+e(t.claimLocator)+'</p><p'+en+'>'+e(ev.locator)+'</p>'
     +'<p class="meta">'+e(t.claimLimits)+'</p><p'+en+'>'+e(ev.limitations)+'</p></div>';
 }
-export function qualityMarkup(locale,catalog,asOf){
+// gaps: the reviewed document, null when it could not be loaded, false to leave the section out.
+// Every listed model without guidance is named, with the recorded reason or the statement that none is recorded.
+export function coverageMarkup(locale,catalog,gaps){
+  const t=stringsFor(locale),en=dataLang(locale);
+  const unavailable='<p class="note">'+e(t.coverageUnavailable)+'</p>';
+  if(gaps===false)return '';
+  if(!gaps)return unavailable;
+  let c;
+  try{c=guidanceCoverage(catalog,gaps);}catch{return unavailable;}
+  const reviewed=g=>{
+    const url=g.source&&evidenceUrl(g.source,null,null);
+    return '<p class="detail"'+en+'>'+e(g.note)+'</p><p class="muted">'+e(t.coverageReviewed)+': '+e(g.reviewedOn)+(url?' · <a href="'+e(url)+'" rel="noopener noreferrer">'+e(t.claimEvidence)+'</a>':'')+'</p>';
+  };
+  const card=(name,reason,body)=>'<article class="result"><h4>'+e(name)+'</h4><p>'+e(reason)+'</p>'+body+'</article>';
+  const where=m=>'<p class="muted">'+e(t.coverageAgents)+': '+e(m.agents.join(', '))+'</p>';
+  const missing=c.models.length+c.undeclared.length;
+  return '<h3>'+e(t.coverageTitle)+'</h3><p class="muted">'+e(t.coverageCount(c.covered.length,missing))+'</p><details><summary>'+e(t.coverageShow)+'</summary><div class="results">'
+    +c.undeclared.map(m=>card(m.modelId,t.coverageUndeclared,where(m))).join('')
+    +c.models.map(m=>card(m.modelId,t.coverageReasons[m.reason],where(m)+reviewed(m))).join('')
+    +c.changed.map(agent=>card(agent,t.coverageChanged,'')).join('')
+    +c.agents.map(g=>card(g.agent,t.coverageAgent(g.entries,g.harnessVersion),reviewed(g))).join('')
+    +'</div></details>';
+}
+export function qualityMarkup(locale,catalog,asOf,gaps=null){
   const t=stringsFor(locale);
   const title='<h2 id="quality-title">'+e(t.qualityTitle)+'</h2>';
   try{
@@ -103,7 +127,7 @@ export function qualityMarkup(locale,catalog,asOf){
     return title+'<p class="muted">'+e(t.qualityAsOf)+': <time datetime="'+e(asOf)+'">'+e(asOf)+'</time> · '+e(t.qualityWindow)+'</p>'
       +'<div class="metrics">'+metric(t.claimCount(v.claimLinked,v.recommendations),v.claimLinked+'/'+v.recommendations)
       +metric(t.qualityCovered(v.emptyCells),v.coveredCells+'/'+v.cells)+metric(t.qualityPending,v.profileOnly)+metric(t.qualityOverdue,v.overdueRecommendations)+'</div>'
-      +'<p class="note">'+e(t.qualityNote)+'</p>';
+      +'<p class="note">'+e(t.qualityNote)+'</p>'+coverageMarkup(locale,catalog,gaps);
   }catch{return title+'<p class="note">'+e(t.qualityUnavailable)+'</p>';}
 }
 // Keep each recommendation's effort attached to its own workload, including related results.

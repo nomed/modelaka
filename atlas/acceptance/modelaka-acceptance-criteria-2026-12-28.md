@@ -2,7 +2,7 @@
 
 **Status: APPROVED** by the sponsor on 2026-12-28 ([decision](https://github.com/nomed/modelaka/issues/10#issuecomment-8136007767)). Owner issue: [#10](https://github.com/nomed/modelaka/issues/10). Prepared 2026-12-28 against main `6c6b427`.
 
-This sets how each of the 15 functions in the accepted Atlas scope is judged. It accepts no function: every state stays as it is, and the figures remain 14/15 implemented, 0 accepted, 0 released.
+This sets how each of the 15 functions in the accepted Atlas scope is judged. It accepts no function by itself. Later acceptance decisions are recorded in `atlas/model.json` and on the owner issue.
 
 ## Decision
 
@@ -24,7 +24,7 @@ Receipts are collected next, and the product owner accepts functions one at a ti
 
 ## Where each function stands
 
-Results are from a local dry run on 2026-12-28 (Node 22, macOS), so they are not receipts. They describe commit `6c6b427`, not the evidence revision `73c9ace` that the register cites.
+Results are from a local dry run on 2026-12-28 (Node 22, macOS), so they are not receipts. They describe commit `6c6b427`, not the evidence revision `73c9ace` that the register cites. The [receipts record](https://github.com/nomed/modelaka/issues/10#issuecomment-8136665879) supersedes the last column.
 
 | Function | Dry run | Still needed for acceptance |
 | --- | --- | --- |

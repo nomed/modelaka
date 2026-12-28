@@ -54,7 +54,7 @@ test('development preview emits 16 pages with valid local links, anchors and loc
    assert.ok(html.includes('<link rel="icon" type="image/svg+xml" href="'));
    assert.ok(!html.includes('rel="canonical"'));
   }
-  for(const file of [...explorerFiles,'api.json'])assert.ok((await stat(join(out,file))).isFile(),file);
+  for(const file of [...explorerFiles,'api.json','brand/modelaka-light.svg','brand/modelaka-dark.svg'])assert.ok((await stat(join(out,file))).isFile(),file);
   for(const source of JSON.stringify(catalog).match(/docs\/evidence\/[^"]+/g)??[])assert.ok((await stat(join(out,source))).isFile(),source);
   await assert.rejects(build(join(temp,'release'),{catalog:{...catalog,agents:{},version:'v9.9.9',sourceCommit:'a'.repeat(40)}}),/only by scripts\/build-site/);
   await assert.rejects(build(out),/already exists/);

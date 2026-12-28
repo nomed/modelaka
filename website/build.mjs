@@ -73,6 +73,8 @@ export async function build(output,{baseUrl='',catalog=previewCatalog(),bundle=f
   await writeFile(file,renderBook(locale,id,{baseUrl,headScript,catalog}),'utf8');
  }
  for(const name of ['style.css','favicon.svg'])await copyFile(join(source,name),join(root,name));
+ await mkdir(join(root,'brand'),{recursive:true});
+ for(const name of ['modelaka-light.svg','modelaka-dark.svg'])await copyFile(join(source,'brand',name),join(root,'brand',name));
  if(!bundle){
   for(const name of explorerFiles.filter(f=>f!=='explorer/index.html')){await mkdir(dirname(join(root,name)),{recursive:true});await copyFile(join(repo,name),join(root,name));}
   await writeFile(join(root,'api.json'),JSON.stringify(catalog)+'\n','utf8');

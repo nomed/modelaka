@@ -1,0 +1,32 @@
+schema: agent-work-branch/v1
+branch_id: wb-atlas-29-01a2baf2
+repository: nomed/modelaka
+branch: work/29/archive-recovery-qualification
+purpose: Execute the first reproducible Linux archive recovery qualification batch
+created_at: '2026-12-28T05:06:52Z'
+created_by:
+  actor: codex/01a2baf2
+  session: 01a2baf2-cddd-7131-aa90-498f755e4dac
+origin:
+  kind: governed-work
+work_item: nomed/modelaka#29
+claim_id: atlas-29-01a2baf2
+base:
+  ref: main
+  sha: 0a75e1ed4d8c48d4515fc46d138fa4c7410c4cb7
+lineage:
+  parent_branch_id: none
+execution_lineage:
+  spawned_from_work_item: none
+integration:
+  target_kind: primary
+  target_branch_id: none
+  target_ref: main
+workspace:
+  mode: worktree
+  path: .worktree/work/29/archive-recovery-qualification
+state: RESERVED
+retirement:
+  reason: none
+  at: none
+  superseded_by: none

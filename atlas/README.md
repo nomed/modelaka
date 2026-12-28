@@ -42,7 +42,7 @@ This is source/render-output static QA, not an actual browser, screen-reader, to
 ## Remaining qualification
 
 - Browser QA on desktop/mobile, keyboard and screen-reader behavior, actual viewport screenshots and sponsor acceptance remain pending. The private preview linked above shows the earlier 10-leaf candidate, so it cannot serve for that review.
-- Attach the receipts required by the approved acceptance criteria before any leaf moves beyond integrated. The denominator of 15 is accepted; further leaves need a new scope decision.
+- Attach the receipts required by the approved acceptance criteria before any of the other eleven leaves moves beyond integrated. The denominator of 15 is accepted; further leaves need a new scope decision.
 - Coordinate feed admission with the central Atlas owner; keep #29/#30 independent and link future accepted Knowledge Foundation evidence rather than maintaining a parallel K01–K12 inventory.
 - Sponsor review before publication; verify current source revision and artifact digest before upload, preview/stable independently and signed-in portal routes after promotion. This change adds the Atlas register checks workflow, which runs the register tests and does not run the renderer; it does not change Website, Book, Explorer, permissions or publication.
 

@@ -25,8 +25,8 @@ integration:
 workspace:
   mode: worktree
   path: .worktree/work/10/atlas-reader-and-release-candidate
-state: ACTIVE
+state: RETIRED
 retirement:
-  reason: none
-  at: none
+  reason: merged
+  at: '2026-12-28T06:00:45Z'
   superseded_by: none

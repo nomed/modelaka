@@ -1,0 +1,32 @@
+schema: agent-work-branch/v1
+branch_id: wb-atlas-10-01a2baf2
+repository: nomed/modelaka
+branch: work/10/atlas-reader-and-release-candidate
+purpose: Qualify the catalog reader and prepare an unpublished release candidate
+created_at: '2026-12-28T05:25:36Z'
+created_by:
+  actor: codex/01a2baf2
+  session: 01a2baf2-cddd-7131-aa90-498f755e4dac
+origin:
+  kind: governed-work
+work_item: nomed/modelaka#10
+claim_id: atlas-10-01a2baf2
+base:
+  ref: main
+  sha: fc261c341dcd66fbad64b01d0af3834b4183fcb7
+lineage:
+  parent_branch_id: none
+execution_lineage:
+  spawned_from_work_item: none
+integration:
+  target_kind: primary
+  target_branch_id: none
+  target_ref: main
+workspace:
+  mode: worktree
+  path: .worktree/work/10/atlas-reader-and-release-candidate
+state: RESERVED
+retirement:
+  reason: none
+  at: none
+  superseded_by: none

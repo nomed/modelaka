@@ -13,8 +13,27 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: node --test test/*.test.mjs
+      - name: Run every test, the schema check and the api.json check
+        run: node scripts/release-check.mjs --offline
       - run: node scripts/validate.mjs --online
+      - name: Verify and rebuild the published catalog
+        run: |
+          set -euo pipefail
+          version="$(node -p 'require("./atlas/model.json").releases.published.version')"
+          commit="$(node -p 'require("./atlas/model.json").releases.published.revision')"
+          release="$(mktemp -d "$RUNNER_TEMP/modelaka-release.XXXXXXXX")"
+          mkdir "$release/files" "$release/source"
+          for f in SHA256SUMS api.json manifest.json; do
+            curl -fsSL --retry 3 -o "$release/files/$f" "https://github.com/nomed/modelaka/releases/download/$version/$f"
+          done
+          for f in api.json manifest.json; do
+            (cd "$release/files" && grep -E "^[0-9a-f]{64}  $f\$" SHA256SUMS | sha256sum --check --strict -)
+          done
+          git fetch --quiet --depth 1 origin "refs/tags/$version"
+          test "$(git rev-parse 'FETCH_HEAD^{commit}')" = "$commit"
+          git archive "$commit" | tar -x -C "$release/source"
+          (cd "$release/source" && node scripts/build-api.mjs --release "$version" "$commit") | cmp - "$release/files/api.json"
+          echo "OK: $version matches SHA256SUMS and rebuilds from $commit"
       - name: Build immutable runtime image
         env:
           IMAGE: modelaka-knowledge:${{ github.sha }}

@@ -62,14 +62,22 @@ test('ART preview staging requires the complete site and copies only the canonic
   }finally{rmSync(out,{recursive:true,force:true});}
 });
 
-test('accepted scope: 15 approved leaves, no promotion, criteria stay proposed, history kept',()=>{
+test('accepted scope: 15 approved leaves, no promotion, approved criteria without receipts, history kept',()=>{
   assert.equal(m.scope.id,'modelaka-atlas-candidate-2026-12-27');assert.equal(fs.length,15);
   const n=s=>fs.filter(f=>f.state===s).length;
   assert.equal(n('integrated'),14);assert.equal(n('unknown'),1);
   for(const s of ['implemented','qualified','released','missing','designed','approved-deviation'])assert.equal(n(s),0,s);
   const impl=['implemented','integrated','qualified','released'];
   assert.equal(fs.filter(f=>impl.includes(f.state)).length/fs.length,14/15);
-  for(const f of fs){assert.equal(f.evidence.revision,m.source.revision,f.id);for(const c of f.criteria){assert.match(c.text.en,/^Proposed: /);assert.match(c.text.it,/^Proposto: /);}}
+  // The approved document owns the wording; the register repeats it exactly.
+  const doc=readFileSync(new URL('../atlas/acceptance/modelaka-acceptance-criteria-2026-12-28.md',import.meta.url),'utf8');
+  assert.match(doc,/^\*\*Status: APPROVED\*\*/m);
+  const approved=new Map(doc.split(/^### /m).slice(1).map(p=>[p.match(/^\S+/)[0],{en:p.match(/^- \*\*Criterion \(EN\):\*\* (.+)$/m)[1],it:p.match(/^- \*\*Criterio \(IT\):\*\* (.+)$/m)[1]}]));
+  assert.deepEqual([...approved.keys()].sort(),ids(fs).sort());
+  for(const f of fs){
+    assert.equal(f.evidence.revision,m.source.revision,f.id);assert.equal(f.criteria.length,1,f.id);
+    assert.deepEqual(f.criteria[0].text,approved.get(f.id),f.id);assert.deepEqual(f.criteria[0].evidence,[],f.id);
+  }
   const h=JSON.parse(readFileSync(new URL('../atlas/history/model-modelaka-atlas-candidate-2026-12-25.json',import.meta.url),'utf8'));
   assert.equal(h.scope.id,m.scope.previousId);assert.equal(h.scope.status,'proposed');
   assert.equal(h.families.flatMap(f=>f.capabilities.flatMap(c=>c.features)).length,10);

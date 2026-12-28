@@ -32,8 +32,8 @@
       "denominator": 15
     },
     "note": {
-      "en": "Accepted denominator of 15 features (sponsor decision 2026-12-27, relayed). Integrated means only source present on main; it is not feature acceptance, and published release is separate. Acceptance criteria remain proposed. The 2026-12-25 candidate (10 features) is kept as history.",
-      "it": "Denominatore accettato di 15 funzionalità (decisione dello sponsor 2026-12-27, riportata). Integrato indica solo sorgente presente su main, non accettazione della funzionalità; la release pubblicata è separata. I criteri di accettazione restano proposti. Il candidato del 2026-12-25 (10 funzionalità) è conservato come storico."
+      "en": "Accepted denominator of 15 features (sponsor decision 2026-12-27, relayed). Integrated means only source present on main; it is not feature acceptance, and published release is separate. The sponsor approved the acceptance criteria on 2026-12-28; no leaf is accepted. The 2026-12-25 candidate (10 features) is kept as history.",
+      "it": "Denominatore accettato di 15 funzionalità (decisione dello sponsor 2026-12-27, riportata). Integrato indica solo sorgente presente su main, non accettazione della funzionalità; la release pubblicata è separata. Lo sponsor ha approvato i criteri di accettazione il 2026-12-28; nessuna funzione è accettata. Il candidato del 2026-12-25 (10 funzionalità) è conservato come storico."
     }
   },
   "families": [
@@ -96,16 +96,16 @@
               "criteria": [
                 {
                   "text": {
-                    "en": "Proposed: Every row in data/*.json validates offline (node scripts/validate.mjs exits 0) and each exact-version selector row names one harness version and a source; 0 validator errors on the accepted revision.",
-                    "it": "Proposto: Ogni riga di data/*.json supera la validazione offline (node scripts/validate.mjs termina con 0); ogni selettore a versione esatta indica una versione dell'agente e una fonte; 0 errori del validatore sulla revisione accettata."
+                    "en": "Every catalog row passes offline validation and names at least one source. A row tied to a version names exactly one agent version. A row without a version is never presented as an exact match.",
+                    "it": "Ogni riga del catalogo supera la validazione offline e indica almeno una fonte. Una riga legata a una versione indica una sola versione dell'agente. Una riga senza versione non viene mai presentata come corrispondenza esatta."
                   },
                   "evidence": []
                 }
               ],
               "dependencies": [],
               "limitations": {
-                "en": "Source present on main at the evidence revision; acceptance criterion is proposed; tests executed only in a local agent run, not CI.",
-                "it": "Sorgente presente su main alla revisione di evidenza; il criterio di accettazione è proposto; test eseguiti solo in una prova locale di un agente, non in CI."
+                "en": "Source present on main at the evidence revision; acceptance criterion approved on 2026-12-28, not yet met by a receipt; tests executed only in a local agent run, not CI.",
+                "it": "Sorgente presente su main alla revisione di evidenza; criterio di accettazione approvato il 2026-12-28, senza ancora una ricevuta; test eseguiti solo in una prova locale di un agente, non in CI."
               }
             },
             {
@@ -160,8 +160,8 @@
               "criteria": [
                 {
                   "text": {
-                    "en": "Proposed: At least 1 exact binding (kind exact, canonicalModelId set, verified date and method) exists in released data and passes validate.mjs, and the identity review queue (knowledge/identity.mjs) never promotes a binding without a human-reviewed packet.",
-                    "it": "Proposto: Almeno 1 corrispondenza esatta (kind exact, canonicalModelId, data e metodo di verifica) esiste nei dati rilasciati e supera validate.mjs; la coda di revisione dell'identità (knowledge/identity.mjs) non promuove mai una corrispondenza senza un pacchetto rivisto da una persona."
+                    "en": "At least one exact binding, reviewed by a person against the vendor's own documentation, is present in released data with its verification date and method. The review queue never promotes a binding by itself.",
+                    "it": "Almeno una corrispondenza esatta, controllata da una persona sulla documentazione del fornitore, è presente nei dati rilasciati con data e metodo di verifica. La coda di revisione non promuove mai una corrispondenza da sola."
                   },
                   "evidence": []
                 }
@@ -251,16 +251,16 @@
               "criteria": [
                 {
                   "text": {
-                    "en": "Proposed: node scripts/find-models.mjs returns, for each task in guidance.json, only candidates with at least 1 source URL and a reviewedAt date, and the guidance test suite passes; recommendations never carry an unsourced rating.",
-                    "it": "Proposto: node scripts/find-models.mjs restituisce, per ogni attività in guidance.json, solo candidati con almeno 1 URL di fonte e una data reviewedAt, e i test delle indicazioni passano; nessuna valutazione senza fonte."
+                    "en": "For every task, complexity and priority, the search returns only candidates with at least one source and a review date (`reviewedOn`), or an empty result. No candidate carries a rating without a source.",
+                    "it": "Per ogni attività, complessità e priorità, la ricerca restituisce solo candidati con almeno una fonte e una data di revisione (`reviewedOn`), oppure un risultato vuoto. Nessun candidato ha un giudizio senza fonte."
                   },
                   "evidence": []
                 }
               ],
               "dependencies": [],
               "limitations": {
-                "en": "Source present on main at the evidence revision; acceptance criterion is proposed; tests executed only in a local agent run, not CI.",
-                "it": "Sorgente presente su main alla revisione di evidenza; il criterio di accettazione è proposto; test eseguiti solo in una prova locale di un agente, non in CI."
+                "en": "Source present on main at the evidence revision; acceptance criterion approved on 2026-12-28, not yet met by a receipt; tests executed only in a local agent run, not CI.",
+                "it": "Sorgente presente su main alla revisione di evidenza; criterio di accettazione approvato il 2026-12-28, senza ancora una ricevuta; test eseguiti solo in una prova locale di un agente, non in CI."
               }
             },
             {
@@ -307,16 +307,16 @@
               "criteria": [
                 {
                   "text": {
-                    "en": "Proposed: node scripts/selection-audit.mjs reports every task or model without guidance as a named gap, with 0 gaps silently filled; docs/selection-audit.md and docs/model-intelligence-audit.md match the output.",
-                    "it": "Proposto: node scripts/selection-audit.mjs riporta ogni attività o modello senza indicazioni come lacuna nominata, con 0 lacune riempite in silenzio; i documenti di audit corrispondono all'output."
+                    "en": "The audit lists every combination without guidance by name and fills none of them. Any figure quoted in the documentation names the date and commit it was taken from.",
+                    "it": "Il controllo elenca per nome ogni combinazione senza indicazioni e non ne riempie nessuna. Ogni numero citato nella documentazione indica la data e il commit da cui proviene."
                   },
                   "evidence": []
                 }
               ],
               "dependencies": [],
               "limitations": {
-                "en": "Source present on main at the evidence revision; acceptance criterion is proposed; tests executed only in a local agent run, not CI.",
-                "it": "Sorgente presente su main alla revisione di evidenza; il criterio di accettazione è proposto; test eseguiti solo in una prova locale di un agente, non in CI."
+                "en": "Source present on main at the evidence revision; acceptance criterion approved on 2026-12-28, not yet met by a receipt; tests executed only in a local agent run, not CI.",
+                "it": "Sorgente presente su main alla revisione di evidenza; criterio di accettazione approvato il 2026-12-28, senza ancora una ricevuta; test eseguiti solo in una prova locale di un agente, non in CI."
               }
             },
             {
@@ -395,8 +395,8 @@
               "criteria": [
                 {
                   "text": {
-                    "en": "Proposed: For one workload, the comparison lists candidates with matched, source-reported observations and economics, never a universal ranking, and shows missing evidence as unknown; the compare, evaluation, benchmarks and profiles tests pass.",
-                    "it": "Proposto: Per un carico di lavoro, il confronto elenca candidati con osservazioni e costi confrontabili dichiarati dalle fonti, mai una classifica universale, e mostra come sconosciuta l'evidenza mancante; passano i test di confronto, valutazione, benchmark e profili."
+                    "en": "For one workload, the comparison shows only observations and costs reported for that same workload, each with its source. Missing evidence is shown as unknown, and no overall ranking is given.",
+                    "it": "Per un carico di lavoro, il confronto mostra solo osservazioni e costi dichiarati per quello stesso carico, ciascuno con la sua fonte. L'evidenza mancante appare come sconosciuta e non viene data alcuna classifica generale."
                   },
                   "evidence": []
                 }
@@ -474,16 +474,16 @@
               "criteria": [
                 {
                   "text": {
-                    "en": "Proposed: node scripts/check-releases.mjs --offline succeeds and every release-sources.json entry has a release record with a version and date in release-metadata.json.",
-                    "it": "Proposto: node scripts/check-releases.mjs --offline riesce e ogni voce di release-sources.json ha un record di release con versione e data in release-metadata.json."
+                    "en": "Every agent in `release-sources.json` has a committed record with its latest stable version, release date and check date. A failed check is recorded as unknown, never as \"no new release\".",
+                    "it": "Ogni agente in `release-sources.json` ha un dato registrato con ultima versione stabile, data di rilascio e data del controllo. Un controllo fallito viene registrato come sconosciuto, mai come \"nessuna novità\"."
                   },
                   "evidence": []
                 }
               ],
               "dependencies": [],
               "limitations": {
-                "en": "Source present on main at the evidence revision; acceptance criterion is proposed; tests executed only in a local agent run, not CI.",
-                "it": "Sorgente presente su main alla revisione di evidenza; il criterio di accettazione è proposto; test eseguiti solo in una prova locale di un agente, non in CI."
+                "en": "Source present on main at the evidence revision; acceptance criterion approved on 2026-12-28, not yet met by a receipt; tests executed only in a local agent run, not CI.",
+                "it": "Sorgente presente su main alla revisione di evidenza; criterio di accettazione approvato il 2026-12-28, senza ancora una ricevuta; test eseguiti solo in una prova locale di un agente, non in CI."
               }
             },
             {
@@ -534,8 +534,8 @@
               "criteria": [
                 {
                   "text": {
-                    "en": "Proposed: The Explorer builds with node scripts/build-explorer.mjs, every filter combination shows a result or an explained empty state, and the Explorer page passes a recorded browser and axe run with 0 violations.",
-                    "it": "Proposto: L'Explorer si costruisce con node scripts/build-explorer.mjs, ogni combinazione di filtri mostra un risultato o uno stato vuoto spiegato, e la pagina Explorer supera una prova registrata di browser e axe con 0 violazioni."
+                    "en": "A reader can filter the catalog and always gets either results or an explained empty state. The page works by keyboard, at mobile width, in both languages, with 0 violations in an automated accessibility scan.",
+                    "it": "Chi legge può filtrare il catalogo e ottiene sempre risultati oppure uno stato vuoto spiegato. La pagina funziona da tastiera, a larghezza mobile e in entrambe le lingue, con 0 violazioni in un controllo automatico di accessibilità."
                   },
                   "evidence": []
                 }
@@ -598,16 +598,16 @@
               "criteria": [
                 {
                   "text": {
-                    "en": "Proposed: The Explorer lifecycle view shows release, replacement and retirement claims with a date and source for each model, keeps historical versions, and shows no inferred retirement; lifecycle tests pass.",
-                    "it": "Proposto: La vista ciclo di vita dell'Explorer mostra rilascio, sostituzione e ritiro con data e fonte per ogni modello, conserva le versioni storiche e non mostra ritiri dedotti; passano i test del ciclo di vita."
+                    "en": "For each covered model, the page shows release, status, retirement and replacement claims with a date and a source. Earlier claims stay in the history. An earliest possible retirement date is not shown as a retirement date.",
+                    "it": "Per ogni modello coperto, la pagina mostra rilascio, stato, ritiro e sostituzione con data e fonte. Le affermazioni precedenti restano nello storico. Una data minima di possibile ritiro non viene mostrata come data di ritiro."
                   },
                   "evidence": []
                 }
               ],
               "dependencies": [],
               "limitations": {
-                "en": "Source present on main at the evidence revision; acceptance criterion is proposed; tests executed only in a local agent run, not CI.",
-                "it": "Sorgente presente su main alla revisione di evidenza; il criterio di accettazione è proposto; test eseguiti solo in una prova locale di un agente, non in CI."
+                "en": "Source present on main at the evidence revision; acceptance criterion approved on 2026-12-28, not yet met by a receipt; tests executed only in a local agent run, not CI.",
+                "it": "Sorgente presente su main alla revisione di evidenza; criterio di accettazione approvato il 2026-12-28, senza ancora una ricevuta; test eseguiti solo in una prova locale di un agente, non in CI."
               }
             },
             {
@@ -662,16 +662,16 @@
               "criteria": [
                 {
                   "text": {
-                    "en": "Proposed: The quality projection reports coverage and evidence debt per task deterministically (two runs give identical output) and the Explorer evidence view displays it in EN and IT; quality and evidence tests pass.",
-                    "it": "Proposto: La proiezione di qualità riporta copertura e debito di evidenza per attività in modo deterministico (due esecuzioni danno lo stesso output) e la vista evidenze dell'Explorer la mostra in EN e IT; passano i test di qualità ed evidenze."
+                    "en": "The quality report counts covered and empty combinations, guidance without claim-level evidence, and overdue reviews. The same input and date always give the same report. The page shows these figures in both languages.",
+                    "it": "Il rapporto di qualità conta combinazioni coperte e vuote, indicazioni prive di evidenza puntuale e revisioni scadute. Gli stessi dati e la stessa data danno sempre lo stesso rapporto. La pagina mostra questi numeri in entrambe le lingue."
                   },
                   "evidence": []
                 }
               ],
               "dependencies": [],
               "limitations": {
-                "en": "Source present on main at the evidence revision; acceptance criterion is proposed; tests executed only in a local agent run, not CI.",
-                "it": "Sorgente presente su main alla revisione di evidenza; il criterio di accettazione è proposto; test eseguiti solo in una prova locale di un agente, non in CI."
+                "en": "Source present on main at the evidence revision; acceptance criterion approved on 2026-12-28, not yet met by a receipt; tests executed only in a local agent run, not CI.",
+                "it": "Sorgente presente su main alla revisione di evidenza; criterio di accettazione approvato il 2026-12-28, senza ancora una ricevuta; test eseguiti solo in una prova locale di un agente, non in CI."
               }
             }
           ]
@@ -749,16 +749,16 @@
               "criteria": [
                 {
                   "text": {
-                    "en": "Proposed: Every catalog entry and every extracted claim carries a source locator, and claims that are only source-reported stay labelled as such; validate.mjs and the extract tests pass with 0 failures.",
-                    "it": "Proposto: Ogni voce del catalogo e ogni affermazione estratta ha un riferimento alla fonte; le affermazioni solo dichiarate dalla fonte restano etichettate come tali; validate.mjs e i test di estrazione passano con 0 errori."
+                    "en": "Every catalog row and every extracted claim points to its source. Something only reported by a source stays labelled that way. Missing data or a failed fetch never becomes a negative fact.",
+                    "it": "Ogni riga del catalogo e ogni affermazione estratta rimanda alla sua fonte. Ciò che è solo dichiarato da una fonte resta etichettato così. Un dato mancante o un recupero fallito non diventa mai un fatto negativo."
                   },
                   "evidence": []
                 }
               ],
               "dependencies": [],
               "limitations": {
-                "en": "Source present on main at the evidence revision; acceptance criterion is proposed; tests executed only in a local agent run, not CI.",
-                "it": "Sorgente presente su main alla revisione di evidenza; il criterio di accettazione è proposto; test eseguiti solo in una prova locale di un agente, non in CI."
+                "en": "Source present on main at the evidence revision; acceptance criterion approved on 2026-12-28, not yet met by a receipt; tests executed only in a local agent run, not CI.",
+                "it": "Sorgente presente su main alla revisione di evidenza; criterio di accettazione approvato il 2026-12-28, senza ancora una ricevuta; test eseguiti solo in una prova locale di un agente, non in CI."
               }
             },
             {
@@ -833,8 +833,8 @@
               "criteria": [
                 {
                   "text": {
-                    "en": "Proposed: A collection run followed by a replay from the archive reproduces the same projection digest, a failed fetch is recorded as a failure and not as absence, and a verified backup restores; the archive, collect, delta, maintenance and container tests pass.",
-                    "it": "Proposto: Una raccolta seguita da una riproduzione dall'archivio ricostruisce lo stesso digest di proiezione, un recupero fallito è registrato come fallimento e non come assenza, e un backup verificato si ripristina; passano i test di archivio, raccolta, delta, manutenzione e container."
+                    "en": "After a collection run, replaying the archive gives the same result digest. A failed fetch is kept as a failure and does not replace the last good copy. A backup restores and passes its integrity check.",
+                    "it": "Dopo una raccolta, la rilettura dell'archivio dà la stessa impronta del risultato. Un recupero fallito resta registrato come tale e non sostituisce l'ultima copia valida. Un backup si ripristina e supera il controllo di integrità."
                   },
                   "evidence": []
                 }
@@ -889,16 +889,16 @@
               "criteria": [
                 {
                   "text": {
-                    "en": "Proposed: knowledge/sources.json lists each source with owner, endpoint, use rights, cadence and maxAgeHours, and the sources test fails for any source missing one of those fields.",
-                    "it": "Proposto: knowledge/sources.json elenca ogni fonte con titolare, endpoint, diritti d'uso, cadenza e maxAgeHours, e il test sulle fonti fallisce se manca uno di questi campi."
+                    "en": "Every source states its authority, location, access and publication rules, and stage. It has a check interval and a maximum age, or both are explicitly empty because it is not polled. A restricted source is never used as an approved one.",
+                    "it": "Ogni fonte dichiara autorità, posizione, regole di accesso e pubblicazione e stato. Ha un intervallo di controllo e un'età massima, oppure entrambi sono esplicitamente vuoti perché non viene interrogata. Una fonte con restrizioni non viene mai usata come approvata."
                   },
                   "evidence": []
                 }
               ],
               "dependencies": [],
               "limitations": {
-                "en": "Source present on main at the evidence revision; acceptance criterion is proposed; tests executed only in a local agent run, not CI.",
-                "it": "Sorgente presente su main alla revisione di evidenza; il criterio di accettazione è proposto; test eseguiti solo in una prova locale di un agente, non in CI."
+                "en": "Source present on main at the evidence revision; acceptance criterion approved on 2026-12-28, not yet met by a receipt; tests executed only in a local agent run, not CI.",
+                "it": "Sorgente presente su main alla revisione di evidenza; criterio di accettazione approvato il 2026-12-28, senza ancora una ricevuta; test eseguiti solo in una prova locale di un agente, non in CI."
               }
             }
           ]
@@ -964,16 +964,16 @@
               "criteria": [
                 {
                   "text": {
-                    "en": "Proposed: node scripts/build-api.mjs produces api.json that matches the schema in docs/consumer-api.md, and the same artifact is attached to the published release with a checksum in SHA256SUMS.",
-                    "it": "Proposto: node scripts/build-api.mjs produce api.json conforme allo schema di docs/consumer-api.md e lo stesso artefatto è allegato alla release pubblicata con checksum in SHA256SUMS."
+                    "en": "A published release contains `api.json` with its version and source commit. Its checksum matches `SHA256SUMS`, and rebuilding from that commit gives the same bytes.",
+                    "it": "Una release pubblicata contiene `api.json` con versione e commit di origine. Il suo checksum corrisponde a `SHA256SUMS` e la ricostruzione da quel commit dà gli stessi byte."
                   },
                   "evidence": []
                 }
               ],
               "dependencies": [],
               "limitations": {
-                "en": "Source present on main at the evidence revision; acceptance criterion is proposed; tests executed only in a local agent run, not CI.",
-                "it": "Sorgente presente su main alla revisione di evidenza; il criterio di accettazione è proposto; test eseguiti solo in una prova locale di un agente, non in CI."
+                "en": "Source present on main at the evidence revision; acceptance criterion approved on 2026-12-28, not yet met by a receipt; tests executed only in a local agent run, not CI.",
+                "it": "Sorgente presente su main alla revisione di evidenza; criterio di accettazione approvato il 2026-12-28, senza ancora una ricevuta; test eseguiti solo in una prova locale di un agente, non in CI."
               }
             },
             {
@@ -1024,16 +1024,16 @@
               "criteria": [
                 {
                   "text": {
-                    "en": "Proposed: No exported artifact contains account, entitlement, credential or subscription fields; a schema test fails if one is added.",
-                    "it": "Proposto: Nessun artefatto esportato contiene campi di account, abilitazione, credenziali o abbonamento; un test di schema fallisce se ne viene aggiunto uno."
+                    "en": "No published file contains account, access-right, credential or subscription data. The one allowed field is a flag stating that access was not checked. An automated test on the finished files fails if any other is added.",
+                    "it": "Nessun file pubblicato contiene campi di account, diritti di accesso, credenziali o abbonamento. L'unico campo ammesso è l'indicazione che l'accesso non è stato controllato. Un test automatico sui file finiti fallisce se ne viene aggiunto un altro."
                   },
                   "evidence": []
                 }
               ],
               "dependencies": [],
               "limitations": {
-                "en": "Source present on main at the evidence revision; acceptance criterion is proposed; tests executed only in a local agent run, not CI.",
-                "it": "Sorgente presente su main alla revisione di evidenza; il criterio di accettazione è proposto; test eseguiti solo in una prova locale di un agente, non in CI."
+                "en": "Source present on main at the evidence revision; acceptance criterion approved on 2026-12-28, not yet met by a receipt; tests executed only in a local agent run, not CI.",
+                "it": "Sorgente presente su main alla revisione di evidenza; criterio di accettazione approvato il 2026-12-28, senza ancora una ricevuta; test eseguiti solo in una prova locale di un agente, non in CI."
               }
             },
             {
@@ -1080,8 +1080,8 @@
               "criteria": [
                 {
                   "text": {
-                    "en": "Proposed: knowledge/contract.mjs yields a deterministic v1 export that contains no live archive, account data, credentials or evaluation receipts, and the contract tests pass; the export is attached to a published release.",
-                    "it": "Proposto: knowledge/contract.mjs produce un export v1 deterministico senza archivio vivo, dati di account, credenziali o ricevute di valutazione, e i test del contratto passano; l'export è allegato a una release pubblicata."
+                    "en": "The knowledge export states its contract version and digest. The same input and date give the same bytes, an altered export is rejected, and it contains no archive content, account data, credentials or evaluation receipts.",
+                    "it": "L'export della conoscenza dichiara versione del contratto e impronta. Gli stessi dati e la stessa data danno gli stessi byte, un export alterato viene rifiutato, e non contiene contenuti dell'archivio, dati di account, credenziali o ricevute di valutazione."
                   },
                   "evidence": []
                 }
@@ -1177,8 +1177,8 @@
       "it": "Nessuna corrispondenza esatta nei dati della v0.3.0; nessuna abilitazione account, esecuzione o classifica universale."
     },
     {
-      "en": "Denominator of 15 accepted; no feature has independent acceptance and all acceptance criteria are proposed. No authenticated portal browser verification.",
-      "it": "Denominatore di 15 accettato; nessuna funzionalità ha accettazione indipendente e tutti i criteri sono proposti. Nessuna verifica browser del portale autenticato."
+      "en": "Denominator of 15 accepted; no feature has independent acceptance and the approved acceptance criteria have no receipts attached. No authenticated portal browser verification.",
+      "it": "Denominatore di 15 accettato; nessuna funzionalità ha accettazione indipendente e i criteri di accettazione approvati non hanno ancora ricevute allegate. Nessuna verifica browser del portale autenticato."
     },
     {
       "en": "Knowledge Foundation K01–K12 is delivered through #29; its reader-facing capabilities are leaves here, while runner, chart and image are out of scope.",

@@ -126,13 +126,15 @@ export function lifecycleMarkup(locale,projection,modelIds=[]){
     return url?' <a href="'+e(url)+'" rel="noopener noreferrer">'+e(t.claimEvidence)+'</a>':'';
   };
   const facts=m=>'<dl>'+fields.map((key,i)=>{
-    const f=m.facts[key],earlier=m.history.filter(c=>c.predicate===key&&c.reviewedOn<f.reviewedOn).reverse();
+    const f=m.facts[key];let newer=f.value;// a later review with the same value confirms a claim, it does not replace it
+    const earlier=m.history.filter(c=>c.predicate===key&&c.reviewedOn<f.reviewedOn).reverse().filter(c=>{const replaced=c.value!==newer;newer=c.value;return replaced;});
     return '<dt>'+e(t.lifecycleFields[i])+'</dt><dd>'+text(key,f.value)+' · '+e(labels[f.state])+(f.reviewedOn?' · '+e(f.reviewedOn):'')+f.evidence.map(link).join('')+'</dd>'
       +earlier.map(c=>'<dd class="muted">'+e(t.lifecycleEarlier)+': '+text(key,c.value)+' · '+e(c.reviewedOn)+link(c)+'</dd>').join('');
   }).join('')+'</dl>';
+  const vendor=projection.scope.replace(/-api$/,'/');
   const known=new Map(projection.models.map(m=>[m.modelId,m])),ids=[...new Set([...known.keys(),...modelIds])].sort();
   return title+'<p class="note">'+e(t.lifecycleNote)+'</p><p class="muted">'+e(t.qualityAsOf)+': '+e(projection.asOf)+' · '+e(projection.scope)+'</p><div class="results">'
-    +ids.map(id=>'<article class="result"><h3>'+e(id)+'</h3>'+(known.get(id)?.history.length?facts(known.get(id)):'<p class="detail">'+e(t.lifecycleNone)+'</p>')+'</article>').join('')+'</div>';
+    +ids.map(id=>'<article class="result"><h3>'+e(id)+'</h3>'+(known.get(id)?.history.length?facts(known.get(id)):'<p class="detail">'+e(id.startsWith(vendor)?t.lifecycleNone:t.lifecycleOutside(projection.scope))+'</p>')+'</article>').join('')+'</div>';
 }
 export function claimCoverage(locale,recommendations){
   return stringsFor(locale).claimCount(recommendations.filter(r=>r.evidence).length,recommendations.length);

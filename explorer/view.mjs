@@ -95,11 +95,15 @@ export function claimEvidenceMarkup(locale,r){
     +'<p class="meta">'+e(t.claimLocator)+'</p><p'+en+'>'+e(ev.locator)+'</p>'
     +'<p class="meta">'+e(t.claimLimits)+'</p><p'+en+'>'+e(ev.limitations)+'</p></div>';
 }
+// gaps: the reviewed document, null when it could not be loaded, false to leave the section out.
 // Every listed model without guidance is named, with the recorded reason or the statement that none is recorded.
 export function coverageMarkup(locale,catalog,gaps){
   const t=stringsFor(locale),en=dataLang(locale);
-  if(!gaps)return '<p class="note">'+e(t.coverageUnavailable)+'</p>';
-  const c=guidanceCoverage(catalog,gaps);
+  const unavailable='<p class="note">'+e(t.coverageUnavailable)+'</p>';
+  if(gaps===false)return '';
+  if(!gaps)return unavailable;
+  let c;
+  try{c=guidanceCoverage(catalog,gaps);}catch{return unavailable;}
   const reviewed=g=>{
     const url=g.source&&evidenceUrl(g.source,null,null);
     return '<p class="detail"'+en+'>'+e(g.note)+'</p><p class="muted">'+e(t.coverageReviewed)+': '+e(g.reviewedOn)+(url?' · <a href="'+e(url)+'" rel="noopener noreferrer">'+e(t.claimEvidence)+'</a>':'')+'</p>';

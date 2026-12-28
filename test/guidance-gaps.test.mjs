@@ -45,3 +45,10 @@ test('the page names each model without guidance in both languages',()=>{
     assert.ok(qualityMarkup(locale,added,today,gaps).includes(none));
   }
 });
+test('an imported catalog gets no site reasons and a coverage failure keeps the metrics',()=>{
+ const imported=qualityMarkup('en',catalog,'2026-12-28',false);
+ assert.match(imported,/class="metrics"/);assert.doesNotMatch(imported,/Models without guidance|unavailable/);
+ const broken={...catalog,agents:{x:{entries:null}}};
+ const html=qualityMarkup('en',broken,'2026-12-28',gaps);
+ assert.match(html,/class="metrics"/);assert.match(html,/list of models without guidance is unavailable/);
+});

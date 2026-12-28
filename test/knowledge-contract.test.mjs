@@ -7,8 +7,9 @@ const c=read('api.json'),l=read('knowledge/lifecycle.json'),opts={asOf:'2026-12-
 test('K12 preserves catalog identity and canonical projections',()=>{
  const d=buildKnowledgeContract(c,l,opts);
  assert.deepEqual(verifyKnowledgeContract(JSON.parse(JSON.stringify(d))),d);
- assert.equal(d.quality.totals.claimLinked,88);
- assert.equal(d.quality.totals.recommendations,91);
+ const all=Object.values(c.modelGuidance).flatMap(p=>p.recommendations);
+ assert.equal(d.quality.totals.claimLinked,all.filter(r=>r.evidence).length);
+ assert.equal(d.quality.totals.recommendations,all.length);
  assert.equal(d.catalogIdentity.stage,'development-preview');
  assert.equal(d.boundaries.automaticExecutionEligible,false);
  assert.equal(d.boundaries.entitlementChecked,false);

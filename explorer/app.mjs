@@ -117,7 +117,8 @@ function changed(render){
   try{history.replaceState(history.state,'',url);}catch{}// browsers limit how often this may run
 }
 function renderLifecycle(){if(lifecycle)$('provider-lifecycle').innerHTML=lifecycleMarkup(locale,lifecycle,siteModels);}
-function renderQuality(){$('knowledge-quality').innerHTML=qualityMarkup(locale,catalog,new Date().toISOString().slice(0,10),gaps);}
+// The reasons were reviewed for the bundled catalog only, so an imported one gets no coverage section.
+function renderQuality(){$('knowledge-quality').innerHTML=qualityMarkup(locale,catalog,new Date().toISOString().slice(0,10),localImport?false:gaps);}
 function load(next,name,imported=false){
   const info=catalogInfo(next);
   if(!imported){siteModels=Object.keys(next.modelGuidance);renderLifecycle();}
@@ -156,4 +157,4 @@ $('catalog-file').addEventListener('change',async ev=>{
 
 // Site knowledge is separate from imported catalogs. The bundled catalog only names the models to list.
 (async()=>{try{const r=await fetch(new URL('../knowledge/lifecycle.json',import.meta.url));if(!r.ok)throw Error('Lifecycle unavailable');lifecycle=lifecycleProjection(await r.json(),{asOf:new Date().toISOString().slice(0,10)});renderLifecycle();}catch{}})();
-(async()=>{try{const r=await fetch(new URL('../knowledge/guidance-gaps.json',import.meta.url));if(!r.ok)throw Error('Guidance gaps unavailable');const doc=await r.json();if(validateGaps(doc).length)throw Error('Invalid guidance gaps');gaps=doc;if(catalog)renderQuality();}catch{}})();
+(async()=>{try{const r=await fetch(new URL('../knowledge/guidance-gaps.json',import.meta.url));if(!r.ok)throw Error('Guidance gaps unavailable');const doc=await r.json();if(validateGaps(doc,{today:'9999-12-31'}).length)throw Error('Invalid guidance gaps');gaps=doc;if(catalog)renderQuality();}catch{}})();

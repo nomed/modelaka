@@ -131,7 +131,7 @@ No timer is installed by this repository, and no unattended service, PR publishe
 
 ## K11 guidance quality — first internal slice
 
-Run `node scripts/quality-knowledge.mjs 2026-12-27 30` from the exact reviewed checkout. The report uses the canonical guidance.json input and a required as-of date; the optional review window defaults to 30 days. It accounts for every recommendation and every task/complexity/priority cell, separates claim-linked from profile-only evidence, and reports overdue profile reviews. An empty cell is a knowledge gap, not evidence that no model can perform the task. A single candidate is not a winner. Review age is not source freshness; a claim-linked source is not proof of correctness.
+Run `node scripts/quality-knowledge.mjs 2026-12-28 30` from the exact reviewed checkout. The report uses the canonical guidance.json input and a required as-of date; the optional review window defaults to 30 days. It accounts for every recommendation and every task/complexity/priority cell, separates claim-linked from profile-only evidence, and reports overdue profile reviews. An empty cell is a knowledge gap, not evidence that no model can perform the task. A single candidate is not a winner. Review age is not source freshness; a claim-linked source is not proof of correctness.
 
 The findings are a reproducible work queue for #27. Review source material individually, record claim-specific provenance and limitations in guidance.json, regenerate the consumer catalog with the canonical builder, and compare reports before and after. Never bulk-promote profile-level sources into claim evidence. Invalid input fails closed; the report does not write or promote classifications.
 

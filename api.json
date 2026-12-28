@@ -5271,6 +5271,105 @@
     }
   },
   "modelGuidance": {
+    "anthropic/claude-fable-5-1": {
+      "method": "vendor-guidance",
+      "recommendations": [
+        {
+          "complexity": "complex",
+          "evidence": {
+            "limitations": "Editorial suitability hypothesis derived from vendor claims; no matched ART workload measurement, verified execution binding or account eligibility. Effort is a proposed starting configuration, not a measured optimum.",
+            "locator": "Recommended effort levels: Fable 5.1, capability-sensitive agentic work",
+            "method": "vendor-guidance",
+            "source": "https://platform.claude.com/docs/en/build-with-claude/effort"
+          },
+          "priority": "quality",
+          "rationale": "Consider only where an existing workflow is pinned to it; the vendor lists it as legacy and recommends Fable 5.2.",
+          "reasoningEffort": "high",
+          "task": "agentic-workflow"
+        },
+        {
+          "complexity": "complex",
+          "evidence": {
+            "limitations": "Editorial suitability hypothesis derived from vendor claims; no matched ART workload measurement, verified execution binding or account eligibility. Effort is a proposed starting configuration, not a measured optimum.",
+            "locator": "Recommended effort levels: Fable 5.1, capability-sensitive coding work",
+            "method": "vendor-guidance",
+            "source": "https://platform.claude.com/docs/en/build-with-claude/effort"
+          },
+          "priority": "quality",
+          "rationale": "Consider only where existing coding work is pinned to it; the vendor lists it as legacy and recommends Fable 5.2.",
+          "reasoningEffort": "high",
+          "task": "feature-implementation"
+        }
+      ],
+      "reviewedOn": "2026-12-28",
+      "sources": [
+        "https://platform.claude.com/docs/en/build-with-claude/effort",
+        "https://platform.claude.com/docs/en/models/fable-5-1/overview"
+      ]
+    },
+    "anthropic/claude-fable-5-2": {
+      "method": "vendor-guidance",
+      "recommendations": [
+        {
+          "complexity": "complex",
+          "evidence": {
+            "limitations": "Editorial suitability hypothesis derived from vendor claims; no matched ART workload measurement, verified execution binding or account eligibility. Effort is a proposed starting configuration, not a measured optimum.",
+            "locator": "Overview: demanding reasoning and long-horizon agentic work; sessions that run for hours",
+            "method": "vendor-guidance",
+            "source": "https://platform.claude.com/docs/en/models/fable-5-2/overview"
+          },
+          "priority": "quality",
+          "rationale": "Consider for agent sessions that run for hours and need demanding reasoning throughout.",
+          "reasoningEffort": "high",
+          "task": "agentic-workflow"
+        },
+        {
+          "complexity": "complex",
+          "evidence": {
+            "limitations": "Editorial suitability hypothesis derived from vendor claims; no matched ART workload measurement, verified execution binding or account eligibility. Effort is a proposed starting configuration, not a measured optimum.",
+            "locator": "Overview: demanding reasoning; architecture suitability is an extrapolation",
+            "method": "vendor-guidance",
+            "source": "https://platform.claude.com/docs/en/models/fable-5-2/overview"
+          },
+          "priority": "quality",
+          "rationale": "Consider for design questions that need long, demanding reasoning.",
+          "reasoningEffort": "high",
+          "task": "architecture"
+        },
+        {
+          "complexity": "complex",
+          "evidence": {
+            "limitations": "Editorial suitability hypothesis derived from vendor claims; no matched ART workload measurement, verified execution binding or account eligibility. Effort is a proposed starting configuration, not a measured optimum.",
+            "locator": "Overview: typical uses, analysis carried through to a finished deliverable",
+            "method": "vendor-guidance",
+            "source": "https://platform.claude.com/docs/en/models/fable-5-2/overview"
+          },
+          "priority": "quality",
+          "rationale": "Consider for analysis carried through to a finished document, spreadsheet or deck.",
+          "reasoningEffort": "high",
+          "task": "data-analysis"
+        },
+        {
+          "complexity": "complex",
+          "evidence": {
+            "limitations": "Editorial suitability hypothesis derived from vendor claims; no matched ART workload measurement, verified execution binding or account eligibility. Effort is a proposed starting configuration, not a measured optimum.",
+            "locator": "Latest models: when to use Fable 5.2; implementation suitability is an extrapolation",
+            "method": "vendor-guidance",
+            "source": "https://platform.claude.com/docs/en/models/overview"
+          },
+          "priority": "quality",
+          "rationale": "Consider when Claude Opus 5.6 at higher effort still falls short on your own evaluations.",
+          "reasoningEffort": "high",
+          "task": "feature-implementation"
+        }
+      ],
+      "reviewedOn": "2026-12-28",
+      "sources": [
+        "https://platform.claude.com/docs/en/build-with-claude/effort",
+        "https://platform.claude.com/docs/en/models/fable-5-2/overview",
+        "https://platform.claude.com/docs/en/models/overview"
+      ]
+    },
     "anthropic/claude-haiku-5-5": {
       "method": "vendor-guidance",
       "recommendations": [
@@ -5318,6 +5417,42 @@
       "sources": [
         "https://models.dev/models/anthropic/claude-haiku-5-5/",
         "https://www.anthropic.com/claude-haiku-5-5"
+      ]
+    },
+    "anthropic/claude-opus-5": {
+      "method": "vendor-guidance",
+      "recommendations": [
+        {
+          "complexity": "complex",
+          "evidence": {
+            "limitations": "Editorial suitability hypothesis derived from vendor claims; no matched ART workload measurement, verified execution binding or account eligibility. Effort is a proposed starting configuration, not a measured optimum.",
+            "locator": "Recommended effort levels: Opus 5, demanding agentic work",
+            "method": "vendor-guidance",
+            "source": "https://platform.claude.com/docs/en/build-with-claude/effort"
+          },
+          "priority": "quality",
+          "rationale": "Consider only where an existing workflow is pinned to it; the vendor lists it as legacy and recommends Opus 5.6.",
+          "reasoningEffort": "high",
+          "task": "agentic-workflow"
+        },
+        {
+          "complexity": "complex",
+          "evidence": {
+            "limitations": "Editorial suitability hypothesis derived from vendor claims; no matched ART workload measurement, verified execution binding or account eligibility. Effort is a proposed starting configuration, not a measured optimum.",
+            "locator": "Recommended effort levels: Opus 5, demanding coding work",
+            "method": "vendor-guidance",
+            "source": "https://platform.claude.com/docs/en/build-with-claude/effort"
+          },
+          "priority": "quality",
+          "rationale": "Consider only where existing coding work is pinned to it; the vendor lists it as legacy and recommends Opus 5.6.",
+          "reasoningEffort": "high",
+          "task": "feature-implementation"
+        }
+      ],
+      "reviewedOn": "2026-12-28",
+      "sources": [
+        "https://platform.claude.com/docs/en/build-with-claude/effort",
+        "https://platform.claude.com/docs/en/models/opus-5/overview"
       ]
     },
     "anthropic/claude-opus-5-5": {
@@ -5577,6 +5712,134 @@
       "sources": [
         "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
         "https://www.anthropic.com/claude/sonnet"
+      ]
+    },
+    "google/gemini-3.1-pro-preview": {
+      "method": "vendor-guidance",
+      "recommendations": [
+        {
+          "complexity": "complex",
+          "evidence": {
+            "limitations": "Editorial suitability hypothesis derived from vendor claims; no matched ART workload measurement, verified execution binding or account eligibility.",
+            "locator": "Introduction: agentic workflows, precise tool usage, reliable multi-step execution",
+            "method": "vendor-guidance",
+            "source": "https://aistudio.google.com/docs/models/gemini-3.1-pro-preview"
+          },
+          "priority": "quality",
+          "rationale": "Consider for multi-step workflows needing precise tool use, where a preview model is acceptable.",
+          "reasoningEffort": null,
+          "task": "agentic-workflow"
+        },
+        {
+          "complexity": "complex",
+          "evidence": {
+            "limitations": "Editorial suitability hypothesis derived from vendor claims; no matched ART workload measurement, verified execution binding or account eligibility.",
+            "locator": "Introduction: optimized for software engineering behavior",
+            "method": "vendor-guidance",
+            "source": "https://aistudio.google.com/docs/models/gemini-3.1-pro-preview"
+          },
+          "priority": "quality",
+          "rationale": "Consider for software engineering work that accepts a preview model.",
+          "reasoningEffort": null,
+          "task": "feature-implementation"
+        }
+      ],
+      "reviewedOn": "2026-12-28",
+      "sources": [
+        "https://aistudio.google.com/docs/models/gemini-3.1-pro-preview"
+      ]
+    },
+    "google/gemini-3.1-pro-preview-customtools": {
+      "method": "vendor-guidance",
+      "recommendations": [
+        {
+          "complexity": "complex",
+          "evidence": {
+            "limitations": "Editorial suitability hypothesis derived from vendor claims; no matched ART workload measurement, verified execution binding or account eligibility.",
+            "locator": "gemini-3.1-pro-preview-customtools: prioritizing custom tools",
+            "method": "vendor-guidance",
+            "source": "https://aistudio.google.com/docs/models/gemini-3.1-pro-preview"
+          },
+          "priority": "quality",
+          "rationale": "Consider for agents that mix bash with custom tools and ignore the custom ones on the standard endpoint.",
+          "reasoningEffort": null,
+          "task": "agentic-workflow"
+        }
+      ],
+      "reviewedOn": "2026-12-28",
+      "sources": [
+        "https://aistudio.google.com/docs/models/gemini-3.1-pro-preview"
+      ]
+    },
+    "google/gemini-3.5-flash-lite": {
+      "method": "vendor-guidance",
+      "recommendations": [
+        {
+          "complexity": "bounded",
+          "evidence": {
+            "limitations": "Editorial suitability hypothesis derived from vendor claims; no matched ART workload measurement, verified execution binding or account eligibility.",
+            "locator": "Introduction: document parsing and simple data extraction",
+            "method": "vendor-guidance",
+            "source": "https://aistudio.google.com/docs/models/gemini-3.5-flash-lite"
+          },
+          "priority": "efficiency",
+          "rationale": "Consider for simple, high-volume extraction and document parsing.",
+          "reasoningEffort": null,
+          "task": "data-extraction"
+        },
+        {
+          "complexity": "bounded",
+          "evidence": {
+            "limitations": "Editorial suitability hypothesis derived from vendor claims; no matched ART workload measurement, verified execution binding or account eligibility.",
+            "locator": "Introduction: high-throughput, low-cost execution for subagent tasks",
+            "method": "vendor-guidance",
+            "source": "https://aistudio.google.com/docs/models/gemini-3.5-flash-lite"
+          },
+          "priority": "efficiency",
+          "rationale": "Consider for many small delegated tasks where latency and cost are the main constraints.",
+          "reasoningEffort": null,
+          "task": "subagent"
+        }
+      ],
+      "reviewedOn": "2026-12-28",
+      "sources": [
+        "https://aistudio.google.com/docs/models/gemini-3.5-flash-lite"
+      ]
+    },
+    "google/gemini-3.8-flash": {
+      "method": "vendor-guidance",
+      "recommendations": [
+        {
+          "complexity": "complex",
+          "evidence": {
+            "limitations": "Editorial suitability hypothesis derived from vendor claims; no matched ART workload measurement, verified execution binding or account eligibility.",
+            "locator": "Introduction: autonomous agents, speed and cost efficiency",
+            "method": "vendor-guidance",
+            "source": "https://aistudio.google.com/docs/models/gemini-3.8-flash"
+          },
+          "priority": "balanced",
+          "rationale": "Consider for autonomous agents that also need speed and lower cost; the vendor lists it as previous generation.",
+          "reasoningEffort": null,
+          "task": "agentic-workflow"
+        },
+        {
+          "complexity": "complex",
+          "evidence": {
+            "limitations": "Editorial suitability hypothesis derived from vendor claims; no matched ART workload measurement, verified execution binding or account eligibility.",
+            "locator": "Introduction: long-horizon software engineering, speed and cost efficiency",
+            "method": "vendor-guidance",
+            "source": "https://aistudio.google.com/docs/models/gemini-3.8-flash"
+          },
+          "priority": "balanced",
+          "rationale": "Consider for long software engineering tasks that also need speed and lower cost; the vendor lists it as previous generation.",
+          "reasoningEffort": null,
+          "task": "feature-implementation"
+        }
+      ],
+      "reviewedOn": "2026-12-28",
+      "sources": [
+        "https://aistudio.google.com/docs/models",
+        "https://aistudio.google.com/docs/models/gemini-3.8-flash"
       ]
     },
     "google/gemini-4-argon": {
@@ -5894,6 +6157,260 @@
         "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/"
       ]
     },
+    "google/gemma-4-26b-a4b-it": {
+      "method": "vendor-guidance",
+      "recommendations": [
+        {
+          "complexity": "bounded",
+          "evidence": {
+            "limitations": "Editorial suitability hypothesis derived from vendor claims; no matched ART workload measurement, verified execution binding or account eligibility.",
+            "locator": "Core capabilities: coding; 26B A4B listed for consumer GPUs and workstations; efficiency is an editorial interpretation",
+            "method": "vendor-guidance",
+            "source": "https://gemma.ai/models/gemma-4/model-card/"
+          },
+          "priority": "efficiency",
+          "rationale": "Consider for contained code generation or correction with an open-weights model you can host yourself.",
+          "reasoningEffort": null,
+          "task": "feature-implementation"
+        }
+      ],
+      "reviewedOn": "2026-12-28",
+      "sources": [
+        "https://gemma.ai/models/gemma-4/model-card/"
+      ]
+    },
+    "google/gemma-4-31b-it": {
+      "method": "vendor-guidance",
+      "recommendations": [
+        {
+          "complexity": "bounded",
+          "evidence": {
+            "limitations": "Editorial suitability hypothesis derived from vendor claims; no matched ART workload measurement, verified execution binding or account eligibility.",
+            "locator": "Core capabilities: coding; 31B listed for consumer GPUs and workstations; efficiency is an editorial interpretation",
+            "method": "vendor-guidance",
+            "source": "https://gemma.ai/models/gemma-4/model-card/"
+          },
+          "priority": "efficiency",
+          "rationale": "Consider for contained code generation or correction with an open-weights model you can host yourself.",
+          "reasoningEffort": null,
+          "task": "feature-implementation"
+        }
+      ],
+      "reviewedOn": "2026-12-28",
+      "sources": [
+        "https://gemma.ai/models/gemma-4/model-card/"
+      ]
+    },
+    "openai/gpt-5.4": {
+      "method": "vendor-guidance",
+      "recommendations": [
+        {
+          "complexity": "standard",
+          "evidence": {
+            "limitations": "Editorial suitability hypothesis derived from vendor claims; no matched ART workload measurement, verified execution binding or account eligibility.",
+            "locator": "Model description: more affordable, professional work; documentation suitability is an extrapolation",
+            "method": "vendor-guidance",
+            "source": "https://developers.openai.com/api/docs/models/gpt-5.4"
+          },
+          "priority": "efficiency",
+          "rationale": "Consider for professional writing where a more affordable model is preferred.",
+          "reasoningEffort": null,
+          "task": "documentation"
+        },
+        {
+          "complexity": "standard",
+          "evidence": {
+            "limitations": "Editorial suitability hypothesis derived from vendor claims; no matched ART workload measurement, verified execution binding or account eligibility.",
+            "locator": "Model description: more affordable, coding",
+            "method": "vendor-guidance",
+            "source": "https://developers.openai.com/api/docs/models/gpt-5.4"
+          },
+          "priority": "efficiency",
+          "rationale": "Consider for scoped coding work where a more affordable model is preferred.",
+          "reasoningEffort": null,
+          "task": "feature-implementation"
+        }
+      ],
+      "reviewedOn": "2026-12-28",
+      "sources": [
+        "https://developers.openai.com/api/docs/models/gpt-5.4"
+      ]
+    },
+    "openai/gpt-5.5": {
+      "method": "vendor-guidance",
+      "recommendations": [
+        {
+          "complexity": "standard",
+          "evidence": {
+            "limitations": "Editorial suitability hypothesis derived from vendor claims; no matched ART workload measurement, verified execution binding or account eligibility. Effort is a proposed starting configuration, not a measured optimum.",
+            "locator": "Model description: professional work; documentation suitability is an extrapolation",
+            "method": "vendor-guidance",
+            "source": "https://developers.openai.com/api/docs/models/gpt-5.5"
+          },
+          "priority": "balanced",
+          "rationale": "Consider for professional writing already pinned to this model.",
+          "reasoningEffort": "medium",
+          "task": "documentation"
+        },
+        {
+          "complexity": "complex",
+          "evidence": {
+            "limitations": "Editorial suitability hypothesis derived from vendor claims; no matched ART workload measurement, verified execution binding or account eligibility. Effort is a proposed starting configuration, not a measured optimum.",
+            "locator": "Model description: coding; default effort",
+            "method": "vendor-guidance",
+            "source": "https://developers.openai.com/api/docs/models/gpt-5.5"
+          },
+          "priority": "quality",
+          "rationale": "Consider for coding work already pinned to this model.",
+          "reasoningEffort": "medium",
+          "task": "feature-implementation"
+        }
+      ],
+      "reviewedOn": "2026-12-28",
+      "sources": [
+        "https://developers.openai.com/api/docs/models/gpt-5.5"
+      ]
+    },
+    "openai/gpt-5.6-luna": {
+      "method": "vendor-guidance",
+      "recommendations": [
+        {
+          "complexity": "bounded",
+          "evidence": {
+            "limitations": "Editorial suitability hypothesis derived from vendor claims; no matched ART workload measurement, verified execution binding or account eligibility. Effort is a proposed starting configuration, not a measured optimum.",
+            "locator": "Model description: cost-sensitive, high-volume workloads; classification suitability is an extrapolation",
+            "method": "vendor-guidance",
+            "source": "https://developers.openai.com/api/docs/models/gpt-5.6-luna"
+          },
+          "priority": "efficiency",
+          "rationale": "Consider for high-volume, cost-sensitive labelling in work pinned to the GPT-5.6 family.",
+          "reasoningEffort": "medium",
+          "task": "classification"
+        },
+        {
+          "complexity": "bounded",
+          "evidence": {
+            "limitations": "Editorial suitability hypothesis derived from vendor claims; no matched ART workload measurement, verified execution binding or account eligibility. Effort is a proposed starting configuration, not a measured optimum.",
+            "locator": "Model description: cost-sensitive, high-volume workloads; extraction suitability is an extrapolation",
+            "method": "vendor-guidance",
+            "source": "https://developers.openai.com/api/docs/models/gpt-5.6-luna"
+          },
+          "priority": "efficiency",
+          "rationale": "Consider for high-volume, cost-sensitive extraction in work pinned to the GPT-5.6 family.",
+          "reasoningEffort": "medium",
+          "task": "data-extraction"
+        }
+      ],
+      "reviewedOn": "2026-12-28",
+      "sources": [
+        "https://developers.openai.com/api/docs/models/gpt-5.6-luna"
+      ]
+    },
+    "openai/gpt-5.6-sol": {
+      "method": "vendor-guidance",
+      "recommendations": [
+        {
+          "complexity": "complex",
+          "evidence": {
+            "limitations": "Editorial suitability hypothesis derived from vendor claims; no matched ART workload measurement, verified execution binding or account eligibility. Effort is a proposed starting configuration, not a measured optimum.",
+            "locator": "Model description: complex professional work; data-analysis suitability is an extrapolation",
+            "method": "vendor-guidance",
+            "source": "https://developers.openai.com/api/docs/models/gpt-5.6-sol"
+          },
+          "priority": "quality",
+          "rationale": "Consider for complex professional work pinned to the GPT-5.6 family.",
+          "reasoningEffort": "medium",
+          "task": "data-analysis"
+        },
+        {
+          "complexity": "complex",
+          "evidence": {
+            "limitations": "Editorial suitability hypothesis derived from vendor claims; no matched ART workload measurement, verified execution binding or account eligibility. Effort is a proposed starting configuration, not a measured optimum.",
+            "locator": "Model description: complex professional work; documentation suitability is an extrapolation",
+            "method": "vendor-guidance",
+            "source": "https://developers.openai.com/api/docs/models/gpt-5.6-sol"
+          },
+          "priority": "quality",
+          "rationale": "Consider for demanding professional documents in work pinned to the GPT-5.6 family.",
+          "reasoningEffort": "medium",
+          "task": "documentation"
+        }
+      ],
+      "reviewedOn": "2026-12-28",
+      "sources": [
+        "https://developers.openai.com/api/docs/models/gpt-5.6-sol"
+      ]
+    },
+    "openai/gpt-5.6-terra": {
+      "method": "vendor-guidance",
+      "recommendations": [
+        {
+          "complexity": "standard",
+          "evidence": {
+            "limitations": "Editorial suitability hypothesis derived from vendor claims; no matched ART workload measurement, verified execution binding or account eligibility. Effort is a proposed starting configuration, not a measured optimum.",
+            "locator": "Model description: balance of intelligence and cost; documentation suitability is an extrapolation",
+            "method": "vendor-guidance",
+            "source": "https://developers.openai.com/api/docs/models/gpt-5.6-terra"
+          },
+          "priority": "balanced",
+          "rationale": "Consider for ordinary drafts that balance capability and cost in work pinned to the GPT-5.6 family.",
+          "reasoningEffort": "medium",
+          "task": "documentation"
+        },
+        {
+          "complexity": "standard",
+          "evidence": {
+            "limitations": "Editorial suitability hypothesis derived from vendor claims; no matched ART workload measurement, verified execution binding or account eligibility. Effort is a proposed starting configuration, not a measured optimum.",
+            "locator": "Model description: balance of intelligence and cost; implementation suitability is an extrapolation",
+            "method": "vendor-guidance",
+            "source": "https://developers.openai.com/api/docs/models/gpt-5.6-terra"
+          },
+          "priority": "balanced",
+          "rationale": "Consider for ordinary scoped changes that balance capability and cost in work pinned to the GPT-5.6 family.",
+          "reasoningEffort": "medium",
+          "task": "feature-implementation"
+        }
+      ],
+      "reviewedOn": "2026-12-28",
+      "sources": [
+        "https://developers.openai.com/api/docs/models/gpt-5.6-terra"
+      ]
+    },
+    "openai/gpt-6-astra": {
+      "method": "vendor-guidance",
+      "recommendations": [
+        {
+          "complexity": "complex",
+          "evidence": {
+            "limitations": "Editorial suitability hypothesis derived from vendor claims; no matched ART workload measurement, verified execution binding or account eligibility.",
+            "locator": "Model description: professional work; data-analysis suitability is an extrapolation",
+            "method": "vendor-guidance",
+            "source": "https://developers.openai.com/api/docs/models/gpt-6-astra"
+          },
+          "priority": "quality",
+          "rationale": "Consider for complex professional work that needs sustained reasoning.",
+          "reasoningEffort": null,
+          "task": "data-analysis"
+        },
+        {
+          "complexity": "complex",
+          "evidence": {
+            "limitations": "Editorial suitability hypothesis derived from vendor claims; no matched ART workload measurement, verified execution binding or account eligibility.",
+            "locator": "Model description: complex coding",
+            "method": "vendor-guidance",
+            "source": "https://developers.openai.com/api/docs/models/gpt-6-astra"
+          },
+          "priority": "quality",
+          "rationale": "Consider for complex coding work where an existing setup already uses this model.",
+          "reasoningEffort": null,
+          "task": "feature-implementation"
+        }
+      ],
+      "reviewedOn": "2026-12-28",
+      "sources": [
+        "https://developers.openai.com/api/docs/models/gpt-6-astra"
+      ]
+    },
     "openai/gpt-6-luna": {
       "method": "vendor-guidance",
       "recommendations": [
@@ -5954,6 +6471,89 @@
       "sources": [
         "https://developers.openai.com/api/docs/guides/model-selection",
         "https://models.dev/models/openai/gpt-6-luna/"
+      ]
+    },
+    "openai/gpt-6-sol": {
+      "method": "vendor-guidance",
+      "recommendations": [
+        {
+          "complexity": "complex",
+          "evidence": {
+            "limitations": "Editorial suitability hypothesis derived from vendor claims; no matched ART workload measurement, verified execution binding or account eligibility. Effort is a proposed starting configuration, not a measured optimum.",
+            "locator": "Model description: agentic workflows; notice about GPT-6.1 Sol; default effort",
+            "method": "vendor-guidance",
+            "source": "https://developers.openai.com/api/docs/models/gpt-6-sol"
+          },
+          "priority": "balanced",
+          "rationale": "Consider for agentic workflows where an existing setup uses it; the vendor points to GPT-6.1 Sol as newer.",
+          "reasoningEffort": "medium",
+          "task": "agentic-workflow"
+        },
+        {
+          "complexity": "complex",
+          "evidence": {
+            "limitations": "Editorial suitability hypothesis derived from vendor claims; no matched ART workload measurement, verified execution binding or account eligibility. Effort is a proposed starting configuration, not a measured optimum.",
+            "locator": "Model description: complex coding; notice about GPT-6.1 Sol; default effort",
+            "method": "vendor-guidance",
+            "source": "https://developers.openai.com/api/docs/models/gpt-6-sol"
+          },
+          "priority": "balanced",
+          "rationale": "Consider for complex coding where an existing setup uses it; the vendor points to GPT-6.1 Sol as the newer Sol model.",
+          "reasoningEffort": "medium",
+          "task": "feature-implementation"
+        }
+      ],
+      "reviewedOn": "2026-12-28",
+      "sources": [
+        "https://developers.openai.com/api/docs/models/gpt-6-sol"
+      ]
+    },
+    "openai/gpt-6.1-sol": {
+      "method": "vendor-guidance",
+      "recommendations": [
+        {
+          "complexity": "complex",
+          "evidence": {
+            "limitations": "Editorial suitability hypothesis derived from vendor claims; no matched ART workload measurement, verified execution binding or account eligibility. Effort is a proposed starting configuration, not a measured optimum.",
+            "locator": "Model description: computer use; default effort",
+            "method": "vendor-guidance",
+            "source": "https://developers.openai.com/api/docs/models/gpt-6.1-sol"
+          },
+          "priority": "balanced",
+          "rationale": "Consider for complex tasks that operate a user interface.",
+          "reasoningEffort": "medium",
+          "task": "computer-use"
+        },
+        {
+          "complexity": "complex",
+          "evidence": {
+            "limitations": "Editorial suitability hypothesis derived from vendor claims; no matched ART workload measurement, verified execution binding or account eligibility. Effort is a proposed starting configuration, not a measured optimum.",
+            "locator": "Model description: professional work; data-analysis suitability is an extrapolation",
+            "method": "vendor-guidance",
+            "source": "https://developers.openai.com/api/docs/models/gpt-6.1-sol"
+          },
+          "priority": "balanced",
+          "rationale": "Consider for complex professional work at a lower cost.",
+          "reasoningEffort": "medium",
+          "task": "data-analysis"
+        },
+        {
+          "complexity": "complex",
+          "evidence": {
+            "limitations": "Editorial suitability hypothesis derived from vendor claims; no matched ART workload measurement, verified execution binding or account eligibility. Effort is a proposed starting configuration, not a measured optimum.",
+            "locator": "Model description: complex coding, lower cost; default effort",
+            "method": "vendor-guidance",
+            "source": "https://developers.openai.com/api/docs/models/gpt-6.1-sol"
+          },
+          "priority": "balanced",
+          "rationale": "Consider for complex coding when cost matters more than the strongest available model.",
+          "reasoningEffort": "medium",
+          "task": "feature-implementation"
+        }
+      ],
+      "reviewedOn": "2026-12-28",
+      "sources": [
+        "https://developers.openai.com/api/docs/models/gpt-6.1-sol"
       ]
     },
     "openai/gpt-6.1-terra": {

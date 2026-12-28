@@ -3,12 +3,12 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {buildKnowledgeContract,verifyKnowledgeContract,knowledgeDigest} from '../knowledge/contract.mjs';
 const read=p=>JSON.parse(readFileSync(new URL('../'+p,import.meta.url),'utf8'));
-const c=read('api.json'),l=read('knowledge/lifecycle.json'),opts={asOf:'2026-12-27'};
+const c=read('api.json'),l=read('knowledge/lifecycle.json'),opts={asOf:'2026-12-28'};
 test('K12 preserves catalog identity and canonical projections',()=>{
  const d=buildKnowledgeContract(c,l,opts);
  assert.deepEqual(verifyKnowledgeContract(JSON.parse(JSON.stringify(d))),d);
- assert.equal(d.quality.totals.claimLinked,54);
- assert.equal(d.quality.totals.recommendations,57);
+ assert.equal(d.quality.totals.claimLinked,88);
+ assert.equal(d.quality.totals.recommendations,91);
  assert.equal(d.catalogIdentity.stage,'development-preview');
  assert.equal(d.boundaries.automaticExecutionEligible,false);
  assert.equal(d.boundaries.entitlementChecked,false);

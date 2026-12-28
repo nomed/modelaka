@@ -12,7 +12,7 @@ The default data is the repository's unversioned preview. Download a published a
 
 Model discovery uses the same discover.mjs function as the CLI: recommendations are unranked, and active exact bindings remain version-specific. Agent inventory exposes literal selectors, aliases, unresolved identities, lifecycle, evidence and stable release coverage. Missing evidence is not proof of unavailability. No filter makes a binding eligible for execution.
 
-Provider lifecycle lists every model that has a recorded claim or, in the bundled catalog, guidance. A model without claims is named and marked as such, and a model outside the snapshot's provider scope says so. When a newer review changes a claim, the earlier one stays below it with its date and source. A later review with the same value confirms the claim, so only the latest date is shown. Knowledge quality shows how many workload combinations have guidance and how many have none.
+Provider lifecycle lists every model that has a recorded claim or, in the bundled catalog, guidance. A model without claims is named and marked as such, and a model outside the snapshot's provider scope says so. When a newer review changes a claim, the earlier one stays below it with its date and source. A later review with the same value confirms the claim, so only the latest date is shown. Knowledge quality shows how many workload combinations have guidance and how many have none. Below the figures it names every listed model without guidance, with the recorded reason, source and review date from `knowledge/guidance-gaps.json`. Names are compared only to find missing reviews; a match does not identify a model or bind it to an agent.
 
 ## Filters and links
 

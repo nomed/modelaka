@@ -35,16 +35,16 @@ test('website sample preserves candidate names, rationales and explicit source l
 
 test('quality dashboard uses canonical counts in both locales',()=>{
  for(const locale of ['en','it']){
-  const html=qualityMarkup(locale,catalog,'2026-12-27');
-  assert.match(html,/54\/57/);assert.match(html,/30\/171/);
-  assert.ok(html.includes(locale==='it'?'141 senza':'141 without'));
+  const html=qualityMarkup(locale,catalog,'2026-12-28');
+  assert.match(html,/88\/91/);assert.match(html,/34\/171/);
+  assert.ok(html.includes(locale==='it'?'137 senza':'137 without'));
   assert.ok(html.includes(locale==='it'?'Qualità della conoscenza':'Knowledge quality'));
-  assert.ok(html.includes('2026-12-27'));
+  assert.ok(html.includes('2026-12-28'));
  }
 });
 test('quality dashboard handles invalid dates and older catalogs without fabricating counts',()=>{
  assert.match(qualityMarkup('en',catalog,'2026-02-30'),/Quality report unavailable/);
  const legacy=structuredClone(catalog);
  for(const p of Object.values(legacy.modelGuidance))for(const r of p.recommendations)delete r.evidence;
- assert.match(qualityMarkup('it',legacy,'2026-12-27'),/0\/57/);
+ assert.match(qualityMarkup('it',legacy,'2026-12-28'),/0\/91/);
 });

@@ -5,6 +5,7 @@ import {join, basename} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {UPSTREAM_CATALOG_URL, canonicalIndex} from './upstream.mjs';
 import {validateGuidance} from './guidance.mjs';
+import {coverageErrors} from '../knowledge/coverage.mjs';
 
 const ENTRY_FIELDS = ['nativeModelId', 'kind', 'canonicalModelId', 'status', 'harnessVersions', 'observed', 'verified', 'summary', 'useWhen', 'sources'];
 const KINDS = ['exact', 'alias', 'unknown'];
@@ -121,6 +122,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   if (!errors.length) errors.push(...checkEvidenceFiles(docs, dir));
   const guidance = JSON.parse(readFileSync(new URL('../guidance.json', import.meta.url), 'utf8'));
   errors.push(...validateGuidance(guidance));
+  if (!errors.length) errors.push(...coverageErrors({agents:Object.fromEntries(docs.map(([, d]) => [d.harness, d])), modelGuidance:guidance.models}, JSON.parse(readFileSync(new URL('../knowledge/guidance-gaps.json', import.meta.url), 'utf8'))));
   if (process.argv.includes('--online') && !errors.length) {
     try {
       errors.push(...await checkCanonicalIds(docs, fetch, {guidanceModelIds:Object.keys(guidance.models)}));

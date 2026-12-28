@@ -77,7 +77,7 @@ test('accepted scope: 15 approved leaves, only the four accepted ones qualified,
   for(const f of fs){
     assert.equal(f.criteria.length,1,f.id);assert.deepEqual(f.criteria[0].text,approved.get(f.id),f.id);
     if(f.state==='qualified'){
-      // A CI run and the product owner's decision; every cited file is at the accepted commit.
+      // A CI run and the recorded acceptance decision; every cited file is at the accepted commit.
       const urls=f.criteria[0].evidence.map(l=>l.url);
       assert.ok(urls.some(u=>u.includes('/actions/runs/')),f.id);assert.ok(urls.some(u=>u.endsWith('#issuecomment-8138110303')),f.id);
       assert.ok(f.evidence.links.every(l=>l.url.includes('/blob/'+f.evidence.revision+'/')),f.id);

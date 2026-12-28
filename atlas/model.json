@@ -32,8 +32,8 @@
       "denominator": 15
     },
     "note": {
-      "en": "Accepted denominator of 15 features (sponsor decision 2026-12-27, relayed). Integrated means only source present on main; it is not feature acceptance, and published release is separate. The sponsor approved the acceptance criteria on 2026-12-28; no leaf is accepted. The 2026-12-25 candidate (10 features) is kept as history.",
-      "it": "Denominatore accettato di 15 funzionalità (decisione dello sponsor 2026-12-27, riportata). Integrato indica solo sorgente presente su main, non accettazione della funzionalità; la release pubblicata è separata. Lo sponsor ha approvato i criteri di accettazione il 2026-12-28; nessuna funzione è accettata. Il candidato del 2026-12-25 (10 funzionalità) è conservato come storico."
+      "en": "Accepted denominator of 15 features (sponsor decision 2026-12-27, relayed). Integrated means only source present on main; it is not feature acceptance, and published release is separate. The sponsor approved the acceptance criteria on 2026-12-28; on the same day the sponsor accepted four leaves (ID-01, EVD-01, EVD-03, API-02), each at its own evidence revision; the source revision applies to the others. The 2026-12-25 candidate (10 features) is kept as history.",
+      "it": "Denominatore accettato di 15 funzionalità (decisione dello sponsor 2026-12-27, riportata). Integrato indica solo sorgente presente su main, non accettazione della funzionalità; la release pubblicata è separata. Lo sponsor ha approvato i criteri di accettazione il 2026-12-28; lo stesso giorno lo sponsor ha accettato quattro funzioni (ID-01, EVD-01, EVD-03, API-02), ciascuna alla propria revisione di evidenza; la revisione del sorgente vale per le altre. Il candidato del 2026-12-25 (10 funzionalità) è conservato come storico."
     }
   },
   "families": [
@@ -58,31 +58,31 @@
                 "en": "Catalog native selectors by agent and version",
                 "it": "Censisci i selettori per agente e versione"
               },
-              "state": "integrated",
+              "state": "qualified",
               "evidence": {
-                "revision": "73c9ace13ce9c592b6bb856878b3d5c0598226d4",
-                "date": "2026-12-27",
+                "revision": "b3fc9b769657603c49286a0ecfb323393fa7b61f",
+                "date": "2026-12-28",
                 "status": {
-                  "en": "Source present on main (the only meaning of integrated here). Test definitions are not execution receipts; a local full-suite run is recorded in the packet, not CI.",
-                  "it": "Sorgente presente su main (unico significato di integrato qui). Le definizioni dei test non sono ricevute di esecuzione; una prova locale completa è registrata nel pacchetto, non è CI."
+                  "en": "Accepted by the sponsor on 2026-12-28 at this revision, on a successful CI run with no skipped test. Not part of a release decision.",
+                  "it": "Accettata dallo sponsor il 2026-12-28 su questa revisione, con un'esecuzione CI riuscita e nessun test saltato. Non è una decisione di rilascio."
                 },
-                "scope": null,
+                "scope": "feature",
                 "links": [
                   {
                     "label": "data/codex-cli.json",
-                    "url": "https://github.com/nomed/modelaka/blob/73c9ace13ce9c592b6bb856878b3d5c0598226d4/data/codex-cli.json"
+                    "url": "https://github.com/nomed/modelaka/blob/b3fc9b769657603c49286a0ecfb323393fa7b61f/data/codex-cli.json"
                   },
                   {
                     "label": "docs/design.md",
-                    "url": "https://github.com/nomed/modelaka/blob/73c9ace13ce9c592b6bb856878b3d5c0598226d4/docs/design.md"
+                    "url": "https://github.com/nomed/modelaka/blob/b3fc9b769657603c49286a0ecfb323393fa7b61f/docs/design.md"
                   },
                   {
                     "label": "scripts/validate.mjs",
-                    "url": "https://github.com/nomed/modelaka/blob/73c9ace13ce9c592b6bb856878b3d5c0598226d4/scripts/validate.mjs"
+                    "url": "https://github.com/nomed/modelaka/blob/b3fc9b769657603c49286a0ecfb323393fa7b61f/scripts/validate.mjs"
                   },
                   {
                     "label": "test/validate.test.mjs",
-                    "url": "https://github.com/nomed/modelaka/blob/73c9ace13ce9c592b6bb856878b3d5c0598226d4/test/validate.test.mjs"
+                    "url": "https://github.com/nomed/modelaka/blob/b3fc9b769657603c49286a0ecfb323393fa7b61f/test/validate.test.mjs"
                   }
                 ]
               },
@@ -99,13 +99,26 @@
                     "en": "Every catalog row passes offline validation and names at least one source. A row tied to a version names exactly one agent version. A row without a version is never presented as an exact match.",
                     "it": "Ogni riga del catalogo supera la validazione offline e indica almeno una fonte. Una riga legata a una versione indica una sola versione dell'agente. Una riga senza versione non viene mai presentata come corrispondenza esatta."
                   },
-                  "evidence": []
+                  "evidence": [
+                    {
+                      "label": "CI run 52208446721",
+                      "url": "https://github.com/nomed/modelaka/actions/runs/52208446721"
+                    },
+                    {
+                      "label": "Receipts",
+                      "url": "https://github.com/nomed/modelaka/issues/10#issuecomment-8136665879"
+                    },
+                    {
+                      "label": "Acceptance decision",
+                      "url": "https://github.com/nomed/modelaka/issues/10#issuecomment-8138110303"
+                    }
+                  ]
                 }
               ],
               "dependencies": [],
               "limitations": {
-                "en": "Source present on main at the evidence revision; acceptance criterion approved on 2026-12-28, not yet met by a receipt; tests executed only in a local agent run, not CI.",
-                "it": "Sorgente presente su main alla revisione di evidenza; criterio di accettazione approvato il 2026-12-28, senza ancora una ricevuta; test eseguiti solo in una prova locale di un agente, non in CI."
+                "en": "Accepted for this revision only: if a file listed as evidence changes, the function goes back to review. Not released.",
+                "it": "Accettata solo per questa revisione: se cambia un file indicato come evidenza, la funzione torna in revisione. Non rilasciata."
               }
             },
             {
@@ -119,8 +132,8 @@
                 "revision": "73c9ace13ce9c592b6bb856878b3d5c0598226d4",
                 "date": "2026-12-27",
                 "status": {
-                  "en": "Part of the source is present on main, but no exact binding exists to prove the function; state kept unknown. Test definitions are not execution receipts; a local full-suite run is recorded in the packet, not CI.",
-                  "it": "Parte del sorgente è presente su main, ma nessuna corrispondenza esatta dimostra la funzione; stato lasciato sconosciuto. Le definizioni dei test non sono ricevute di esecuzione; una prova locale completa è registrata nel pacchetto, non è CI."
+                  "en": "Part of the source is present on main, but no exact binding exists to prove the function; state kept unknown. Test definitions are not execution receipts; the test suite has passed in CI at b3fc9b7, but this criterion has no complete receipt yet.",
+                  "it": "Parte del sorgente è presente su main, ma nessuna corrispondenza esatta dimostra la funzione; stato lasciato sconosciuto. Le definizioni dei test non sono ricevute di esecuzione; i test sono passati in CI su b3fc9b7, ma questo criterio non ha ancora una ricevuta completa."
                 },
                 "scope": null,
                 "links": [
@@ -202,8 +215,8 @@
                 "revision": "73c9ace13ce9c592b6bb856878b3d5c0598226d4",
                 "date": "2026-12-27",
                 "status": {
-                  "en": "Source present on main (the only meaning of integrated here). Test definitions are not execution receipts; a local full-suite run is recorded in the packet, not CI.",
-                  "it": "Sorgente presente su main (unico significato di integrato qui). Le definizioni dei test non sono ricevute di esecuzione; una prova locale completa è registrata nel pacchetto, non è CI."
+                  "en": "Source present on main (the only meaning of integrated here). Test definitions are not execution receipts; the test suite has passed in CI at b3fc9b7, but this criterion has no complete receipt yet.",
+                  "it": "Sorgente presente su main (unico significato di integrato qui). Le definizioni dei test non sono ricevute di esecuzione; i test sono passati in CI su b3fc9b7, ma questo criterio non ha ancora una ricevuta completa."
                 },
                 "scope": null,
                 "links": [
@@ -259,8 +272,8 @@
               ],
               "dependencies": [],
               "limitations": {
-                "en": "Source present on main at the evidence revision; acceptance criterion approved on 2026-12-28, not yet met by a receipt; tests executed only in a local agent run, not CI.",
-                "it": "Sorgente presente su main alla revisione di evidenza; criterio di accettazione approvato il 2026-12-28, senza ancora una ricevuta; test eseguiti solo in una prova locale di un agente, non in CI."
+                "en": "Source present on main at the evidence revision; acceptance criterion approved on 2026-12-28, not yet met by a complete receipt; the test suite has passed in CI at b3fc9b7.",
+                "it": "Sorgente presente su main alla revisione di evidenza; criterio di accettazione approvato il 2026-12-28, senza ancora una ricevuta completa; i test sono passati in CI su b3fc9b7."
               }
             },
             {
@@ -274,8 +287,8 @@
                 "revision": "73c9ace13ce9c592b6bb856878b3d5c0598226d4",
                 "date": "2026-12-27",
                 "status": {
-                  "en": "Source present on main (the only meaning of integrated here). Test definitions are not execution receipts; a local full-suite run is recorded in the packet, not CI.",
-                  "it": "Sorgente presente su main (unico significato di integrato qui). Le definizioni dei test non sono ricevute di esecuzione; una prova locale completa è registrata nel pacchetto, non è CI."
+                  "en": "Source present on main (the only meaning of integrated here). Test definitions are not execution receipts; the test suite has passed in CI at b3fc9b7, but this criterion has no complete receipt yet.",
+                  "it": "Sorgente presente su main (unico significato di integrato qui). Le definizioni dei test non sono ricevute di esecuzione; i test sono passati in CI su b3fc9b7, ma questo criterio non ha ancora una ricevuta completa."
                 },
                 "scope": null,
                 "links": [
@@ -315,8 +328,8 @@
               ],
               "dependencies": [],
               "limitations": {
-                "en": "Source present on main at the evidence revision; acceptance criterion approved on 2026-12-28, not yet met by a receipt; tests executed only in a local agent run, not CI.",
-                "it": "Sorgente presente su main alla revisione di evidenza; criterio di accettazione approvato il 2026-12-28, senza ancora una ricevuta; test eseguiti solo in una prova locale di un agente, non in CI."
+                "en": "Source present on main at the evidence revision; acceptance criterion approved on 2026-12-28, not yet met by a complete receipt; the test suite has passed in CI at b3fc9b7.",
+                "it": "Sorgente presente su main alla revisione di evidenza; criterio di accettazione approvato il 2026-12-28, senza ancora una ricevuta completa; i test sono passati in CI su b3fc9b7."
               }
             },
             {
@@ -330,8 +343,8 @@
                 "revision": "73c9ace13ce9c592b6bb856878b3d5c0598226d4",
                 "date": "2026-12-27",
                 "status": {
-                  "en": "Source present on main (the only meaning of integrated here). Test definitions are not execution receipts; a local full-suite run is recorded in the packet, not CI.",
-                  "it": "Sorgente presente su main (unico significato di integrato qui). Le definizioni dei test non sono ricevute di esecuzione; una prova locale completa è registrata nel pacchetto, non è CI."
+                  "en": "Source present on main (the only meaning of integrated here). Test definitions are not execution receipts; the test suite has passed in CI at b3fc9b7, but this criterion has no complete receipt yet.",
+                  "it": "Sorgente presente su main (unico significato di integrato qui). Le definizioni dei test non sono ricevute di esecuzione; i test sono passati in CI su b3fc9b7, ma questo criterio non ha ancora una ricevuta completa."
                 },
                 "scope": null,
                 "links": [
@@ -437,8 +450,8 @@
                 "revision": "73c9ace13ce9c592b6bb856878b3d5c0598226d4",
                 "date": "2026-12-27",
                 "status": {
-                  "en": "Source present on main (the only meaning of integrated here). Test definitions are not execution receipts; a local full-suite run is recorded in the packet, not CI.",
-                  "it": "Sorgente presente su main (unico significato di integrato qui). Le definizioni dei test non sono ricevute di esecuzione; una prova locale completa è registrata nel pacchetto, non è CI."
+                  "en": "Source present on main (the only meaning of integrated here). Test definitions are not execution receipts; the test suite has passed in CI at b3fc9b7, but this criterion has no complete receipt yet.",
+                  "it": "Sorgente presente su main (unico significato di integrato qui). Le definizioni dei test non sono ricevute di esecuzione; i test sono passati in CI su b3fc9b7, ma questo criterio non ha ancora una ricevuta completa."
                 },
                 "scope": null,
                 "links": [
@@ -482,8 +495,8 @@
               ],
               "dependencies": [],
               "limitations": {
-                "en": "Source present on main at the evidence revision; acceptance criterion approved on 2026-12-28, not yet met by a receipt; tests executed only in a local agent run, not CI.",
-                "it": "Sorgente presente su main alla revisione di evidenza; criterio di accettazione approvato il 2026-12-28, senza ancora una ricevuta; test eseguiti solo in una prova locale di un agente, non in CI."
+                "en": "Source present on main at the evidence revision; acceptance criterion approved on 2026-12-28, not yet met by a complete receipt; the test suite has passed in CI at b3fc9b7.",
+                "it": "Sorgente presente su main alla revisione di evidenza; criterio di accettazione approvato il 2026-12-28, senza ancora una ricevuta completa; i test sono passati in CI su b3fc9b7."
               }
             },
             {
@@ -497,8 +510,8 @@
                 "revision": "73c9ace13ce9c592b6bb856878b3d5c0598226d4",
                 "date": "2026-12-27",
                 "status": {
-                  "en": "Source present on main (the only meaning of integrated here). Test definitions are not execution receipts; a local full-suite run is recorded in the packet, not CI.",
-                  "it": "Sorgente presente su main (unico significato di integrato qui). Le definizioni dei test non sono ricevute di esecuzione; una prova locale completa è registrata nel pacchetto, non è CI."
+                  "en": "Source present on main (the only meaning of integrated here). Test definitions are not execution receipts; the test suite has passed in CI at b3fc9b7, but this criterion has no complete receipt yet.",
+                  "it": "Sorgente presente su main (unico significato di integrato qui). Le definizioni dei test non sono ricevute di esecuzione; i test sono passati in CI su b3fc9b7, ma questo criterio non ha ancora una ricevuta completa."
                 },
                 "scope": null,
                 "links": [
@@ -557,8 +570,8 @@
                 "revision": "73c9ace13ce9c592b6bb856878b3d5c0598226d4",
                 "date": "2026-12-27",
                 "status": {
-                  "en": "Source present on main (the only meaning of integrated here). Test definitions are not execution receipts; a local full-suite run is recorded in the packet, not CI.",
-                  "it": "Sorgente presente su main (unico significato di integrato qui). Le definizioni dei test non sono ricevute di esecuzione; una prova locale completa è registrata nel pacchetto, non è CI."
+                  "en": "Source present on main (the only meaning of integrated here). Test definitions are not execution receipts; the test suite has passed in CI at b3fc9b7, but this criterion has no complete receipt yet.",
+                  "it": "Sorgente presente su main (unico significato di integrato qui). Le definizioni dei test non sono ricevute di esecuzione; i test sono passati in CI su b3fc9b7, ma questo criterio non ha ancora una ricevuta completa."
                 },
                 "scope": null,
                 "links": [
@@ -606,8 +619,8 @@
               ],
               "dependencies": [],
               "limitations": {
-                "en": "Source present on main at the evidence revision; acceptance criterion approved on 2026-12-28, not yet met by a receipt; tests executed only in a local agent run, not CI.",
-                "it": "Sorgente presente su main alla revisione di evidenza; criterio di accettazione approvato il 2026-12-28, senza ancora una ricevuta; test eseguiti solo in una prova locale di un agente, non in CI."
+                "en": "Source present on main at the evidence revision; acceptance criterion approved on 2026-12-28, not yet met by a complete receipt; the test suite has passed in CI at b3fc9b7.",
+                "it": "Sorgente presente su main alla revisione di evidenza; criterio di accettazione approvato il 2026-12-28, senza ancora una ricevuta completa; i test sono passati in CI su b3fc9b7."
               }
             },
             {
@@ -621,8 +634,8 @@
                 "revision": "73c9ace13ce9c592b6bb856878b3d5c0598226d4",
                 "date": "2026-12-27",
                 "status": {
-                  "en": "Source present on main (the only meaning of integrated here). Test definitions are not execution receipts; a local full-suite run is recorded in the packet, not CI.",
-                  "it": "Sorgente presente su main (unico significato di integrato qui). Le definizioni dei test non sono ricevute di esecuzione; una prova locale completa è registrata nel pacchetto, non è CI."
+                  "en": "Source present on main (the only meaning of integrated here). Test definitions are not execution receipts; the test suite has passed in CI at b3fc9b7, but this criterion has no complete receipt yet.",
+                  "it": "Sorgente presente su main (unico significato di integrato qui). Le definizioni dei test non sono ricevute di esecuzione; i test sono passati in CI su b3fc9b7, ma questo criterio non ha ancora una ricevuta completa."
                 },
                 "scope": null,
                 "links": [
@@ -670,8 +683,8 @@
               ],
               "dependencies": [],
               "limitations": {
-                "en": "Source present on main at the evidence revision; acceptance criterion approved on 2026-12-28, not yet met by a receipt; tests executed only in a local agent run, not CI.",
-                "it": "Sorgente presente su main alla revisione di evidenza; criterio di accettazione approvato il 2026-12-28, senza ancora una ricevuta; test eseguiti solo in una prova locale di un agente, non in CI."
+                "en": "Source present on main at the evidence revision; acceptance criterion approved on 2026-12-28, not yet met by a complete receipt; the test suite has passed in CI at b3fc9b7.",
+                "it": "Sorgente presente su main alla revisione di evidenza; criterio di accettazione approvato il 2026-12-28, senza ancora una ricevuta completa; i test sono passati in CI su b3fc9b7."
               }
             }
           ]
@@ -699,39 +712,39 @@
                 "en": "Preserve provenance and unresolved observations",
                 "it": "Conserva provenienza e osservazioni irrisolte"
               },
-              "state": "integrated",
+              "state": "qualified",
               "evidence": {
-                "revision": "73c9ace13ce9c592b6bb856878b3d5c0598226d4",
-                "date": "2026-12-27",
+                "revision": "b3fc9b769657603c49286a0ecfb323393fa7b61f",
+                "date": "2026-12-28",
                 "status": {
-                  "en": "Source present on main (the only meaning of integrated here). Test definitions are not execution receipts; a local full-suite run is recorded in the packet, not CI.",
-                  "it": "Sorgente presente su main (unico significato di integrato qui). Le definizioni dei test non sono ricevute di esecuzione; una prova locale completa è registrata nel pacchetto, non è CI."
+                  "en": "Accepted by the sponsor on 2026-12-28 at this revision, on a successful CI run with no skipped test. Not part of a release decision.",
+                  "it": "Accettata dallo sponsor il 2026-12-28 su questa revisione, con un'esecuzione CI riuscita e nessun test saltato. Non è una decisione di rilascio."
                 },
-                "scope": null,
+                "scope": "feature",
                 "links": [
                   {
                     "label": "docs/design.md",
-                    "url": "https://github.com/nomed/modelaka/blob/73c9ace13ce9c592b6bb856878b3d5c0598226d4/docs/design.md"
+                    "url": "https://github.com/nomed/modelaka/blob/b3fc9b769657603c49286a0ecfb323393fa7b61f/docs/design.md"
                   },
                   {
                     "label": "docs/evidence/2026-12-08-copilot-cli-1-0-121-2-acp-probe.md",
-                    "url": "https://github.com/nomed/modelaka/blob/73c9ace13ce9c592b6bb856878b3d5c0598226d4/docs/evidence/2026-12-08-copilot-cli-1-0-121-2-acp-probe.md"
+                    "url": "https://github.com/nomed/modelaka/blob/b3fc9b769657603c49286a0ecfb323393fa7b61f/docs/evidence/2026-12-08-copilot-cli-1-0-121-2-acp-probe.md"
                   },
                   {
                     "label": "scripts/validate.mjs",
-                    "url": "https://github.com/nomed/modelaka/blob/73c9ace13ce9c592b6bb856878b3d5c0598226d4/scripts/validate.mjs"
+                    "url": "https://github.com/nomed/modelaka/blob/b3fc9b769657603c49286a0ecfb323393fa7b61f/scripts/validate.mjs"
                   },
                   {
                     "label": "knowledge/extract.mjs",
-                    "url": "https://github.com/nomed/modelaka/blob/73c9ace13ce9c592b6bb856878b3d5c0598226d4/knowledge/extract.mjs"
+                    "url": "https://github.com/nomed/modelaka/blob/b3fc9b769657603c49286a0ecfb323393fa7b61f/knowledge/extract.mjs"
                   },
                   {
                     "label": "test/validate.test.mjs",
-                    "url": "https://github.com/nomed/modelaka/blob/73c9ace13ce9c592b6bb856878b3d5c0598226d4/test/validate.test.mjs"
+                    "url": "https://github.com/nomed/modelaka/blob/b3fc9b769657603c49286a0ecfb323393fa7b61f/test/validate.test.mjs"
                   },
                   {
                     "label": "test/knowledge-extract.test.mjs",
-                    "url": "https://github.com/nomed/modelaka/blob/73c9ace13ce9c592b6bb856878b3d5c0598226d4/test/knowledge-extract.test.mjs"
+                    "url": "https://github.com/nomed/modelaka/blob/b3fc9b769657603c49286a0ecfb323393fa7b61f/test/knowledge-extract.test.mjs"
                   }
                 ]
               },
@@ -752,13 +765,26 @@
                     "en": "Every catalog row and every extracted claim points to its source. Something only reported by a source stays labelled that way. Missing data or a failed fetch never becomes a negative fact.",
                     "it": "Ogni riga del catalogo e ogni affermazione estratta rimanda alla sua fonte. Ciò che è solo dichiarato da una fonte resta etichettato così. Un dato mancante o un recupero fallito non diventa mai un fatto negativo."
                   },
-                  "evidence": []
+                  "evidence": [
+                    {
+                      "label": "CI run 52208446721",
+                      "url": "https://github.com/nomed/modelaka/actions/runs/52208446721"
+                    },
+                    {
+                      "label": "Receipts",
+                      "url": "https://github.com/nomed/modelaka/issues/10#issuecomment-8136665879"
+                    },
+                    {
+                      "label": "Acceptance decision",
+                      "url": "https://github.com/nomed/modelaka/issues/10#issuecomment-8138110303"
+                    }
+                  ]
                 }
               ],
               "dependencies": [],
               "limitations": {
-                "en": "Source present on main at the evidence revision; acceptance criterion approved on 2026-12-28, not yet met by a receipt; tests executed only in a local agent run, not CI.",
-                "it": "Sorgente presente su main alla revisione di evidenza; criterio di accettazione approvato il 2026-12-28, senza ancora una ricevuta; test eseguiti solo in una prova locale di un agente, non in CI."
+                "en": "Accepted for this revision only: if a file listed as evidence changes, the function goes back to review. Not released.",
+                "it": "Accettata solo per questa revisione: se cambia un file indicato come evidenza, la funzione torna in revisione. Non rilasciata."
               }
             },
             {
@@ -772,8 +798,8 @@
                 "revision": "73c9ace13ce9c592b6bb856878b3d5c0598226d4",
                 "date": "2026-12-27",
                 "status": {
-                  "en": "Source present on main (the only meaning of integrated here). Test definitions are not execution receipts; a local full-suite run is recorded in the packet, not CI.",
-                  "it": "Sorgente presente su main (unico significato di integrato qui). Le definizioni dei test non sono ricevute di esecuzione; una prova locale completa è registrata nel pacchetto, non è CI."
+                  "en": "Source present on main (the only meaning of integrated here). Test definitions are not execution receipts; the test suite has passed in CI at b3fc9b7, but this criterion has no complete receipt yet.",
+                  "it": "Sorgente presente su main (unico significato di integrato qui). Le definizioni dei test non sono ricevute di esecuzione; i test sono passati in CI su b3fc9b7, ma questo criterio non ha ancora una ricevuta completa."
                 },
                 "scope": null,
                 "links": [
@@ -851,27 +877,27 @@
                 "en": "Govern knowledge sources by rights and freshness",
                 "it": "Governa le fonti per diritti e freschezza"
               },
-              "state": "integrated",
+              "state": "qualified",
               "evidence": {
-                "revision": "73c9ace13ce9c592b6bb856878b3d5c0598226d4",
-                "date": "2026-12-27",
+                "revision": "b3fc9b769657603c49286a0ecfb323393fa7b61f",
+                "date": "2026-12-28",
                 "status": {
-                  "en": "Source present on main (the only meaning of integrated here). Test definitions are not execution receipts; a local full-suite run is recorded in the packet, not CI.",
-                  "it": "Sorgente presente su main (unico significato di integrato qui). Le definizioni dei test non sono ricevute di esecuzione; una prova locale completa è registrata nel pacchetto, non è CI."
+                  "en": "Accepted by the sponsor on 2026-12-28 at this revision, on a successful CI run with no skipped test. Not part of a release decision.",
+                  "it": "Accettata dallo sponsor il 2026-12-28 su questa revisione, con un'esecuzione CI riuscita e nessun test saltato. Non è una decisione di rilascio."
                 },
-                "scope": null,
+                "scope": "feature",
                 "links": [
                   {
                     "label": "knowledge/sources.json",
-                    "url": "https://github.com/nomed/modelaka/blob/73c9ace13ce9c592b6bb856878b3d5c0598226d4/knowledge/sources.json"
+                    "url": "https://github.com/nomed/modelaka/blob/b3fc9b769657603c49286a0ecfb323393fa7b61f/knowledge/sources.json"
                   },
                   {
                     "label": "knowledge/README.md",
-                    "url": "https://github.com/nomed/modelaka/blob/73c9ace13ce9c592b6bb856878b3d5c0598226d4/knowledge/README.md"
+                    "url": "https://github.com/nomed/modelaka/blob/b3fc9b769657603c49286a0ecfb323393fa7b61f/knowledge/README.md"
                   },
                   {
                     "label": "test/knowledge-sources.test.mjs",
-                    "url": "https://github.com/nomed/modelaka/blob/73c9ace13ce9c592b6bb856878b3d5c0598226d4/test/knowledge-sources.test.mjs"
+                    "url": "https://github.com/nomed/modelaka/blob/b3fc9b769657603c49286a0ecfb323393fa7b61f/test/knowledge-sources.test.mjs"
                   }
                 ]
               },
@@ -892,13 +918,26 @@
                     "en": "Every source states its authority, location, access and publication rules, and stage. It has a check interval and a maximum age, or both are explicitly empty because it is not polled. A restricted source is never used as an approved one.",
                     "it": "Ogni fonte dichiara autorità, posizione, regole di accesso e pubblicazione e stato. Ha un intervallo di controllo e un'età massima, oppure entrambi sono esplicitamente vuoti perché non viene interrogata. Una fonte con restrizioni non viene mai usata come approvata."
                   },
-                  "evidence": []
+                  "evidence": [
+                    {
+                      "label": "CI run 52208446721",
+                      "url": "https://github.com/nomed/modelaka/actions/runs/52208446721"
+                    },
+                    {
+                      "label": "Receipts",
+                      "url": "https://github.com/nomed/modelaka/issues/10#issuecomment-8136665879"
+                    },
+                    {
+                      "label": "Acceptance decision",
+                      "url": "https://github.com/nomed/modelaka/issues/10#issuecomment-8138110303"
+                    }
+                  ]
                 }
               ],
               "dependencies": [],
               "limitations": {
-                "en": "Source present on main at the evidence revision; acceptance criterion approved on 2026-12-28, not yet met by a receipt; tests executed only in a local agent run, not CI.",
-                "it": "Sorgente presente su main alla revisione di evidenza; criterio di accettazione approvato il 2026-12-28, senza ancora una ricevuta; test eseguiti solo in una prova locale di un agente, non in CI."
+                "en": "Accepted for this revision only: if a file listed as evidence changes, the function goes back to review. Not released.",
+                "it": "Accettata solo per questa revisione: se cambia un file indicato come evidenza, la funzione torna in revisione. Non rilasciata."
               }
             }
           ]
@@ -931,8 +970,8 @@
                 "revision": "73c9ace13ce9c592b6bb856878b3d5c0598226d4",
                 "date": "2026-12-27",
                 "status": {
-                  "en": "Source present on main (the only meaning of integrated here). Test definitions are not execution receipts; a local full-suite run is recorded in the packet, not CI.",
-                  "it": "Sorgente presente su main (unico significato di integrato qui). Le definizioni dei test non sono ricevute di esecuzione; una prova locale completa è registrata nel pacchetto, non è CI."
+                  "en": "Source present on main (the only meaning of integrated here). Test definitions are not execution receipts; the test suite has passed in CI at b3fc9b7, but this criterion has no complete receipt yet.",
+                  "it": "Sorgente presente su main (unico significato di integrato qui). Le definizioni dei test non sono ricevute di esecuzione; i test sono passati in CI su b3fc9b7, ma questo criterio non ha ancora una ricevuta completa."
                 },
                 "scope": null,
                 "links": [
@@ -972,8 +1011,8 @@
               ],
               "dependencies": [],
               "limitations": {
-                "en": "Source present on main at the evidence revision; acceptance criterion approved on 2026-12-28, not yet met by a receipt; tests executed only in a local agent run, not CI.",
-                "it": "Sorgente presente su main alla revisione di evidenza; criterio di accettazione approvato il 2026-12-28, senza ancora una ricevuta; test eseguiti solo in una prova locale di un agente, non in CI."
+                "en": "Source present on main at the evidence revision; acceptance criterion approved on 2026-12-28, not yet met by a complete receipt; the test suite has passed in CI at b3fc9b7.",
+                "it": "Sorgente presente su main alla revisione di evidenza; criterio di accettazione approvato il 2026-12-28, senza ancora una ricevuta completa; i test sono passati in CI su b3fc9b7."
               }
             },
             {
@@ -982,35 +1021,39 @@
                 "en": "Keep identity metadata separate from account access",
                 "it": "Mantieni separati metadati di identità e accesso dell'account"
               },
-              "state": "integrated",
+              "state": "qualified",
               "evidence": {
-                "revision": "73c9ace13ce9c592b6bb856878b3d5c0598226d4",
-                "date": "2026-12-27",
+                "revision": "b3fc9b769657603c49286a0ecfb323393fa7b61f",
+                "date": "2026-12-28",
                 "status": {
-                  "en": "Source present on main (the only meaning of integrated here). Test definitions are not execution receipts; a local full-suite run is recorded in the packet, not CI.",
-                  "it": "Sorgente presente su main (unico significato di integrato qui). Le definizioni dei test non sono ricevute di esecuzione; una prova locale completa è registrata nel pacchetto, non è CI."
+                  "en": "Accepted by the sponsor on 2026-12-28 at this revision, on a successful CI run with no skipped test. Not part of a release decision.",
+                  "it": "Accettata dallo sponsor il 2026-12-28 su questa revisione, con un'esecuzione CI riuscita e nessun test saltato. Non è una decisione di rilascio."
                 },
-                "scope": null,
+                "scope": "feature",
                 "links": [
                   {
                     "label": "docs/consumer-api.md",
-                    "url": "https://github.com/nomed/modelaka/blob/73c9ace13ce9c592b6bb856878b3d5c0598226d4/docs/consumer-api.md"
+                    "url": "https://github.com/nomed/modelaka/blob/b3fc9b769657603c49286a0ecfb323393fa7b61f/docs/consumer-api.md"
                   },
                   {
                     "label": "docs/design.md",
-                    "url": "https://github.com/nomed/modelaka/blob/73c9ace13ce9c592b6bb856878b3d5c0598226d4/docs/design.md"
+                    "url": "https://github.com/nomed/modelaka/blob/b3fc9b769657603c49286a0ecfb323393fa7b61f/docs/design.md"
                   },
                   {
                     "label": "scripts/discover.mjs",
-                    "url": "https://github.com/nomed/modelaka/blob/73c9ace13ce9c592b6bb856878b3d5c0598226d4/scripts/discover.mjs"
+                    "url": "https://github.com/nomed/modelaka/blob/b3fc9b769657603c49286a0ecfb323393fa7b61f/scripts/discover.mjs"
                   },
                   {
                     "label": "test/discover.test.mjs",
-                    "url": "https://github.com/nomed/modelaka/blob/73c9ace13ce9c592b6bb856878b3d5c0598226d4/test/discover.test.mjs"
+                    "url": "https://github.com/nomed/modelaka/blob/b3fc9b769657603c49286a0ecfb323393fa7b61f/test/discover.test.mjs"
                   },
                   {
                     "label": "test/api.test.mjs",
-                    "url": "https://github.com/nomed/modelaka/blob/73c9ace13ce9c592b6bb856878b3d5c0598226d4/test/api.test.mjs"
+                    "url": "https://github.com/nomed/modelaka/blob/b3fc9b769657603c49286a0ecfb323393fa7b61f/test/api.test.mjs"
+                  },
+                  {
+                    "label": "test/published-fields.test.mjs",
+                    "url": "https://github.com/nomed/modelaka/blob/b3fc9b769657603c49286a0ecfb323393fa7b61f/test/published-fields.test.mjs"
                   }
                 ]
               },
@@ -1027,13 +1070,26 @@
                     "en": "No published file contains account, access-right, credential or subscription data. The one allowed field is a flag stating that access was not checked. An automated test on the finished files fails if any other is added.",
                     "it": "Nessun file pubblicato contiene campi di account, diritti di accesso, credenziali o abbonamento. L'unico campo ammesso è l'indicazione che l'accesso non è stato controllato. Un test automatico sui file finiti fallisce se ne viene aggiunto un altro."
                   },
-                  "evidence": []
+                  "evidence": [
+                    {
+                      "label": "CI run 52208446721",
+                      "url": "https://github.com/nomed/modelaka/actions/runs/52208446721"
+                    },
+                    {
+                      "label": "Receipts",
+                      "url": "https://github.com/nomed/modelaka/issues/10#issuecomment-8136665879"
+                    },
+                    {
+                      "label": "Acceptance decision",
+                      "url": "https://github.com/nomed/modelaka/issues/10#issuecomment-8138110303"
+                    }
+                  ]
                 }
               ],
               "dependencies": [],
               "limitations": {
-                "en": "Source present on main at the evidence revision; acceptance criterion approved on 2026-12-28, not yet met by a receipt; tests executed only in a local agent run, not CI.",
-                "it": "Sorgente presente su main alla revisione di evidenza; criterio di accettazione approvato il 2026-12-28, senza ancora una ricevuta; test eseguiti solo in una prova locale di un agente, non in CI."
+                "en": "Accepted for this revision only: if a file listed as evidence changes, the function goes back to review. Not released.",
+                "it": "Accettata solo per questa revisione: se cambia un file indicato come evidenza, la funzione torna in revisione. Non rilasciata."
               }
             },
             {
@@ -1047,8 +1103,8 @@
                 "revision": "73c9ace13ce9c592b6bb856878b3d5c0598226d4",
                 "date": "2026-12-27",
                 "status": {
-                  "en": "Source present on main (the only meaning of integrated here). Test definitions are not execution receipts; a local full-suite run is recorded in the packet, not CI.",
-                  "it": "Sorgente presente su main (unico significato di integrato qui). Le definizioni dei test non sono ricevute di esecuzione; una prova locale completa è registrata nel pacchetto, non è CI."
+                  "en": "Source present on main (the only meaning of integrated here). Test definitions are not execution receipts; the test suite has passed in CI at b3fc9b7, but this criterion has no complete receipt yet.",
+                  "it": "Sorgente presente su main (unico significato di integrato qui). Le definizioni dei test non sono ricevute di esecuzione; i test sono passati in CI su b3fc9b7, ma questo criterio non ha ancora una ricevuta completa."
                 },
                 "scope": null,
                 "links": [
@@ -1177,8 +1233,8 @@
       "it": "Nessuna corrispondenza esatta nei dati della v0.3.0; nessuna abilitazione account, esecuzione o classifica universale."
     },
     {
-      "en": "Denominator of 15 accepted; no feature has independent acceptance and the approved acceptance criteria have no receipts attached. No authenticated portal browser verification.",
-      "it": "Denominatore di 15 accettato; nessuna funzionalità ha accettazione indipendente e i criteri di accettazione approvati non hanno ancora ricevute allegate. Nessuna verifica browser del portale autenticato."
+      "en": "Denominator of 15 accepted; four features are accepted on CI receipts, the other eleven are not. No authenticated portal browser verification.",
+      "it": "Denominatore di 15 accettato; quattro funzionalità sono accettate con ricevute CI, le altre undici no. Nessuna verifica browser del portale autenticato."
     },
     {
       "en": "Knowledge Foundation K01–K12 is delivered through #29; its reader-facing capabilities are leaves here, while runner, chart and image are out of scope.",

@@ -62,11 +62,11 @@ test('ART preview staging requires the complete site and copies only the canonic
   }finally{rmSync(out,{recursive:true,force:true});}
 });
 
-test('accepted scope: 15 approved leaves, no promotion, approved criteria without receipts, history kept',()=>{
+test('accepted scope: 15 approved leaves, only the four accepted ones qualified, history kept',()=>{
   assert.equal(m.scope.id,'modelaka-atlas-candidate-2026-12-27');assert.equal(fs.length,15);
   const n=s=>fs.filter(f=>f.state===s).length;
-  assert.equal(n('integrated'),14);assert.equal(n('unknown'),1);
-  for(const s of ['implemented','qualified','released','missing','designed','approved-deviation'])assert.equal(n(s),0,s);
+  assert.equal(n('integrated'),10);assert.deepEqual(ids(fs.filter(f=>f.state==='qualified')).sort(),['API-02','EVD-01','EVD-03','ID-01']);assert.equal(n('unknown'),1);
+  for(const s of ['implemented','released','missing','designed','approved-deviation'])assert.equal(n(s),0,s);
   const impl=['implemented','integrated','qualified','released'];
   assert.equal(fs.filter(f=>impl.includes(f.state)).length/fs.length,14/15);
   // The approved document owns the wording; the register repeats it exactly.
@@ -75,8 +75,13 @@ test('accepted scope: 15 approved leaves, no promotion, approved criteria withou
   const approved=new Map(doc.split(/^### /m).slice(1).map(p=>[p.match(/^\S+/)[0],{en:p.match(/^- \*\*Criterion \(EN\):\*\* (.+)$/m)[1],it:p.match(/^- \*\*Criterio \(IT\):\*\* (.+)$/m)[1]}]));
   assert.deepEqual([...approved.keys()].sort(),ids(fs).sort());
   for(const f of fs){
-    assert.equal(f.evidence.revision,m.source.revision,f.id);assert.equal(f.criteria.length,1,f.id);
-    assert.deepEqual(f.criteria[0].text,approved.get(f.id),f.id);assert.deepEqual(f.criteria[0].evidence,[],f.id);
+    assert.equal(f.criteria.length,1,f.id);assert.deepEqual(f.criteria[0].text,approved.get(f.id),f.id);
+    if(f.state==='qualified'){
+      // A CI run and the recorded acceptance decision; every cited file is at the accepted commit.
+      const urls=f.criteria[0].evidence.map(l=>l.url);
+      assert.equal(f.evidence.revision,'b3fc9b769657603c49286a0ecfb323393fa7b61f',f.id);assert.ok(urls.some(u=>u.endsWith('/actions/runs/52208446721')),f.id);assert.ok(urls.some(u=>u.endsWith('#issuecomment-8138110303')),f.id);
+      assert.ok(f.evidence.links.every(l=>l.url.includes('/blob/'+f.evidence.revision+'/')),f.id);
+    }else{assert.equal(f.evidence.revision,m.source.revision,f.id);assert.deepEqual(f.criteria[0].evidence,[],f.id);}
   }
   const h=JSON.parse(readFileSync(new URL('../atlas/history/model-modelaka-atlas-candidate-2026-12-25.json',import.meta.url),'utf8'));
   assert.equal(h.scope.id,m.scope.previousId);assert.equal(h.scope.status,'proposed');

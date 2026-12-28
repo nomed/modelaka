@@ -62,15 +62,16 @@ test('ART preview staging requires the complete site and copies only the canonic
   }finally{rmSync(out,{recursive:true,force:true});}
 });
 
-test('accepted scope: 15 approved leaves, only the nine accepted ones qualified, history kept',()=>{
+test('accepted scope: 15 approved leaves, only the ten accepted ones qualified, history kept',()=>{
   assert.equal(m.scope.id,'modelaka-atlas-candidate-2026-12-27');assert.equal(fs.length,15);
   const n=s=>fs.filter(f=>f.state===s).length;
   // Each decision covers the listed leaves at one commit, on one CI run.
   const decisions=[
     {leaves:['ID-01','EVD-01','EVD-03','API-02'],revision:'b3fc9b769657603c49286a0ecfb323393fa7b61f',run:'52208446721',comment:'8138110303'},
     {leaves:['INT-01','INT-02','COV-01','API-01','API-03'],revision:'e87d2d144e006a83a801b502cb5d3e65c0572f21',run:'52219615125',comment:'8138356097'},
+    {leaves:['EVD-02'],revision:'8b6548d1775ad4aa47d820bd4c9928152bbea7f4',run:'52229559866',comment:'8140243450'},
   ];
-  assert.equal(n('integrated'),5);assert.deepEqual(ids(fs.filter(f=>f.state==='qualified')).sort(),decisions.flatMap(d=>d.leaves).sort());assert.equal(n('unknown'),1);
+  assert.equal(n('integrated'),4);assert.deepEqual(ids(fs.filter(f=>f.state==='qualified')).sort(),decisions.flatMap(d=>d.leaves).sort());assert.equal(n('unknown'),1);
   for(const s of ['implemented','released','missing','designed','approved-deviation'])assert.equal(n(s),0,s);
   const impl=['implemented','integrated','qualified','released'];
   assert.equal(fs.filter(f=>impl.includes(f.state)).length/fs.length,14/15);

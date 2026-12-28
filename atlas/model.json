@@ -32,8 +32,8 @@
       "denominator": 15
     },
     "note": {
-      "en": "Accepted denominator of 15 features (sponsor decision 2026-12-27, relayed). Integrated means only source present on main; it is not feature acceptance, and published release is separate. The sponsor approved the acceptance criteria on 2026-12-28; on the same day the sponsor accepted nine leaves (ID-01, INT-01, INT-02, COV-01, EVD-01, EVD-03, API-01, API-02, API-03), each at its own evidence revision; the source revision applies to the others. The 2026-12-25 candidate (10 features) is kept as history.",
-      "it": "Denominatore accettato di 15 funzionalità (decisione dello sponsor 2026-12-27, riportata). Integrato indica solo sorgente presente su main, non accettazione della funzionalità; la release pubblicata è separata. Lo sponsor ha approvato i criteri di accettazione il 2026-12-28; lo stesso giorno lo sponsor ha accettato nove funzioni (ID-01, INT-01, INT-02, COV-01, EVD-01, EVD-03, API-01, API-02, API-03), ciascuna alla propria revisione di evidenza; la revisione del sorgente vale per le altre. Il candidato del 2026-12-25 (10 funzionalità) è conservato come storico."
+      "en": "Accepted denominator of 15 features (sponsor decision 2026-12-27, relayed). Integrated means only source present on main; it is not feature acceptance, and published release is separate. The sponsor approved the acceptance criteria on 2026-12-28; on the same day the sponsor accepted ten leaves (ID-01, INT-01, INT-02, COV-01, EVD-01, EVD-02, EVD-03, API-01, API-02, API-03), each at its own evidence revision; the source revision applies to the others. The 2026-12-25 candidate (10 features) is kept as history.",
+      "it": "Denominatore accettato di 15 funzionalità (decisione dello sponsor 2026-12-27, riportata). Integrato indica solo sorgente presente su main, non accettazione della funzionalità; la release pubblicata è separata. Lo sponsor ha approvato i criteri di accettazione il 2026-12-28; lo stesso giorno lo sponsor ha accettato dieci funzioni (ID-01, INT-01, INT-02, COV-01, EVD-01, EVD-02, EVD-03, API-01, API-02, API-03), ciascuna alla propria revisione di evidenza; la revisione del sorgente vale per le altre. Il candidato del 2026-12-25 (10 funzionalità) è conservato come storico."
     }
   },
   "families": [
@@ -856,55 +856,55 @@
                 "en": "Maintain a durable knowledge archive",
                 "it": "Mantieni un archivio della conoscenza durevole"
               },
-              "state": "integrated",
+              "state": "qualified",
               "evidence": {
-                "revision": "73c9ace13ce9c592b6bb856878b3d5c0598226d4",
-                "date": "2026-12-27",
+                "revision": "8b6548d1775ad4aa47d820bd4c9928152bbea7f4",
+                "date": "2026-12-28",
                 "status": {
-                  "en": "Source present on main (the only meaning of integrated here). Test definitions are not execution receipts; the test suite has passed in CI at b3fc9b7, but this criterion has no complete receipt yet.",
-                  "it": "Sorgente presente su main (unico significato di integrato qui). Le definizioni dei test non sono ricevute di esecuzione; i test sono passati in CI su b3fc9b7, ma questo criterio non ha ancora una ricevuta completa."
+                  "en": "Accepted by the sponsor on 2026-12-28 at this revision, on a successful CI run with no skipped test. Not part of a release decision.",
+                  "it": "Accettata dallo sponsor il 2026-12-28 su questa revisione, con un'esecuzione CI riuscita e nessun test saltato. Non è una decisione di rilascio."
                 },
-                "scope": null,
+                "scope": "feature",
                 "links": [
                   {
                     "label": "knowledge/archive.mjs",
-                    "url": "https://github.com/nomed/modelaka/blob/73c9ace13ce9c592b6bb856878b3d5c0598226d4/knowledge/archive.mjs"
+                    "url": "https://github.com/nomed/modelaka/blob/8b6548d1775ad4aa47d820bd4c9928152bbea7f4/knowledge/archive.mjs"
                   },
                   {
                     "label": "knowledge/collect.mjs",
-                    "url": "https://github.com/nomed/modelaka/blob/73c9ace13ce9c592b6bb856878b3d5c0598226d4/knowledge/collect.mjs"
+                    "url": "https://github.com/nomed/modelaka/blob/8b6548d1775ad4aa47d820bd4c9928152bbea7f4/knowledge/collect.mjs"
                   },
                   {
                     "label": "knowledge/delta.mjs",
-                    "url": "https://github.com/nomed/modelaka/blob/73c9ace13ce9c592b6bb856878b3d5c0598226d4/knowledge/delta.mjs"
+                    "url": "https://github.com/nomed/modelaka/blob/8b6548d1775ad4aa47d820bd4c9928152bbea7f4/knowledge/delta.mjs"
                   },
                   {
                     "label": "knowledge/maintenance.mjs",
-                    "url": "https://github.com/nomed/modelaka/blob/73c9ace13ce9c592b6bb856878b3d5c0598226d4/knowledge/maintenance.mjs"
+                    "url": "https://github.com/nomed/modelaka/blob/8b6548d1775ad4aa47d820bd4c9928152bbea7f4/knowledge/maintenance.mjs"
                   },
                   {
                     "label": "docs/external-runner.md",
-                    "url": "https://github.com/nomed/modelaka/blob/73c9ace13ce9c592b6bb856878b3d5c0598226d4/docs/external-runner.md"
+                    "url": "https://github.com/nomed/modelaka/blob/8b6548d1775ad4aa47d820bd4c9928152bbea7f4/docs/external-runner.md"
                   },
                   {
                     "label": "test/knowledge-archive.test.mjs",
-                    "url": "https://github.com/nomed/modelaka/blob/73c9ace13ce9c592b6bb856878b3d5c0598226d4/test/knowledge-archive.test.mjs"
+                    "url": "https://github.com/nomed/modelaka/blob/8b6548d1775ad4aa47d820bd4c9928152bbea7f4/test/knowledge-archive.test.mjs"
                   },
                   {
                     "label": "test/knowledge-collect.test.mjs",
-                    "url": "https://github.com/nomed/modelaka/blob/73c9ace13ce9c592b6bb856878b3d5c0598226d4/test/knowledge-collect.test.mjs"
+                    "url": "https://github.com/nomed/modelaka/blob/8b6548d1775ad4aa47d820bd4c9928152bbea7f4/test/knowledge-collect.test.mjs"
                   },
                   {
                     "label": "test/knowledge-delta.test.mjs",
-                    "url": "https://github.com/nomed/modelaka/blob/73c9ace13ce9c592b6bb856878b3d5c0598226d4/test/knowledge-delta.test.mjs"
+                    "url": "https://github.com/nomed/modelaka/blob/8b6548d1775ad4aa47d820bd4c9928152bbea7f4/test/knowledge-delta.test.mjs"
                   },
                   {
                     "label": "test/knowledge-maintenance.test.mjs",
-                    "url": "https://github.com/nomed/modelaka/blob/73c9ace13ce9c592b6bb856878b3d5c0598226d4/test/knowledge-maintenance.test.mjs"
+                    "url": "https://github.com/nomed/modelaka/blob/8b6548d1775ad4aa47d820bd4c9928152bbea7f4/test/knowledge-maintenance.test.mjs"
                   },
                   {
                     "label": "test/knowledge-container.test.mjs",
-                    "url": "https://github.com/nomed/modelaka/blob/73c9ace13ce9c592b6bb856878b3d5c0598226d4/test/knowledge-container.test.mjs"
+                    "url": "https://github.com/nomed/modelaka/blob/8b6548d1775ad4aa47d820bd4c9928152bbea7f4/test/knowledge-container.test.mjs"
                   }
                 ]
               },
@@ -925,13 +925,26 @@
                     "en": "After a collection run, replaying the archive gives the same result digest. A failed fetch is kept as a failure and does not replace the last good copy. A backup restores and passes its integrity check.",
                     "it": "Dopo una raccolta, la rilettura dell'archivio dà la stessa impronta del risultato. Un recupero fallito resta registrato come tale e non sostituisce l'ultima copia valida. Un backup si ripristina e supera il controllo di integrità."
                   },
-                  "evidence": []
+                  "evidence": [
+                    {
+                      "label": "Validate",
+                      "url": "https://github.com/nomed/modelaka/actions/runs/52229559866"
+                    },
+                    {
+                      "label": "Linux archive and recovery receipts (#58)",
+                      "url": "https://github.com/nomed/modelaka/blob/fc261c341dcd66fbad64b01d0af3834b4183fcb7/docs/evidence/2026-12-28-archive-recovery-8b6548d.md"
+                    },
+                    {
+                      "label": "Acceptance decision",
+                      "url": "https://github.com/nomed/modelaka/issues/10#issuecomment-8140243450"
+                    }
+                  ]
                 }
               ],
               "dependencies": [],
               "limitations": {
-                "en": "Source is a pilot with explicit one-shot collection; no live schedule runs. Runner, chart and image are out of scope.",
-                "it": "Il sorgente è un pilota con raccolta esplicita una tantum; nessuna pianificazione attiva. Runner, chart e immagine sono fuori ambito."
+                "en": "Source is a pilot with explicit one-shot collection; no live schedule runs. Runner, chart and image are out of scope. Accepted for this revision only: if a file listed as evidence changes, the function goes back to review. Not released.",
+                "it": "Il sorgente è un pilota con raccolta esplicita una tantum; nessuna pianificazione attiva. Runner, chart e immagine sono fuori ambito. Accettata solo per questa revisione: se cambia un file indicato come evidenza, la funzione torna in revisione. Non rilasciata."
               }
             },
             {
@@ -1334,8 +1347,8 @@
       "it": "Nessuna corrispondenza esatta nei dati della v0.3.0; nessuna abilitazione account, esecuzione o classifica universale."
     },
     {
-      "en": "Denominator of 15 accepted; nine features are accepted on CI receipts, the other six are not. No authenticated portal browser verification.",
-      "it": "Denominatore di 15 accettato; nove funzionalità sono accettate con ricevute CI, le altre sei no. Nessuna verifica browser del portale autenticato."
+      "en": "Denominator of 15 accepted; ten features are accepted on CI receipts, the other five are not. No authenticated portal browser verification.",
+      "it": "Denominatore di 15 accettato; dieci funzionalità sono accettate con ricevute CI, le altre cinque no. Nessuna verifica browser del portale autenticato."
     },
     {
       "en": "Knowledge Foundation K01–K12 is delivered through #29; its reader-facing capabilities are leaves here, while runner, chart and image are out of scope.",

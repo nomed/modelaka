@@ -32,8 +32,8 @@
       "denominator": 15
     },
     "note": {
-      "en": "Accepted denominator of 15 features (sponsor decision 2026-12-27, relayed). Integrated means only source present on main; it is not feature acceptance, and published release is separate. The sponsor approved the acceptance criteria on 2026-12-28; on the same day the sponsor accepted four leaves (ID-01, EVD-01, EVD-03, API-02), each at its own evidence revision; the source revision applies to the others. The 2026-12-25 candidate (10 features) is kept as history.",
-      "it": "Denominatore accettato di 15 funzionalità (decisione dello sponsor 2026-12-27, riportata). Integrato indica solo sorgente presente su main, non accettazione della funzionalità; la release pubblicata è separata. Lo sponsor ha approvato i criteri di accettazione il 2026-12-28; lo stesso giorno lo sponsor ha accettato quattro funzioni (ID-01, EVD-01, EVD-03, API-02), ciascuna alla propria revisione di evidenza; la revisione del sorgente vale per le altre. Il candidato del 2026-12-25 (10 funzionalità) è conservato come storico."
+      "en": "Accepted denominator of 15 features (sponsor decision 2026-12-27, relayed). Integrated means only source present on main; it is not feature acceptance, and published release is separate. The sponsor approved the acceptance criteria on 2026-12-28; on the same day the sponsor accepted nine leaves (ID-01, INT-01, INT-02, COV-01, EVD-01, EVD-03, API-01, API-02, API-03), each at its own evidence revision; the source revision applies to the others. The 2026-12-25 candidate (10 features) is kept as history.",
+      "it": "Denominatore accettato di 15 funzionalità (decisione dello sponsor 2026-12-27, riportata). Integrato indica solo sorgente presente su main, non accettazione della funzionalità; la release pubblicata è separata. Lo sponsor ha approvato i criteri di accettazione il 2026-12-28; lo stesso giorno lo sponsor ha accettato nove funzioni (ID-01, INT-01, INT-02, COV-01, EVD-01, EVD-03, API-01, API-02, API-03), ciascuna alla propria revisione di evidenza; la revisione del sorgente vale per le altre. Il candidato del 2026-12-25 (10 funzionalità) è conservato come storico."
     }
   },
   "families": [
@@ -210,43 +210,59 @@
                 "en": "Find sourced task candidates",
                 "it": "Trova candidati per attività con fonti"
               },
-              "state": "integrated",
+              "state": "qualified",
               "evidence": {
-                "revision": "73c9ace13ce9c592b6bb856878b3d5c0598226d4",
-                "date": "2026-12-27",
+                "revision": "e87d2d144e006a83a801b502cb5d3e65c0572f21",
+                "date": "2026-12-28",
                 "status": {
-                  "en": "Source present on main (the only meaning of integrated here). Test definitions are not execution receipts; the test suite has passed in CI at b3fc9b7, but this criterion has no complete receipt yet.",
-                  "it": "Sorgente presente su main (unico significato di integrato qui). Le definizioni dei test non sono ricevute di esecuzione; i test sono passati in CI su b3fc9b7, ma questo criterio non ha ancora una ricevuta completa."
+                  "en": "Accepted by the sponsor on 2026-12-28 at this revision, on a successful CI run with no skipped test. Not part of a release decision.",
+                  "it": "Accettata dallo sponsor il 2026-12-28 su questa revisione, con un'esecuzione CI riuscita e nessun test saltato. Non è una decisione di rilascio."
                 },
-                "scope": null,
+                "scope": "feature",
                 "links": [
                   {
                     "label": "docs/model-intelligence.md",
-                    "url": "https://github.com/nomed/modelaka/blob/73c9ace13ce9c592b6bb856878b3d5c0598226d4/docs/model-intelligence.md"
+                    "url": "https://github.com/nomed/modelaka/blob/e87d2d144e006a83a801b502cb5d3e65c0572f21/docs/model-intelligence.md"
                   },
                   {
                     "label": "guidance.json",
-                    "url": "https://github.com/nomed/modelaka/blob/73c9ace13ce9c592b6bb856878b3d5c0598226d4/guidance.json"
+                    "url": "https://github.com/nomed/modelaka/blob/e87d2d144e006a83a801b502cb5d3e65c0572f21/guidance.json"
                   },
                   {
                     "label": "scripts/find-models.mjs",
-                    "url": "https://github.com/nomed/modelaka/blob/73c9ace13ce9c592b6bb856878b3d5c0598226d4/scripts/find-models.mjs"
+                    "url": "https://github.com/nomed/modelaka/blob/e87d2d144e006a83a801b502cb5d3e65c0572f21/scripts/find-models.mjs"
                   },
                   {
                     "label": "knowledge/recommend.mjs",
-                    "url": "https://github.com/nomed/modelaka/blob/73c9ace13ce9c592b6bb856878b3d5c0598226d4/knowledge/recommend.mjs"
+                    "url": "https://github.com/nomed/modelaka/blob/e87d2d144e006a83a801b502cb5d3e65c0572f21/knowledge/recommend.mjs"
                   },
                   {
                     "label": "test/guidance-coverage.test.mjs",
-                    "url": "https://github.com/nomed/modelaka/blob/73c9ace13ce9c592b6bb856878b3d5c0598226d4/test/guidance-coverage.test.mjs"
+                    "url": "https://github.com/nomed/modelaka/blob/e87d2d144e006a83a801b502cb5d3e65c0572f21/test/guidance-coverage.test.mjs"
                   },
                   {
                     "label": "test/opus-guidance.test.mjs",
-                    "url": "https://github.com/nomed/modelaka/blob/73c9ace13ce9c592b6bb856878b3d5c0598226d4/test/opus-guidance.test.mjs"
+                    "url": "https://github.com/nomed/modelaka/blob/e87d2d144e006a83a801b502cb5d3e65c0572f21/test/opus-guidance.test.mjs"
                   },
                   {
                     "label": "test/knowledge-recommend.test.mjs",
-                    "url": "https://github.com/nomed/modelaka/blob/73c9ace13ce9c592b6bb856878b3d5c0598226d4/test/knowledge-recommend.test.mjs"
+                    "url": "https://github.com/nomed/modelaka/blob/e87d2d144e006a83a801b502cb5d3e65c0572f21/test/knowledge-recommend.test.mjs"
+                  },
+                  {
+                    "label": "scripts/discover.mjs",
+                    "url": "https://github.com/nomed/modelaka/blob/e87d2d144e006a83a801b502cb5d3e65c0572f21/scripts/discover.mjs"
+                  },
+                  {
+                    "label": "test/discover.test.mjs",
+                    "url": "https://github.com/nomed/modelaka/blob/e87d2d144e006a83a801b502cb5d3e65c0572f21/test/discover.test.mjs"
+                  },
+                  {
+                    "label": "test/discovery-filters.test.mjs",
+                    "url": "https://github.com/nomed/modelaka/blob/e87d2d144e006a83a801b502cb5d3e65c0572f21/test/discovery-filters.test.mjs"
+                  },
+                  {
+                    "label": "test/acceptance-commands.test.mjs",
+                    "url": "https://github.com/nomed/modelaka/blob/e87d2d144e006a83a801b502cb5d3e65c0572f21/test/acceptance-commands.test.mjs"
                   }
                 ]
               },
@@ -267,13 +283,26 @@
                     "en": "For every task, complexity and priority, the search returns only candidates with at least one source and a review date (`reviewedOn`), or an empty result. No candidate carries a rating without a source.",
                     "it": "Per ogni attività, complessità e priorità, la ricerca restituisce solo candidati con almeno una fonte e una data di revisione (`reviewedOn`), oppure un risultato vuoto. Nessun candidato ha un giudizio senza fonte."
                   },
-                  "evidence": []
+                  "evidence": [
+                    {
+                      "label": "CI run 52219615125",
+                      "url": "https://github.com/nomed/modelaka/actions/runs/52219615125"
+                    },
+                    {
+                      "label": "Receipts",
+                      "url": "https://github.com/nomed/modelaka/issues/10#issuecomment-8138342859"
+                    },
+                    {
+                      "label": "Acceptance decision",
+                      "url": "https://github.com/nomed/modelaka/issues/10#issuecomment-8138356097"
+                    }
+                  ]
                 }
               ],
               "dependencies": [],
               "limitations": {
-                "en": "Source present on main at the evidence revision; acceptance criterion approved on 2026-12-28, not yet met by a complete receipt; the test suite has passed in CI at b3fc9b7.",
-                "it": "Sorgente presente su main alla revisione di evidenza; criterio di accettazione approvato il 2026-12-28, senza ancora una ricevuta completa; i test sono passati in CI su b3fc9b7."
+                "en": "Accepted for this revision only: if a file listed as evidence changes, the function goes back to review. Not released.",
+                "it": "Accettata solo per questa revisione: se cambia un file indicato come evidenza, la funzione torna in revisione. Non rilasciata."
               }
             },
             {
@@ -282,31 +311,35 @@
                 "en": "Inspect gaps in selection guidance",
                 "it": "Esamina i vuoti nelle indicazioni di scelta"
               },
-              "state": "integrated",
+              "state": "qualified",
               "evidence": {
-                "revision": "73c9ace13ce9c592b6bb856878b3d5c0598226d4",
-                "date": "2026-12-27",
+                "revision": "e87d2d144e006a83a801b502cb5d3e65c0572f21",
+                "date": "2026-12-28",
                 "status": {
-                  "en": "Source present on main (the only meaning of integrated here). Test definitions are not execution receipts; the test suite has passed in CI at b3fc9b7, but this criterion has no complete receipt yet.",
-                  "it": "Sorgente presente su main (unico significato di integrato qui). Le definizioni dei test non sono ricevute di esecuzione; i test sono passati in CI su b3fc9b7, ma questo criterio non ha ancora una ricevuta completa."
+                  "en": "Accepted by the sponsor on 2026-12-28 at this revision, on a successful CI run with no skipped test. Not part of a release decision.",
+                  "it": "Accettata dallo sponsor il 2026-12-28 su questa revisione, con un'esecuzione CI riuscita e nessun test saltato. Non è una decisione di rilascio."
                 },
-                "scope": null,
+                "scope": "feature",
                 "links": [
                   {
                     "label": "docs/selection-audit.md",
-                    "url": "https://github.com/nomed/modelaka/blob/73c9ace13ce9c592b6bb856878b3d5c0598226d4/docs/selection-audit.md"
+                    "url": "https://github.com/nomed/modelaka/blob/e87d2d144e006a83a801b502cb5d3e65c0572f21/docs/selection-audit.md"
                   },
                   {
                     "label": "docs/model-intelligence-audit.md",
-                    "url": "https://github.com/nomed/modelaka/blob/73c9ace13ce9c592b6bb856878b3d5c0598226d4/docs/model-intelligence-audit.md"
+                    "url": "https://github.com/nomed/modelaka/blob/e87d2d144e006a83a801b502cb5d3e65c0572f21/docs/model-intelligence-audit.md"
                   },
                   {
                     "label": "scripts/selection-audit.mjs",
-                    "url": "https://github.com/nomed/modelaka/blob/73c9ace13ce9c592b6bb856878b3d5c0598226d4/scripts/selection-audit.mjs"
+                    "url": "https://github.com/nomed/modelaka/blob/e87d2d144e006a83a801b502cb5d3e65c0572f21/scripts/selection-audit.mjs"
                   },
                   {
                     "label": "test/selection-audit.test.mjs",
-                    "url": "https://github.com/nomed/modelaka/blob/73c9ace13ce9c592b6bb856878b3d5c0598226d4/test/selection-audit.test.mjs"
+                    "url": "https://github.com/nomed/modelaka/blob/e87d2d144e006a83a801b502cb5d3e65c0572f21/test/selection-audit.test.mjs"
+                  },
+                  {
+                    "label": "test/acceptance-commands.test.mjs",
+                    "url": "https://github.com/nomed/modelaka/blob/e87d2d144e006a83a801b502cb5d3e65c0572f21/test/acceptance-commands.test.mjs"
                   }
                 ]
               },
@@ -323,13 +356,26 @@
                     "en": "The audit lists every combination without guidance by name and fills none of them. Any figure quoted in the documentation names the date and commit it was taken from.",
                     "it": "Il controllo elenca per nome ogni combinazione senza indicazioni e non ne riempie nessuna. Ogni numero citato nella documentazione indica la data e il commit da cui proviene."
                   },
-                  "evidence": []
+                  "evidence": [
+                    {
+                      "label": "CI run 52219615125",
+                      "url": "https://github.com/nomed/modelaka/actions/runs/52219615125"
+                    },
+                    {
+                      "label": "Receipts",
+                      "url": "https://github.com/nomed/modelaka/issues/10#issuecomment-8138342859"
+                    },
+                    {
+                      "label": "Acceptance decision",
+                      "url": "https://github.com/nomed/modelaka/issues/10#issuecomment-8138356097"
+                    }
+                  ]
                 }
               ],
               "dependencies": [],
               "limitations": {
-                "en": "Source present on main at the evidence revision; acceptance criterion approved on 2026-12-28, not yet met by a complete receipt; the test suite has passed in CI at b3fc9b7.",
-                "it": "Sorgente presente su main alla revisione di evidenza; criterio di accettazione approvato il 2026-12-28, senza ancora una ricevuta completa; i test sono passati in CI su b3fc9b7."
+                "en": "Accepted for this revision only: if a file listed as evidence changes, the function goes back to review. Not released.",
+                "it": "Accettata solo per questa revisione: se cambia un file indicato come evidenza, la funzione torna in revisione. Non rilasciata."
               }
             },
             {
@@ -445,35 +491,39 @@
                 "en": "Track versioned agent release metadata",
                 "it": "Traccia le versioni degli agenti"
               },
-              "state": "integrated",
+              "state": "qualified",
               "evidence": {
-                "revision": "73c9ace13ce9c592b6bb856878b3d5c0598226d4",
-                "date": "2026-12-27",
+                "revision": "e87d2d144e006a83a801b502cb5d3e65c0572f21",
+                "date": "2026-12-28",
                 "status": {
-                  "en": "Source present on main (the only meaning of integrated here). Test definitions are not execution receipts; the test suite has passed in CI at b3fc9b7, but this criterion has no complete receipt yet.",
-                  "it": "Sorgente presente su main (unico significato di integrato qui). Le definizioni dei test non sono ricevute di esecuzione; i test sono passati in CI su b3fc9b7, ma questo criterio non ha ancora una ricevuta completa."
+                  "en": "Accepted by the sponsor on 2026-12-28 at this revision, on a successful CI run with no skipped test. Not part of a release decision.",
+                  "it": "Accettata dallo sponsor il 2026-12-28 su questa revisione, con un'esecuzione CI riuscita e nessun test saltato. Non è una decisione di rilascio."
                 },
-                "scope": null,
+                "scope": "feature",
                 "links": [
                   {
                     "label": "release-metadata.json",
-                    "url": "https://github.com/nomed/modelaka/blob/73c9ace13ce9c592b6bb856878b3d5c0598226d4/release-metadata.json"
+                    "url": "https://github.com/nomed/modelaka/blob/e87d2d144e006a83a801b502cb5d3e65c0572f21/release-metadata.json"
                   },
                   {
                     "label": "release-sources.json",
-                    "url": "https://github.com/nomed/modelaka/blob/73c9ace13ce9c592b6bb856878b3d5c0598226d4/release-sources.json"
+                    "url": "https://github.com/nomed/modelaka/blob/e87d2d144e006a83a801b502cb5d3e65c0572f21/release-sources.json"
                   },
                   {
                     "label": "scripts/check-releases.mjs",
-                    "url": "https://github.com/nomed/modelaka/blob/73c9ace13ce9c592b6bb856878b3d5c0598226d4/scripts/check-releases.mjs"
+                    "url": "https://github.com/nomed/modelaka/blob/e87d2d144e006a83a801b502cb5d3e65c0572f21/scripts/check-releases.mjs"
                   },
                   {
                     "label": "test/release-metadata.test.mjs",
-                    "url": "https://github.com/nomed/modelaka/blob/73c9ace13ce9c592b6bb856878b3d5c0598226d4/test/release-metadata.test.mjs"
+                    "url": "https://github.com/nomed/modelaka/blob/e87d2d144e006a83a801b502cb5d3e65c0572f21/test/release-metadata.test.mjs"
                   },
                   {
                     "label": "test/releases.test.mjs",
-                    "url": "https://github.com/nomed/modelaka/blob/73c9ace13ce9c592b6bb856878b3d5c0598226d4/test/releases.test.mjs"
+                    "url": "https://github.com/nomed/modelaka/blob/e87d2d144e006a83a801b502cb5d3e65c0572f21/test/releases.test.mjs"
+                  },
+                  {
+                    "label": "scripts/release-check.mjs",
+                    "url": "https://github.com/nomed/modelaka/blob/e87d2d144e006a83a801b502cb5d3e65c0572f21/scripts/release-check.mjs"
                   }
                 ]
               },
@@ -490,13 +540,26 @@
                     "en": "Every agent in `release-sources.json` has a committed record with its latest stable version, release date and check date. A failed check is recorded as unknown, never as \"no new release\".",
                     "it": "Ogni agente in `release-sources.json` ha un dato registrato con ultima versione stabile, data di rilascio e data del controllo. Un controllo fallito viene registrato come sconosciuto, mai come \"nessuna novità\"."
                   },
-                  "evidence": []
+                  "evidence": [
+                    {
+                      "label": "CI run 52219615125",
+                      "url": "https://github.com/nomed/modelaka/actions/runs/52219615125"
+                    },
+                    {
+                      "label": "Receipts",
+                      "url": "https://github.com/nomed/modelaka/issues/10#issuecomment-8138342859"
+                    },
+                    {
+                      "label": "Acceptance decision",
+                      "url": "https://github.com/nomed/modelaka/issues/10#issuecomment-8138356097"
+                    }
+                  ]
                 }
               ],
               "dependencies": [],
               "limitations": {
-                "en": "Source present on main at the evidence revision; acceptance criterion approved on 2026-12-28, not yet met by a complete receipt; the test suite has passed in CI at b3fc9b7.",
-                "it": "Sorgente presente su main alla revisione di evidenza; criterio di accettazione approvato il 2026-12-28, senza ancora una ricevuta completa; i test sono passati in CI su b3fc9b7."
+                "en": "Accepted for this revision only: if a file listed as evidence changes, the function goes back to review. Not released.",
+                "it": "Accettata solo per questa revisione: se cambia un file indicato come evidenza, la funzione torna in revisione. Non rilasciata."
               }
             },
             {
@@ -965,31 +1028,35 @@
                 "en": "Consume static versioned catalog artifacts",
                 "it": "Consuma artefatti statici versionati"
               },
-              "state": "integrated",
+              "state": "qualified",
               "evidence": {
-                "revision": "73c9ace13ce9c592b6bb856878b3d5c0598226d4",
-                "date": "2026-12-27",
+                "revision": "e87d2d144e006a83a801b502cb5d3e65c0572f21",
+                "date": "2026-12-28",
                 "status": {
-                  "en": "Source present on main (the only meaning of integrated here). Test definitions are not execution receipts; the test suite has passed in CI at b3fc9b7, but this criterion has no complete receipt yet.",
-                  "it": "Sorgente presente su main (unico significato di integrato qui). Le definizioni dei test non sono ricevute di esecuzione; i test sono passati in CI su b3fc9b7, ma questo criterio non ha ancora una ricevuta completa."
+                  "en": "Accepted by the sponsor on 2026-12-28 at this revision, on a successful CI run with no skipped test. Not part of a release decision.",
+                  "it": "Accettata dallo sponsor il 2026-12-28 su questa revisione, con un'esecuzione CI riuscita e nessun test saltato. Non è una decisione di rilascio."
                 },
-                "scope": null,
+                "scope": "feature",
                 "links": [
                   {
                     "label": "docs/consumer-api.md",
-                    "url": "https://github.com/nomed/modelaka/blob/73c9ace13ce9c592b6bb856878b3d5c0598226d4/docs/consumer-api.md"
+                    "url": "https://github.com/nomed/modelaka/blob/e87d2d144e006a83a801b502cb5d3e65c0572f21/docs/consumer-api.md"
                   },
                   {
                     "label": "scripts/build-api.mjs",
-                    "url": "https://github.com/nomed/modelaka/blob/73c9ace13ce9c592b6bb856878b3d5c0598226d4/scripts/build-api.mjs"
+                    "url": "https://github.com/nomed/modelaka/blob/e87d2d144e006a83a801b502cb5d3e65c0572f21/scripts/build-api.mjs"
                   },
                   {
                     "label": "api.json",
-                    "url": "https://github.com/nomed/modelaka/blob/73c9ace13ce9c592b6bb856878b3d5c0598226d4/api.json"
+                    "url": "https://github.com/nomed/modelaka/blob/e87d2d144e006a83a801b502cb5d3e65c0572f21/api.json"
                   },
                   {
                     "label": "test/api.test.mjs",
-                    "url": "https://github.com/nomed/modelaka/blob/73c9ace13ce9c592b6bb856878b3d5c0598226d4/test/api.test.mjs"
+                    "url": "https://github.com/nomed/modelaka/blob/e87d2d144e006a83a801b502cb5d3e65c0572f21/test/api.test.mjs"
+                  },
+                  {
+                    "label": ".github/workflows/validate.yml",
+                    "url": "https://github.com/nomed/modelaka/blob/e87d2d144e006a83a801b502cb5d3e65c0572f21/.github/workflows/validate.yml"
                   }
                 ]
               },
@@ -1006,13 +1073,26 @@
                     "en": "A published release contains `api.json` with its version and source commit. Its checksum matches `SHA256SUMS`, and rebuilding from that commit gives the same bytes.",
                     "it": "Una release pubblicata contiene `api.json` con versione e commit di origine. Il suo checksum corrisponde a `SHA256SUMS` e la ricostruzione da quel commit dà gli stessi byte."
                   },
-                  "evidence": []
+                  "evidence": [
+                    {
+                      "label": "CI run 52219615125",
+                      "url": "https://github.com/nomed/modelaka/actions/runs/52219615125"
+                    },
+                    {
+                      "label": "Receipts",
+                      "url": "https://github.com/nomed/modelaka/issues/10#issuecomment-8138342859"
+                    },
+                    {
+                      "label": "Acceptance decision",
+                      "url": "https://github.com/nomed/modelaka/issues/10#issuecomment-8138356097"
+                    }
+                  ]
                 }
               ],
               "dependencies": [],
               "limitations": {
-                "en": "Source present on main at the evidence revision; acceptance criterion approved on 2026-12-28, not yet met by a complete receipt; the test suite has passed in CI at b3fc9b7.",
-                "it": "Sorgente presente su main alla revisione di evidenza; criterio di accettazione approvato il 2026-12-28, senza ancora una ricevuta completa; i test sono passati in CI su b3fc9b7."
+                "en": "Accepted for this revision only: if a file listed as evidence changes, the function goes back to review. Not released.",
+                "it": "Accettata solo per questa revisione: se cambia un file indicato come evidenza, la funzione torna in revisione. Non rilasciata."
               }
             },
             {
@@ -1098,27 +1178,35 @@
                 "en": "Consume a versioned public knowledge contract",
                 "it": "Consuma un contratto di conoscenza pubblico versionato"
               },
-              "state": "integrated",
+              "state": "qualified",
               "evidence": {
-                "revision": "73c9ace13ce9c592b6bb856878b3d5c0598226d4",
-                "date": "2026-12-27",
+                "revision": "e87d2d144e006a83a801b502cb5d3e65c0572f21",
+                "date": "2026-12-28",
                 "status": {
-                  "en": "Source present on main (the only meaning of integrated here). Test definitions are not execution receipts; the test suite has passed in CI at b3fc9b7, but this criterion has no complete receipt yet.",
-                  "it": "Sorgente presente su main (unico significato di integrato qui). Le definizioni dei test non sono ricevute di esecuzione; i test sono passati in CI su b3fc9b7, ma questo criterio non ha ancora una ricevuta completa."
+                  "en": "Accepted by the sponsor on 2026-12-28 at this revision, on a successful CI run with no skipped test. Not part of a release decision.",
+                  "it": "Accettata dallo sponsor il 2026-12-28 su questa revisione, con un'esecuzione CI riuscita e nessun test saltato. Non è una decisione di rilascio."
                 },
-                "scope": null,
+                "scope": "feature",
                 "links": [
                   {
                     "label": "knowledge/contract.mjs",
-                    "url": "https://github.com/nomed/modelaka/blob/73c9ace13ce9c592b6bb856878b3d5c0598226d4/knowledge/contract.mjs"
+                    "url": "https://github.com/nomed/modelaka/blob/e87d2d144e006a83a801b502cb5d3e65c0572f21/knowledge/contract.mjs"
                   },
                   {
                     "label": "scripts/knowledge-contract.mjs",
-                    "url": "https://github.com/nomed/modelaka/blob/73c9ace13ce9c592b6bb856878b3d5c0598226d4/scripts/knowledge-contract.mjs"
+                    "url": "https://github.com/nomed/modelaka/blob/e87d2d144e006a83a801b502cb5d3e65c0572f21/scripts/knowledge-contract.mjs"
                   },
                   {
                     "label": "test/knowledge-contract.test.mjs",
-                    "url": "https://github.com/nomed/modelaka/blob/73c9ace13ce9c592b6bb856878b3d5c0598226d4/test/knowledge-contract.test.mjs"
+                    "url": "https://github.com/nomed/modelaka/blob/e87d2d144e006a83a801b502cb5d3e65c0572f21/test/knowledge-contract.test.mjs"
+                  },
+                  {
+                    "label": "test/published-fields.test.mjs",
+                    "url": "https://github.com/nomed/modelaka/blob/e87d2d144e006a83a801b502cb5d3e65c0572f21/test/published-fields.test.mjs"
+                  },
+                  {
+                    "label": "test/acceptance-commands.test.mjs",
+                    "url": "https://github.com/nomed/modelaka/blob/e87d2d144e006a83a801b502cb5d3e65c0572f21/test/acceptance-commands.test.mjs"
                   }
                 ]
               },
@@ -1139,13 +1227,26 @@
                     "en": "The knowledge export states its contract version and digest. The same input and date give the same bytes, an altered export is rejected, and it contains no archive content, account data, credentials or evaluation receipts.",
                     "it": "L'export della conoscenza dichiara versione del contratto e impronta. Gli stessi dati e la stessa data danno gli stessi byte, un export alterato viene rifiutato, e non contiene contenuti dell'archivio, dati di account, credenziali o ricevute di valutazione."
                   },
-                  "evidence": []
+                  "evidence": [
+                    {
+                      "label": "CI run 52219615125",
+                      "url": "https://github.com/nomed/modelaka/actions/runs/52219615125"
+                    },
+                    {
+                      "label": "Receipts",
+                      "url": "https://github.com/nomed/modelaka/issues/10#issuecomment-8138342859"
+                    },
+                    {
+                      "label": "Acceptance decision",
+                      "url": "https://github.com/nomed/modelaka/issues/10#issuecomment-8138356097"
+                    }
+                  ]
                 }
               ],
               "dependencies": [],
               "limitations": {
-                "en": "Not part of release v0.3.0; source only until a release carries it.",
-                "it": "Non fa parte della release v0.3.0; solo sorgente finché una release non lo include."
+                "en": "Accepted for this revision only: if a file listed as evidence changes, the function goes back to review. Not released. Not part of release v0.3.0; source only until a release carries it.",
+                "it": "Accettata solo per questa revisione: se cambia un file indicato come evidenza, la funzione torna in revisione. Non rilasciata. Non fa parte della release v0.3.0; solo sorgente finché una release non lo include."
               }
             }
           ]
@@ -1233,8 +1334,8 @@
       "it": "Nessuna corrispondenza esatta nei dati della v0.3.0; nessuna abilitazione account, esecuzione o classifica universale."
     },
     {
-      "en": "Denominator of 15 accepted; four features are accepted on CI receipts, the other eleven are not. No authenticated portal browser verification.",
-      "it": "Denominatore di 15 accettato; quattro funzionalità sono accettate con ricevute CI, le altre undici no. Nessuna verifica browser del portale autenticato."
+      "en": "Denominator of 15 accepted; nine features are accepted on CI receipts, the other six are not. No authenticated portal browser verification.",
+      "it": "Denominatore di 15 accettato; nove funzionalità sono accettate con ricevute CI, le altre sei no. Nessuna verifica browser del portale autenticato."
     },
     {
       "en": "Knowledge Foundation K01–K12 is delivered through #29; its reader-facing capabilities are leaves here, while runner, chart and image are out of scope.",

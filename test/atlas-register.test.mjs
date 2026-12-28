@@ -62,10 +62,15 @@ test('ART preview staging requires the complete site and copies only the canonic
   }finally{rmSync(out,{recursive:true,force:true});}
 });
 
-test('accepted scope: 15 approved leaves, only the four accepted ones qualified, history kept',()=>{
+test('accepted scope: 15 approved leaves, only the nine accepted ones qualified, history kept',()=>{
   assert.equal(m.scope.id,'modelaka-atlas-candidate-2026-12-27');assert.equal(fs.length,15);
   const n=s=>fs.filter(f=>f.state===s).length;
-  assert.equal(n('integrated'),10);assert.deepEqual(ids(fs.filter(f=>f.state==='qualified')).sort(),['API-02','EVD-01','EVD-03','ID-01']);assert.equal(n('unknown'),1);
+  // Each decision covers the listed leaves at one commit, on one CI run.
+  const decisions=[
+    {leaves:['ID-01','EVD-01','EVD-03','API-02'],revision:'b3fc9b769657603c49286a0ecfb323393fa7b61f',run:'52208446721',comment:'8138110303'},
+    {leaves:['INT-01','INT-02','COV-01','API-01','API-03'],revision:'e87d2d144e006a83a801b502cb5d3e65c0572f21',run:'52219615125',comment:'8138356097'},
+  ];
+  assert.equal(n('integrated'),5);assert.deepEqual(ids(fs.filter(f=>f.state==='qualified')).sort(),decisions.flatMap(d=>d.leaves).sort());assert.equal(n('unknown'),1);
   for(const s of ['implemented','released','missing','designed','approved-deviation'])assert.equal(n(s),0,s);
   const impl=['implemented','integrated','qualified','released'];
   assert.equal(fs.filter(f=>impl.includes(f.state)).length/fs.length,14/15);
@@ -78,8 +83,8 @@ test('accepted scope: 15 approved leaves, only the four accepted ones qualified,
     assert.equal(f.criteria.length,1,f.id);assert.deepEqual(f.criteria[0].text,approved.get(f.id),f.id);
     if(f.state==='qualified'){
       // A CI run and the recorded acceptance decision; every cited file is at the accepted commit.
-      const urls=f.criteria[0].evidence.map(l=>l.url);
-      assert.equal(f.evidence.revision,'b3fc9b769657603c49286a0ecfb323393fa7b61f',f.id);assert.ok(urls.some(u=>u.endsWith('/actions/runs/52208446721')),f.id);assert.ok(urls.some(u=>u.endsWith('#issuecomment-8138110303')),f.id);
+      const urls=f.criteria[0].evidence.map(l=>l.url),d=decisions.find(d=>d.leaves.includes(f.id));
+      assert.equal(f.evidence.revision,d.revision,f.id);assert.ok(urls.some(u=>u.endsWith('/actions/runs/'+d.run)),f.id);assert.ok(urls.some(u=>u.endsWith('#issuecomment-'+d.comment)),f.id);
       assert.ok(f.evidence.links.every(l=>l.url.includes('/blob/'+f.evidence.revision+'/')),f.id);
     }else{assert.equal(f.evidence.revision,m.source.revision,f.id);assert.deepEqual(f.criteria[0].evidence,[],f.id);}
   }

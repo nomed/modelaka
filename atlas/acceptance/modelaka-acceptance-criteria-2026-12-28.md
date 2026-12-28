@@ -24,7 +24,7 @@ Receipts are collected next, and the product owner accepts functions one at a ti
 
 ## Where each function stands
 
-Results are from a local dry run on 2026-12-28 (Node 22, macOS), so they are not receipts. They describe commit `6c6b427`, not the evidence revision `73c9ace` that the register cites. The [receipts record](https://github.com/nomed/modelaka/issues/10#issuecomment-8136665879) supersedes the last column.
+Results are from a local dry run on 2026-12-28 (Node 22, macOS), so they are not receipts. They describe commit `6c6b427`, not the evidence revision `73c9ace` that the register cites. The [receipts record](https://github.com/nomed/modelaka/issues/10#issuecomment-8136665879) and the [later one for five functions](https://github.com/nomed/modelaka/issues/10#issuecomment-8138342859) supersede the last column.
 
 | Function | Dry run | Still needed for acceptance |
 | --- | --- | --- |

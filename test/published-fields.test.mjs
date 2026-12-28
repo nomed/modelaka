@@ -6,7 +6,8 @@ import {readFileSync,readdirSync} from 'node:fs';
 import {buildKnowledgeContract} from '../knowledge/contract.mjs';
 const bytes=p=>readFileSync(new URL('../'+p,import.meta.url));
 const read=p=>JSON.parse(bytes(p).toString('utf8'));
-const forbidden=/account|entitle|credential|password|passwd|secret|api[-_ ]?key|private[-_ ]?key|subscri|billing|e-?mail|(?:access|auth|bearer|refresh|session|id)[-_ ]?token|^token$|authori[sz]ation|cookie|oauth|jwt|bearer|quota|^(?:plan|tier|seat)s?$|access[-_ ]?(?:right|level|grant)|permission/i;
+// No finished file uses a name containing "token" or ending in "key", so those are refused outright.
+const forbidden=/account|entitle|credential|password|passwd|secret|token|keys?$|subscri|billing|e-?mail|access[-_ ]?(?:right|level|grant)|permission|authori[sz]ation|cookie|oauth|jwt|bearer|quota|^(?:plan|tier|seat)s?$/i;
 function offending(value,path='$'){
   if(Array.isArray(value))return value.flatMap((v,i)=>offending(v,path+'['+i+']'));
   if(value===null||typeof value!=='object')return [];
@@ -32,7 +33,7 @@ test('knowledge export allows only the flag stating that access was not checked'
   assert.equal(d.boundaries.entitlementChecked,false);assert.equal(d.lifecycle.entitlementChecked,false);
 });
 test('any other such field is caught, at any depth',()=>{
-  for(const key of ['account','accountId','entitlements','credentials','apiKey','api_key','accessToken','subscriptionPlan','billingId','email','password','clientSecret','permissions','authorization','cookie','oauthClient','plan','quota']){
+  for(const key of ['account','accountId','entitlements','credentials','apiKey','api_key','accessToken','subscriptionPlan','billingId','email','password','clientSecret','permissions','authorization','cookie','oauthClient','plan','quota','accessKey','ghToken','sessionKey']){
     const d=knowledge();d.catalog.agents[Object.keys(d.catalog.agents)[0]].entries[0][key]='x';
     assert.equal(offending(d).filter(p=>!flags.includes(p)).length,1,key);
   }

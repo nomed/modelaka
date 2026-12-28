@@ -25,7 +25,7 @@ integration:
 workspace:
   mode: worktree
   path: .worktree/work/29/archive-recovery-qualification
-state: RESERVED
+state: ACTIVE
 retirement:
   reason: none
   at: none

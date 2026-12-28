@@ -58,31 +58,31 @@
                 "en": "Catalog native selectors by agent and version",
                 "it": "Censisci i selettori per agente e versione"
               },
-              "state": "qualified",
+              "state": "released",
               "evidence": {
-                "revision": "b3fc9b769657603c49286a0ecfb323393fa7b61f",
+                "revision": "8b6548d1775ad4aa47d820bd4c9928152bbea7f4",
                 "date": "2026-12-28",
                 "status": {
-                  "en": "Accepted by the sponsor on 2026-12-28 at this revision, on a successful CI run with no skipped test. Not part of a release decision.",
-                  "it": "Accettata dallo sponsor il 2026-12-28 su questa revisione, con un'esecuzione CI riuscita e nessun test saltato. Non è una decisione di rilascio."
+                  "en": "Accepted by the sponsor on 2026-12-28 at this revision, on a successful CI run with no skipped test. Released in v0.4.0 with unchanged evidence files.",
+                  "it": "Accettata dallo sponsor il 2026-12-28 su questa revisione, con un'esecuzione CI riuscita e nessun test saltato. Rilasciata nella v0.4.0 con i file di evidenza invariati."
                 },
                 "scope": "feature",
                 "links": [
                   {
                     "label": "data/codex-cli.json",
-                    "url": "https://github.com/nomed/modelaka/blob/b3fc9b769657603c49286a0ecfb323393fa7b61f/data/codex-cli.json"
+                    "url": "https://github.com/nomed/modelaka/blob/8b6548d1775ad4aa47d820bd4c9928152bbea7f4/data/codex-cli.json"
                   },
                   {
                     "label": "docs/design.md",
-                    "url": "https://github.com/nomed/modelaka/blob/b3fc9b769657603c49286a0ecfb323393fa7b61f/docs/design.md"
+                    "url": "https://github.com/nomed/modelaka/blob/8b6548d1775ad4aa47d820bd4c9928152bbea7f4/docs/design.md"
                   },
                   {
                     "label": "scripts/validate.mjs",
-                    "url": "https://github.com/nomed/modelaka/blob/b3fc9b769657603c49286a0ecfb323393fa7b61f/scripts/validate.mjs"
+                    "url": "https://github.com/nomed/modelaka/blob/8b6548d1775ad4aa47d820bd4c9928152bbea7f4/scripts/validate.mjs"
                   },
                   {
                     "label": "test/validate.test.mjs",
-                    "url": "https://github.com/nomed/modelaka/blob/b3fc9b769657603c49286a0ecfb323393fa7b61f/test/validate.test.mjs"
+                    "url": "https://github.com/nomed/modelaka/blob/8b6548d1775ad4aa47d820bd4c9928152bbea7f4/test/validate.test.mjs"
                   }
                 ]
               },
@@ -101,24 +101,32 @@
                   },
                   "evidence": [
                     {
-                      "label": "CI run 52208446721",
-                      "url": "https://github.com/nomed/modelaka/actions/runs/52208446721"
+                      "label": "CI run 52229559866",
+                      "url": "https://github.com/nomed/modelaka/actions/runs/52229559866"
                     },
                     {
                       "label": "Receipts",
-                      "url": "https://github.com/nomed/modelaka/issues/10#issuecomment-8136665879"
+                      "url": "https://github.com/nomed/modelaka/issues/10#issuecomment-8140036330"
                     },
                     {
                       "label": "Acceptance decision",
-                      "url": "https://github.com/nomed/modelaka/issues/10#issuecomment-8138110303"
+                      "url": "https://github.com/nomed/modelaka/issues/10#issuecomment-8140287300"
+                    },
+                    {
+                      "label": "v0.4.0",
+                      "url": "https://github.com/nomed/modelaka/releases/tag/v0.4.0"
+                    },
+                    {
+                      "label": "Release authorization",
+                      "url": "https://github.com/nomed/modelaka/issues/10#issuecomment-8140699677"
                     }
                   ]
                 }
               ],
               "dependencies": [],
               "limitations": {
-                "en": "Accepted for this revision only: if a file listed as evidence changes, the function goes back to review. Not released.",
-                "it": "Accettata solo per questa revisione: se cambia un file indicato come evidenza, la funzione torna in revisione. Non rilasciata."
+                "en": "Accepted for this revision only: if a file listed as evidence changes, the function goes back to review.",
+                "it": "Accettata solo per questa revisione: se cambia un file indicato come evidenza, la funzione torna in revisione."
               }
             },
             {
@@ -210,59 +218,59 @@
                 "en": "Find sourced task candidates",
                 "it": "Trova candidati per attività con fonti"
               },
-              "state": "qualified",
+              "state": "released",
               "evidence": {
-                "revision": "e87d2d144e006a83a801b502cb5d3e65c0572f21",
+                "revision": "8b6548d1775ad4aa47d820bd4c9928152bbea7f4",
                 "date": "2026-12-28",
                 "status": {
-                  "en": "Accepted by the sponsor on 2026-12-28 at this revision, on a successful CI run with no skipped test. Not part of a release decision.",
-                  "it": "Accettata dallo sponsor il 2026-12-28 su questa revisione, con un'esecuzione CI riuscita e nessun test saltato. Non è una decisione di rilascio."
+                  "en": "Accepted by the sponsor on 2026-12-28 at this revision, on a successful CI run with no skipped test. Released in v0.4.0 with unchanged evidence files.",
+                  "it": "Accettata dallo sponsor il 2026-12-28 su questa revisione, con un'esecuzione CI riuscita e nessun test saltato. Rilasciata nella v0.4.0 con i file di evidenza invariati."
                 },
                 "scope": "feature",
                 "links": [
                   {
                     "label": "docs/model-intelligence.md",
-                    "url": "https://github.com/nomed/modelaka/blob/e87d2d144e006a83a801b502cb5d3e65c0572f21/docs/model-intelligence.md"
+                    "url": "https://github.com/nomed/modelaka/blob/8b6548d1775ad4aa47d820bd4c9928152bbea7f4/docs/model-intelligence.md"
                   },
                   {
                     "label": "guidance.json",
-                    "url": "https://github.com/nomed/modelaka/blob/e87d2d144e006a83a801b502cb5d3e65c0572f21/guidance.json"
+                    "url": "https://github.com/nomed/modelaka/blob/8b6548d1775ad4aa47d820bd4c9928152bbea7f4/guidance.json"
                   },
                   {
                     "label": "scripts/find-models.mjs",
-                    "url": "https://github.com/nomed/modelaka/blob/e87d2d144e006a83a801b502cb5d3e65c0572f21/scripts/find-models.mjs"
+                    "url": "https://github.com/nomed/modelaka/blob/8b6548d1775ad4aa47d820bd4c9928152bbea7f4/scripts/find-models.mjs"
                   },
                   {
                     "label": "knowledge/recommend.mjs",
-                    "url": "https://github.com/nomed/modelaka/blob/e87d2d144e006a83a801b502cb5d3e65c0572f21/knowledge/recommend.mjs"
+                    "url": "https://github.com/nomed/modelaka/blob/8b6548d1775ad4aa47d820bd4c9928152bbea7f4/knowledge/recommend.mjs"
                   },
                   {
                     "label": "test/guidance-coverage.test.mjs",
-                    "url": "https://github.com/nomed/modelaka/blob/e87d2d144e006a83a801b502cb5d3e65c0572f21/test/guidance-coverage.test.mjs"
+                    "url": "https://github.com/nomed/modelaka/blob/8b6548d1775ad4aa47d820bd4c9928152bbea7f4/test/guidance-coverage.test.mjs"
                   },
                   {
                     "label": "test/opus-guidance.test.mjs",
-                    "url": "https://github.com/nomed/modelaka/blob/e87d2d144e006a83a801b502cb5d3e65c0572f21/test/opus-guidance.test.mjs"
+                    "url": "https://github.com/nomed/modelaka/blob/8b6548d1775ad4aa47d820bd4c9928152bbea7f4/test/opus-guidance.test.mjs"
                   },
                   {
                     "label": "test/knowledge-recommend.test.mjs",
-                    "url": "https://github.com/nomed/modelaka/blob/e87d2d144e006a83a801b502cb5d3e65c0572f21/test/knowledge-recommend.test.mjs"
+                    "url": "https://github.com/nomed/modelaka/blob/8b6548d1775ad4aa47d820bd4c9928152bbea7f4/test/knowledge-recommend.test.mjs"
                   },
                   {
                     "label": "scripts/discover.mjs",
-                    "url": "https://github.com/nomed/modelaka/blob/e87d2d144e006a83a801b502cb5d3e65c0572f21/scripts/discover.mjs"
+                    "url": "https://github.com/nomed/modelaka/blob/8b6548d1775ad4aa47d820bd4c9928152bbea7f4/scripts/discover.mjs"
                   },
                   {
                     "label": "test/discover.test.mjs",
-                    "url": "https://github.com/nomed/modelaka/blob/e87d2d144e006a83a801b502cb5d3e65c0572f21/test/discover.test.mjs"
+                    "url": "https://github.com/nomed/modelaka/blob/8b6548d1775ad4aa47d820bd4c9928152bbea7f4/test/discover.test.mjs"
                   },
                   {
                     "label": "test/discovery-filters.test.mjs",
-                    "url": "https://github.com/nomed/modelaka/blob/e87d2d144e006a83a801b502cb5d3e65c0572f21/test/discovery-filters.test.mjs"
+                    "url": "https://github.com/nomed/modelaka/blob/8b6548d1775ad4aa47d820bd4c9928152bbea7f4/test/discovery-filters.test.mjs"
                   },
                   {
                     "label": "test/acceptance-commands.test.mjs",
-                    "url": "https://github.com/nomed/modelaka/blob/e87d2d144e006a83a801b502cb5d3e65c0572f21/test/acceptance-commands.test.mjs"
+                    "url": "https://github.com/nomed/modelaka/blob/8b6548d1775ad4aa47d820bd4c9928152bbea7f4/test/acceptance-commands.test.mjs"
                   }
                 ]
               },
@@ -285,24 +293,32 @@
                   },
                   "evidence": [
                     {
-                      "label": "CI run 52219615125",
-                      "url": "https://github.com/nomed/modelaka/actions/runs/52219615125"
+                      "label": "CI run 52229559866",
+                      "url": "https://github.com/nomed/modelaka/actions/runs/52229559866"
                     },
                     {
                       "label": "Receipts",
-                      "url": "https://github.com/nomed/modelaka/issues/10#issuecomment-8138342859"
+                      "url": "https://github.com/nomed/modelaka/issues/10#issuecomment-8140036330"
                     },
                     {
                       "label": "Acceptance decision",
-                      "url": "https://github.com/nomed/modelaka/issues/10#issuecomment-8138356097"
+                      "url": "https://github.com/nomed/modelaka/issues/10#issuecomment-8140287300"
+                    },
+                    {
+                      "label": "v0.4.0",
+                      "url": "https://github.com/nomed/modelaka/releases/tag/v0.4.0"
+                    },
+                    {
+                      "label": "Release authorization",
+                      "url": "https://github.com/nomed/modelaka/issues/10#issuecomment-8140699677"
                     }
                   ]
                 }
               ],
               "dependencies": [],
               "limitations": {
-                "en": "Accepted for this revision only: if a file listed as evidence changes, the function goes back to review. Not released.",
-                "it": "Accettata solo per questa revisione: se cambia un file indicato come evidenza, la funzione torna in revisione. Non rilasciata."
+                "en": "Accepted for this revision only: if a file listed as evidence changes, the function goes back to review.",
+                "it": "Accettata solo per questa revisione: se cambia un file indicato come evidenza, la funzione torna in revisione."
               }
             },
             {
@@ -311,13 +327,13 @@
                 "en": "Inspect gaps in selection guidance",
                 "it": "Esamina i vuoti nelle indicazioni di scelta"
               },
-              "state": "qualified",
+              "state": "released",
               "evidence": {
                 "revision": "e87d2d144e006a83a801b502cb5d3e65c0572f21",
                 "date": "2026-12-28",
                 "status": {
-                  "en": "Accepted by the sponsor on 2026-12-28 at this revision, on a successful CI run with no skipped test. Not part of a release decision.",
-                  "it": "Accettata dallo sponsor il 2026-12-28 su questa revisione, con un'esecuzione CI riuscita e nessun test saltato. Non è una decisione di rilascio."
+                  "en": "Accepted by the sponsor on 2026-12-28 at this revision, on a successful CI run with no skipped test. Released in v0.4.0 with unchanged evidence files.",
+                  "it": "Accettata dallo sponsor il 2026-12-28 su questa revisione, con un'esecuzione CI riuscita e nessun test saltato. Rilasciata nella v0.4.0 con i file di evidenza invariati."
                 },
                 "scope": "feature",
                 "links": [
@@ -368,14 +384,22 @@
                     {
                       "label": "Acceptance decision",
                       "url": "https://github.com/nomed/modelaka/issues/10#issuecomment-8138356097"
+                    },
+                    {
+                      "label": "v0.4.0",
+                      "url": "https://github.com/nomed/modelaka/releases/tag/v0.4.0"
+                    },
+                    {
+                      "label": "Release authorization",
+                      "url": "https://github.com/nomed/modelaka/issues/10#issuecomment-8140699677"
                     }
                   ]
                 }
               ],
               "dependencies": [],
               "limitations": {
-                "en": "Accepted for this revision only: if a file listed as evidence changes, the function goes back to review. Not released.",
-                "it": "Accettata solo per questa revisione: se cambia un file indicato come evidenza, la funzione torna in revisione. Non rilasciata."
+                "en": "Accepted for this revision only: if a file listed as evidence changes, the function goes back to review.",
+                "it": "Accettata solo per questa revisione: se cambia un file indicato come evidenza, la funzione torna in revisione."
               }
             },
             {
@@ -491,13 +515,13 @@
                 "en": "Track versioned agent release metadata",
                 "it": "Traccia le versioni degli agenti"
               },
-              "state": "qualified",
+              "state": "released",
               "evidence": {
                 "revision": "e87d2d144e006a83a801b502cb5d3e65c0572f21",
                 "date": "2026-12-28",
                 "status": {
-                  "en": "Accepted by the sponsor on 2026-12-28 at this revision, on a successful CI run with no skipped test. Not part of a release decision.",
-                  "it": "Accettata dallo sponsor il 2026-12-28 su questa revisione, con un'esecuzione CI riuscita e nessun test saltato. Non è una decisione di rilascio."
+                  "en": "Accepted by the sponsor on 2026-12-28 at this revision, on a successful CI run with no skipped test. Released in v0.4.0 with unchanged evidence files.",
+                  "it": "Accettata dallo sponsor il 2026-12-28 su questa revisione, con un'esecuzione CI riuscita e nessun test saltato. Rilasciata nella v0.4.0 con i file di evidenza invariati."
                 },
                 "scope": "feature",
                 "links": [
@@ -552,14 +576,22 @@
                     {
                       "label": "Acceptance decision",
                       "url": "https://github.com/nomed/modelaka/issues/10#issuecomment-8138356097"
+                    },
+                    {
+                      "label": "v0.4.0",
+                      "url": "https://github.com/nomed/modelaka/releases/tag/v0.4.0"
+                    },
+                    {
+                      "label": "Release authorization",
+                      "url": "https://github.com/nomed/modelaka/issues/10#issuecomment-8140699677"
                     }
                   ]
                 }
               ],
               "dependencies": [],
               "limitations": {
-                "en": "Accepted for this revision only: if a file listed as evidence changes, the function goes back to review. Not released.",
-                "it": "Accettata solo per questa revisione: se cambia un file indicato come evidenza, la funzione torna in revisione. Non rilasciata."
+                "en": "Accepted for this revision only: if a file listed as evidence changes, the function goes back to review.",
+                "it": "Accettata solo per questa revisione: se cambia un file indicato come evidenza, la funzione torna in revisione."
               }
             },
             {
@@ -775,39 +807,39 @@
                 "en": "Preserve provenance and unresolved observations",
                 "it": "Conserva provenienza e osservazioni irrisolte"
               },
-              "state": "qualified",
+              "state": "released",
               "evidence": {
-                "revision": "b3fc9b769657603c49286a0ecfb323393fa7b61f",
+                "revision": "8b6548d1775ad4aa47d820bd4c9928152bbea7f4",
                 "date": "2026-12-28",
                 "status": {
-                  "en": "Accepted by the sponsor on 2026-12-28 at this revision, on a successful CI run with no skipped test. Not part of a release decision.",
-                  "it": "Accettata dallo sponsor il 2026-12-28 su questa revisione, con un'esecuzione CI riuscita e nessun test saltato. Non è una decisione di rilascio."
+                  "en": "Accepted by the sponsor on 2026-12-28 at this revision, on a successful CI run with no skipped test. Released in v0.4.0 with unchanged evidence files.",
+                  "it": "Accettata dallo sponsor il 2026-12-28 su questa revisione, con un'esecuzione CI riuscita e nessun test saltato. Rilasciata nella v0.4.0 con i file di evidenza invariati."
                 },
                 "scope": "feature",
                 "links": [
                   {
                     "label": "docs/design.md",
-                    "url": "https://github.com/nomed/modelaka/blob/b3fc9b769657603c49286a0ecfb323393fa7b61f/docs/design.md"
+                    "url": "https://github.com/nomed/modelaka/blob/8b6548d1775ad4aa47d820bd4c9928152bbea7f4/docs/design.md"
                   },
                   {
                     "label": "docs/evidence/2026-12-08-copilot-cli-1-0-121-2-acp-probe.md",
-                    "url": "https://github.com/nomed/modelaka/blob/b3fc9b769657603c49286a0ecfb323393fa7b61f/docs/evidence/2026-12-08-copilot-cli-1-0-121-2-acp-probe.md"
+                    "url": "https://github.com/nomed/modelaka/blob/8b6548d1775ad4aa47d820bd4c9928152bbea7f4/docs/evidence/2026-12-08-copilot-cli-1-0-121-2-acp-probe.md"
                   },
                   {
                     "label": "scripts/validate.mjs",
-                    "url": "https://github.com/nomed/modelaka/blob/b3fc9b769657603c49286a0ecfb323393fa7b61f/scripts/validate.mjs"
+                    "url": "https://github.com/nomed/modelaka/blob/8b6548d1775ad4aa47d820bd4c9928152bbea7f4/scripts/validate.mjs"
                   },
                   {
                     "label": "knowledge/extract.mjs",
-                    "url": "https://github.com/nomed/modelaka/blob/b3fc9b769657603c49286a0ecfb323393fa7b61f/knowledge/extract.mjs"
+                    "url": "https://github.com/nomed/modelaka/blob/8b6548d1775ad4aa47d820bd4c9928152bbea7f4/knowledge/extract.mjs"
                   },
                   {
                     "label": "test/validate.test.mjs",
-                    "url": "https://github.com/nomed/modelaka/blob/b3fc9b769657603c49286a0ecfb323393fa7b61f/test/validate.test.mjs"
+                    "url": "https://github.com/nomed/modelaka/blob/8b6548d1775ad4aa47d820bd4c9928152bbea7f4/test/validate.test.mjs"
                   },
                   {
                     "label": "test/knowledge-extract.test.mjs",
-                    "url": "https://github.com/nomed/modelaka/blob/b3fc9b769657603c49286a0ecfb323393fa7b61f/test/knowledge-extract.test.mjs"
+                    "url": "https://github.com/nomed/modelaka/blob/8b6548d1775ad4aa47d820bd4c9928152bbea7f4/test/knowledge-extract.test.mjs"
                   }
                 ]
               },
@@ -830,24 +862,32 @@
                   },
                   "evidence": [
                     {
-                      "label": "CI run 52208446721",
-                      "url": "https://github.com/nomed/modelaka/actions/runs/52208446721"
+                      "label": "CI run 52229559866",
+                      "url": "https://github.com/nomed/modelaka/actions/runs/52229559866"
                     },
                     {
                       "label": "Receipts",
-                      "url": "https://github.com/nomed/modelaka/issues/10#issuecomment-8136665879"
+                      "url": "https://github.com/nomed/modelaka/issues/10#issuecomment-8140036330"
                     },
                     {
                       "label": "Acceptance decision",
-                      "url": "https://github.com/nomed/modelaka/issues/10#issuecomment-8138110303"
+                      "url": "https://github.com/nomed/modelaka/issues/10#issuecomment-8140287300"
+                    },
+                    {
+                      "label": "v0.4.0",
+                      "url": "https://github.com/nomed/modelaka/releases/tag/v0.4.0"
+                    },
+                    {
+                      "label": "Release authorization",
+                      "url": "https://github.com/nomed/modelaka/issues/10#issuecomment-8140699677"
                     }
                   ]
                 }
               ],
               "dependencies": [],
               "limitations": {
-                "en": "Accepted for this revision only: if a file listed as evidence changes, the function goes back to review. Not released.",
-                "it": "Accettata solo per questa revisione: se cambia un file indicato come evidenza, la funzione torna in revisione. Non rilasciata."
+                "en": "Accepted for this revision only: if a file listed as evidence changes, the function goes back to review.",
+                "it": "Accettata solo per questa revisione: se cambia un file indicato come evidenza, la funzione torna in revisione."
               }
             },
             {
@@ -856,13 +896,13 @@
                 "en": "Maintain a durable knowledge archive",
                 "it": "Mantieni un archivio della conoscenza durevole"
               },
-              "state": "qualified",
+              "state": "released",
               "evidence": {
                 "revision": "8b6548d1775ad4aa47d820bd4c9928152bbea7f4",
                 "date": "2026-12-28",
                 "status": {
-                  "en": "Accepted by the sponsor on 2026-12-28 at this revision, on a successful CI run with no skipped test. Not part of a release decision.",
-                  "it": "Accettata dallo sponsor il 2026-12-28 su questa revisione, con un'esecuzione CI riuscita e nessun test saltato. Non è una decisione di rilascio."
+                  "en": "Accepted by the sponsor on 2026-12-28 at this revision, on a successful CI run with no skipped test. Released in v0.4.0 with unchanged evidence files.",
+                  "it": "Accettata dallo sponsor il 2026-12-28 su questa revisione, con un'esecuzione CI riuscita e nessun test saltato. Rilasciata nella v0.4.0 con i file di evidenza invariati."
                 },
                 "scope": "feature",
                 "links": [
@@ -937,14 +977,22 @@
                     {
                       "label": "Acceptance decision",
                       "url": "https://github.com/nomed/modelaka/issues/10#issuecomment-8140243450"
+                    },
+                    {
+                      "label": "v0.4.0",
+                      "url": "https://github.com/nomed/modelaka/releases/tag/v0.4.0"
+                    },
+                    {
+                      "label": "Release authorization",
+                      "url": "https://github.com/nomed/modelaka/issues/10#issuecomment-8140699677"
                     }
                   ]
                 }
               ],
               "dependencies": [],
               "limitations": {
-                "en": "Source is a pilot with explicit one-shot collection; no live schedule runs. Runner, chart and image are out of scope. Accepted for this revision only: if a file listed as evidence changes, the function goes back to review. Not released.",
-                "it": "Il sorgente è un pilota con raccolta esplicita una tantum; nessuna pianificazione attiva. Runner, chart e immagine sono fuori ambito. Accettata solo per questa revisione: se cambia un file indicato come evidenza, la funzione torna in revisione. Non rilasciata."
+                "en": "Source is a pilot with explicit one-shot collection; no live schedule runs. Runner, chart and image are out of scope. Accepted for this revision only: if a file listed as evidence changes, the function goes back to review.",
+                "it": "Il sorgente è un pilota con raccolta esplicita una tantum; nessuna pianificazione attiva. Runner, chart e immagine sono fuori ambito. Accettata solo per questa revisione: se cambia un file indicato come evidenza, la funzione torna in revisione."
               }
             },
             {
@@ -953,27 +1001,27 @@
                 "en": "Govern knowledge sources by rights and freshness",
                 "it": "Governa le fonti per diritti e freschezza"
               },
-              "state": "qualified",
+              "state": "released",
               "evidence": {
-                "revision": "b3fc9b769657603c49286a0ecfb323393fa7b61f",
+                "revision": "8b6548d1775ad4aa47d820bd4c9928152bbea7f4",
                 "date": "2026-12-28",
                 "status": {
-                  "en": "Accepted by the sponsor on 2026-12-28 at this revision, on a successful CI run with no skipped test. Not part of a release decision.",
-                  "it": "Accettata dallo sponsor il 2026-12-28 su questa revisione, con un'esecuzione CI riuscita e nessun test saltato. Non è una decisione di rilascio."
+                  "en": "Accepted by the sponsor on 2026-12-28 at this revision, on a successful CI run with no skipped test. Released in v0.4.0 with unchanged evidence files.",
+                  "it": "Accettata dallo sponsor il 2026-12-28 su questa revisione, con un'esecuzione CI riuscita e nessun test saltato. Rilasciata nella v0.4.0 con i file di evidenza invariati."
                 },
                 "scope": "feature",
                 "links": [
                   {
                     "label": "knowledge/sources.json",
-                    "url": "https://github.com/nomed/modelaka/blob/b3fc9b769657603c49286a0ecfb323393fa7b61f/knowledge/sources.json"
+                    "url": "https://github.com/nomed/modelaka/blob/8b6548d1775ad4aa47d820bd4c9928152bbea7f4/knowledge/sources.json"
                   },
                   {
                     "label": "knowledge/README.md",
-                    "url": "https://github.com/nomed/modelaka/blob/b3fc9b769657603c49286a0ecfb323393fa7b61f/knowledge/README.md"
+                    "url": "https://github.com/nomed/modelaka/blob/8b6548d1775ad4aa47d820bd4c9928152bbea7f4/knowledge/README.md"
                   },
                   {
                     "label": "test/knowledge-sources.test.mjs",
-                    "url": "https://github.com/nomed/modelaka/blob/b3fc9b769657603c49286a0ecfb323393fa7b61f/test/knowledge-sources.test.mjs"
+                    "url": "https://github.com/nomed/modelaka/blob/8b6548d1775ad4aa47d820bd4c9928152bbea7f4/test/knowledge-sources.test.mjs"
                   }
                 ]
               },
@@ -996,24 +1044,32 @@
                   },
                   "evidence": [
                     {
-                      "label": "CI run 52208446721",
-                      "url": "https://github.com/nomed/modelaka/actions/runs/52208446721"
+                      "label": "CI run 52229559866",
+                      "url": "https://github.com/nomed/modelaka/actions/runs/52229559866"
                     },
                     {
                       "label": "Receipts",
-                      "url": "https://github.com/nomed/modelaka/issues/10#issuecomment-8136665879"
+                      "url": "https://github.com/nomed/modelaka/issues/10#issuecomment-8140036330"
                     },
                     {
                       "label": "Acceptance decision",
-                      "url": "https://github.com/nomed/modelaka/issues/10#issuecomment-8138110303"
+                      "url": "https://github.com/nomed/modelaka/issues/10#issuecomment-8140287300"
+                    },
+                    {
+                      "label": "v0.4.0",
+                      "url": "https://github.com/nomed/modelaka/releases/tag/v0.4.0"
+                    },
+                    {
+                      "label": "Release authorization",
+                      "url": "https://github.com/nomed/modelaka/issues/10#issuecomment-8140699677"
                     }
                   ]
                 }
               ],
               "dependencies": [],
               "limitations": {
-                "en": "Accepted for this revision only: if a file listed as evidence changes, the function goes back to review. Not released.",
-                "it": "Accettata solo per questa revisione: se cambia un file indicato come evidenza, la funzione torna in revisione. Non rilasciata."
+                "en": "Accepted for this revision only: if a file listed as evidence changes, the function goes back to review.",
+                "it": "Accettata solo per questa revisione: se cambia un file indicato come evidenza, la funzione torna in revisione."
               }
             }
           ]
@@ -1041,35 +1097,35 @@
                 "en": "Consume static versioned catalog artifacts",
                 "it": "Consuma artefatti statici versionati"
               },
-              "state": "qualified",
+              "state": "released",
               "evidence": {
-                "revision": "e87d2d144e006a83a801b502cb5d3e65c0572f21",
+                "revision": "8b6548d1775ad4aa47d820bd4c9928152bbea7f4",
                 "date": "2026-12-28",
                 "status": {
-                  "en": "Accepted by the sponsor on 2026-12-28 at this revision, on a successful CI run with no skipped test. Not part of a release decision.",
-                  "it": "Accettata dallo sponsor il 2026-12-28 su questa revisione, con un'esecuzione CI riuscita e nessun test saltato. Non è una decisione di rilascio."
+                  "en": "Accepted by the sponsor on 2026-12-28 at this revision, on a successful CI run with no skipped test. Released in v0.4.0 with unchanged evidence files.",
+                  "it": "Accettata dallo sponsor il 2026-12-28 su questa revisione, con un'esecuzione CI riuscita e nessun test saltato. Rilasciata nella v0.4.0 con i file di evidenza invariati."
                 },
                 "scope": "feature",
                 "links": [
                   {
                     "label": "docs/consumer-api.md",
-                    "url": "https://github.com/nomed/modelaka/blob/e87d2d144e006a83a801b502cb5d3e65c0572f21/docs/consumer-api.md"
+                    "url": "https://github.com/nomed/modelaka/blob/8b6548d1775ad4aa47d820bd4c9928152bbea7f4/docs/consumer-api.md"
                   },
                   {
                     "label": "scripts/build-api.mjs",
-                    "url": "https://github.com/nomed/modelaka/blob/e87d2d144e006a83a801b502cb5d3e65c0572f21/scripts/build-api.mjs"
+                    "url": "https://github.com/nomed/modelaka/blob/8b6548d1775ad4aa47d820bd4c9928152bbea7f4/scripts/build-api.mjs"
                   },
                   {
                     "label": "api.json",
-                    "url": "https://github.com/nomed/modelaka/blob/e87d2d144e006a83a801b502cb5d3e65c0572f21/api.json"
+                    "url": "https://github.com/nomed/modelaka/blob/8b6548d1775ad4aa47d820bd4c9928152bbea7f4/api.json"
                   },
                   {
                     "label": "test/api.test.mjs",
-                    "url": "https://github.com/nomed/modelaka/blob/e87d2d144e006a83a801b502cb5d3e65c0572f21/test/api.test.mjs"
+                    "url": "https://github.com/nomed/modelaka/blob/8b6548d1775ad4aa47d820bd4c9928152bbea7f4/test/api.test.mjs"
                   },
                   {
                     "label": ".github/workflows/validate.yml",
-                    "url": "https://github.com/nomed/modelaka/blob/e87d2d144e006a83a801b502cb5d3e65c0572f21/.github/workflows/validate.yml"
+                    "url": "https://github.com/nomed/modelaka/blob/8b6548d1775ad4aa47d820bd4c9928152bbea7f4/.github/workflows/validate.yml"
                   }
                 ]
               },
@@ -1088,24 +1144,32 @@
                   },
                   "evidence": [
                     {
-                      "label": "CI run 52219615125",
-                      "url": "https://github.com/nomed/modelaka/actions/runs/52219615125"
+                      "label": "CI run 52229559866",
+                      "url": "https://github.com/nomed/modelaka/actions/runs/52229559866"
                     },
                     {
                       "label": "Receipts",
-                      "url": "https://github.com/nomed/modelaka/issues/10#issuecomment-8138342859"
+                      "url": "https://github.com/nomed/modelaka/issues/10#issuecomment-8140036330"
                     },
                     {
                       "label": "Acceptance decision",
-                      "url": "https://github.com/nomed/modelaka/issues/10#issuecomment-8138356097"
+                      "url": "https://github.com/nomed/modelaka/issues/10#issuecomment-8140287300"
+                    },
+                    {
+                      "label": "v0.4.0",
+                      "url": "https://github.com/nomed/modelaka/releases/tag/v0.4.0"
+                    },
+                    {
+                      "label": "Release authorization",
+                      "url": "https://github.com/nomed/modelaka/issues/10#issuecomment-8140699677"
                     }
                   ]
                 }
               ],
               "dependencies": [],
               "limitations": {
-                "en": "Accepted for this revision only: if a file listed as evidence changes, the function goes back to review. Not released.",
-                "it": "Accettata solo per questa revisione: se cambia un file indicato come evidenza, la funzione torna in revisione. Non rilasciata."
+                "en": "Accepted for this revision only: if a file listed as evidence changes, the function goes back to review.",
+                "it": "Accettata solo per questa revisione: se cambia un file indicato come evidenza, la funzione torna in revisione."
               }
             },
             {
@@ -1114,39 +1178,39 @@
                 "en": "Keep identity metadata separate from account access",
                 "it": "Mantieni separati metadati di identità e accesso dell'account"
               },
-              "state": "qualified",
+              "state": "released",
               "evidence": {
-                "revision": "b3fc9b769657603c49286a0ecfb323393fa7b61f",
+                "revision": "8b6548d1775ad4aa47d820bd4c9928152bbea7f4",
                 "date": "2026-12-28",
                 "status": {
-                  "en": "Accepted by the sponsor on 2026-12-28 at this revision, on a successful CI run with no skipped test. Not part of a release decision.",
-                  "it": "Accettata dallo sponsor il 2026-12-28 su questa revisione, con un'esecuzione CI riuscita e nessun test saltato. Non è una decisione di rilascio."
+                  "en": "Accepted by the sponsor on 2026-12-28 at this revision, on a successful CI run with no skipped test. Released in v0.4.0 with unchanged evidence files.",
+                  "it": "Accettata dallo sponsor il 2026-12-28 su questa revisione, con un'esecuzione CI riuscita e nessun test saltato. Rilasciata nella v0.4.0 con i file di evidenza invariati."
                 },
                 "scope": "feature",
                 "links": [
                   {
                     "label": "docs/consumer-api.md",
-                    "url": "https://github.com/nomed/modelaka/blob/b3fc9b769657603c49286a0ecfb323393fa7b61f/docs/consumer-api.md"
+                    "url": "https://github.com/nomed/modelaka/blob/8b6548d1775ad4aa47d820bd4c9928152bbea7f4/docs/consumer-api.md"
                   },
                   {
                     "label": "docs/design.md",
-                    "url": "https://github.com/nomed/modelaka/blob/b3fc9b769657603c49286a0ecfb323393fa7b61f/docs/design.md"
+                    "url": "https://github.com/nomed/modelaka/blob/8b6548d1775ad4aa47d820bd4c9928152bbea7f4/docs/design.md"
                   },
                   {
                     "label": "scripts/discover.mjs",
-                    "url": "https://github.com/nomed/modelaka/blob/b3fc9b769657603c49286a0ecfb323393fa7b61f/scripts/discover.mjs"
+                    "url": "https://github.com/nomed/modelaka/blob/8b6548d1775ad4aa47d820bd4c9928152bbea7f4/scripts/discover.mjs"
                   },
                   {
                     "label": "test/discover.test.mjs",
-                    "url": "https://github.com/nomed/modelaka/blob/b3fc9b769657603c49286a0ecfb323393fa7b61f/test/discover.test.mjs"
+                    "url": "https://github.com/nomed/modelaka/blob/8b6548d1775ad4aa47d820bd4c9928152bbea7f4/test/discover.test.mjs"
                   },
                   {
                     "label": "test/api.test.mjs",
-                    "url": "https://github.com/nomed/modelaka/blob/b3fc9b769657603c49286a0ecfb323393fa7b61f/test/api.test.mjs"
+                    "url": "https://github.com/nomed/modelaka/blob/8b6548d1775ad4aa47d820bd4c9928152bbea7f4/test/api.test.mjs"
                   },
                   {
                     "label": "test/published-fields.test.mjs",
-                    "url": "https://github.com/nomed/modelaka/blob/b3fc9b769657603c49286a0ecfb323393fa7b61f/test/published-fields.test.mjs"
+                    "url": "https://github.com/nomed/modelaka/blob/8b6548d1775ad4aa47d820bd4c9928152bbea7f4/test/published-fields.test.mjs"
                   }
                 ]
               },
@@ -1165,24 +1229,32 @@
                   },
                   "evidence": [
                     {
-                      "label": "CI run 52208446721",
-                      "url": "https://github.com/nomed/modelaka/actions/runs/52208446721"
+                      "label": "CI run 52229559866",
+                      "url": "https://github.com/nomed/modelaka/actions/runs/52229559866"
                     },
                     {
                       "label": "Receipts",
-                      "url": "https://github.com/nomed/modelaka/issues/10#issuecomment-8136665879"
+                      "url": "https://github.com/nomed/modelaka/issues/10#issuecomment-8140036330"
                     },
                     {
                       "label": "Acceptance decision",
-                      "url": "https://github.com/nomed/modelaka/issues/10#issuecomment-8138110303"
+                      "url": "https://github.com/nomed/modelaka/issues/10#issuecomment-8140287300"
+                    },
+                    {
+                      "label": "v0.4.0",
+                      "url": "https://github.com/nomed/modelaka/releases/tag/v0.4.0"
+                    },
+                    {
+                      "label": "Release authorization",
+                      "url": "https://github.com/nomed/modelaka/issues/10#issuecomment-8140699677"
                     }
                   ]
                 }
               ],
               "dependencies": [],
               "limitations": {
-                "en": "Accepted for this revision only: if a file listed as evidence changes, the function goes back to review. Not released.",
-                "it": "Accettata solo per questa revisione: se cambia un file indicato come evidenza, la funzione torna in revisione. Non rilasciata."
+                "en": "Accepted for this revision only: if a file listed as evidence changes, the function goes back to review.",
+                "it": "Accettata solo per questa revisione: se cambia un file indicato come evidenza, la funzione torna in revisione."
               }
             },
             {
@@ -1191,35 +1263,35 @@
                 "en": "Consume a versioned public knowledge contract",
                 "it": "Consuma un contratto di conoscenza pubblico versionato"
               },
-              "state": "qualified",
+              "state": "released",
               "evidence": {
-                "revision": "e87d2d144e006a83a801b502cb5d3e65c0572f21",
+                "revision": "8b6548d1775ad4aa47d820bd4c9928152bbea7f4",
                 "date": "2026-12-28",
                 "status": {
-                  "en": "Accepted by the sponsor on 2026-12-28 at this revision, on a successful CI run with no skipped test. Not part of a release decision.",
-                  "it": "Accettata dallo sponsor il 2026-12-28 su questa revisione, con un'esecuzione CI riuscita e nessun test saltato. Non è una decisione di rilascio."
+                  "en": "Accepted by the sponsor on 2026-12-28 at this revision, on a successful CI run with no skipped test. Released in v0.4.0 with unchanged evidence files.",
+                  "it": "Accettata dallo sponsor il 2026-12-28 su questa revisione, con un'esecuzione CI riuscita e nessun test saltato. Rilasciata nella v0.4.0 con i file di evidenza invariati."
                 },
                 "scope": "feature",
                 "links": [
                   {
                     "label": "knowledge/contract.mjs",
-                    "url": "https://github.com/nomed/modelaka/blob/e87d2d144e006a83a801b502cb5d3e65c0572f21/knowledge/contract.mjs"
+                    "url": "https://github.com/nomed/modelaka/blob/8b6548d1775ad4aa47d820bd4c9928152bbea7f4/knowledge/contract.mjs"
                   },
                   {
                     "label": "scripts/knowledge-contract.mjs",
-                    "url": "https://github.com/nomed/modelaka/blob/e87d2d144e006a83a801b502cb5d3e65c0572f21/scripts/knowledge-contract.mjs"
+                    "url": "https://github.com/nomed/modelaka/blob/8b6548d1775ad4aa47d820bd4c9928152bbea7f4/scripts/knowledge-contract.mjs"
                   },
                   {
                     "label": "test/knowledge-contract.test.mjs",
-                    "url": "https://github.com/nomed/modelaka/blob/e87d2d144e006a83a801b502cb5d3e65c0572f21/test/knowledge-contract.test.mjs"
+                    "url": "https://github.com/nomed/modelaka/blob/8b6548d1775ad4aa47d820bd4c9928152bbea7f4/test/knowledge-contract.test.mjs"
                   },
                   {
                     "label": "test/published-fields.test.mjs",
-                    "url": "https://github.com/nomed/modelaka/blob/e87d2d144e006a83a801b502cb5d3e65c0572f21/test/published-fields.test.mjs"
+                    "url": "https://github.com/nomed/modelaka/blob/8b6548d1775ad4aa47d820bd4c9928152bbea7f4/test/published-fields.test.mjs"
                   },
                   {
                     "label": "test/acceptance-commands.test.mjs",
-                    "url": "https://github.com/nomed/modelaka/blob/e87d2d144e006a83a801b502cb5d3e65c0572f21/test/acceptance-commands.test.mjs"
+                    "url": "https://github.com/nomed/modelaka/blob/8b6548d1775ad4aa47d820bd4c9928152bbea7f4/test/acceptance-commands.test.mjs"
                   }
                 ]
               },
@@ -1242,24 +1314,32 @@
                   },
                   "evidence": [
                     {
-                      "label": "CI run 52219615125",
-                      "url": "https://github.com/nomed/modelaka/actions/runs/52219615125"
+                      "label": "CI run 52229559866",
+                      "url": "https://github.com/nomed/modelaka/actions/runs/52229559866"
                     },
                     {
                       "label": "Receipts",
-                      "url": "https://github.com/nomed/modelaka/issues/10#issuecomment-8138342859"
+                      "url": "https://github.com/nomed/modelaka/issues/10#issuecomment-8140036330"
                     },
                     {
                       "label": "Acceptance decision",
-                      "url": "https://github.com/nomed/modelaka/issues/10#issuecomment-8138356097"
+                      "url": "https://github.com/nomed/modelaka/issues/10#issuecomment-8140287300"
+                    },
+                    {
+                      "label": "v0.4.0",
+                      "url": "https://github.com/nomed/modelaka/releases/tag/v0.4.0"
+                    },
+                    {
+                      "label": "Release authorization",
+                      "url": "https://github.com/nomed/modelaka/issues/10#issuecomment-8140699677"
                     }
                   ]
                 }
               ],
               "dependencies": [],
               "limitations": {
-                "en": "Accepted for this revision only: if a file listed as evidence changes, the function goes back to review. Not released. Not part of release v0.3.0; source only until a release carries it.",
-                "it": "Accettata solo per questa revisione: se cambia un file indicato come evidenza, la funzione torna in revisione. Non rilasciata. Non fa parte della release v0.3.0; solo sorgente finché una release non lo include."
+                "en": "Accepted for this revision only: if a file listed as evidence changes, the function goes back to review.",
+                "it": "Accettata solo per questa revisione: se cambia un file indicato come evidenza, la funzione torna in revisione."
               }
             }
           ]
@@ -1343,8 +1423,8 @@
   },
   "limits": [
     {
-      "en": "No exact bindings in v0.3.0 data; no account eligibility, execution or universal rankings.",
-      "it": "Nessuna corrispondenza esatta nei dati della v0.3.0; nessuna abilitazione account, esecuzione o classifica universale."
+      "en": "No exact bindings in v0.4.0 data; no account eligibility, execution or universal rankings.",
+      "it": "Nessuna corrispondenza esatta nei dati della v0.4.0; nessuna abilitazione account, esecuzione o classifica universale."
     },
     {
       "en": "Denominator of 15 accepted; ten features are accepted on CI receipts, the other five are not. No authenticated portal browser verification.",
@@ -1355,8 +1435,8 @@
       "it": "La Knowledge Foundation K01–K12 è consegnata tramite #29; le capacità per i lettori sono funzionalità qui, mentre runner, chart e immagine sono fuori ambito."
     },
     {
-      "en": "Release v0.3.0 and the Website/Book mirror builds are separate artifacts. Knowledge and Explorer additions on main are in no release. No stage is promoted from source presence alone.",
-      "it": "La release v0.3.0 e le build dei mirror sito/libro sono artefatti separati. Le aggiunte di conoscenza ed Explorer su main non sono in alcuna release. Nessuna fase è promossa dalla sola presenza del sorgente."
+      "en": "GitHub release v0.4.0 covers ten accepted features in the catalog and source. Website, Book, container and deployment are separate.",
+      "it": "La release GitHub v0.4.0 include dieci funzionalità accettate nel catalogo e nel sorgente. Sito, libro, container e distribuzione restano separati."
     }
   ],
   "releases": {
@@ -1368,10 +1448,10 @@
       "label": "Integrated source"
     },
     "published": {
-      "version": "v0.3.0",
-      "revision": "c743f300c5782145f6729c531c4469ae24bcb546",
-      "date": "2026-12-23",
-      "url": "https://github.com/nomed/modelaka/releases/tag/v0.3.0",
+      "version": "v0.4.0",
+      "revision": "e81c62340fd5127affdba87d6fe86957e207dcd4",
+      "date": "2026-12-28",
+      "url": "https://github.com/nomed/modelaka/releases/tag/v0.4.0",
       "label": "Published catalog release"
     },
     "qualified": null,
@@ -1391,6 +1471,10 @@
     {
       "label": "Product Book IT",
       "url": "https://nomed.github.io/modelaka/it/book/"
+    },
+    {
+      "label": "v0.4.0",
+      "url": "https://github.com/nomed/modelaka/releases/tag/v0.4.0"
     },
     {
       "label": "v0.3.0",

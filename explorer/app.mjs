@@ -5,7 +5,7 @@ import {lifecycleProjection} from '../knowledge/lifecycle.mjs';
 const $=id=>document.getElementById(id);
 const locale=document.documentElement.lang,t=stringsFor(locale),label=id=>valueLabel(t,id);
 if(!$('content'))$('explorer').innerHTML=explorerMarkup(locale);// standalone page; the website ships it in the HTML
-let catalog=null,query=allQuery,page=1,loadSequence=0,localImport=false;
+let catalog=null,query=allQuery,page=1,loadSequence=0,localImport=false,lifecycle=null,siteModels=[];
 function element(tag,value,cls){
   const n=document.createElement(tag);if(value!==undefined)n.textContent=String(value);if(cls)n.className=cls;return n;
 }
@@ -115,8 +115,10 @@ function changed(render){
   url.search=explorerSearch(url.search,{query,agents:!$('agent-panel').hidden,inventory:{...inventoryFilters(),page}});
   try{history.replaceState(history.state,'',url);}catch{}// browsers limit how often this may run
 }
+function renderLifecycle(){if(lifecycle)$('provider-lifecycle').innerHTML=lifecycleMarkup(locale,lifecycle,siteModels);}
 function load(next,name,imported=false){
   const info=catalogInfo(next);
+  if(!imported){siteModels=Object.keys(next.modelGuidance);renderLifecycle();}
   catalog=next;localImport=imported;
   $('source-name').textContent=(imported?t.localImport:'')+(info.version?t.release+info.version:t.preview)+' · '+name;
   $('source-detail').textContent=(info.sourceCommit?t.commit(info.sourceCommit):t.unversioned)+(imported?t.importedIdentity:'');
@@ -150,5 +152,5 @@ $('catalog-file').addEventListener('change',async ev=>{
 });
 (async()=>{const sequence=loadSequence;try{const response=await fetch(new URL('../api.json',import.meta.url));if(!response.ok)throw Error('HTTP '+response.status);const next=await response.json();if(sequence===loadSequence)load(next,t.bundled);}catch(err){if(sequence===loadSequence)fail(err);}})();
 
-// Site knowledge is separate from imported and release catalogs.
-(async()=>{try{const r=await fetch(new URL('../knowledge/lifecycle.json',import.meta.url));if(!r.ok)throw Error('Lifecycle unavailable');const p=lifecycleProjection(await r.json(),{asOf:new Date().toISOString().slice(0,10)});$('provider-lifecycle').innerHTML=lifecycleMarkup(locale,p);}catch{}})();
+// Site knowledge is separate from imported catalogs. The bundled catalog only names the models to list.
+(async()=>{try{const r=await fetch(new URL('../knowledge/lifecycle.json',import.meta.url));if(!r.ok)throw Error('Lifecycle unavailable');lifecycle=lifecycleProjection(await r.json(),{asOf:new Date().toISOString().slice(0,10)});renderLifecycle();}catch{}})();

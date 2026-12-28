@@ -33,3 +33,24 @@ test('lifecycle preserves separate scope, dates and unknown facts',()=>{
  }
  assert.match(lifecycleMarkup('en',null),/snapshot unavailable/);
 });
+test('lifecycle names models without claims instead of leaving them out',()=>{
+ const p=lifecycleProjection(life,{asOf:'2026-12-28'}),ids=Object.keys(catalog.modelGuidance);
+ const missing=ids.filter(id=>!p.models.some(m=>m.modelId===id));
+ assert.ok(missing.length>0);
+ for(const locale of ['en','it']){
+  const html=lifecycleMarkup(locale,p,ids),none=locale==='it'?'Nessuna dichiarazione':'No lifecycle claims';
+  for(const id of ids)assert.equal(html.split('<h3>'+id+'</h3>').length,2);
+  for(const id of missing)assert.ok(html.split('<h3>'+id+'</h3>')[1].startsWith('<p class="detail">'+none));
+  assert.equal(html.split(none).length-1,missing.length);
+ }
+});
+test('lifecycle shows earlier claims, newest first, apart from the current one',()=>{
+ const id='anthropic/claude-opus-5-5',d=structuredClone(life),c=d.claims.find(c=>c.modelId===id&&c.predicate==='status');
+ d.claims.push({...c,value:'deprecated',reviewedOn:'2026-12-28'},{...c,value:'active',reviewedOn:'2026-12-20'});
+ for(const [locale,label,values] of [['en','Earlier claim',['Deprecated','Active legacy','Active']],['it','Dichiarazione precedente',['Deprecato','Attivo legacy','Attivo']]]){
+  const html=lifecycleMarkup(locale,lifecycleProjection(d,{asOf:'2026-12-28'}));
+  assert.match(html,new RegExp('<dd>'+values[0]+' · [^<]* · 2026-12-28 <a .*?</a></dd><dd class="muted">'+label+': '+values[1]+' · 2026-12-27 <a .*?</a></dd><dd class="muted">'+label+': '+values[2]+' · 2026-12-20 <a '));
+  assert.equal(html.split(label).length-1,2);
+ }
+ assert.doesNotMatch(lifecycleMarkup('en',lifecycleProjection(life,{asOf:'2026-12-28'})),/Earlier claim/);
+});

@@ -43,6 +43,7 @@ try{
   await page.locator('details').filter({has:page.locator('#provider-lifecycle')}).locator('summary').click();
   await page.locator('#provider-lifecycle article').first().waitFor({state:'visible'});
   assert.match(await page.locator('#provider-lifecycle').innerText(),/2027-09-22/);
+  await page.locator('#provider-lifecycle').getByText(locale==='it'?'Nessuna dichiarazione sul lifecycle':'No lifecycle claims are recorded').first().waitFor({state:'visible'});
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'comparison or lifecycle overflow');
   await page.selectOption('#task','classification');
   assert.match(await page.locator('#task').inputValue(),/classification/);

@@ -6,7 +6,7 @@ import {validateGaps} from '../knowledge/coverage.mjs';
 const $=id=>document.getElementById(id);
 const locale=document.documentElement.lang,t=stringsFor(locale),label=id=>valueLabel(t,id);
 if(!$('content'))$('explorer').innerHTML=explorerMarkup(locale);// standalone page; the website ships it in the HTML
-let catalog=null,query=allQuery,page=1,loadSequence=0,localImport=false,lifecycle=null,siteModels=[],gaps=null;
+let catalog=null,query=allQuery,page=1,loadSequence=0,localImport=false,lifecycle=null,siteModels=[],gaps=false;
 function element(tag,value,cls){
   const n=document.createElement(tag);if(value!==undefined)n.textContent=String(value);if(cls)n.className=cls;return n;
 }
@@ -157,4 +157,4 @@ $('catalog-file').addEventListener('change',async ev=>{
 
 // Site knowledge is separate from imported catalogs. The bundled catalog only names the models to list.
 (async()=>{try{const r=await fetch(new URL('../knowledge/lifecycle.json',import.meta.url));if(!r.ok)throw Error('Lifecycle unavailable');lifecycle=lifecycleProjection(await r.json(),{asOf:new Date().toISOString().slice(0,10)});renderLifecycle();}catch{}})();
-(async()=>{try{const r=await fetch(new URL('../knowledge/guidance-gaps.json',import.meta.url));if(!r.ok)throw Error('Guidance gaps unavailable');const doc=await r.json();if(validateGaps(doc,{today:'9999-12-31'}).length)throw Error('Invalid guidance gaps');gaps=doc;if(catalog)renderQuality();}catch{}})();
+(async()=>{try{const r=await fetch(new URL('../knowledge/guidance-gaps.json',import.meta.url));if(!r.ok)throw Error('Guidance gaps unavailable');const doc=await r.json();if(validateGaps(doc,{today:'9999-12-31'}).length)throw Error('Invalid guidance gaps');gaps=doc;}catch{gaps=null;}if(catalog)renderQuality();})();

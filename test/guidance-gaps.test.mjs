@@ -23,15 +23,17 @@ test('declarations that no longer apply fail',()=>{
   const guided=change(catalog,c=>c.modelGuidance['openai/gpt-5.3-codex']=c.modelGuidance['openai/gpt-5.4']);
   assert.match(coverageErrors(guided,gaps,{today}).join(),/gpt-5\.3-codex: declared/);
   assert.match(coverageErrors(catalog,change(gaps,g=>g.selectors[0].names.push('gone')),{today}).join(),/gone: declared/);
-  for(const edit of [c=>c.agents.aider.entries.push(row('new',{harnessVersions:['0.86.0']})),c=>c.agents.aider.entries[0].harnessVersions=['0.87.0']])
-    assert.match(coverageErrors(change(catalog,edit),gaps,{today}).join(),/aider: version or number of entries changed/);
+  for(const edit of [c=>c.agents.aider.entries.push(row('new',{harnessVersions:['0.86.0']})),c=>c.agents.aider.entries[0].harnessVersions=['0.87.0'],c=>c.agents.aider.entries[0].nativeModelId='swapped/model'])
+    assert.match(coverageErrors(change(catalog,edit),gaps,{today}).join(),/aider: version or list of names changed/);
 });
 test('invalid declarations are rejected',()=>{
-  for(const edit of [g=>g.version=2,g=>g.models[0].reason='because',g=>g.models[0].note='',g=>g.models[0].reviewedOn='2027-01-01',g=>g.models[0].source='http://example.com',g=>g.models.push(g.models[0]),g=>g.models[0].extra=1,g=>g.agents[0].entries=0,g=>g.selectors[0].names=[],g=>g.models.push(null)])
+  for(const edit of [g=>g.version=2,g=>g.models[0].reason='because',g=>g.models[0].note='',g=>g.models[0].reviewedOn='2027-01-01',g=>g.models[0].source='http://example.com',g=>g.models.push(g.models[0]),g=>g.models[0].extra=1,g=>g.agents[0].entries=0,g=>g.agents[0].listDigest='x',g=>g.selectors[0].names=[],g=>g.models.push(null)])
     assert.notDeepEqual(validateGaps(change(gaps,edit),{today}),[]);
 });
 test('names are normalised only for comparison',()=>{
-  assert.equal(coverageKey('GPT-5.6 Luna'),coverageKey('openai/gpt-5.6-luna'));
+  assert.equal(coverageKey('GPT-5.6 Luna'),coverageKey('gpt-5.6-luna'));
+  const other=change(catalog,c=>c.agents['claude-code'].entries.push(row('othervendor/gpt-5.5')));
+  assert.match(coverageErrors(other,gaps,{today}).join(),/othervendor\/gpt-5\.5 \(claude-code\): no guidance/);
   assert.equal(coverageKey('claude-haiku-4.5'),'claude-haiku-4-5');
   assert.notEqual(coverageKey('GPT-6'),coverageKey('gpt-6-sol'));
 });

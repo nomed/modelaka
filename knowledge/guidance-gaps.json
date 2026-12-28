@@ -98,6 +98,7 @@
       "agent": "aider",
       "harnessVersion": "0.86.0",
       "entries": 218,
+      "listDigest": "7c1f929d",
       "reason": "historical",
       "note": "Settings list shipped with Aider 0.86.0. It is historical and does not show which models are available today, so its names are not reviewed one by one.",
       "source": "https://github.com/Aider-AI/aider/blob/a4be6ccd87ebaa59b361f3f028d116ce1761b626/aider/resources/model-settings.yml",
